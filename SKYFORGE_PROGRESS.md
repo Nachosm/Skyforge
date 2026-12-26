@@ -2,7 +2,7 @@
 
 Specifikáció: [Docs/SKYFORGE_SPEC.md](Docs/SKYFORGE_SPEC.md) · Körönként egy Sxx lépés, a következőhöz mindig engedély kell. Minden kész lépés külön commit.
 
-**Következő lépés:** S16 – Perfect Build tervrajzok (engedélyre vár)
+**Következő lépés:** S17 – Retrofuturisztikus megjelenés (engedélyre vár)
 
 ## Állapot
 
@@ -23,7 +23,7 @@ Specifikáció: [Docs/SKYFORGE_SPEC.md](Docs/SKYFORGE_SPEC.md) · Körönként e
 | S13 | Automatikus bevetési előnézet | DONE | 2026-12-26 |
 | S14 | Több párhuzamos építmény | DONE | 2026-12-26 |
 | S15 | Ellenséges hullámok és kapitány | DONE | 2026-12-26 |
-| S16 | Perfect Build tervrajzok | TODO | |
+| S16 | Perfect Build tervrajzok | DONE | 2026-12-26 |
 | S17 | Retrofuturisztikus megjelenés | TODO | |
 | S18 | Tesztelés és játszható build | TODO | |
 
@@ -56,6 +56,8 @@ A specifikáció hiányosságainak pótlása. A felhasználó 2026-12-26-án elf
 | Anyahajó életereje | 50. Az áttörő ellenfél annyit sebez, amennyi a megmaradt tömege (Q). Claude alapértéke, hangolandó. | S12 |
 | Hullámok | 6 hullámos terv, játékidőben mérve 8, 14, 14, 16, 18 és 20 másodperces szünetekkel (a kezdő tempónál az első 20, a többi kb. 30–40 valós másodperc). A terv végén elölről kezdődik, és körönként hullámonként eggyel több ellenfél jön: végtelen túlélés. Claude alapértéke, hangolandó; a pályarendszer továbbra is nyitott kérdés. | S15 |
 | Az ellenfelek iránya | Minden ellenfél jobbról jön; a figyelmeztetés a talajt és a levegőt különbözteti meg. A jelzés 10 valós másodperccel előbb indul. Claude alapértéke, hangolandó. | S15 |
+| Perfect Build szabálya | Az egész szerkezetnek pontosan a rajz szerint kell állnia: hiányzó, fölösleges vagy tükrözött alkatrésszel nincs bónusz. A rácson elfoglalt hely és az alkatrészek mérete nem számít. Claude alapértéke, hangolandó. | S16 |
+| Perfect Build bónuszok | Kosfej +50% támadás, Páncélkocsi +60% tartósság, Légi lándzsa +40% sebesség, Üstökös +25% sebesség és támadás. A bónusz bevetéskor kerül minden alkatrészre, és széteséskor is megmarad. Claude alapértéke, hangolandó. | S16 |
 | Csata tempója | A játék 2,5-szer lassabban indul (0,4), és a játék során gyorsul (a felhasználó döntése). 5 perc alatt, egyenletesen éri el az eredeti sebességet (1,0). Az építés és a cooldownok valós időben futnak. Az utóbbi két mondat Claude alapértéke, hangolandó. | S13 |
 | Mozgásképtelen egység | A talajon rekedt egység, amelyet semmi sem hajt, megsemmisül (a felhasználó döntése), saját és ellenséges egyaránt. Fél másodperc játékidő után tűnik el (Claude alapértéke, hangolandó). A még mozgó jármű hajtás nélküli alkatrészei, például a fúrók, megmaradnak. | S14 |
 | Építési helyek száma | 3. Tab vagy le nyíl vált; a cooldownok közösek, a leeresztett alkatrész váltáskor a kézben marad. Claude alapértéke, hangolandó. | S14 |
@@ -317,3 +319,17 @@ Változtatások:
 Tesztek: EditMode 145/145, PlayMode 16/16 sikeres. Renderelt kép átnézve.
 
 Ismert hibák: nincs. Megfigyelés a hangoláshoz: védekezés nélkül az anyahajó a 4. hullám áttörésekor pusztul el.
+
+### S16 – Perfect Build tervrajzok
+
+**DONE, 2026-12-26**
+
+Változtatások:
+- `Blueprint` (Core): elrendezés és típusok egyeztetése, a bónusz alkalmazása.
+- `BlueprintDefinition`, `BlueprintBook`, `Data/Blueprints`: négy szerkeszthető tervrajz. Új: *Create → Skyforge → Blueprint*, majd fel kell venni a `BlueprintBook` listájába.
+- `BlueprintListView`: a rajzok kis ábrával, névvel és bónusszal mindig láthatók; a teljesülő rajz zöld kiemelést kap, már a leeresztett alkatrésszel is.
+- `BuildController`: bevetéskor a bónusz alkalmazása, a kapitány jelzi. Az előnézet is a bónusszal számol.
+
+Tesztek: EditMode 157/157, PlayMode 18/18 sikeres. Köztük: a helyes építés aktiválja a bónuszt, a rossz elrendezés nem; mind a négy rajz megépíthető, és kis alkatrészekből is épen landol. Renderelt kép átnézve.
+
+Ismert hibák: nincs. A tervrajzok ábrái kicsik; az S17-ben nagyíthatók.

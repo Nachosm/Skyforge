@@ -22,6 +22,9 @@ namespace Skyforge.Game
         [SerializeField] private BattleRunner battle;
         [SerializeField] private LandingPreviewView preview;
         [SerializeField] private BuildSlotsView slotsView;
+        [SerializeField] private BlueprintBook blueprints;
+        [SerializeField] private BlueprintListView blueprintList;
+        [SerializeField] private CaptainView captain;
 
         [Tooltip("A rács, amelynek helyi (x, y) koordinátája az (x, y) mező középpontja.")]
         [SerializeField] private Transform gridOrigin;
@@ -50,6 +53,7 @@ namespace Skyforge.Game
             actions = controls.FindActionMap(ActionMapName, throwIfNotFound: true);
             selector = new PartSelector(catalog.Parts);
             palette.Initialize(catalog, visuals);
+            blueprintList.Initialize(blueprints, catalog, visuals);
             foreach (PartDefinition part in catalog.Parts)
             {
                 cooldowns.Add(part, new Cooldown());
@@ -160,7 +164,15 @@ namespace Skyforge.Game
                 return;
             }
 
-            ActiveSlot.Deploy(battle);
+            Structure structure = Grid.CreateStructure();
+            BlueprintDefinition blueprint = blueprints.FindMatch(structure);
+            if (blueprint != null)
+            {
+                structure = blueprint.Blueprint.Upgrade(structure);
+                captain.Announce($"Tökéletes építés! {blueprint.DisplayName}.");
+            }
+
+            ActiveSlot.Deploy(battle, structure);
             isPreviewOutdated = true;
         }
 
@@ -184,7 +196,10 @@ namespace Skyforge.Game
                 parts.Add(Grid.LandingCell(CarriedColumn), SelectedPart);
             }
 
-            preview.Show(structure, parts);
+            // A tervrajz már a leeresztett alkatrésszel is jelez, és az előnézet a bónusszal számol.
+            BlueprintDefinition blueprint = structure.Parts.Count > 0 ? blueprints.FindMatch(structure) : null;
+            blueprintList.Show(blueprint);
+            preview.Show(blueprint != null ? blueprint.Blueprint.Upgrade(structure) : structure, parts);
         }
 
         private void Refresh()

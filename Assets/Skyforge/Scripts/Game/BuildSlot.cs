@@ -50,10 +50,11 @@ namespace Skyforge.Game
             }
         }
 
-        /// <summary>A szerkezet a harctérre kerül, a hely kiürül.</summary>
-        public void Deploy(BattleRunner battle)
+        /// <summary>A hely kiürül, a szerkezet a harctérre kerül.</summary>
+        /// <param name="structure">A rács tartalma, az esetleges bónuszokkal.</param>
+        public void Deploy(BattleRunner battle, Structure structure)
         {
-            battle.Add(BattleUnit.Drop(Grid.CreateStructure()), visuals);
+            battle.Add(BattleUnit.Drop(structure), visuals);
             Grid = new BuildGrid();
             visuals = new Dictionary<GridCell, Transform>();
             parts = new Dictionary<GridCell, PartDefinition>();

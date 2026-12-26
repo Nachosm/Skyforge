@@ -36,7 +36,7 @@ A játék minden saját fájlja az `Assets/Skyforge` alatt van. A többi `Assets
 | `Tests/PlayMode` | Tesztek a futó jelenetben, szimulált billentyűzettel | megvan |
 | `Scripts/Game` | Megjelenítés, bemenet, felület | megvan |
 | `Scenes` | Játékjelenetek; a fő jelenet a `Battle` | megvan |
-| `Data` | Alkatrészadatok, katalógus, megjelenések, ellenféltervek, hullámterv (ScriptableObject) | megvan |
+| `Data` | Alkatrészadatok, katalógus, megjelenések, ellenféltervek, hullámterv, Perfect Build tervrajzok (ScriptableObject) | megvan |
 | `Input` | Billentyűkiosztás | megvan |
 | `Prefabs` | Alkatrészek és felületelemek | megvan |
 | `Art`, `Audio` | Modellek, anyagok, hangok | anyagok megvannak, a többi szükség szerint |

@@ -283,6 +283,49 @@ namespace Skyforge.Tests
         }
 
         [UnityTest]
+        public IEnumerator PerfectBuild_IsHighlightedAndStrengthensTheDeployedUnit()
+        {
+            var list = Object.FindFirstObjectByType<BlueprintListView>();
+            var battle = Object.FindFirstObjectByType<BattleRunner>();
+
+            // Kosfej: két kerék, elöl fúró. A kerekek mérete tetszőleges.
+            yield return DropInto(1);
+            yield return Press(Key.RightArrow);
+            yield return DropInto(2);
+            Assert.That(list.Matched, Is.Null);
+            yield return Press(Key.RightArrow, Key.RightArrow, Key.RightArrow);
+            float normalAttack = controller.SelectedPart.Stats.Attack;
+            yield return DropInto(3);
+            Assert.That(list.Matched?.DisplayName, Is.EqualTo("Kosfej"));
+
+            yield return Press(Key.Enter);
+            StructurePart drill = battle.Simulation.Units.Single().Structure.GetPart(new GridCell(3, 0));
+            Assert.That(drill.Stats.Attack, Is.GreaterThan(normalAttack * 1.1f));
+            Assert.That(Object.FindFirstObjectByType<CaptainView>().Message, Does.Contain("Kosfej"));
+            Assert.That(list.Matched, Is.Null);
+        }
+
+        [UnityTest]
+        public IEnumerator WrongArrangement_GetsNoBonus()
+        {
+            var list = Object.FindFirstObjectByType<BlueprintListView>();
+            var battle = Object.FindFirstObjectByType<BattleRunner>();
+
+            // Ugyanazok az alkatrészek, de a fúró hátul van.
+            yield return DropInto(2);
+            yield return Press(Key.RightArrow);
+            yield return DropInto(3);
+            yield return Press(Key.RightArrow, Key.RightArrow, Key.RightArrow);
+            float normalAttack = controller.SelectedPart.Stats.Attack;
+            yield return DropInto(1);
+            Assert.That(list.Matched, Is.Null);
+
+            yield return Press(Key.Enter);
+            StructurePart drill = battle.Simulation.Units.Single().Structure.GetPart(new GridCell(1, 0));
+            Assert.That(drill.Stats.Attack, Is.EqualTo(normalAttack));
+        }
+
+        [UnityTest]
         public IEnumerator SwitchingSlots_KeepsTheCarriedPart()
         {
             yield return Press(Key.Space, Key.Tab);

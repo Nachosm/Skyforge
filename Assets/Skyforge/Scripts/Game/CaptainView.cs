@@ -64,6 +64,9 @@ namespace Skyforge.Game
             portrait.localRotation = Quaternion.Euler(0f, 0f, nod);
         }
 
+        /// <summary>Rövid üzenet a játék más részeiből.</summary>
+        public void Announce(string message) => Say(message, MessageSeconds);
+
         private void Say(string message, float seconds)
         {
             Message = message;
