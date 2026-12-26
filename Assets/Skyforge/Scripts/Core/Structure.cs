@@ -1,0 +1,106 @@
+using System;
+using System.Collections.Generic;
+
+namespace Skyforge.Core
+{
+    /// <summary>
+    /// Alkatrészek gráfja: két alkatrész akkor kapcsolódik, ha négy irány egyikében szomszédos.
+    /// Az alkatrészek sorrendje alulról fölfelé, soron belül balról jobbra halad, függetlenül
+    /// az építés sorrendjétől, így a szimuláció azonos szerkezetre azonos eredményt ad.
+    /// </summary>
+    public class Structure
+    {
+        private readonly List<StructurePart> parts;
+        private readonly Dictionary<GridCell, StructurePart> partsByCell;
+
+        public Structure(IEnumerable<StructurePart> parts)
+        {
+            this.parts = new List<StructurePart>(parts);
+            this.parts.Sort(CompareByCell);
+
+            partsByCell = new Dictionary<GridCell, StructurePart>(this.parts.Count);
+            foreach (StructurePart part in this.parts)
+            {
+                if (!partsByCell.TryAdd(part.Cell, part))
+                {
+                    throw new ArgumentException($"Több alkatrész van ugyanazon a mezőn: {part.Cell}.", nameof(parts));
+                }
+            }
+        }
+
+        public IReadOnlyList<StructurePart> Parts => parts;
+
+        /// <summary>A mezőn lévő alkatrész, vagy null, ha a mező üres.</summary>
+        public StructurePart GetPart(GridCell cell) =>
+            partsByCell.TryGetValue(cell, out StructurePart part) ? part : null;
+
+        public IEnumerable<StructurePart> GetNeighbours(StructurePart part)
+        {
+            foreach (GridCell direction in GridCell.Directions)
+            {
+                StructurePart neighbour = GetPart(part.Cell + direction);
+                if (neighbour != null)
+                {
+                    yield return neighbour;
+                }
+            }
+        }
+
+        /// <summary>
+        /// Eltávolítja a megsemmisült alkatrészt. A szerkezet ezután több, egymással nem
+        /// kapcsolódó részből állhat; ezeket a <see cref="FindComponents"/> adja vissza.
+        /// </summary>
+        public bool Remove(StructurePart part)
+        {
+            if (GetPart(part.Cell) != part)
+            {
+                return false;
+            }
+
+            partsByCell.Remove(part.Cell);
+            parts.Remove(part);
+            return true;
+        }
+
+        /// <summary>
+        /// Az összefüggő részek külön szerkezetként. Üres szerkezetnél a lista is üres.
+        /// </summary>
+        public List<Structure> FindComponents()
+        {
+            var components = new List<Structure>();
+            var visited = new HashSet<StructurePart>();
+            foreach (StructurePart part in parts)
+            {
+                if (visited.Add(part))
+                {
+                    components.Add(new Structure(CollectConnected(part, visited)));
+                }
+            }
+
+            return components;
+        }
+
+        private List<StructurePart> CollectConnected(StructurePart start, HashSet<StructurePart> visited)
+        {
+            var connected = new List<StructurePart> { start };
+            for (int i = 0; i < connected.Count; i++)
+            {
+                foreach (StructurePart neighbour in GetNeighbours(connected[i]))
+                {
+                    if (visited.Add(neighbour))
+                    {
+                        connected.Add(neighbour);
+                    }
+                }
+            }
+
+            return connected;
+        }
+
+        private static int CompareByCell(StructurePart a, StructurePart b)
+        {
+            int byRow = a.Cell.Y.CompareTo(b.Cell.Y);
+            return byRow != 0 ? byRow : a.Cell.X.CompareTo(b.Cell.X);
+        }
+    }
+}

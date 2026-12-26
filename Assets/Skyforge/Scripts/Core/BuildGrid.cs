@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+
 namespace Skyforge.Core
 {
     /// <summary>
@@ -32,6 +34,24 @@ namespace Skyforge.Core
             parts[cell.X, cell.Y] = part;
             PartCount++;
             return true;
+        }
+
+        /// <summary>A rács jelenlegi tartalma önálló szerkezetként; a rács nem változik.</summary>
+        public Structure CreateStructure()
+        {
+            var structureParts = new List<StructurePart>(PartCount);
+            for (int y = 0; y < GameRules.BuildRows; y++)
+            {
+                for (int x = 0; x < GameRules.BuildColumns; x++)
+                {
+                    if (parts[x, y] is PartStats stats)
+                    {
+                        structureParts.Add(new StructurePart(new GridCell(x, y), stats));
+                    }
+                }
+            }
+
+            return new Structure(structureParts);
         }
 
         private bool HasNeighbour(GridCell cell)

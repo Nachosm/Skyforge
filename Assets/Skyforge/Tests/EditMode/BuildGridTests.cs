@@ -1,3 +1,4 @@
+using System.Linq;
 using NUnit.Framework;
 using Skyforge.Core;
 
@@ -47,6 +48,21 @@ namespace Skyforge.Tests
             grid.TryPlace(first, Wheel);
 
             Assert.That(grid.CanPlace(first + new GridCell(dx, dy)), Is.EqualTo(expected));
+        }
+
+        [Test]
+        public void CreateStructure_CopiesThePartsAndKeepsTheGrid()
+        {
+            var grid = new BuildGrid();
+            grid.TryPlace(new GridCell(2, 0), Wheel);
+            grid.TryPlace(new GridCell(2, 1), Drill);
+
+            Structure structure = grid.CreateStructure();
+            structure.Remove(structure.GetPart(new GridCell(2, 1)));
+
+            Assert.That(structure.Parts.Single().Stats, Is.EqualTo(Wheel));
+            Assert.That(grid.PartCount, Is.EqualTo(2));
+            Assert.That(grid.GetPart(new GridCell(2, 1)), Is.EqualTo(Drill));
         }
 
         [Test]

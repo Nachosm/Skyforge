@@ -2,7 +2,7 @@
 
 Specifikáció: [Docs/SKYFORGE_SPEC.md](Docs/SKYFORGE_SPEC.md) · Körönként egy Sxx lépés, a következőhöz mindig engedély kell.
 
-**Következő lépés:** S06 – Szerkezetmodell és komponensek (engedélyre vár)
+**Következő lépés:** S07 – Súly és emelőerő, P1 (engedélyre vár)
 
 ## Állapot
 
@@ -13,7 +13,7 @@ Specifikáció: [Docs/SKYFORGE_SPEC.md](Docs/SKYFORGE_SPEC.md) · Körönként e
 | S03 | Alkatrészadatok | DONE | 2026-12-26 |
 | S04 | Építőrács és vezérlés | DONE | 2026-12-26 |
 | S05 | Cooldown és gyors építés | DONE | 2026-12-26 |
-| S06 | Szerkezetmodell és komponensek | TODO | |
+| S06 | Szerkezetmodell és komponensek | DONE | 2026-12-26 |
 | S07 | Súly és emelőerő (P1) | TODO | |
 | S08 | Sebesség és talajkontaktus (P2) | TODO | |
 | S09 | Teherbírás (P3) | TODO | |
@@ -133,5 +133,19 @@ Változtatások:
 - A kurzor kezdőmezője a középső oszlop, (3, 0).
 
 Tesztek: EditMode 43/43, PlayMode 7/7 sikeres. Renderelt kép átnézve 16:9 és 4:3 képarányon.
+
+Ismert hibák: nincs.
+
+### S06 – Szerkezetmodell és komponensek
+
+**DONE, 2026-12-26**
+
+Változtatások:
+- `Structure` (Core): alkatrészek gráfja négyirányú szomszédsággal; alkatrész eltávolítása és az összefüggő részek (`FindComponents`) külön szerkezetként.
+- `StructurePart` (Core): egy alkatrész helye és értékei. Széteséskor ugyanaz a példány kerül át az új részbe, így az állapota és a megjelenítése követhető marad.
+- `BuildGrid.CreateStructure`: az építőrács tartalma szerkezetként, a rács módosítása nélkül. A bevetés (S10) fogja használni.
+- Az alkatrészek sorrendje mindig alulról fölfelé, balról jobbra halad, az építés sorrendjétől függetlenül. Ez a T08 (azonos eredmény) előfeltétele.
+
+Tesztek: EditMode 54/54, PlayMode 7/7 sikeres. A képernyőn nincs látható változás.
 
 Ismert hibák: nincs.
