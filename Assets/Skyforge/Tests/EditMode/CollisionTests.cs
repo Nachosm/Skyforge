@@ -164,14 +164,14 @@ namespace Skyforge.Tests
         [Test]
         public void StructureDroppedOnAnotherOne_DamagesIt()
         {
-            BattleUnit wreck = Unit("D", 0f, Heading.Right);
-            StructurePart drill = wreck.Structure.Parts[0];
+            BattleUnit lower = Unit("Dw", 0f, Heading.Right);
+            StructurePart drill = lower.Structure.GetPart(new GridCell(0, 0));
             BattleUnit dropped = BattleUnit.Drop(TestParts.Build("W"));
-            BattleSimulation battle = Battle(null, wreck, dropped);
+            BattleSimulation battle = Battle(null, lower, dropped);
 
             RunUntil(battle, () => drill.Durability < 18f);
             Assert.That(dropped.Height, Is.GreaterThanOrEqualTo(0.99f));
-            Assert.That(wreck.Height, Is.EqualTo(0f));
+            Assert.That(lower.Height, Is.EqualTo(0f));
         }
 
         [Test]

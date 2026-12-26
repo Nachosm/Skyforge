@@ -2,7 +2,7 @@
 
 Specifikáció: [Docs/SKYFORGE_SPEC.md](Docs/SKYFORGE_SPEC.md) · Körönként egy Sxx lépés, a következőhöz mindig engedély kell. Minden kész lépés külön commit.
 
-**Következő lépés:** S14 – Több párhuzamos építmény (engedélyre vár)
+**Következő lépés:** S15 – Ellenséges hullámok és kapitány (engedélyre vár)
 
 ## Állapot
 
@@ -21,7 +21,7 @@ Specifikáció: [Docs/SKYFORGE_SPEC.md](Docs/SKYFORGE_SPEC.md) · Körönként e
 | S11 | Ütközési harc (P4) | DONE | 2026-12-26 |
 | S12 | Saját és ellenséges építmények | DONE | 2026-12-26 |
 | S13 | Automatikus bevetési előnézet | DONE | 2026-12-26 |
-| S14 | Több párhuzamos építmény | TODO | |
+| S14 | Több párhuzamos építmény | DONE | 2026-12-26 |
 | S15 | Ellenséges hullámok és kapitány | TODO | |
 | S16 | Perfect Build tervrajzok | TODO | |
 | S17 | Retrofuturisztikus megjelenés | TODO | |
@@ -56,6 +56,8 @@ A specifikáció hiányosságainak pótlása. A felhasználó 2026-12-26-án elf
 | Anyahajó életereje | 50. Az áttörő ellenfél annyit sebez, amennyi a megmaradt tömege (Q). Claude alapértéke, hangolandó. | S12 |
 | Ellenfelek ideiglenes üteme | Az első 6, majd 12 másodpercenként egy, játékidőben mérve; a kezdő tempónál ez valós időben 15 és kb. 30 másodperc. A három terv sorban ismétlődik. A hullámokat az S15 váltja be. Claude alapértéke, hangolandó. | S12 |
 | Csata tempója | A játék 2,5-szer lassabban indul (0,4), és a játék során gyorsul (a felhasználó döntése). 5 perc alatt, egyenletesen éri el az eredeti sebességet (1,0). Az építés és a cooldownok valós időben futnak. Az utóbbi két mondat Claude alapértéke, hangolandó. | S13 |
+| Mozgásképtelen egység | A talajon rekedt egység, amelyet semmi sem hajt, megsemmisül (a felhasználó döntése), saját és ellenséges egyaránt. Fél másodperc játékidő után tűnik el (Claude alapértéke, hangolandó). A még mozgó jármű hajtás nélküli alkatrészei, például a fúrók, megmaradnak. | S14 |
+| Építési helyek száma | 3. Tab vagy le nyíl vált; a cooldownok közösek, a leeresztett alkatrész váltáskor a kézben marad. Claude alapértéke, hangolandó. | S14 |
 
 ## Napló
 
@@ -281,3 +283,21 @@ Változtatások:
 Tesztek (a tempómódosítással együtt): EditMode 137/137, PlayMode 12/12 sikeres. Köztük a T07: az előnézet nem módosítja a csatát, és nem fogyaszt cooldownt. Renderelt kép átnézve.
 
 Ismert hibák: nincs. Az előnézet becslés: a közben érkező ellenfeleket nem látja előre.
+
+### Módosítás az S13 után – mozgásképtelen egységek
+
+**DONE, 2026-12-26**, a felhasználó kérésére. Az S12 korlátja (az útban maradó roncs) megszűnt.
+
+- `BattleUnit.IsStranded`, `BattleSimulation`: a mozgásképtelen egység megsemmisül, és ez a naplóba kerül. Az előnézet is ezzel számol, az ilyen szerkezetet pirosan mutatja.
+
+### S14 – Több párhuzamos építmény
+
+**DONE, 2026-12-26**
+
+Változtatások:
+- `BuildSlot`: egy önállóan épülő szerkezet rácsa és látványa. `BuildController`: három hely, váltás, a szerkesztett hely bevetése a többi érintése nélkül.
+- `BuildSlotsView`: a három hely kicsinyített képe az építőrács mellett; a szerkesztett hely kerete zöld, a tartalma a nagy rácson van.
+
+Tesztek (a fenti módosítással együtt): EditMode 141/141, PlayMode 14/14 sikeres. Renderelt kép átnézve.
+
+Ismert hibák: nincs.

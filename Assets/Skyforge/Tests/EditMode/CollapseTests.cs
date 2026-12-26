@@ -67,12 +67,9 @@ namespace Skyforge.Tests
             battle.Step();
             Assert.That(battle.Units.Single().Structure.Parts.Count, Is.EqualTo(3));
 
-            // A maradék leesik; a két kerék a becsapódáskor eltörik, a mozgásképtelen fúró megáll.
+            // A maradék leesik; a két kerék a becsapódáskor eltörik, a mozgásképtelen fúró pedig megsemmisül.
             Run(battle, 3f);
-            BattleUnit drill = battle.Units.Single();
-            Assert.That(drill.Structure.Parts.Single().Stats.Type, Is.EqualTo(PartType.Drill));
-            Assert.That(drill.IsOnGround);
-            Assert.That(drill.Speed, Is.EqualTo(0f));
+            Assert.That(battle.Units, Is.Empty);
         }
 
         [Test]
@@ -100,7 +97,7 @@ namespace Skyforge.Tests
         }
 
         [Test]
-        public void T09_WorkingPiecesMoveOn_TheOthersStop()
+        public void T09_WorkingPiecesMoveOn_TheOthersAreDestroyed()
         {
             BattleUnit unit = Grounded("ddw");
             BattleSimulation moving = Battle(unit);
@@ -113,10 +110,9 @@ namespace Skyforge.Tests
 
             BattleSimulation battle = Battle(pieces.ToArray());
             Run(battle, 3f);
-            BattleUnit wheel = battle.Units.Single(piece => piece.Structure.Parts[0].Stats.Type == PartType.Wheel);
-            BattleUnit drill = battle.Units.Single(piece => piece.Structure.Parts[0].Stats.Type == PartType.Drill);
+            BattleUnit wheel = battle.Units.Single();
+            Assert.That(wheel.Structure.Parts.Single().Stats.Type, Is.EqualTo(PartType.Wheel));
             Assert.That(wheel.Speed, Is.GreaterThan(speed));
-            Assert.That(drill.Speed, Is.EqualTo(0f));
         }
     }
 }

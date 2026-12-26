@@ -22,7 +22,11 @@ namespace Skyforge.Core
         // Ennyire kell megközelíteni a célmagasságot, hogy az ereszkedés véget érjen.
         private const float ArrivalTolerance = 0.1f;
 
+        // Ennyi játékidő után semmisül meg a talajon rekedt, hajtás nélküli egység. Hangolandó.
+        private const float StrandedLifetime = 0.5f;
+
         private readonly VerticalMotion vertical;
+        private float strandedTime;
 
         public Structure Structure { get; }
         public Heading Heading { get; }
@@ -62,6 +66,12 @@ namespace Skyforge.Core
             X += distanceX;
             vertical.Push(distanceY);
         }
+
+        /// <summary>
+        /// Igaz, ha az egység már egy ideje a talajon van, és nincs, ami mozgassa. Az ilyen
+        /// egység működésképtelen, és megsemmisül.
+        /// </summary>
+        public bool IsStranded => strandedTime >= StrandedLifetime;
 
         /// <summary>A bevetett szerkezet még ereszkedik; ilyenkor valós időben halad.</summary>
         public bool IsDropping { get; private set; }
@@ -131,7 +141,9 @@ namespace Skyforge.Core
 
             IsDropping = false;
 
-            Speed = Drive.Approach(Speed, Drive.TargetSpeed(Structure, IsOnGround), deltaTime);
+            float targetSpeed = Drive.TargetSpeed(Structure, IsOnGround);
+            strandedTime = IsOnGround && targetSpeed <= 0f ? strandedTime + deltaTime : 0f;
+            Speed = Drive.Approach(Speed, targetSpeed, deltaTime);
             X += (int)Heading * Speed * deltaTime;
         }
 
@@ -142,7 +154,8 @@ namespace Skyforge.Core
         public BattleUnit Clone() =>
             new BattleUnit(Structure.Clone(), Heading, X, new VerticalMotion(Height, VelocityY), Speed)
             {
-                IsDropping = IsDropping
+                IsDropping = IsDropping,
+                strandedTime = strandedTime
             };
 
         /// <summary>

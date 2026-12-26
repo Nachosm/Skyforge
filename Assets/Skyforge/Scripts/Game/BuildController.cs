@@ -14,9 +14,6 @@ namespace Skyforge.Game
         private const string ActionMapName = "Build";
         private const float PartDepth = -1f;
 
-        // Hangolandó: mező/s, ekkora sebességgel esik a helyére a beépített alkatrész.
-        private const float PartFallSpeed = 25f;
-
         [SerializeField] private InputActionAsset controls;
         [SerializeField] private PartCatalog catalog;
         [SerializeField] private PartVisualLibrary visuals;
@@ -24,19 +21,22 @@ namespace Skyforge.Game
         [SerializeField] private CursorView cursorView;
         [SerializeField] private BattleRunner battle;
         [SerializeField] private LandingPreviewView preview;
+        [SerializeField] private BuildSlotsView slotsView;
 
         [Tooltip("A rács, amelynek helyi (x, y) koordinátája az (x, y) mező középpontja.")]
         [SerializeField] private Transform gridOrigin;
 
         private readonly Dictionary<PartDefinition, Cooldown> cooldowns = new Dictionary<PartDefinition, Cooldown>();
-        private Dictionary<GridCell, Transform> placedVisuals = new Dictionary<GridCell, Transform>();
-        private Dictionary<GridCell, PartDefinition> placedParts = new Dictionary<GridCell, PartDefinition>();
+        private BuildSlot[] slots;
         private Transform carriedVisual;
         private bool isPreviewOutdated;
         private InputActionMap actions;
         private PartSelector selector;
 
-        public BuildGrid Grid { get; private set; } = new BuildGrid();
+        /// <summary>Az éppen szerkesztett építési hely.</summary>
+        public BuildSlot ActiveSlot => slots[ActiveSlotIndex];
+        public int ActiveSlotIndex { get; private set; }
+        public BuildGrid Grid => ActiveSlot.Grid;
         public PartDefinition SelectedPart => selector.Current;
 
         /// <summary>Igaz, ha a kiválasztott alkatrész le van eresztve, és oszlopot választunk neki.</summary>
@@ -55,6 +55,13 @@ namespace Skyforge.Game
                 cooldowns.Add(part, new Cooldown());
             }
 
+            slots = new BuildSlot[slotsView.SlotCount];
+            for (int i = 0; i < slots.Length; i++)
+            {
+                slots[i] = new BuildSlot(i + 1);
+            }
+
+            SelectSlot(0);
             Refresh();
         }
 
@@ -66,6 +73,7 @@ namespace Skyforge.Game
             if (battle.IsOver)
             {
                 preview.Hide();
+                slotsView.Hide();
                 return;
             }
 
@@ -89,13 +97,26 @@ namespace Skyforge.Game
             }
 
             if (Pressed("Deploy")) DeployStructure();
+            if (Pressed("NextSlot")) SelectSlot((ActiveSlotIndex + 1) % slots.Length);
 
-            MoveFallingParts();
+            foreach (BuildSlot slot in slots)
+            {
+                slot.MoveFallingParts(Time.deltaTime);
+            }
+
             UpdatePreview();
             Refresh();
         }
 
         private bool Pressed(string actionName) => actions[actionName].WasPressedThisFrame();
+
+        /// <summary>Másik építményre vált; a leeresztett alkatrész a kézben marad.</summary>
+        private void SelectSlot(int index)
+        {
+            ActiveSlotIndex = index;
+            slotsView.Show(slots, index, gridOrigin);
+            isPreviewOutdated = true;
+        }
 
         private void PickUpSelectedPart()
         {
@@ -123,29 +144,15 @@ namespace Skyforge.Game
 
         private void DropCarriedPart()
         {
-            GridCell cell = Grid.LandingCell(CarriedColumn);
-            PartStats stats = SelectedPart.Stats;
-            if (Grid.TryDrop(CarriedColumn, stats))
+            if (ActiveSlot.TryDrop(CarriedColumn, SelectedPart, carriedVisual))
             {
-                cooldowns[SelectedPart].Start(stats.Cooldown);
-                placedVisuals.Add(cell, carriedVisual);
-                placedParts.Add(cell, SelectedPart);
+                cooldowns[SelectedPart].Start(SelectedPart.Stats.Cooldown);
                 carriedVisual = null;
                 isPreviewOutdated = true;
             }
         }
 
-        private void MoveFallingParts()
-        {
-            foreach (KeyValuePair<GridCell, Transform> placed in placedVisuals)
-            {
-                var target = new Vector3(placed.Key.X, placed.Key.Y, PartDepth);
-                placed.Value.localPosition = Vector3.MoveTowards(
-                    placed.Value.localPosition, target, PartFallSpeed * Time.deltaTime);
-            }
-        }
-
-        /// <summary>A kész vagy félkész szerkezet a harctérre kerül, a rács kiürül.</summary>
+        /// <summary>A szerkesztett, kész vagy félkész szerkezet a harctérre kerül, a többi marad.</summary>
         private void DeployStructure()
         {
             if (Grid.PartCount == 0)
@@ -153,10 +160,7 @@ namespace Skyforge.Game
                 return;
             }
 
-            battle.Add(BattleUnit.Drop(Grid.CreateStructure()), placedVisuals);
-            Grid = new BuildGrid();
-            placedVisuals = new Dictionary<GridCell, Transform>();
-            placedParts = new Dictionary<GridCell, PartDefinition>();
+            ActiveSlot.Deploy(battle);
             isPreviewOutdated = true;
         }
 
@@ -172,7 +176,7 @@ namespace Skyforge.Game
             }
 
             isPreviewOutdated = false;
-            var parts = new Dictionary<GridCell, PartDefinition>(placedParts);
+            var parts = new Dictionary<GridCell, PartDefinition>(ActiveSlot.Parts);
             Structure structure = Grid.CreateStructure();
             if (IsCarrying && Grid.CanDrop(CarriedColumn))
             {

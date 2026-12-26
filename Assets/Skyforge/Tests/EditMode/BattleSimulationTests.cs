@@ -33,15 +33,39 @@ namespace Skyforge.Tests
         }
 
         [Test]
-        public void T02_LoneDrill_DoesNotMove()
+        public void T02_LoneDrill_DoesNotMoveAndIsDestroyed()
         {
             var battle = new BattleSimulation();
             BattleUnit drill = Unit("d", x: 3f);
             battle.Add(drill);
 
-            Run(battle, 5f);
-            Assert.That(drill.X, Is.EqualTo(3f));
+            Run(battle, 0.4f);
             Assert.That(battle.Units, Does.Contain(drill));
+
+            Run(battle, 0.2f);
+            Assert.That(drill.X, Is.EqualTo(3f));
+            Assert.That(battle.Units, Is.Empty);
+            Assert.That(battle.Mothership.Health, Is.EqualTo(Mothership.MaxHealth));
+        }
+
+        [TestCase("wd", TestName = "Guruló jármű megmarad")]
+        [TestCase("S", TestName = "Repülő csészealj megmarad")]
+        [TestCase("rD", TestName = "Rakétával vonszolt fúró megmarad")]
+        public void MovingUnit_IsNeverTreatedAsStranded(string row)
+        {
+            var battle = new BattleSimulation();
+            battle.Add(Unit(row));
+            Run(battle, 3f);
+            Assert.That(battle.Units.Count, Is.EqualTo(1));
+        }
+
+        [Test]
+        public void WheelAboveTheGround_CannotSaveTheUnit()
+        {
+            var battle = new BattleSimulation();
+            battle.Add(new BattleUnit(TestParts.Build("w", "d"), Heading.Right, 0f, 0f));
+            Run(battle, 1f);
+            Assert.That(battle.Units, Is.Empty);
         }
 
         [Test]

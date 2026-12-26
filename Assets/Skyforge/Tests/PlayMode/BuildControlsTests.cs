@@ -148,8 +148,7 @@ namespace Skyforge.Tests
         [UnityTest]
         public IEnumerator DroppedPart_FallsToTheLowestFreeCell()
         {
-            Transform grid = GameObject.Find("BuildGrid").transform;
-            int childrenBefore = grid.childCount;
+            Transform placed = controller.ActiveSlot.Root;
 
             yield return DropInto(3);
             Assert.That(controller.IsCarrying, Is.False);
@@ -160,8 +159,8 @@ namespace Skyforge.Tests
             Assert.That(TypeAt(3, 1), Is.EqualTo(PartType.Rocket));
 
             yield return new WaitForSeconds(0.6f);
-            Assert.That(grid.GetChild(childrenBefore).localPosition.y, Is.EqualTo(0f).Within(0.001f));
-            Assert.That(grid.GetChild(childrenBefore + 1).localPosition.y, Is.EqualTo(1f).Within(0.001f));
+            Assert.That(placed.GetChild(0).localPosition.y, Is.EqualTo(0f).Within(0.001f));
+            Assert.That(placed.GetChild(1).localPosition.y, Is.EqualTo(1f).Within(0.001f));
         }
 
         [UnityTest]
@@ -221,8 +220,7 @@ namespace Skyforge.Tests
         public IEnumerator Enter_DropsTheStructureWhichLandsAndDrivesOff()
         {
             var battle = Object.FindFirstObjectByType<BattleRunner>();
-            Transform grid = GameObject.Find("BuildGrid").transform;
-            int childrenBefore = grid.childCount;
+            Transform placed = controller.ActiveSlot.Root;
 
             // Üres rácsnál nincs mit bevetni.
             yield return Press(Key.Enter);
@@ -231,12 +229,12 @@ namespace Skyforge.Tests
             yield return DropInto(3);
             yield return Press(Key.RightArrow);
             yield return DropInto(3);
-            Transform wheel = grid.GetChild(childrenBefore);
+            Transform wheel = placed.GetChild(0);
             float startX = wheel.position.x;
 
             yield return Press(Key.Enter);
             Assert.That(controller.Grid.PartCount, Is.EqualTo(0));
-            Assert.That(grid.childCount, Is.EqualTo(childrenBefore));
+            Assert.That(placed.childCount, Is.EqualTo(0));
             BattleUnit unit = battle.Simulation.Units.Single();
             Assert.That(unit.Structure.Parts.Count, Is.EqualTo(2));
 
@@ -249,6 +247,49 @@ namespace Skyforge.Tests
             Assert.That(unit.IsOnGround);
             Assert.That(wheel.position.y, Is.EqualTo(0f).Within(0.001f));
             Assert.That(wheel.position.x, Is.GreaterThan(startX + 1f));
+        }
+
+        [UnityTest]
+        public IEnumerator TwoStructures_AreBuiltAndDeployedIndependently()
+        {
+            var battle = Object.FindFirstObjectByType<BattleRunner>();
+            BuildSlot first = controller.ActiveSlot;
+
+            // Az elsőbe kis kerék, a másodikba nagy kerék és kis rakéta.
+            yield return DropInto(0);
+            yield return Press(Key.Tab, Key.RightArrow);
+            BuildSlot second = controller.ActiveSlot;
+            Assert.That(second, Is.Not.SameAs(first));
+            Assert.That(second.Grid.PartCount, Is.EqualTo(0));
+            Assert.That(first.Root.lossyScale.x, Is.LessThan(1f), "a háttérben lévő építmény kicsiben látszik");
+            yield return DropInto(5);
+            yield return Press(Key.RightArrow);
+            yield return DropInto(5);
+            Assert.That(first.Grid.PartCount, Is.EqualTo(1));
+            Assert.That(second.Grid.PartCount, Is.EqualTo(2));
+
+            // A második bevetése az elsőt nem érinti.
+            yield return Press(Key.Enter);
+            Assert.That(second.Grid.PartCount, Is.EqualTo(0));
+            Assert.That(first.Grid.PartCount, Is.EqualTo(1));
+            Assert.That(battle.Simulation.Units.Single().Structure.Parts.Count, Is.EqualTo(2));
+
+            // Körbeváltva az első a nagy rácson folytatható és bevethető.
+            yield return Press(Key.DownArrow, Key.DownArrow);
+            Assert.That(controller.ActiveSlot, Is.SameAs(first));
+            Assert.That(first.Root.lossyScale.x, Is.EqualTo(1f).Within(0.001f));
+            yield return Press(Key.Enter);
+            Assert.That(battle.Simulation.Units.Count, Is.EqualTo(2));
+        }
+
+        [UnityTest]
+        public IEnumerator SwitchingSlots_KeepsTheCarriedPart()
+        {
+            yield return Press(Key.Space, Key.Tab);
+            Assert.That(controller.IsCarrying);
+            yield return Press(Key.Space);
+            Assert.That(controller.ActiveSlotIndex, Is.EqualTo(1));
+            Assert.That(controller.Grid.PartCount, Is.EqualTo(1));
         }
 
         [UnityTest]

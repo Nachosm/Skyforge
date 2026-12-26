@@ -79,6 +79,7 @@ namespace Skyforge.Core
 
             ResolveGroundContact();
             ResolveCollisions();
+            RemoveStrandedUnits();
             RemoveUnitsThatLeft();
         }
 
@@ -154,6 +155,19 @@ namespace Skyforge.Core
             units.RemoveAt(unitIndex);
             units.InsertRange(unitIndex, pieces);
             Log($"{cause} miatt eltört {destroyed.Count} alkatrész, {pieces.Count} rész maradt.");
+        }
+
+        private void RemoveStrandedUnits()
+        {
+            units.RemoveAll(unit =>
+            {
+                if (unit.IsStranded)
+                {
+                    Log($"Egy {unit.Structure.Parts.Count} alkatrészes, mozgásképtelen rész megsemmisült.");
+                }
+
+                return unit.IsStranded;
+            });
         }
 
         private void RemoveUnitsThatLeft()
