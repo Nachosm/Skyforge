@@ -30,6 +30,21 @@ namespace Skyforge.Core
 
         public IReadOnlyList<StructurePart> Parts => parts;
 
+        /// <summary>Az ütközési tehetetlenséghez használt össztömeg (Q).</summary>
+        public float TotalMass
+        {
+            get
+            {
+                float total = 0f;
+                foreach (StructurePart part in parts)
+                {
+                    total += part.Stats.Mass;
+                }
+
+                return total;
+            }
+        }
+
         /// <summary>A mezőn lévő alkatrész, vagy null, ha a mező üres.</summary>
         public StructurePart GetPart(GridCell cell) =>
             partsByCell.TryGetValue(cell, out StructurePart part) ? part : null;

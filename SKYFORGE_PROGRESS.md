@@ -1,8 +1,8 @@
 # SKYFORGE – haladási napló
 
-Specifikáció: [Docs/SKYFORGE_SPEC.md](Docs/SKYFORGE_SPEC.md) · Körönként egy Sxx lépés, a következőhöz mindig engedély kell.
+Specifikáció: [Docs/SKYFORGE_SPEC.md](Docs/SKYFORGE_SPEC.md) · Körönként egy Sxx lépés, a következőhöz mindig engedély kell. Minden kész lépés külön commit.
 
-**Következő lépés:** S07 – Súly és emelőerő, P1 (engedélyre vár)
+**Következő lépés:** S08 – Sebesség és talajkontaktus, P2 (engedélyre vár)
 
 ## Állapot
 
@@ -14,7 +14,7 @@ Specifikáció: [Docs/SKYFORGE_SPEC.md](Docs/SKYFORGE_SPEC.md) · Körönként e
 | S04 | Építőrács és vezérlés | DONE | 2026-12-26 |
 | S05 | Cooldown és gyors építés | DONE | 2026-12-26 |
 | S06 | Szerkezetmodell és komponensek | DONE | 2026-12-26 |
-| S07 | Súly és emelőerő (P1) | TODO | |
+| S07 | Súly és emelőerő (P1) | DONE | 2026-12-26 |
 | S08 | Sebesség és talajkontaktus (P2) | TODO | |
 | S09 | Teherbírás (P3) | TODO | |
 | S10 | Ledobás és landolás | TODO | |
@@ -43,6 +43,8 @@ A specifikáció hiányosságainak pótlása. A felhasználó 2026-12-26-án elf
 | Építőrács mérete | 7 × 8 a specifikáció 6 × 8-a helyett, hogy mind a 7 alkatrész elférjen fölötte. A felhasználó döntése. | S04, S05 után |
 | Választósáv | Az építőrács fölött, mezőnyi méretű alkatrészekkel; pontosan annyi alkatrész választható, ahány oszlopa van a rácsnak. A cooldown az alkatrészen, a kiválasztott alatt lefelé mutató nyíl. A felhasználó döntése. | S04, S05 után |
 | Irányítás | WASD: kurzor, bal/jobb nyíl: alkatrészváltás, Space: beépítés. Számbillentyűk és Q nincs; minden méret külön alkatrész. A felhasználó döntése, felülírja a specifikáció 4. fejezetét. | S04, S05 után |
+| Több csészealj | Minden csészealj a saját súlyát tartja, a célmagasság ettől nem nő: 5 − a többi alkatrész súlya. Claude alapértéke, hangolandó. | S07 |
+| Zuhanás emelőerő nélkül | Ha a célmagasság 0, a szerkezet csillapítás nélkül esik (10 mező/s², legfeljebb 4 mező/s). A simított beállás a talaj előtt lefékezné, és a becsapódási sebzés mindig 0 lenne. Claude alapértéke, hangolandó. | S07, S10 |
 
 ## Napló
 
@@ -147,5 +149,19 @@ Változtatások:
 - Az alkatrészek sorrendje mindig alulról fölfelé, balról jobbra halad, az építés sorrendjétől függetlenül. Ez a T08 (azonos eredmény) előfeltétele.
 
 Tesztek: EditMode 54/54, PlayMode 7/7 sikeres. A képernyőn nincs látható változás.
+
+Ismert hibák: nincs.
+
+### S07 – Súly és emelőerő (P1)
+
+**DONE, 2026-12-26**
+
+Változtatások:
+- `Structure.TotalMass`: az össztömeg (Q).
+- `Lift.TargetHeight` (Core): az összsúlyból (W) számolt célmagasság rakétára és csészealjra. A szerkezet teteje nem kerül a legfelső sor fölé.
+- `VerticalMotion` (Core): simított, túllendülés nélküli függőleges mozgás; legfeljebb 4 mező/s mindkét irányban. Emelőerő nélkül zuhanás a talajig.
+- `TestParts`: a specifikáció kezdőértékei a tesztekhez, a hangolható assetektől függetlenül.
+
+Tesztek: EditMode 76/76, PlayMode 7/7 sikeres. A magasságra vonatkozó elfogadási feltétel teljesül: a magányos csészealj y = 5-re áll be, a rakéta emel, a nagyobb tömeg csökkenti a magasságot. A képernyőn nincs látható változás.
 
 Ismert hibák: nincs.
