@@ -14,6 +14,7 @@ namespace Skyforge.Game
         private class PartView
         {
             public PartVisual Visual;
+            public Heading Heading;
             public float Durability;
             public Vector3 Previous;
             public Vector3 Current;
@@ -66,6 +67,7 @@ namespace Skyforge.Game
                 partViews.Add(part, new PartView
                 {
                     Visual = visual.GetComponent<PartVisual>(),
+                    Heading = unit.Heading,
                     Durability = part.Durability,
                     Previous = position,
                     Current = position
@@ -169,9 +171,14 @@ namespace Skyforge.Game
 
             foreach (StructurePart part in removedParts)
             {
-                // Aki a harctér szélén túl tűnik el, az kilépett, nem felrobbant.
-                Vector3 position = partViews[part].Visual.transform.position;
-                if (position.x > ScreenLayout.Battle.XMin && position.x < ScreenLayout.Battle.XMax)
+                // Aki a haladási irányában hagyja el a harcteret, az kilépett. A többi felrobbant,
+                // a jobb szélen kilökött ellenfél is.
+                PartView view = partViews[part];
+                Vector3 position = view.Visual.transform.position;
+                bool hasLeft = view.Heading == Heading.Right
+                    ? position.x >= ScreenLayout.Battle.XMax
+                    : position.x <= ScreenLayout.Battle.XMin;
+                if (!hasLeft)
                 {
                     effects.PartDestroyed(position);
                 }

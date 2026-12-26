@@ -67,6 +67,16 @@ namespace Skyforge.Core
             vertical.Push(distanceY);
         }
 
+        /// <summary>Ütközött már az ellenkező oldal egységével.</summary>
+        public bool HasFought { get; set; }
+
+        /// <summary>
+        /// Igaz, ha az ellenfelet egy saját jármű a jobb szélen teljesen kilökte a harctérről.
+        /// A még csak érkező, vagy a lökés ellenére is előre haladó ellenfél nem számít ide.
+        /// </summary>
+        public bool IsKnockedOut => Heading == Heading.Left && HasFought && VelocityX > 0f &&
+            X + Structure.LeftmostColumn - 0.5f >= ScreenLayout.Battle.XMax;
+
         /// <summary>
         /// Igaz, ha az egység már egy ideje a talajon van, és nincs, ami mozgassa. Az ilyen
         /// egység működésképtelen, és megsemmisül.
@@ -155,6 +165,7 @@ namespace Skyforge.Core
             new BattleUnit(Structure.Clone(), Heading, X, new VerticalMotion(Height, VelocityY), Speed)
             {
                 IsDropping = IsDropping,
+                HasFought = HasFought,
                 strandedTime = strandedTime
             };
 
@@ -176,7 +187,7 @@ namespace Skyforge.Core
             {
                 float height = Height + component.LowestRow - previousLowestRow;
                 var motion = new VerticalMotion(height, vertical.Velocity);
-                pieces.Add(new BattleUnit(component, Heading, X, motion, Speed));
+                pieces.Add(new BattleUnit(component, Heading, X, motion, Speed) { HasFought = HasFought });
             }
 
             return pieces;

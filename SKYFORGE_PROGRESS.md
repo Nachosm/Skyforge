@@ -454,3 +454,12 @@ Nehézségpróba egyszeri szimulált játékossal, amely a pálya készletéből
 | 9 mp | 50 | 37 | vereség | vereség | vereség |
 
 Ismert hibák: nincs.
+
+### Javítás – a pályáról kilökött ellenfél
+
+**DONE, 2026-12-26**, a felhasználó hibajelzése alapján.
+
+- Hiba: ha egy saját jármű a jobb szélen kilökte az ellenfelet, majd maga is kihajtott, az ellenfél a pályán kívül megmaradt, és visszatért.
+- Javítás: az az ellenfél, amely saját járművel ütközött, és ettől teljesen kirepül a jobb szélen, megsemmisül és felrobban. A még csak érkező, a társaival összekoccanó, vagy a lökés ellenére is előre haladó nehéz ellenfél megmarad.
+
+Tesztek: EditMode 177/177, PlayMode 35/35 sikeres; a hibát előidéző teszt a javítás előtt megbukott.

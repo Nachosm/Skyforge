@@ -164,6 +164,45 @@ namespace Skyforge.Tests
         }
 
         [Test]
+        public void EnemyKnockedOutOfTheBattlefield_IsDestroyed()
+        {
+            // A nehéz saját jármű a jobb szélen eltalálja a könnyű ellenfelet, majd kihajt.
+            var battle = new BattleSimulation();
+            battle.Add(Unit("WWW", x: 27.5f));
+
+            // Annyira strapabíró, hogy a sebzésbe ne pusztuljon bele.
+            var toughWheel = new PartStats(PartType.Wheel, 4f, 4f, 6f, 2f, 20f, 1000f, 3f);
+            battle.Add(new BattleUnit(
+                new Structure(new[] { new StructurePart(new GridCell(0, 0), toughWheel) }), Heading.Left, 32.5f, 0f));
+            Run(battle, 4f);
+            Assert.That(battle.Units, Is.Empty);
+            Assert.That(battle.Mothership.Health, Is.EqualTo(Mothership.MaxHealth));
+        }
+
+        [Test]
+        public void HeavyEnemyHitAtTheEdge_KeepsComing()
+        {
+            var battle = new BattleSimulation();
+            BattleUnit enemy = Unit("WWWW", x: 32f, heading: Heading.Left);
+            StructurePart front = enemy.Structure.Parts[0];
+            battle.Add(Unit("w", x: 29f));
+            battle.Add(enemy);
+            Run(battle, 2f);
+            Assert.That(front.Durability, Is.LessThan(front.Stats.Durability), "volt ütközés");
+            Assert.That(battle.Units, Does.Contain(enemy));
+        }
+
+        [Test]
+        public void EnemiesBumpingIntoEachOtherOnArrival_AreNotRemoved()
+        {
+            var battle = new BattleSimulation();
+            battle.Add(Unit("wd", x: 33f, heading: Heading.Left));
+            battle.Add(Unit("W", x: 36f, heading: Heading.Left));
+            Run(battle, 1.5f);
+            Assert.That(battle.Units.Count, Is.EqualTo(2));
+        }
+
+        [Test]
         public void ArrivingUnit_IsNotRemovedOutsideTheBattlefield()
         {
             BattleUnit enemy = Unit("w", x: 34f, heading: Heading.Left);

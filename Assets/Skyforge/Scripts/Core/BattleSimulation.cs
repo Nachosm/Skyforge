@@ -98,6 +98,7 @@ namespace Skyforge.Core
             ResolveGroundContact();
             ResolveCollisions();
             RemoveStrandedUnits();
+            RemoveKnockedOutEnemies();
             RemoveUnitsThatLeft();
             StepPickups();
         }
@@ -148,6 +149,12 @@ namespace Skyforge.Core
                     if (speed > 0f)
                     {
                         anyCollision = true;
+                        if (units[i].Heading != units[j].Heading)
+                        {
+                            units[i].HasFought = true;
+                            units[j].HasFought = true;
+                        }
+
                         Log($"Ütközés {speed.ToString("0.0", CultureInfo.InvariantCulture)} mező/s sebességgel.");
                     }
                 }
@@ -186,6 +193,19 @@ namespace Skyforge.Core
                 }
 
                 return unit.IsStranded;
+            });
+        }
+
+        private void RemoveKnockedOutEnemies()
+        {
+            units.RemoveAll(unit =>
+            {
+                if (unit.IsKnockedOut)
+                {
+                    Log($"Egy {unit.Structure.Parts.Count} alkatrészes ellenfél a pályáról kilökve megsemmisült.");
+                }
+
+                return unit.IsKnockedOut;
             });
         }
 

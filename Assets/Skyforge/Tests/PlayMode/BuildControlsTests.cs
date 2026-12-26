@@ -408,6 +408,21 @@ namespace Skyforge.Tests
         }
 
         [UnityTest]
+        public IEnumerator KnockedOutEnemy_ExplodesAtTheEdge()
+        {
+            // Egy már összecsapott ellenfél, amely éppen kifelé repül a jobb szélen.
+            var battle = Object.FindFirstObjectByType<BattleRunner>();
+            BattleUnit enemy = spawner.Spawn(spawner.Schedule.NextEnemies[0]);
+            enemy.HasFought = true;
+            enemy.VelocityX = 3f;
+            yield return new WaitUntil(() => battle.Simulation.Units.Count == 0);
+            yield return null;
+            Assert.That(
+                Object.FindObjectsByType<ShardBurst>(FindObjectsSortMode.None)
+                    .Any(burst => burst.transform.position.x > ScreenLayout.Battle.XMax));
+        }
+
+        [UnityTest]
         public IEnumerator M_MutesTheSounds()
         {
             var sounds = Object.FindFirstObjectByType<SoundPlayer>();
