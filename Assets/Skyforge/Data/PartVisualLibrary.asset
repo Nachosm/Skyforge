@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8811678f05f2d17409a6c1d9c0c3ee7e, type: 3}
+  m_Name: PartVisualLibrary
+  m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.PartVisualLibrary
+  entries:
+  - visualId: wheel_small
+    prefab: {fileID: 4373791847187820604, guid: c1fc66065f714b549be64e04ffb1c06b, type: 3}
+  - visualId: wheel_large
+    prefab: {fileID: 3989186286876064225, guid: f8f04631040a2404bbd88e91bbbf95b6, type: 3}
+  - visualId: rocket_small
+    prefab: {fileID: 8695178159042996335, guid: 3b8a1c5a9f9475e438dfebdda758fbcf, type: 3}
+  - visualId: rocket_large
+    prefab: {fileID: 120132962377082507, guid: 5a83117dee5e5064ab8afad012a65078, type: 3}
+  - visualId: drill_small
+    prefab: {fileID: 1305622511395177719, guid: 3aa8c66b4ff596d40bf67556b1f9c72b, type: 3}
+  - visualId: drill_large
+    prefab: {fileID: 6116815376224112439, guid: f7d47669f6b3438419a4c1c6d6d188cb, type: 3}
+  - visualId: saucer
+    prefab: {fileID: 5917089596366955172, guid: cee45a75831384d4490bddf3409e0041, type: 3}

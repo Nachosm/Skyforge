@@ -2,7 +2,7 @@
 
 Specifikáció: [Docs/SKYFORGE_SPEC.md](Docs/SKYFORGE_SPEC.md) · Körönként egy Sxx lépés, a következőhöz mindig engedély kell.
 
-**Következő lépés:** S04 – Építőrács és vezérlés (engedélyre vár)
+**Következő lépés:** S05 – Cooldown és gyors építés (engedélyre vár)
 
 ## Állapot
 
@@ -11,7 +11,7 @@ Specifikáció: [Docs/SKYFORGE_SPEC.md](Docs/SKYFORGE_SPEC.md) · Körönként e
 | S01 | Projektindítás és állapotnapló | DONE | 2026-12-26 |
 | S02 | Rácsok és kamera | DONE | 2026-12-26 |
 | S03 | Alkatrészadatok | DONE | 2026-12-26 |
-| S04 | Építőrács és vezérlés | TODO | |
+| S04 | Építőrács és vezérlés | DONE | 2026-12-26 |
 | S05 | Cooldown és gyors építés | TODO | |
 | S06 | Szerkezetmodell és komponensek | TODO | |
 | S07 | Súly és emelőerő (P1) | TODO | |
@@ -39,6 +39,7 @@ A specifikáció hiányosságainak pótlása. A felhasználó 2026-12-26-án elf
 | Hangok | Alap hangeffektek az S17 részeként. | S17 |
 | Fizika | Saját, fix időlépésű C# szimuláció a `Skyforge.Core`-ban, a Unity beépített fizikája nélkül. | S06-tól |
 | Assetek | Csak ingyenesek, akkor letöltve, amikor egy lépéshez kellenek. A forrás és a licenc a `CREDITS.md`-be kerül. | főleg S17 |
+| Kapcsolódás építéskor | Az első alkatrész bárhová tehető, a többinek négy irány egyikében meglévőhöz kell csatlakoznia. Claude alapértéke, hangolandó. | S04 |
 
 ## Napló
 
@@ -88,3 +89,18 @@ Változtatások:
 Tesztek: EditMode 22/22 sikeres. A tesztek a szabályokat ellenőrzik, a konkrét számokat nem, így a hangolás nem töri el őket. A kezdőértékek egyszeri összevetése a specifikációval: mind egyezik. Az Inspectorban még nem ellenőrzött.
 
 Ismert hibák: nincs.
+
+### S04 – Építőrács és vezérlés
+
+**DONE, 2026-12-26**
+
+Változtatások:
+- `GridCell`, `BuildGrid` (Core): a rács tartalma és a beépítés szabályai. Eltávolító művelet nincs, mert a beépített elem nem vehető vissza.
+- `BuildController`: kurzor (WASD/nyilak), típusválasztás (1–4), méretváltás (Q), beépítés (Space). A kiosztás a `SkyforgeControls.inputactions` fájlban módosítható.
+- `PartSelector`, `PartCatalog`: a választható alkatrészek; típusonként az utoljára használt méret marad kiválasztva.
+- `PartPalette`, `PartSlotView`: választósáv az `Info` területen. `CursorView`: zöld keret, ha a mezőre lehet építeni, piros, ha nem.
+- `PartVisualLibrary` és 7 prefab: egyszerű formák, vizuális azonosító alapján. A végleges megjelenés az S17-ben készül; akkor elég a prefabokat cserélni.
+
+Tesztek: EditMode 37/37, PlayMode 4/4 sikeres. A PlayMode tesztek a Battle jelenetet szimulált billentyűzettel vezérlik. Renderelt kép átnézve. Valódi billentyűzettel az Editorban még nem ellenőrzött.
+
+Ismert hibák: nincs. A billentyűk felirata a képernyőn rögzített szöveg, a kiosztás módosítását nem követi. A kurzor lenyomásonként egy mezőt lép, nyomva tartásra nem ismétel.

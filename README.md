@@ -12,6 +12,17 @@ Oldalnézetes, 2.5D retrofuturisztikus játék: a játékos moduláris járműve
 
 A projekt az Universal Render Pipeline-t (URP) és az új Input Systemet használja.
 
+## Irányítás
+
+| Billentyű | Művelet |
+|---|---|
+| WASD vagy nyilak | Kurzor mozgatása az építőrácson |
+| 1 / 2 / 3 / 4 | Kerék / rakéta / fúró / csészealj |
+| Q | Kis és nagy változat közötti váltás |
+| Space | Beépítés |
+
+A kiosztás az `Assets/Skyforge/Input/SkyforgeControls.inputactions` fájlban módosítható.
+
 ## Mappaszerkezet
 
 A játék minden saját fájlja az `Assets/Skyforge` alatt van. A többi `Assets` mappa a Unity URP-sablonjából származik.
@@ -19,19 +30,22 @@ A játék minden saját fájlja az `Assets/Skyforge` alatt van. A többi `Assets
 | Mappa | Tartalom | Állapot |
 |---|---|---|
 | `Scripts/Core` | Szimuláció és játékszabályok, Unity-függőség nélkül | megvan |
-| `Tests/EditMode` | Automatikus tesztek | megvan |
+| `Tests/EditMode` | Automatikus tesztek a szabályokra és az adatokra | megvan |
+| `Tests/PlayMode` | Tesztek a futó jelenetben, szimulált billentyűzettel | megvan |
 | `Scripts/Game` | Megjelenítés, bemenet, felület | megvan |
 | `Scenes` | Játékjelenetek; a fő jelenet a `Battle` | megvan |
-| `Data` | Alkatrészadatok (ScriptableObject) | megvan |
+| `Data` | Alkatrészadatok, katalógus, megjelenések (ScriptableObject) | megvan |
+| `Input` | Billentyűkiosztás | megvan |
+| `Prefabs` | Alkatrészek és felületelemek | megvan |
 | `Art`, `Audio` | Modellek, anyagok, hangok | anyagok megvannak, a többi szükség szerint |
 
 A `Core` szándékosan nem hivatkozik a Unity motorra. Így a szimuláció determinisztikus marad, és az előnézet ugyanazt a kódot futtathatja.
 
 ## Tesztek
 
-Unityben: *Window → General → Test Runner → EditMode → Run All*.
+Unityben: *Window → General → Test Runner*, majd az *EditMode* és a *PlayMode* fülön is *Run All*.
 
-Parancssorból (a projekt közben ne legyen nyitva a Unityben):
+Parancssorból (a projekt közben ne legyen nyitva a Unityben; a PlayMode tesztekhez írd át a `-testPlatform` értékét):
 
 ```powershell
 & "C:\Program Files\Unity\Hub\Editor\6000.3.2f1\Editor\Unity.exe" -batchmode -nographics -projectPath . -runTests -testPlatform EditMode -testResults Logs\test-results.xml -logFile Logs\test.log | Out-Null

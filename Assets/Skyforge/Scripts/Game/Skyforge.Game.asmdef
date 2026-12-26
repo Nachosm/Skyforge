@@ -2,7 +2,8 @@
     "name": "Skyforge.Game",
     "rootNamespace": "Skyforge.Game",
     "references": [
-        "Skyforge.Core"
+        "Skyforge.Core",
+        "Unity.InputSystem"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],
