@@ -2,7 +2,7 @@
 
 Specifikáció: [Docs/SKYFORGE_SPEC.md](Docs/SKYFORGE_SPEC.md) · Körönként egy Sxx lépés, a következőhöz mindig engedély kell.
 
-**Következő lépés:** S03 – Alkatrészadatok (engedélyre vár)
+**Következő lépés:** S04 – Építőrács és vezérlés (engedélyre vár)
 
 ## Állapot
 
@@ -10,7 +10,7 @@ Specifikáció: [Docs/SKYFORGE_SPEC.md](Docs/SKYFORGE_SPEC.md) · Körönként e
 |---|---|---|---|
 | S01 | Projektindítás és állapotnapló | DONE | 2026-12-26 |
 | S02 | Rácsok és kamera | DONE | 2026-12-26 |
-| S03 | Alkatrészadatok | TODO | |
+| S03 | Alkatrészadatok | DONE | 2026-12-26 |
 | S04 | Építőrács és vezérlés | TODO | |
 | S05 | Cooldown és gyors építés | TODO | |
 | S06 | Szerkezetmodell és komponensek | TODO | |
@@ -74,3 +74,17 @@ Változtatások:
 Tesztek: EditMode 14/14 sikeres (rácsméretek, átfedésmentesség, talaj, kamera 16:9, 16:10, 4:3 és 21:9 képarányon). Renderelt kép átnézve 16:9, 4:3 és 21:9 képarányon. Az Editorban Play módban még nem ellenőrzött.
 
 Ismert hibák: nincs. 16:9-nél szélesebb képernyőn a nézet középen marad, ezért az építőrács nem ér ki a képernyő bal széléig.
+
+### S03 – Alkatrészadatok
+
+**DONE, 2026-12-26**
+
+Változtatások:
+- `PartDefinition` (ScriptableObject): név, típus, vizuális azonosító, m, q, v, a, c, d és cooldown. Új alkatrész: *Create → Skyforge → Part Definition*.
+- `PartType`, `PartStats` (Core): ugyanezek az értékek a szimuláció számára, a Unitytől függetlenül.
+- `Assets/Skyforge/Data/Parts`: a 7 tesztalkatrész a specifikáció 3. fejezetének értékeivel. Mind hangolandó.
+- Minden alkatrész egy mezőt foglal, ezért a modellben nincs méretmező.
+
+Tesztek: EditMode 22/22 sikeres. A tesztek a szabályokat ellenőrzik, a konkrét számokat nem, így a hangolás nem töri el őket. A kezdőértékek egyszeri összevetése a specifikációval: mind egyezik. Az Inspectorban még nem ellenőrzött.
+
+Ismert hibák: nincs.
