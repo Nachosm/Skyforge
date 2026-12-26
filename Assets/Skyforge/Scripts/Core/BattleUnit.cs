@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+
 namespace Skyforge.Core
 {
     /// <summary>A haladási irány; a számérték az x tengely menti előjel.</summary>
@@ -26,11 +28,17 @@ namespace Skyforge.Core
         public bool IsOnGround => vertical.IsOnGround;
 
         public BattleUnit(Structure structure, Heading heading, float x, float height)
+            : this(structure, heading, x, new VerticalMotion(height), 0f)
+        {
+        }
+
+        private BattleUnit(Structure structure, Heading heading, float x, VerticalMotion vertical, float speed)
         {
             Structure = structure;
             Heading = heading;
             X = x;
-            vertical = new VerticalMotion(height);
+            Speed = speed;
+            this.vertical = vertical;
         }
 
         /// <summary>
@@ -46,6 +54,30 @@ namespace Skyforge.Core
             vertical.Step(Lift.TargetHeight(Structure), deltaTime);
             Speed = Drive.Approach(Speed, Drive.TargetSpeed(Structure, IsOnGround), deltaTime);
             X += (int)Heading * Speed * deltaTime;
+        }
+
+        /// <summary>
+        /// Eltávolítja a megsemmisült alkatrészeket, és a megmaradt összefüggő részeket külön
+        /// egységként adja vissza. Minden rész a jelenlegi helyéről, a jelenlegi sebességgel
+        /// folytatja, a saját emelőerejével és hajtásával. Ez az egység utána nem használható.
+        /// </summary>
+        public List<BattleUnit> BreakApart(IEnumerable<StructurePart> destroyedParts)
+        {
+            int previousLowestRow = Structure.LowestRow;
+            foreach (StructurePart part in destroyedParts)
+            {
+                Structure.Remove(part);
+            }
+
+            var pieces = new List<BattleUnit>();
+            foreach (Structure component in Structure.FindComponents())
+            {
+                float height = Height + component.LowestRow - previousLowestRow;
+                var motion = new VerticalMotion(height, vertical.Velocity);
+                pieces.Add(new BattleUnit(component, Heading, X, motion, Speed));
+            }
+
+            return pieces;
         }
     }
 }

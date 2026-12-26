@@ -30,6 +30,40 @@ namespace Skyforge.Core
                 unit.Step(GameRules.FixedTimeStep);
             }
 
+            BreakOverloadedParts();
+            RemoveUnitsThatLeft();
+        }
+
+        /// <summary>
+        /// Időlépésenként egy töréshullám. A leváló részek leesnek, és földet éréskor újra
+        /// ellenőrizzük őket, így az omlás fokozatos. Minden hullám legalább egy alkatrészt
+        /// elpusztít, ezért az omlás biztosan véget ér.
+        /// </summary>
+        private void BreakOverloadedParts()
+        {
+            for (int i = units.Count - 1; i >= 0; i--)
+            {
+                BattleUnit unit = units[i];
+                if (!unit.IsOnGround)
+                {
+                    continue;
+                }
+
+                List<StructurePart> overloaded = StructuralLoad.FindOverloaded(unit.Structure);
+                if (overloaded.Count == 0)
+                {
+                    continue;
+                }
+
+                List<BattleUnit> pieces = unit.BreakApart(overloaded);
+                units.RemoveAt(i);
+                units.InsertRange(i, pieces);
+                Log($"Túlterhelés miatt eltört {overloaded.Count} alkatrész, {pieces.Count} rész maradt.");
+            }
+        }
+
+        private void RemoveUnitsThatLeft()
+        {
             units.RemoveAll(unit =>
             {
                 if (!unit.HasLeftBattlefield)
@@ -38,10 +72,12 @@ namespace Skyforge.Core
                 }
 
                 string side = unit.Heading == Heading.Right ? "jobb" : "bal";
-                string time = Time.ToString("0.00", CultureInfo.InvariantCulture);
-                log?.Invoke($"[{time} s] Egy {unit.Structure.Parts.Count} alkatrészes egység elhagyta a harcteret a {side} oldalon.");
+                Log($"Egy {unit.Structure.Parts.Count} alkatrészes egység elhagyta a harcteret a {side} oldalon.");
                 return true;
             });
         }
+
+        private void Log(string message) =>
+            log?.Invoke($"[{Time.ToString("0.00", CultureInfo.InvariantCulture)} s] {message}");
     }
 }

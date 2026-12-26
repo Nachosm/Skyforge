@@ -19,7 +19,11 @@ namespace Skyforge.Core
         public float Velocity { get; private set; }
         public bool IsOnGround => Height <= 0f;
 
-        public VerticalMotion(float height) => Height = height;
+        public VerticalMotion(float height, float velocity = 0f)
+        {
+            Height = height;
+            Velocity = velocity;
+        }
 
         /// <summary>
         /// Egy fix időlépés. Pozitív célmagasságnál a szerkezet simán beáll rá, nullánál

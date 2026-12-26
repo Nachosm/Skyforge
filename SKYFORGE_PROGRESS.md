@@ -2,7 +2,7 @@
 
 Specifikáció: [Docs/SKYFORGE_SPEC.md](Docs/SKYFORGE_SPEC.md) · Körönként egy Sxx lépés, a következőhöz mindig engedély kell. Minden kész lépés külön commit.
 
-**Következő lépés:** S09 – Teherbírás, P3 (engedélyre vár)
+**Következő lépés:** S10 – Ledobás és landolás (engedélyre vár)
 
 ## Állapot
 
@@ -16,7 +16,7 @@ Specifikáció: [Docs/SKYFORGE_SPEC.md](Docs/SKYFORGE_SPEC.md) · Körönként e
 | S06 | Szerkezetmodell és komponensek | DONE | 2026-12-26 |
 | S07 | Súly és emelőerő (P1) | DONE | 2026-12-26 |
 | S08 | Sebesség és talajkontaktus (P2) | DONE | 2026-12-26 |
-| S09 | Teherbírás (P3) | TODO | |
+| S09 | Teherbírás (P3) | DONE | 2026-12-26 |
 | S10 | Ledobás és landolás | TODO | |
 | S11 | Ütközési harc (P4) | TODO | |
 | S12 | Saját és ellenséges építmények | TODO | |
@@ -47,6 +47,8 @@ A specifikáció hiányosságainak pótlása. A felhasználó 2026-12-26-án elf
 | Zuhanás emelőerő nélkül | Ha a célmagasság 0, a szerkezet csillapítás nélkül esik (10 mező/s², legfeljebb 4 mező/s). A simított beállás a talaj előtt lefékezné, és a becsapódási sebzés mindig 0 lenne. Claude alapértéke, hangolandó. | S07, S10 |
 | Kerék talajkontaktusa | Csak a talajon álló szerkezet legalsó sorában lévő kerék hajt. Claude alapértéke, hangolandó. | S08 |
 | Kilépés a harctérről | Az egység akkor törlődik, ha a haladási irányában teljesen elhagyta a harcteret; ez a naplóba kerül. A túloldalról érkező egység és a mozgásképtelen roncs nem törlődik. Claude alapértéke. | S08 |
+| Teherelosztás | A legalsó sor támaszkodik a talajra. Minden alkatrész a talajhoz vezető legrövidebb kapcsolati utakon, egyenlően adja tovább a súlyát; így az oldalt kilógó elem is terhel. A repülő szerkezet nincs terhelve. Claude alapértéke, hangolandó. | S09 |
+| Omlás üteme | Időlépésenként egy töréshullám; a leváló részek leesnek, és földet éréskor újra ellenőrzi őket a játék. Minden hullám legalább egy alkatrészt elpusztít, ezért külön iterációs korlát nem kell. Claude alapértéke. | S09 |
 
 ## Napló
 
@@ -181,3 +183,16 @@ Változtatások:
 Tesztek: EditMode 95/95, PlayMode 7/7 sikeres. Köztük a T01 (a csészealj eléri az 5. szintet és halad) és a T02 (a magányos fúró nem indul el). A képernyőn nincs látható változás.
 
 Ismert hibák: nincs. Az egységek még áthaladnak egymáson, az ütközés az S11-ben készül. A kilépések naplója a Unity Console-ban az S10-től jelenik meg, amikor a szimuláció bekerül a jelenetbe.
+
+### S09 – Teherbírás (P3)
+
+**DONE, 2026-12-26**
+
+Változtatások:
+- `StructuralLoad` (Core): az alkatrészekre jutó terhelés és a túlterhelt alkatrészek. A rakéta negatív súlya csökkenti az alatta lévők terhelését.
+- `BattleUnit.BreakApart`: a megsemmisült alkatrészek eltávolítása; a megmaradt részek külön egységként, a helyükről és a sebességükkel folytatják.
+- `BattleSimulation`: a talajon álló egységek ellenőrzése minden időlépésben, a törések naplózása.
+
+Tesztek: EditMode 108/108, PlayMode 7/7 sikeres. Köztük a T03 (túl sok fúró: omlás), a T04 (rakétával túléli), a T05 zuhanás része és a T09 (a működő rész továbbhalad). A képernyőn nincs látható változás.
+
+Ismert hibák: nincs. Korlát: a leváló részek egymáson áthaladva esnek a talajig, mert ütközés csak az S11-től van. Ugyancsak ott készül el a T05 kilövés és másodlagos törés része.
