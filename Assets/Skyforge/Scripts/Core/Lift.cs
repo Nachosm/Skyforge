@@ -19,8 +19,6 @@ namespace Skyforge.Core
             bool hasSaucer = false;
             float weight = 0f;
             float weightWithoutSaucers = 0f;
-            int lowestRow = int.MaxValue;
-            int highestRow = int.MinValue;
 
             foreach (StructurePart part in structure.Parts)
             {
@@ -34,9 +32,6 @@ namespace Skyforge.Core
                 {
                     weightWithoutSaucers += part.Stats.Weight;
                 }
-
-                lowestRow = Math.Min(lowestRow, part.Cell.Y);
-                highestRow = Math.Max(highestRow, part.Cell.Y);
             }
 
             float height;
@@ -54,7 +49,7 @@ namespace Skyforge.Core
                 return 0f;
             }
 
-            int rows = highestRow - lowestRow + 1;
+            int rows = structure.HighestRow - structure.LowestRow + 1;
             float highestAllowed = GameRules.BattleRows - rows;
             return Math.Max(0f, Math.Min(height, highestAllowed));
         }

@@ -2,7 +2,7 @@
 
 Specifikáció: [Docs/SKYFORGE_SPEC.md](Docs/SKYFORGE_SPEC.md) · Körönként egy Sxx lépés, a következőhöz mindig engedély kell. Minden kész lépés külön commit.
 
-**Következő lépés:** S08 – Sebesség és talajkontaktus, P2 (engedélyre vár)
+**Következő lépés:** S09 – Teherbírás, P3 (engedélyre vár)
 
 ## Állapot
 
@@ -15,7 +15,7 @@ Specifikáció: [Docs/SKYFORGE_SPEC.md](Docs/SKYFORGE_SPEC.md) · Körönként e
 | S05 | Cooldown és gyors építés | DONE | 2026-12-26 |
 | S06 | Szerkezetmodell és komponensek | DONE | 2026-12-26 |
 | S07 | Súly és emelőerő (P1) | DONE | 2026-12-26 |
-| S08 | Sebesség és talajkontaktus (P2) | TODO | |
+| S08 | Sebesség és talajkontaktus (P2) | DONE | 2026-12-26 |
 | S09 | Teherbírás (P3) | TODO | |
 | S10 | Ledobás és landolás | TODO | |
 | S11 | Ütközési harc (P4) | TODO | |
@@ -45,6 +45,8 @@ A specifikáció hiányosságainak pótlása. A felhasználó 2026-12-26-án elf
 | Irányítás | WASD: kurzor, bal/jobb nyíl: alkatrészváltás, Space: beépítés. Számbillentyűk és Q nincs; minden méret külön alkatrész. A felhasználó döntése, felülírja a specifikáció 4. fejezetét. | S04, S05 után |
 | Több csészealj | Minden csészealj a saját súlyát tartja, a célmagasság ettől nem nő: 5 − a többi alkatrész súlya. Claude alapértéke, hangolandó. | S07 |
 | Zuhanás emelőerő nélkül | Ha a célmagasság 0, a szerkezet csillapítás nélkül esik (10 mező/s², legfeljebb 4 mező/s). A simított beállás a talaj előtt lefékezné, és a becsapódási sebzés mindig 0 lenne. Claude alapértéke, hangolandó. | S07, S10 |
+| Kerék talajkontaktusa | Csak a talajon álló szerkezet legalsó sorában lévő kerék hajt. Claude alapértéke, hangolandó. | S08 |
+| Kilépés a harctérről | Az egység akkor törlődik, ha a haladási irányában teljesen elhagyta a harcteret; ez a naplóba kerül. A túloldalról érkező egység és a mozgásképtelen roncs nem törlődik. Claude alapértéke. | S08 |
 
 ## Napló
 
@@ -165,3 +167,17 @@ Változtatások:
 Tesztek: EditMode 76/76, PlayMode 7/7 sikeres. A magasságra vonatkozó elfogadási feltétel teljesül: a magányos csészealj y = 5-re áll be, a rakéta emel, a nagyobb tömeg csökkenti a magasságot. A képernyőn nincs látható változás.
 
 Ismert hibák: nincs.
+
+### S08 – Sebesség és talajkontaktus (P2)
+
+**DONE, 2026-12-26**
+
+Változtatások:
+- `Drive` (Core): a végsebesség képlete és a fokozatos gyorsulás (4 mező/s², hangolandó).
+- `BattleUnit` (Core): egy önállóan mozgó szerkezet helye, magassága, sebessége és haladási iránya.
+- `BattleSimulation` (Core): a harctér összes egysége fix időlépéssel; a kilépő egységek törlése és naplózása.
+- `Structure`: befoglaló sorok és oszlopok. `VerticalMotion.IsOnGround`: talajkontaktus.
+
+Tesztek: EditMode 95/95, PlayMode 7/7 sikeres. Köztük a T01 (a csészealj eléri az 5. szintet és halad) és a T02 (a magányos fúró nem indul el). A képernyőn nincs látható változás.
+
+Ismert hibák: nincs. Az egységek még áthaladnak egymáson, az ütközés az S11-ben készül. A kilépések naplója a Unity Console-ban az S10-től jelenik meg, amikor a szimuláció bekerül a jelenetbe.

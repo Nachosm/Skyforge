@@ -17,6 +17,7 @@ namespace Skyforge.Core
 
         public float Height { get; private set; }
         public float Velocity { get; private set; }
+        public bool IsOnGround => Height <= 0f;
 
         public VerticalMotion(float height) => Height = height;
 

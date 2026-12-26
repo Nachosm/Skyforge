@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace Skyforge.Core
 {
@@ -29,6 +30,13 @@ namespace Skyforge.Core
         }
 
         public IReadOnlyList<StructurePart> Parts => parts;
+
+        // A befoglaló méretek csak nem üres szerkezetnél értelmezettek.
+        // A sorok szerinti rendezés miatt az első alkatrész van legalul, az utolsó legfölül.
+        public int LowestRow => parts[0].Cell.Y;
+        public int HighestRow => parts[parts.Count - 1].Cell.Y;
+        public int LeftmostColumn => parts.Min(part => part.Cell.X);
+        public int RightmostColumn => parts.Max(part => part.Cell.X);
 
         /// <summary>Az ütközési tehetetlenséghez használt össztömeg (Q).</summary>
         public float TotalMass
