@@ -16,9 +16,8 @@ A projekt az Universal Render Pipeline-t (URP) és az új Input Systemet haszná
 
 | Billentyű | Művelet |
 |---|---|
-| WASD vagy nyilak | Kurzor mozgatása az építőrácson |
-| 1 / 2 / 3 / 4 | Kerék / rakéta / fúró / csészealj |
-| Q | Kis és nagy változat közötti váltás |
+| WASD | Kurzor mozgatása az építőrácson |
+| Bal / jobb nyíl | Váltás az alkatrészek között |
 | Space | Beépítés |
 
 A kiosztás az `Assets/Skyforge/Input/SkyforgeControls.inputactions` fájlban módosítható.

@@ -36,6 +36,15 @@ namespace Skyforge.Tests
         }
 
         [Test]
+        public void Palette_FillsItsArea()
+        {
+            var grid = GameObject.Find("PartPalette").GetComponent<GridView>();
+            Assert.That(grid.Columns, Is.EqualTo(GameRules.BuildColumns));
+            Assert.That(grid.Rows, Is.EqualTo(1));
+            AssertBoundsMatch(grid, ScreenLayout.Palette);
+        }
+
+        [Test]
         public void Ground_TouchesBattleGridAndSpansItsWidth()
         {
             Bounds ground = GameObject.Find("Ground").GetComponent<Renderer>().bounds;

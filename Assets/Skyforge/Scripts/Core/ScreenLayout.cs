@@ -3,16 +3,18 @@ using System;
 namespace Skyforge.Core
 {
     /// <summary>
-    /// Az egyetlen játéknézet felosztása. A mezők középpontja egész koordinátán van,
-    /// a harctér (0, 0) mezője a világ origója.
+    /// Az egyetlen játéknézet felosztása: alul a harctér, bal felül az építőrács,
+    /// közvetlenül fölötte a választósáv. A harctér (0, 0) mezője a világ origója.
     /// </summary>
     public static class ScreenLayout
     {
         // Hangolandó térközök. Ezekkel a teljes nézet pontosan 16:9 arányú.
-        private const float GridGap = 1f;
-        private const float SideMargin = 1f;
-        private const float TopMargin = 0.625f;
-        private const float VisibleGroundHeight = 1.5f;
+        private const float GridGap = 0.75f;
+        private const float SelectionArrowGap = 0.9f;
+        private const float InfoGap = 1f;
+        private const float SideMargin = 1.8f;
+        private const float TopMargin = 0.375f;
+        private const float VisibleGroundHeight = 1f;
 
         /// <summary>A talaj felszíne, közvetlenül az alsó sor alatt.</summary>
         public const float GroundLevel = -0.5f;
@@ -29,18 +31,25 @@ namespace Skyforge.Core
             Battle.XMin + GameRules.BuildColumns,
             Battle.YMax + GridGap + GameRules.BuildRows);
 
-        /// <summary>Az alkatrészek, cooldownok és kapitányjelzések helye az építőrács mellett.</summary>
+        /// <summary>A választósáv; minden építőoszlop fölött egy alkatrész van.</summary>
+        public static readonly Area Palette = new Area(
+            Build.XMin,
+            Build.YMax + SelectionArrowGap,
+            Build.XMax,
+            Build.YMax + SelectionArrowGap + 1f);
+
+        /// <summary>A feliratok és a kapitányjelzések helye az építőrács mellett.</summary>
         public static readonly Area Info = new Area(
-            Build.XMax + GridGap,
+            Build.XMax + InfoGap,
             Build.YMin,
             Battle.XMax,
-            Build.YMax);
+            Palette.YMax);
 
         public static readonly Area View = new Area(
             Battle.XMin - SideMargin,
             GroundLevel - VisibleGroundHeight,
             Battle.XMax + SideMargin,
-            Build.YMax + TopMargin);
+            Palette.YMax + TopMargin);
 
         /// <summary>Az a függőleges félméret, amellyel a teljes nézet elfér a megadott képarányon.</summary>
         public static float OrthographicSize(float aspect) =>

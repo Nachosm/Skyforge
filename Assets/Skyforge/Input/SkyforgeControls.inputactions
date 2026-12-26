@@ -43,45 +43,18 @@
                     "initialStateCheck": false
                 },
                 {
-                    "name": "Wheel",
+                    "name": "PreviousPart",
                     "type": "Button",
-                    "id": "6d4410e9-f4ea-4a19-a72d-0690fd209527",
+                    "id": "910050b5-7ed3-415d-b77e-0b8a89da75e3",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
                 },
                 {
-                    "name": "Rocket",
+                    "name": "NextPart",
                     "type": "Button",
-                    "id": "c0756ac3-1fc5-4eb9-9d0b-e5cd790b64ed",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false
-                },
-                {
-                    "name": "Drill",
-                    "type": "Button",
-                    "id": "b390886b-3394-486a-b67d-07fae46d0a86",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false
-                },
-                {
-                    "name": "Saucer",
-                    "type": "Button",
-                    "id": "5c92b667-5a01-4f81-9875-4f45be50b87e",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false
-                },
-                {
-                    "name": "CycleVariant",
-                    "type": "Button",
-                    "id": "47e2f913-96c9-4371-b69a-f097890f738d",
+                    "id": "6fd3332b-9af3-4dfc-8fcc-366a7c16c5cc",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -111,30 +84,8 @@
                 },
                 {
                     "name": "",
-                    "id": "52f55bff-422c-4ee5-84d9-8947e6124072",
-                    "path": "<Keyboard>/upArrow",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Up",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
                     "id": "d51b52e8-ac72-4789-81ea-0031fa773b25",
                     "path": "<Keyboard>/s",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Down",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "7a8beaed-fdd6-4436-b0a2-d4245578e05b",
-                    "path": "<Keyboard>/downArrow",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -155,17 +106,6 @@
                 },
                 {
                     "name": "",
-                    "id": "ef7f1115-83ec-429f-95ef-0e5c2318ad8a",
-                    "path": "<Keyboard>/leftArrow",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Left",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
                     "id": "60b2f700-1b6e-49c2-b5f4-341f8703b810",
                     "path": "<Keyboard>/d",
                     "interactions": "",
@@ -177,78 +117,34 @@
                 },
                 {
                     "name": "",
-                    "id": "7361f7b0-5bfb-4300-9f3e-450f7e6333f7",
-                    "path": "<Keyboard>/rightArrow",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Right",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "7dd28d41-f94e-4940-ba7f-f6af3b450c1b",
-                    "path": "<Keyboard>/1",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Wheel",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "5083d4b3-9869-4bbd-981e-27a738ed02e0",
-                    "path": "<Keyboard>/2",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Rocket",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "dd8340b8-3754-4c75-9a93-b2afb5165f0e",
-                    "path": "<Keyboard>/3",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Drill",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "a0ea6f44-5c65-4ca9-b7a2-adc20ceeab4e",
-                    "path": "<Keyboard>/4",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Saucer",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "555e43a1-085d-47c4-ac68-bd1d5702f147",
-                    "path": "<Keyboard>/q",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "CycleVariant",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
                     "id": "c56fc8cc-4b49-4705-869b-71d7ca957929",
                     "path": "<Keyboard>/space",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
                     "action": "Place",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "6be3187a-f25b-49bb-8da4-24656f34c0bf",
+                    "path": "<Keyboard>/leftArrow",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "PreviousPart",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "985bcd7f-1818-42d0-8ad5-f41b2241966c",
+                    "path": "<Keyboard>/rightArrow",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "NextPart",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

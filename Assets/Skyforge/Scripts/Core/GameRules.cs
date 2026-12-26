@@ -1,11 +1,12 @@
 namespace Skyforge.Core
 {
     /// <summary>
-    /// A specifikáció 1. és 2. fejezetében rögzített alapértékek.
+    /// A specifikáció 1. és 2. fejezetében rögzített alapértékek. Az építőrács a felhasználó
+    /// későbbi döntése alapján 7 oszlopos, hogy minden alkatrész elférjen fölötte.
     /// </summary>
     public static class GameRules
     {
-        public const int BuildColumns = 6;
+        public const int BuildColumns = 7;
         public const int BuildRows = 8;
 
         public const int BattleColumns = 32;

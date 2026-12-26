@@ -2,7 +2,7 @@
 
 Specifikáció: [Docs/SKYFORGE_SPEC.md](Docs/SKYFORGE_SPEC.md) · Körönként egy Sxx lépés, a következőhöz mindig engedély kell.
 
-**Következő lépés:** S05 – Cooldown és gyors építés (engedélyre vár)
+**Következő lépés:** S06 – Szerkezetmodell és komponensek (engedélyre vár)
 
 ## Állapot
 
@@ -12,7 +12,7 @@ Specifikáció: [Docs/SKYFORGE_SPEC.md](Docs/SKYFORGE_SPEC.md) · Körönként e
 | S02 | Rácsok és kamera | DONE | 2026-12-26 |
 | S03 | Alkatrészadatok | DONE | 2026-12-26 |
 | S04 | Építőrács és vezérlés | DONE | 2026-12-26 |
-| S05 | Cooldown és gyors építés | TODO | |
+| S05 | Cooldown és gyors építés | DONE | 2026-12-26 |
 | S06 | Szerkezetmodell és komponensek | TODO | |
 | S07 | Súly és emelőerő (P1) | TODO | |
 | S08 | Sebesség és talajkontaktus (P2) | TODO | |
@@ -40,6 +40,9 @@ A specifikáció hiányosságainak pótlása. A felhasználó 2026-12-26-án elf
 | Fizika | Saját, fix időlépésű C# szimuláció a `Skyforge.Core`-ban, a Unity beépített fizikája nélkül. | S06-tól |
 | Assetek | Csak ingyenesek, akkor letöltve, amikor egy lépéshez kellenek. A forrás és a licenc a `CREDITS.md`-be kerül. | főleg S17 |
 | Kapcsolódás építéskor | Az első alkatrész bárhová tehető, a többinek négy irány egyikében meglévőhöz kell csatlakoznia. Claude alapértéke, hangolandó. | S04 |
+| Építőrács mérete | 7 × 8 a specifikáció 6 × 8-a helyett, hogy mind a 7 alkatrész elférjen fölötte. A felhasználó döntése. | S04, S05 után |
+| Választósáv | Az építőrács fölött, mezőnyi méretű alkatrészekkel; pontosan annyi alkatrész választható, ahány oszlopa van a rácsnak. A cooldown az alkatrészen, a kiválasztott alatt lefelé mutató nyíl. A felhasználó döntése. | S04, S05 után |
+| Irányítás | WASD: kurzor, bal/jobb nyíl: alkatrészváltás, Space: beépítés. Számbillentyűk és Q nincs; minden méret külön alkatrész. A felhasználó döntése, felülírja a specifikáció 4. fejezetét. | S04, S05 után |
 
 ## Napló
 
@@ -104,3 +107,31 @@ Változtatások:
 Tesztek: EditMode 37/37, PlayMode 4/4 sikeres. A PlayMode tesztek a Battle jelenetet szimulált billentyűzettel vezérlik. Renderelt kép átnézve. Valódi billentyűzettel az Editorban még nem ellenőrzött.
 
 Ismert hibák: nincs. A billentyűk felirata a képernyőn rögzített szöveg, a kiosztás módosítását nem követi. A kurzor lenyomásonként egy mezőt lép, nyomva tartásra nem ismétel.
+
+### S05 – Cooldown és gyors építés
+
+**DONE, 2026-12-26**
+
+Változtatások:
+- `Cooldown` (Core): egy alkatrész visszatöltési időzítője.
+- `BuildController`: mind a 7 alkatrésznek külön időzítője van, a kis és nagy változatnak is. Csak a sikeres beépítés indítja el; közös várakozás nincs.
+- `PartSlotView`, `PartPalette`: a töltődő alkatrészt lefelé fogyó árnyék takarja, rajta a hátralévő másodpercek felfelé kerekítve.
+- `CursorView`: új, sárga állapot, ha a mező jó, de a kiválasztott alkatrész még töltődik.
+
+Tesztek: EditMode 40/40, PlayMode 6/6 sikeres. Renderelt kép átnézve. Valódi billentyűzettel az Editorban még nem ellenőrzött.
+
+Ismert hibák: nincs.
+
+### Módosítás az S05 után – választósáv és irányítás
+
+**DONE, 2026-12-26**, a felhasználó kérésére. Az S02, S04 és S05 bejegyzéseiben szereplő 6 oszlopos rácsot, oldalsó választósávot és 1–4/Q billentyűket ez váltja fel.
+
+Változtatások:
+- `GameRules.BuildColumns`: 7. `ScreenLayout`: új `Palette` terület az építőrács fölött; a térközök igazítva, a teljes nézet továbbra is 16:9.
+- `PartPalette`, `PartSlotView`: mezőnyi méretű alkatrészek az oszlopok fölött, alattuk nyíl; a kiválasztott neve a sáv mellett olvasható.
+- `PartSelector`, `BuildController`, `SkyforgeControls.inputactions`: váltás bal/jobb nyíllal, a sor végén körbefordul.
+- A kurzor kezdőmezője a középső oszlop, (3, 0).
+
+Tesztek: EditMode 43/43, PlayMode 7/7 sikeres. Renderelt kép átnézve 16:9 és 4:3 képarányon.
+
+Ismert hibák: nincs.

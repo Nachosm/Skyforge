@@ -1,13 +1,19 @@
 using System.Collections.Generic;
+using Skyforge.Core;
 using UnityEngine;
 
 namespace Skyforge.Game
 {
-    /// <summary>Az összes választható alkatrész sávja, a kiválasztott kiemelésével.</summary>
+    /// <summary>
+    /// Az építőrács fölötti választósáv: oszloponként egy alkatrész, a kiválasztott alatt nyíllal.
+    /// </summary>
     public class PartPalette : MonoBehaviour
     {
+        private const float SlotDepth = -1f;
+
         [SerializeField] private PartSlotView slotPrefab;
-        [SerializeField] private float spacing = 3.5f;
+        [SerializeField] private Transform selectionArrow;
+        [SerializeField] private TextMesh selectedPartLabel;
 
         private readonly List<PartSlotView> slots = new List<PartSlotView>();
 
@@ -18,17 +24,24 @@ namespace Skyforge.Game
             foreach (PartDefinition part in catalog.Parts)
             {
                 PartSlotView slot = Instantiate(slotPrefab, transform);
-                slot.transform.localPosition = new Vector3(slots.Count * spacing, 0f, 0f);
+                slot.transform.localPosition = new Vector3(slots.Count, 0f, SlotDepth);
                 slot.Initialize(part, visuals);
                 slots.Add(slot);
             }
         }
 
-        public void ShowSelection(PartDefinition selected)
+        public void Show(PartDefinition selected, IReadOnlyDictionary<PartDefinition, Cooldown> cooldowns)
         {
+            selectedPartLabel.text = selected.DisplayName;
             foreach (PartSlotView slot in slots)
             {
-                slot.SetSelected(slot.Part == selected);
+                slot.ShowCooldown(cooldowns[slot.Part]);
+                if (slot.Part == selected)
+                {
+                    Vector3 position = selectionArrow.localPosition;
+                    position.x = slot.transform.localPosition.x;
+                    selectionArrow.localPosition = position;
+                }
             }
         }
     }

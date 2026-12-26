@@ -28,6 +28,14 @@ namespace Skyforge.Tests
         }
 
         [Test]
+        public void Catalog_HasExactlyOnePartForEachBuildColumn()
+        {
+            var catalog = AssetDatabase.LoadAssetAtPath<PartCatalog>("Assets/Skyforge/Data/PartCatalog.asset");
+            Assert.That(catalog.Parts, Is.Unique.And.All.Not.Null);
+            Assert.That(catalog.Parts.Count, Is.EqualTo(GameRules.BuildColumns));
+        }
+
+        [Test]
         public void Parts_HaveUniqueNamesAndVisualIds()
         {
             PartDefinition[] parts = LoadParts();

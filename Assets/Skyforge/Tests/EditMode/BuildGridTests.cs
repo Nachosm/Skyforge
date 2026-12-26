@@ -9,10 +9,10 @@ namespace Skyforge.Tests
         private static readonly PartStats Drill = new PartStats(PartType.Drill, 5f, 5f, 0f, 10f, 6f, 12f, 2f);
 
         [TestCase(0, 0, true)]
-        [TestCase(5, 7, true)]
+        [TestCase(6, 7, true)]
         [TestCase(-1, 0, false)]
         [TestCase(0, -1, false)]
-        [TestCase(6, 0, false)]
+        [TestCase(7, 0, false)]
         [TestCase(0, 8, false)]
         public void FirstPart_CanBePlacedAnywhereInsideTheGrid(int x, int y, bool expected)
         {
@@ -61,7 +61,7 @@ namespace Skyforge.Tests
                 }
             }
 
-            Assert.That(grid.PartCount, Is.EqualTo(48));
+            Assert.That(grid.PartCount, Is.EqualTo(56));
         }
     }
 }

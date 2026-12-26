@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Skyforge.Core;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -11,7 +12,7 @@ namespace Skyforge.Game
         private const float PartDepth = -1f;
 
         // Hangolandó kezdőmező.
-        private static readonly GridCell StartCell = new GridCell(2, 0);
+        private static readonly GridCell StartCell = new GridCell(3, 0);
 
         [SerializeField] private InputActionAsset controls;
         [SerializeField] private PartCatalog catalog;
@@ -22,6 +23,7 @@ namespace Skyforge.Game
         [Tooltip("A rács, amelynek helyi (x, y) koordinátája az (x, y) mező középpontja.")]
         [SerializeField] private Transform gridOrigin;
 
+        private readonly Dictionary<PartDefinition, Cooldown> cooldowns = new Dictionary<PartDefinition, Cooldown>();
         private InputActionMap actions;
         private PartSelector selector;
 
@@ -34,6 +36,11 @@ namespace Skyforge.Game
             actions = controls.FindActionMap(ActionMapName, throwIfNotFound: true);
             selector = new PartSelector(catalog.Parts);
             palette.Initialize(catalog, visuals);
+            foreach (PartDefinition part in catalog.Parts)
+            {
+                cooldowns.Add(part, new Cooldown());
+            }
+
             Refresh();
         }
 
@@ -42,11 +49,13 @@ namespace Skyforge.Game
 
         private void Update()
         {
-            if (Pressed("Wheel")) selector.SelectType(PartType.Wheel);
-            if (Pressed("Rocket")) selector.SelectType(PartType.Rocket);
-            if (Pressed("Drill")) selector.SelectType(PartType.Drill);
-            if (Pressed("Saucer")) selector.SelectType(PartType.Saucer);
-            if (Pressed("CycleVariant")) selector.CycleVariant();
+            foreach (Cooldown cooldown in cooldowns.Values)
+            {
+                cooldown.Tick(Time.deltaTime);
+            }
+
+            if (Pressed("PreviousPart")) selector.SelectPrevious();
+            if (Pressed("NextPart")) selector.SelectNext();
 
             if (Pressed("Up")) MoveCursor(GridCell.Up);
             if (Pressed("Down")) MoveCursor(GridCell.Down);
@@ -71,16 +80,29 @@ namespace Skyforge.Game
 
         private void PlaceSelectedPart()
         {
-            if (Grid.TryPlace(Cursor, SelectedPart.Stats))
+            PartStats stats = SelectedPart.Stats;
+            Cooldown cooldown = cooldowns[SelectedPart];
+            if (cooldown.IsReady && Grid.TryPlace(Cursor, stats))
             {
+                cooldown.Start(stats.Cooldown);
                 visuals.Create(SelectedPart.VisualId, gridOrigin, new Vector3(Cursor.X, Cursor.Y, PartDepth));
             }
         }
 
         private void Refresh()
         {
-            cursorView.Show(new Vector2(Cursor.X, Cursor.Y), Grid.CanPlace(Cursor));
-            palette.ShowSelection(SelectedPart);
+            cursorView.Show(new Vector2(Cursor.X, Cursor.Y), GetCursorState());
+            palette.Show(SelectedPart, cooldowns);
+        }
+
+        private CursorState GetCursorState()
+        {
+            if (!Grid.CanPlace(Cursor))
+            {
+                return CursorState.Blocked;
+            }
+
+            return cooldowns[SelectedPart].IsReady ? CursorState.Allowed : CursorState.Waiting;
         }
     }
 }
