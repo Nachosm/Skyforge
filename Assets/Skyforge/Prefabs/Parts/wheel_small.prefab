@@ -189,6 +189,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7326249300681899651}
+  - component: {fileID: 1684970272563400234}
   m_Layer: 0
   m_Name: wheel_small
   m_TagString: Untagged
@@ -215,6 +216,20 @@ Transform:
   - {fileID: 3501070709778556126}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1684970272563400234
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4373791847187820604}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a1c4485ce6b63964782b658908b15e5c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.PartVisual
+  plate: {fileID: 6874433707741015055}
+  enemyPlateMaterial: {fileID: 2100000, guid: b359493e8da46bf459508805836035dd, type: 2}
 --- !u!1 &6054533241944928861
 GameObject:
   m_ObjectHideFlags: 0

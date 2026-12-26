@@ -110,6 +110,36 @@ namespace Skyforge.Tests
         }
 
         [Test]
+        public void EnemyBreakingThrough_DamagesTheMothership()
+        {
+            var battle = new BattleSimulation();
+            battle.Add(Unit("wd", x: 1f, heading: Heading.Left));
+            Run(battle, 4f);
+            Assert.That(battle.Units, Is.Empty);
+            Assert.That(battle.Mothership.Health, Is.EqualTo(Mothership.MaxHealth - 7f));
+            Assert.That(battle.Mothership.IsDestroyed, Is.False);
+        }
+
+        [Test]
+        public void OwnUnitLeaving_DoesNotDamageTheMothership()
+        {
+            var battle = new BattleSimulation();
+            battle.Add(Unit("w", x: 30f));
+            Run(battle, 3f);
+            Assert.That(battle.Units, Is.Empty);
+            Assert.That(battle.Mothership.Health, Is.EqualTo(Mothership.MaxHealth));
+        }
+
+        [Test]
+        public void ArrivingEnemy_ComesFromOutsideAtItsFlyingHeight()
+        {
+            BattleUnit enemy = BattleUnit.Arrive(TestParts.Build("S"));
+            Assert.That(enemy.Heading, Is.EqualTo(Heading.Left));
+            Assert.That(enemy.X - 0.5f, Is.GreaterThanOrEqualTo(ScreenLayout.View.XMax));
+            Assert.That(enemy.Height, Is.EqualTo(5f));
+        }
+
+        [Test]
         public void ArrivingUnit_IsNotRemovedOutsideTheBattlefield()
         {
             BattleUnit enemy = Unit("w", x: 34f, heading: Heading.Left);

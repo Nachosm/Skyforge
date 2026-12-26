@@ -2,7 +2,10 @@ using System.Collections.Generic;
 
 namespace Skyforge.Core
 {
-    /// <summary>A haladási irány; a számérték az x tengely menti előjel.</summary>
+    /// <summary>
+    /// A haladási irány, egyben a hovatartozás: a saját egységek jobbra, az ellenfelek balra
+    /// haladnak. A számérték az x tengely menti előjel.
+    /// </summary>
     public enum Heading
     {
         Left = -1,
@@ -82,6 +85,15 @@ namespace Skyforge.Core
         {
             var motion = new VerticalMotion(ScreenLayout.BuildRowZeroHeight + structure.LowestRow);
             return new BattleUnit(structure, Heading.Right, 0f, motion, 0f) { isDropping = true };
+        }
+
+        /// <summary>
+        /// Az ellenfél a képernyő jobb szélén kívülről érkezik, rögtön a repülési magasságán.
+        /// </summary>
+        public static BattleUnit Arrive(Structure structure)
+        {
+            float x = ScreenLayout.View.XMax + 0.5f - structure.LeftmostColumn;
+            return new BattleUnit(structure, Heading.Left, x, Lift.TargetHeight(structure));
         }
 
         /// <summary>

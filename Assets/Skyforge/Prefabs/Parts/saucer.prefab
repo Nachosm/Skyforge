@@ -189,6 +189,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7004155374475162141}
+  - component: {fileID: 5439465903549465834}
   m_Layer: 0
   m_Name: saucer
   m_TagString: Untagged
@@ -214,6 +215,20 @@ Transform:
   - {fileID: 5062753110615932490}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5439465903549465834
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5917089596366955172}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a1c4485ce6b63964782b658908b15e5c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.PartVisual
+  plate: {fileID: 2617134687686174355}
+  enemyPlateMaterial: {fileID: 2100000, guid: b359493e8da46bf459508805836035dd, type: 2}
 --- !u!1 &6959076120644694195
 GameObject:
   m_ObjectHideFlags: 0

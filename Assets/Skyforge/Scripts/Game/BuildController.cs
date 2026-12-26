@@ -60,6 +60,11 @@ namespace Skyforge.Game
 
         private void Update()
         {
+            if (battle.IsOver)
+            {
+                return;
+            }
+
             foreach (Cooldown cooldown in cooldowns.Values)
             {
                 cooldown.Tick(Time.deltaTime);
@@ -139,7 +144,7 @@ namespace Skyforge.Game
                 return;
             }
 
-            battle.Deploy(Grid.CreateStructure(), placedVisuals);
+            battle.Add(BattleUnit.Drop(Grid.CreateStructure()), placedVisuals);
             Grid = new BuildGrid();
             placedVisuals = new Dictionary<GridCell, Transform>();
         }

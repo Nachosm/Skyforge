@@ -20,6 +20,7 @@ A projekt az Universal Render Pipeline-t (URP) és az új Input Systemet haszná
 | Space | A kiválasztott alkatrész leeresztése, majd ledobása az oszlop legalsó szabad mezőjébe |
 | Fel nyíl | A leeresztett alkatrész visszatétele |
 | Enter | Bevetés: az elkészült vagy félkész szerkezet ledobása |
+| R | Újrakezdés, ha az anyahajó elpusztult |
 
 A kiosztás az `Assets/Skyforge/Input/SkyforgeControls.inputactions` fájlban módosítható.
 
@@ -34,7 +35,7 @@ A játék minden saját fájlja az `Assets/Skyforge` alatt van. A többi `Assets
 | `Tests/PlayMode` | Tesztek a futó jelenetben, szimulált billentyűzettel | megvan |
 | `Scripts/Game` | Megjelenítés, bemenet, felület | megvan |
 | `Scenes` | Játékjelenetek; a fő jelenet a `Battle` | megvan |
-| `Data` | Alkatrészadatok, katalógus, megjelenések (ScriptableObject) | megvan |
+| `Data` | Alkatrészadatok, katalógus, megjelenések, ellenféltervek (ScriptableObject) | megvan |
 | `Input` | Billentyűkiosztás | megvan |
 | `Prefabs` | Alkatrészek és felületelemek | megvan |
 | `Art`, `Audio` | Modellek, anyagok, hangok | anyagok megvannak, a többi szükség szerint |

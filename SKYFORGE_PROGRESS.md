@@ -2,7 +2,7 @@
 
 Specifikáció: [Docs/SKYFORGE_SPEC.md](Docs/SKYFORGE_SPEC.md) · Körönként egy Sxx lépés, a következőhöz mindig engedély kell. Minden kész lépés külön commit.
 
-**Következő lépés:** S12 – Saját és ellenséges építmények (engedélyre vár)
+**Következő lépés:** S13 – Automatikus bevetési előnézet (engedélyre vár)
 
 ## Állapot
 
@@ -19,7 +19,7 @@ Specifikáció: [Docs/SKYFORGE_SPEC.md](Docs/SKYFORGE_SPEC.md) · Körönként e
 | S09 | Teherbírás (P3) | DONE | 2026-12-26 |
 | S10 | Ledobás és landolás | DONE | 2026-12-26 |
 | S11 | Ütközési harc (P4) | DONE | 2026-12-26 |
-| S12 | Saját és ellenséges építmények | TODO | |
+| S12 | Saját és ellenséges építmények | DONE | 2026-12-26 |
 | S13 | Automatikus bevetési előnézet | TODO | |
 | S14 | Több párhuzamos építmény | TODO | |
 | S15 | Ellenséges hullámok és kapitány | TODO | |
@@ -53,6 +53,8 @@ A specifikáció hiányosságainak pótlása. A felhasználó 2026-12-26-án elf
 | Gyenge emelőerő | A felszálláshoz gyenge rakéta vagy csészealj is lassítja az esést (legkisebb szorzó 0,3), így a T04 szerint megmentheti a szerkezetet. Claude alapértéke, hangolandó. | S10 |
 | Ledobás iránya | A szerkezet az építés helyéről függőlegesen ereszkedik; a hajtása a földet éréskor vagy a repülési magasság elérésekor indul. | S10 |
 | Ütközés utáni mozgás | Az egységek lendületmegmaradással szétpattannak (rugalmasság 0,3, legalább 1 mező/s), majd hajtásuk újra egymásnak viszi őket. Egy érintkezés így csak egyszer sebez, és az egységek nem haladnak át egymáson. Claude alapértéke, hangolandó. | S11 |
+| Anyahajó életereje | 50. Az áttörő ellenfél annyit sebez, amennyi a megmaradt tömege (Q). Claude alapértéke, hangolandó. | S12 |
+| Ellenfelek ideiglenes üteme | Az első 6 másodperc után, majd 12 másodpercenként egy, a három terv sorban ismétlődik. A hullámokat az S15 váltja be. Claude alapértéke, hangolandó. | S12 |
 
 ## Napló
 
@@ -242,3 +244,17 @@ Változtatások:
 Tesztek: EditMode 126/126, PlayMode 8/8 sikeres. Köztük a T05 (kilőtt rakéta, zuhanás, másodlagos törés), a T06 (két saját jármű ütközése) és a T08 ütközésekkel is.
 
 Ismert hibák: nincs. Korlátok: a jelenetben még nincs ellenfél (S12, S15), ütközés egyelőre saját egységek között látható. A sérülés mértéke a képernyőn nem látszik (S17), az ütközések és törések a Unity Console-ban követhetők. A talajon álló egység tetejére eső másik ismétlődően pattog és sebez, amíg valamelyik el nem törik vagy el nem mozdul.
+
+### S12 – Saját és ellenséges építmények
+
+**DONE, 2026-12-26**
+
+Változtatások:
+- `EnemyDesign`, `Data/Enemies`: három ellenfélterv a játékos alkatrészeiből (fúrós kocsi, szállító, légi támadó). Új terv: *Create → Skyforge → Enemy Design*; jobbra nézve kell megadni, a játék tükrözi.
+- `EnemySpawner`, `BattleUnit.Arrive`: az ellenfelek a képernyő jobb szélén kívülről érkeznek, ugyanabban a szimulációban, ugyanazokkal a szabályokkal.
+- `PartVisual`: az ellenfelek balra néznek, és vörös az alaplapjuk.
+- `Mothership`, `BattleStatusView`: az anyahajó életereje, a játék vége és az újrakezdés (R).
+
+Tesztek: EditMode 131/131, PlayMode 10/10 sikeres. A saját–saját ütközést (T06) az S11 tesztje fedi le. Renderelt kép átnézve.
+
+Ismert hibák: nincs. Korlát: a hajtás nélkül maradt fúró roncsként a helyén marad és elzárja az utat, amíg össze nem törik; az ellenfelek egymással is ütközhetnek (a specifikáció P4 pontja szerint).

@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2326498931644104030}
+  - component: {fileID: 4240355525401926361}
   m_Layer: 0
   m_Name: drill_small
   m_TagString: Untagged
@@ -34,6 +35,20 @@ Transform:
   - {fileID: 3445570351447050257}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4240355525401926361
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1305622511395177719}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a1c4485ce6b63964782b658908b15e5c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.PartVisual
+  plate: {fileID: 5277390144240527150}
+  enemyPlateMaterial: {fileID: 2100000, guid: b359493e8da46bf459508805836035dd, type: 2}
 --- !u!1 &4137889820604430189
 GameObject:
   m_ObjectHideFlags: 0

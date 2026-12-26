@@ -16,6 +16,7 @@ namespace Skyforge.Core
         public BattleSimulation(Action<string> log = null) => this.log = log;
 
         public IReadOnlyList<BattleUnit> Units => units;
+        public Mothership Mothership { get; } = new Mothership();
 
         /// <summary>A szimuláció kezdete óta eltelt idő másodpercben.</summary>
         public float Time => stepCount * GameRules.FixedTimeStep;
@@ -118,8 +119,19 @@ namespace Skyforge.Core
                     return false;
                 }
 
-                string side = unit.Heading == Heading.Right ? "jobb" : "bal";
-                Log($"Egy {unit.Structure.Parts.Count} alkatrészes egység elhagyta a harcteret a {side} oldalon.");
+                int partCount = unit.Structure.Parts.Count;
+                if (unit.Heading == Heading.Right)
+                {
+                    Log($"Egy {partCount} alkatrészes saját egység elhagyta a harcteret a jobb oldalon.");
+                }
+                else
+                {
+                    // Az áttörő ellenfél annál nagyobbat üt, minél több maradt belőle.
+                    float damage = unit.Structure.TotalMass;
+                    Mothership.TakeDamage(damage);
+                    Log($"Egy {partCount} alkatrészes ellenfél áttört a bal oldalon, az anyahajó sebzése: {damage:0}.");
+                }
+
                 return true;
             });
         }

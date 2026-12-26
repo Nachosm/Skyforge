@@ -16,6 +16,7 @@ namespace Skyforge.Tests
     {
         private Keyboard keyboard;
         private BuildController controller;
+        private EnemySpawner spawner;
         private InputSettings.BackgroundBehavior originalBackgroundBehavior;
         private InputSettings.EditorInputBehaviorInPlayMode originalEditorBehavior;
 
@@ -33,11 +34,16 @@ namespace Skyforge.Tests
             keyboard = InputSystem.AddDevice<Keyboard>();
             yield return SceneManager.LoadSceneAsync("Battle");
             controller = Object.FindFirstObjectByType<BuildController>();
+
+            // Az ellenfeleket a tesztek maguk küldik be.
+            spawner = Object.FindFirstObjectByType<EnemySpawner>();
+            spawner.enabled = false;
         }
 
         [TearDown]
         public void TearDown()
         {
+            Time.timeScale = 1f;
             InputSystem.RemoveDevice(keyboard);
             InputSystem.settings.backgroundBehavior = originalBackgroundBehavior;
             InputSystem.settings.editorInputBehaviorInPlayMode = originalEditorBehavior;
@@ -243,6 +249,49 @@ namespace Skyforge.Tests
             Assert.That(unit.IsOnGround);
             Assert.That(wheel.position.y, Is.EqualTo(0f).Within(0.001f));
             Assert.That(wheel.position.x, Is.GreaterThan(startX + 1f));
+        }
+
+        [UnityTest]
+        public IEnumerator Enemy_ArrivesMirroredFromTheRightAndFightsTheOwnUnit()
+        {
+            var battle = Object.FindFirstObjectByType<BattleRunner>();
+            BattleUnit enemy = spawner.SpawnNext();
+            StructurePart[] enemyParts = enemy.Structure.Parts.ToArray();
+            Transform[] visuals = battle.transform.Cast<Transform>().ToArray();
+            Assert.That(visuals.Length, Is.EqualTo(enemyParts.Length));
+            Assert.That(visuals.All(visual => visual.localScale.x < 0f), "balra néznek");
+            Assert.That(visuals.All(visual => visual.position.x > ScreenLayout.Battle.XMax));
+
+            yield return Press(Key.RightArrow);
+            yield return DropInto(3);
+            yield return Press(Key.Enter);
+            StructurePart ownWheel = battle.Simulation.Units.Single(unit => unit.Heading == Heading.Right).Structure.Parts[0];
+            float untouched = ownWheel.Durability;
+
+            Time.timeScale = 4f;
+            yield return new WaitForSeconds(9f);
+            Assert.That(enemyParts.Any(part => part.Durability < part.Stats.Durability), "az ellenfél sérült");
+            Assert.That(ownWheel.Durability, Is.LessThan(untouched));
+        }
+
+        [UnityTest]
+        public IEnumerator DestroyedMothership_EndsTheGame_AndRRestartsIt()
+        {
+            var battle = Object.FindFirstObjectByType<BattleRunner>();
+            var status = Object.FindFirstObjectByType<BattleStatusView>();
+            GameObject message = status.transform.Find("GameOver").gameObject;
+            yield return null;
+            Assert.That(message.activeSelf, Is.False);
+
+            battle.Simulation.Mothership.TakeDamage(Mothership.MaxHealth);
+            yield return null;
+            Assert.That(message.activeSelf);
+            yield return Press(Key.Space);
+            Assert.That(controller.IsCarrying, Is.False, "a játék végén nem lehet építeni");
+
+            yield return Press(Key.R);
+            yield return null;
+            Assert.That(Object.FindFirstObjectByType<BattleRunner>().IsOver, Is.False);
         }
 
         private static string[] CoolingDownParts() =>

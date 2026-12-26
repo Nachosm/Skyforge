@@ -17,23 +17,32 @@ namespace Skyforge.Game
 
         public BattleSimulation Simulation { get; } = new BattleSimulation(message => Debug.Log(message));
 
-        /// <summary>Ledobja a szerkezetet; a látványelemek innentől ehhez az objektumhoz tartoznak.</summary>
-        public void Deploy(Structure structure, IReadOnlyDictionary<GridCell, Transform> visualsByCell)
+        /// <summary>Az anyahajó elpusztult; a harctér megáll.</summary>
+        public bool IsOver => Simulation.Mothership.IsDestroyed;
+
+        /// <summary>Egységet ad a harctérhez; a látványelemek innentől ehhez az objektumhoz tartoznak.</summary>
+        public void Add(BattleUnit unit, IReadOnlyDictionary<GridCell, Transform> visualsByCell)
         {
-            foreach (StructurePart part in structure.Parts)
+            foreach (StructurePart part in unit.Structure.Parts)
             {
                 Transform visual = visualsByCell[part.Cell];
                 visual.SetParent(transform, worldPositionStays: true);
                 partVisuals.Add(part, visual);
             }
 
-            Simulation.Add(BattleUnit.Drop(structure));
+            Simulation.Add(unit);
+            MoveVisuals();
         }
 
         private void Update()
         {
+            if (IsOver)
+            {
+                return;
+            }
+
             unsimulatedTime += Time.deltaTime;
-            while (unsimulatedTime >= GameRules.FixedTimeStep)
+            while (unsimulatedTime >= GameRules.FixedTimeStep && !IsOver)
             {
                 unsimulatedTime -= GameRules.FixedTimeStep;
                 Simulation.Step();
