@@ -34,6 +34,32 @@ namespace Skyforge.Core
         public float Speed { get; private set; }
         public bool IsOnGround => vertical.IsOnGround;
 
+        /// <summary>
+        /// Az előjeles vízszintes sebesség; ütközés után a haladási iránnyal ellentétes is
+        /// lehet. A függőlegesen ereszkedő szerkezet vízszintesen nem mozdul.
+        /// </summary>
+        public float VelocityX
+        {
+            get => (int)Heading * Speed;
+            set => Speed = isDropping ? 0f : (int)Heading * value;
+        }
+
+        public float VelocityY
+        {
+            get => vertical.Velocity;
+            set => vertical.Velocity = value;
+        }
+
+        /// <summary>Az alkatrész közepének helye a harctéren.</summary>
+        public float PartX(StructurePart part) => X + part.Cell.X;
+        public float PartY(StructurePart part) => Height + part.Cell.Y - Structure.LowestRow;
+
+        public void Push(float distanceX, float distanceY)
+        {
+            X += distanceX;
+            vertical.Push(distanceY);
+        }
+
         /// <summary>A legutóbbi időlépésben történt földet érés sebessége, egyébként nulla.</summary>
         public float ImpactSpeed { get; private set; }
 

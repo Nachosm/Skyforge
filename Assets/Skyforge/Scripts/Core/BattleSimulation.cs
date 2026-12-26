@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Linq;
 
 namespace Skyforge.Core
 {
@@ -31,6 +32,7 @@ namespace Skyforge.Core
             }
 
             ResolveGroundContact();
+            ResolveCollisions();
             RemoveUnitsThatLeft();
         }
 
@@ -57,16 +59,54 @@ namespace Skyforge.Core
                     destroyed = StructuralLoad.FindOverloaded(unit.Structure);
                 }
 
-                if (destroyed.Count == 0)
+                if (destroyed.Count > 0)
                 {
-                    continue;
+                    ReplaceWithPieces(i, destroyed, cause);
                 }
-
-                List<BattleUnit> pieces = unit.BreakApart(destroyed);
-                units.RemoveAt(i);
-                units.InsertRange(i, pieces);
-                Log($"{cause} miatt eltört {destroyed.Count} alkatrész, {pieces.Count} rész maradt.");
             }
+        }
+
+        /// <summary>
+        /// Minden egységpárt egyszer vizsgál. A megsemmisült alkatrészek csak az összes
+        /// ütközés elszámolása után esnek ki, így a sebzés kölcsönös, és nem függ a sorrendtől.
+        /// </summary>
+        private void ResolveCollisions()
+        {
+            bool anyCollision = false;
+            for (int i = 0; i < units.Count; i++)
+            {
+                for (int j = i + 1; j < units.Count; j++)
+                {
+                    float speed = Collision.Resolve(units[i], units[j]);
+                    if (speed > 0f)
+                    {
+                        anyCollision = true;
+                        Log($"Ütközés {speed.ToString("0.0", CultureInfo.InvariantCulture)} mező/s sebességgel.");
+                    }
+                }
+            }
+
+            if (!anyCollision)
+            {
+                return;
+            }
+
+            for (int i = units.Count - 1; i >= 0; i--)
+            {
+                List<StructurePart> destroyed = units[i].Structure.Parts.Where(part => part.IsDestroyed).ToList();
+                if (destroyed.Count > 0)
+                {
+                    ReplaceWithPieces(i, destroyed, "Ütközés");
+                }
+            }
+        }
+
+        private void ReplaceWithPieces(int unitIndex, List<StructurePart> destroyed, string cause)
+        {
+            List<BattleUnit> pieces = units[unitIndex].BreakApart(destroyed);
+            units.RemoveAt(unitIndex);
+            units.InsertRange(unitIndex, pieces);
+            Log($"{cause} miatt eltört {destroyed.Count} alkatrész, {pieces.Count} rész maradt.");
         }
 
         private void RemoveUnitsThatLeft()

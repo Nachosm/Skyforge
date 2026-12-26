@@ -2,7 +2,7 @@
 
 Specifikáció: [Docs/SKYFORGE_SPEC.md](Docs/SKYFORGE_SPEC.md) · Körönként egy Sxx lépés, a következőhöz mindig engedély kell. Minden kész lépés külön commit.
 
-**Következő lépés:** S11 – Ütközési harc, P4 (engedélyre vár)
+**Következő lépés:** S12 – Saját és ellenséges építmények (engedélyre vár)
 
 ## Állapot
 
@@ -18,7 +18,7 @@ Specifikáció: [Docs/SKYFORGE_SPEC.md](Docs/SKYFORGE_SPEC.md) · Körönként e
 | S08 | Sebesség és talajkontaktus (P2) | DONE | 2026-12-26 |
 | S09 | Teherbírás (P3) | DONE | 2026-12-26 |
 | S10 | Ledobás és landolás | DONE | 2026-12-26 |
-| S11 | Ütközési harc (P4) | TODO | |
+| S11 | Ütközési harc (P4) | DONE | 2026-12-26 |
 | S12 | Saját és ellenséges építmények | TODO | |
 | S13 | Automatikus bevetési előnézet | TODO | |
 | S14 | Több párhuzamos építmény | TODO | |
@@ -52,6 +52,7 @@ A specifikáció hiányosságainak pótlása. A felhasználó 2026-12-26-án elf
 | Ledobás sebessége | A bevetett szerkezet 1–2 másodperc alatt ér a talajra (a felhasználó döntése): legfeljebb 10 mező/s-mal ereszkedik, és a talaj előtt 2,5 mező/s-ra fékez, így a becsapódási sebzés nem nő. A leváló vagy lelőtt részek 4 mező/s-ig gyorsulva zuhannak. A számok hangolandók. | S10 |
 | Gyenge emelőerő | A felszálláshoz gyenge rakéta vagy csészealj is lassítja az esést (legkisebb szorzó 0,3), így a T04 szerint megmentheti a szerkezetet. Claude alapértéke, hangolandó. | S10 |
 | Ledobás iránya | A szerkezet az építés helyéről függőlegesen ereszkedik; a hajtása a földet éréskor vagy a repülési magasság elérésekor indul. | S10 |
+| Ütközés utáni mozgás | Az egységek lendületmegmaradással szétpattannak (rugalmasság 0,3, legalább 1 mező/s), majd hajtásuk újra egymásnak viszi őket. Egy érintkezés így csak egyszer sebez, és az egységek nem haladnak át egymáson. Claude alapértéke, hangolandó. | S11 |
 
 ## Napló
 
@@ -228,3 +229,16 @@ Változtatások:
 Tesztek: EditMode 116/116, PlayMode 8/8 sikeres. Renderelt kép átnézve.
 
 Ismert hibák: nincs.
+
+### S11 – Ütközési harc (P4)
+
+**DONE, 2026-12-26**
+
+Változtatások:
+- `Collision` (Core): az érintkező alkatrészpárok kölcsönös sebzése, D = (a + 0,2 · Q) · (1 + 0,1 · |V_rel|), és az egységek szétpattanása. Vízszintes és függőleges ütközés is van, így a ledobott szerkezet az alatta lévőt is sebzi.
+- `BattleSimulation`: minden egységpár időlépésenként egyszer; a megsemmisült alkatrészek után a P1–P3 szabályok a megmaradt részekre újra érvényesülnek.
+- `BattleUnit`, `VerticalMotion`: előjeles sebesség, alkatrészek helye, eltolás.
+
+Tesztek: EditMode 126/126, PlayMode 8/8 sikeres. Köztük a T05 (kilőtt rakéta, zuhanás, másodlagos törés), a T06 (két saját jármű ütközése) és a T08 ütközésekkel is.
+
+Ismert hibák: nincs. Korlátok: a jelenetben még nincs ellenfél (S12, S15), ütközés egyelőre saját egységek között látható. A sérülés mértéke a képernyőn nem látszik (S17), az ütközések és törések a Unity Console-ban követhetők. A talajon álló egység tetejére eső másik ismétlődően pattog és sebez, amíg valamelyik el nem törik vagy el nem mozdul.

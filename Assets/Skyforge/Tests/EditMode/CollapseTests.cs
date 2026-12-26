@@ -102,7 +102,7 @@ namespace Skyforge.Tests
         [Test]
         public void T09_WorkingPiecesMoveOn_TheOthersStop()
         {
-            BattleUnit unit = Grounded("wdd");
+            BattleUnit unit = Grounded("ddw");
             BattleSimulation moving = Battle(unit);
             Run(moving, 1f);
             float speed = unit.Speed;

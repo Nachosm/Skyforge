@@ -65,27 +65,30 @@ namespace Skyforge.Tests
         public void DifferentStructures_HaveDifferentSpeeds()
         {
             BattleUnit[] units = { Unit("w"), Unit("W"), Unit("r"), Unit("S"), Unit("wd") };
-            var battle = new BattleSimulation();
             foreach (BattleUnit unit in units)
             {
+                var battle = new BattleSimulation();
                 battle.Add(unit);
+                Run(battle, 3f);
             }
 
-            Run(battle, 3f);
             Assert.That(units.Select(unit => unit.Speed), Is.Unique);
         }
 
         [Test]
-        public void FasterAlly_OvertakesTheSlowerOne()
+        public void FasterAlly_CatchesUpWithTheSlowerOneAndHitsIt()
         {
             BattleUnit slow = Unit("wd", x: 5f);
             BattleUnit fast = Unit("W", x: 0f);
+            StructurePart hitWheel = slow.Structure.GetPart(new GridCell(0, 0));
+            StructurePart hittingWheel = fast.Structure.Parts[0];
             var battle = new BattleSimulation();
             battle.Add(slow);
             battle.Add(fast);
 
-            Run(battle, 5f);
-            Assert.That(fast.X, Is.GreaterThan(slow.X));
+            Run(battle, 8f);
+            Assert.That(hitWheel.Durability, Is.LessThan(hitWheel.Stats.Durability));
+            Assert.That(hittingWheel.Durability, Is.LessThan(hittingWheel.Stats.Durability));
         }
 
         [TestCase(Heading.Right, 30f, "jobb")]

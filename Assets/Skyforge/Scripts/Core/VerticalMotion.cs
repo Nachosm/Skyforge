@@ -19,7 +19,7 @@ namespace Skyforge.Core
         private static readonly float Damping = 2f * (float)Math.Sqrt(Stiffness);
 
         public float Height { get; private set; }
-        public float Velocity { get; private set; }
+        public float Velocity { get; set; }
         public bool IsOnGround => Height <= 0f;
 
         public VerticalMotion(float height, float velocity = 0f)
@@ -27,6 +27,9 @@ namespace Skyforge.Core
             Height = height;
             Velocity = velocity;
         }
+
+        /// <summary>Elmozdítja a szerkezetet; a talaj alá nem kerülhet.</summary>
+        public void Push(float distance) => Height = Math.Max(0f, Height + distance);
 
         /// <summary>
         /// Az anyahajóról ledobott szerkezet egy időlépése: gyorsan ereszkedik, és a
