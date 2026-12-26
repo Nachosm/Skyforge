@@ -15,7 +15,7 @@ namespace Skyforge.Game
             public GameObject Highlight;
         }
 
-        private const float DiagramScale = 0.4f;
+        private const float DiagramScale = 0.5f;
         private const float HighlightMargin = 0.4f;
 
         [SerializeField] private float spacing = 3.3f;

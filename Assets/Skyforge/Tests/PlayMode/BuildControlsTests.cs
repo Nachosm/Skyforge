@@ -326,6 +326,42 @@ namespace Skyforge.Tests
         }
 
         [UnityTest]
+        public IEnumerator T10_DamageAndDestruction_AreVisible()
+        {
+            var battle = Object.FindFirstObjectByType<BattleRunner>();
+            BattleUnit enemy = spawner.Spawn(spawner.Schedule.NextEnemies[0]);
+            StructurePart[] parts = enemy.Structure.Parts.ToArray();
+            PartVisual[] visuals = battle.GetComponentsInChildren<PartVisual>();
+            Assert.That(visuals.Any(visual => visual.IsShownDamaged), Is.False);
+
+            parts[0].TakeDamage(1f);
+            yield return null;
+            Assert.That(visuals.Count(visual => visual.IsShownDamaged), Is.EqualTo(1));
+            Assert.That(Object.FindObjectsByType<ShardBurst>(FindObjectsSortMode.None).Length, Is.EqualTo(1));
+
+            // A hajtás nélküli fúró rövid idő után felrobban.
+            yield return Press(Key.LeftArrow, Key.LeftArrow);
+            yield return DropInto(3);
+            yield return Press(Key.Enter);
+            yield return new WaitUntil(() => battle.Simulation.Units.All(unit => unit.Heading == Heading.Left));
+            yield return null;
+            Assert.That(
+                Object.FindObjectsByType<ShardBurst>(FindObjectsSortMode.None)
+                    .Any(burst => burst.transform.position.x < 10f));
+        }
+
+        [UnityTest]
+        public IEnumerator M_MutesTheSounds()
+        {
+            var sounds = Object.FindFirstObjectByType<SoundPlayer>();
+            Assert.That(sounds.IsMuted, Is.False);
+            yield return Press(Key.M);
+            Assert.That(sounds.IsMuted);
+            yield return Press(Key.M);
+            Assert.That(sounds.IsMuted, Is.False);
+        }
+
+        [UnityTest]
         public IEnumerator SwitchingSlots_KeepsTheCarriedPart()
         {
             yield return Press(Key.Space, Key.Tab);

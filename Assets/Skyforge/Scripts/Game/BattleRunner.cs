@@ -13,10 +13,13 @@ namespace Skyforge.Game
         /// <summary>Egy alkatrész látványa és a két legutóbbi időlépésben elfoglalt helye.</summary>
         private class PartView
         {
-            public Transform Visual;
+            public PartVisual Visual;
+            public float Durability;
             public Vector3 Previous;
             public Vector3 Current;
         }
+
+        [SerializeField] private BattleEffects effects;
 
         private readonly Dictionary<StructurePart, PartView> partViews = new Dictionary<StructurePart, PartView>();
         private readonly HashSet<StructurePart> aliveParts = new HashSet<StructurePart>();
@@ -42,7 +45,13 @@ namespace Skyforge.Game
                 visual.SetParent(transform, worldPositionStays: true);
                 Vector3 position = PositionOf(unit, part);
                 visual.position = position;
-                partViews.Add(part, new PartView { Visual = visual, Previous = position, Current = position });
+                partViews.Add(part, new PartView
+                {
+                    Visual = visual.GetComponent<PartVisual>(),
+                    Durability = part.Durability,
+                    Previous = position,
+                    Current = position
+                });
             }
 
             Simulation.Add(unit);
@@ -107,9 +116,22 @@ namespace Skyforge.Game
                 {
                     aliveParts.Add(part);
                     PartView view = partViews[part];
-                    view.Visual.position = Vector3.Lerp(view.Previous, view.Current, blend);
+                    view.Visual.transform.position = Vector3.Lerp(view.Previous, view.Current, blend);
+                    view.Visual.Animate(unit.Speed * Pace, unit.IsOnGround, Time.deltaTime);
+                    ShowDamage(view, part);
                 }
             }
+        }
+
+        private void ShowDamage(PartView view, StructurePart part)
+        {
+            if (part.Durability < view.Durability)
+            {
+                effects.PartHit(view.Visual.transform.position);
+            }
+
+            view.Durability = part.Durability;
+            view.Visual.ShowHealth(part.Durability / part.Stats.Durability);
         }
 
         private void RemoveVisualsOfLostParts()
@@ -125,6 +147,13 @@ namespace Skyforge.Game
 
             foreach (StructurePart part in removedParts)
             {
+                // Aki a harctér szélén túl tűnik el, az kilépett, nem felrobbant.
+                Vector3 position = partViews[part].Visual.transform.position;
+                if (position.x > ScreenLayout.Battle.XMin && position.x < ScreenLayout.Battle.XMax)
+                {
+                    effects.PartDestroyed(position);
+                }
+
                 Destroy(partViews[part].Visual.gameObject);
                 partViews.Remove(part);
             }

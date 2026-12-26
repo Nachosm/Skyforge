@@ -25,6 +25,7 @@ namespace Skyforge.Game
         [SerializeField] private BlueprintBook blueprints;
         [SerializeField] private BlueprintListView blueprintList;
         [SerializeField] private CaptainView captain;
+        [SerializeField] private SoundPlayer sounds;
 
         [Tooltip("A rács, amelynek helyi (x, y) koordinátája az (x, y) mező középpontja.")]
         [SerializeField] private Transform gridOrigin;
@@ -95,8 +96,18 @@ namespace Skyforge.Game
             }
             else
             {
-                if (Pressed("Left")) selector.SelectPrevious();
-                if (Pressed("Right")) selector.SelectNext();
+                if (Pressed("Left"))
+                {
+                    selector.SelectPrevious();
+                    sounds.Play(Sound.Select);
+                }
+
+                if (Pressed("Right"))
+                {
+                    selector.SelectNext();
+                    sounds.Play(Sound.Select);
+                }
+
                 if (Pressed("Place")) PickUpSelectedPart();
             }
 
@@ -128,6 +139,7 @@ namespace Skyforge.Game
             {
                 carriedVisual = visuals.Create(SelectedPart.VisualId, gridOrigin, Vector3.zero).transform;
                 CarryTo(selector.Index);
+                sounds.Play(Sound.PickUp);
             }
         }
 
@@ -153,6 +165,7 @@ namespace Skyforge.Game
                 cooldowns[SelectedPart].Start(SelectedPart.Stats.Cooldown);
                 carriedVisual = null;
                 isPreviewOutdated = true;
+                sounds.Play(Sound.Place);
             }
         }
 
@@ -166,6 +179,7 @@ namespace Skyforge.Game
 
             Structure structure = Grid.CreateStructure();
             BlueprintDefinition blueprint = blueprints.FindMatch(structure);
+            sounds.Play(blueprint != null ? Sound.PerfectBuild : Sound.Deploy);
             if (blueprint != null)
             {
                 structure = blueprint.Blueprint.Upgrade(structure);

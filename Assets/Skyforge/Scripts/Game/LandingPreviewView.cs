@@ -89,7 +89,8 @@ namespace Skyforge.Game
 
                 foreach (Renderer ghostRenderer in ghosts[part.Cell].GetComponentsInChildren<Renderer>(true))
                 {
-                    ghostRenderer.sharedMaterial = material;
+                    // A körvonal anyaga is lecserélődik, különben átlátszatlan lenne.
+                    ghostRenderer.sharedMaterials = new[] { material };
                 }
             }
 

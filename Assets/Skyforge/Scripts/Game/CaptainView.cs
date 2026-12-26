@@ -20,11 +20,13 @@ namespace Skyforge.Game
         [SerializeField] private WaveForecastView forecast;
         [SerializeField] private Transform portrait;
         [SerializeField] private TextMesh messageLabel;
+        [SerializeField] private SoundPlayer sounds;
 
         private float messageTime;
         private float alarmTime;
         private float lastHealth = Mothership.MaxHealth;
         private int announcedWave;
+        private bool hasReportedEnd;
 
         public string Message { get; private set; }
 
@@ -39,10 +41,16 @@ namespace Skyforge.Game
             if (battle.IsOver)
             {
                 Say(string.Empty, 0f);
+                if (!hasReportedEnd)
+                {
+                    hasReportedEnd = true;
+                    sounds.Play(Sound.GameOver);
+                }
             }
             else if (health < lastHealth)
             {
                 alarmTime = AlarmSeconds;
+                sounds.Play(Sound.Alarm);
                 Say(health <= Mothership.MaxHealth * CriticalHealth
                     ? "Áttörtek! Az anyahajó kritikus állapotban!"
                     : "Áttörtek! Megsérült az anyahajó!", MessageSeconds);
@@ -50,6 +58,7 @@ namespace Skyforge.Game
             else if (forecast.IsWarning && announcedWave != spawner.Schedule.NextWaveNumber && alarmTime <= 0f)
             {
                 announcedWave = spawner.Schedule.NextWaveNumber;
+                sounds.Play(Sound.Warning);
                 Say(DescribeNextWave(), spawner.SecondsUntilNextWave);
             }
             else if (messageTime <= 0f)

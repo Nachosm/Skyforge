@@ -10,6 +10,10 @@ namespace Skyforge.Game
     {
         private const float Distance = 10f;
 
+        /// <summary>A kamera nyugalmi helye.</summary>
+        public static Vector3 HomePosition =>
+            new Vector3(ScreenLayout.View.CenterX, ScreenLayout.View.CenterY, -Distance);
+
         private Camera fittedCamera;
         private float fittedAspect;
 
@@ -29,9 +33,7 @@ namespace Skyforge.Game
             fittedAspect = fittedCamera.aspect;
             fittedCamera.orthographic = true;
             fittedCamera.orthographicSize = ScreenLayout.OrthographicSize(fittedAspect);
-            transform.SetPositionAndRotation(
-                new Vector3(ScreenLayout.View.CenterX, ScreenLayout.View.CenterY, -Distance),
-                Quaternion.identity);
+            transform.SetPositionAndRotation(HomePosition, Quaternion.identity);
         }
     }
 }

@@ -2,7 +2,7 @@
 
 Specifikáció: [Docs/SKYFORGE_SPEC.md](Docs/SKYFORGE_SPEC.md) · Körönként egy Sxx lépés, a következőhöz mindig engedély kell. Minden kész lépés külön commit.
 
-**Következő lépés:** S17 – Retrofuturisztikus megjelenés (engedélyre vár)
+**Következő lépés:** S18 – Tesztelés és játszható build (engedélyre vár)
 
 ## Állapot
 
@@ -24,7 +24,7 @@ Specifikáció: [Docs/SKYFORGE_SPEC.md](Docs/SKYFORGE_SPEC.md) · Körönként e
 | S14 | Több párhuzamos építmény | DONE | 2026-12-26 |
 | S15 | Ellenséges hullámok és kapitány | DONE | 2026-12-26 |
 | S16 | Perfect Build tervrajzok | DONE | 2026-12-26 |
-| S17 | Retrofuturisztikus megjelenés | TODO | |
+| S17 | Retrofuturisztikus megjelenés | DONE | 2026-12-26 |
 | S18 | Tesztelés és játszható build | TODO | |
 
 ## Eldöntött kérdések
@@ -333,3 +333,20 @@ Változtatások:
 Tesztek: EditMode 157/157, PlayMode 18/18 sikeres. Köztük: a helyes építés aktiválja a bónuszt, a rossz elrendezés nem; mind a négy rajz megépíthető, és kis alkatrészekből is épen landol. Renderelt kép átnézve.
 
 Ismert hibák: nincs. A tervrajzok ábrái kicsik; az S17-ben nagyíthatók.
+
+### S17 – Retrofuturisztikus megjelenés
+
+**DONE, 2026-12-26**
+
+Változtatások:
+- Alkatrészek: a 7 prefab új, low-poly formát kapott; a nagy változatok nemcsak méretben, részletekben is eltérnek. Minden alkatrész körül sötét körvonal van (`Skyforge/Outline` árnyaló).
+- `PartVisual`: a kerék és a fúró forog, a rakéta lángja a sebességgel nő; a sérült alkatrészen csík mutatja a megmaradt tartósságot.
+- `BattleEffects`, `ShardBurst`, `CameraShake`: szikrák találatkor, robbanás megsemmisüléskor, gyenge kamerarázkódás. A harctérről kilépő egység nem robban.
+- `ScrollingLayer`: lassan balra úszó csillagok, hegyek és város, a csata tempójában; ez érzékelteti az anyahajó haladását. A talaj áll, mert a járművek ahhoz képest mozognak.
+- `SoundPlayer`: 10 rövid retro hangeffekt; M némít.
+- Audiowide betűtípus (SIL OFL), nagyobb tervrajzábrák. Források: `CREDITS.md`.
+- A modellek, háttérképek és hangok saját készítésűek; a betűtípuson kívül más nem lett letöltve.
+
+Tesztek: EditMode 161/161, PlayMode 20/20 sikeres, köztük a T10 (sérülés és megsemmisülés láthatósága). Renderelt kép átnézve; a robbanás felvillanása utána lett kisebbre véve. A hangokat Claude nem tudta meghallgatni.
+
+Ismert hibák: nincs. A hangerők, színek és effektméretek hangolandók.

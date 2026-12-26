@@ -4,6 +4,7 @@ Oldalnézetes, 2.5D retrofuturisztikus játék: a játékos moduláris járműve
 
 - **Specifikáció:** [Docs/SKYFORGE_SPEC.md](Docs/SKYFORGE_SPEC.md)
 - **Haladás és eldöntött kérdések:** [SKYFORGE_PROGRESS.md](SKYFORGE_PROGRESS.md)
+- **Felhasznált anyagok és licencek:** [CREDITS.md](CREDITS.md)
 
 ## Megnyitás
 
@@ -22,6 +23,7 @@ A projekt az Universal Render Pipeline-t (URP) és az új Input Systemet haszná
 | Tab vagy le nyíl | Váltás a három építmény között |
 | Enter | Bevetés: a szerkesztett, kész vagy félkész építmény ledobása |
 | R | Újrakezdés, ha az anyahajó elpusztult |
+| M | Némítás |
 
 A kiosztás az `Assets/Skyforge/Input/SkyforgeControls.inputactions` fájlban módosítható.
 
@@ -38,8 +40,8 @@ A játék minden saját fájlja az `Assets/Skyforge` alatt van. A többi `Assets
 | `Scenes` | Játékjelenetek; a fő jelenet a `Battle` | megvan |
 | `Data` | Alkatrészadatok, katalógus, megjelenések, ellenféltervek, hullámterv, Perfect Build tervrajzok (ScriptableObject) | megvan |
 | `Input` | Billentyűkiosztás | megvan |
-| `Prefabs` | Alkatrészek és felületelemek | megvan |
-| `Art`, `Audio` | Modellek, anyagok, hangok | anyagok megvannak, a többi szükség szerint |
+| `Prefabs` | Alkatrészek, felületelemek, effektek | megvan |
+| `Art`, `Audio` | Modellek, anyagok, árnyaló, háttérképek, betűtípus, hangok | megvan |
 
 A `Core` szándékosan nem hivatkozik a Unity motorra. Így a szimuláció determinisztikus marad, és az előnézet ugyanazt a kódot futtathatja.
 
