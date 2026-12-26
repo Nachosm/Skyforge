@@ -1,0 +1,76 @@
+# SKYFORGE – haladási napló
+
+Specifikáció: [Docs/SKYFORGE_SPEC.md](Docs/SKYFORGE_SPEC.md) · Körönként egy Sxx lépés, a következőhöz mindig engedély kell.
+
+**Következő lépés:** S03 – Alkatrészadatok (engedélyre vár)
+
+## Állapot
+
+| Lépés | Tárgy | Státusz | Dátum |
+|---|---|---|---|
+| S01 | Projektindítás és állapotnapló | DONE | 2026-12-26 |
+| S02 | Rácsok és kamera | DONE | 2026-12-26 |
+| S03 | Alkatrészadatok | TODO | |
+| S04 | Építőrács és vezérlés | TODO | |
+| S05 | Cooldown és gyors építés | TODO | |
+| S06 | Szerkezetmodell és komponensek | TODO | |
+| S07 | Súly és emelőerő (P1) | TODO | |
+| S08 | Sebesség és talajkontaktus (P2) | TODO | |
+| S09 | Teherbírás (P3) | TODO | |
+| S10 | Ledobás és landolás | TODO | |
+| S11 | Ütközési harc (P4) | TODO | |
+| S12 | Saját és ellenséges építmények | TODO | |
+| S13 | Automatikus bevetési előnézet | TODO | |
+| S14 | Több párhuzamos építmény | TODO | |
+| S15 | Ellenséges hullámok és kapitány | TODO | |
+| S16 | Perfect Build tervrajzok | TODO | |
+| S17 | Retrofuturisztikus megjelenés | TODO | |
+| S18 | Tesztelés és játszható build | TODO | |
+
+## Eldöntött kérdések
+
+A specifikáció hiányosságainak pótlása. A felhasználó 2026-12-26-án elfogadta; az értékek hangolandók.
+
+| Kérdés | Döntés | Lépés |
+|---|---|---|
+| Esési sebesség | Legfeljebb kb. 4 mező/s (hangolandó). 5-nél a magában landoló nagy kerék már összetörne: 0,15·4·25 = 15 = d. | S07, S10 |
+| Magas szerkezet kilógása a harctérből | A célmagasság úgy korlátozott, hogy a szerkezet teteje se menjen a 7. sor fölé. | S07 |
+| Vereség | A harctéren áttörő ellenfél az anyahajót sebzi; 0 életerőnél vége a játéknak. Az életerő értéke hangolandó. | S12, S15 |
+| Hangok | Alap hangeffektek az S17 részeként. | S17 |
+| Fizika | Saját, fix időlépésű C# szimuláció a `Skyforge.Core`-ban, a Unity beépített fizikája nélkül. | S06-tól |
+| Assetek | Csak ingyenesek, akkor letöltve, amikor egy lépéshez kellenek. A forrás és a licenc a `CREDITS.md`-be kerül. | főleg S17 |
+
+## Napló
+
+### S01 – Projektindítás és állapotnapló
+
+**DONE, 2026-12-26**
+
+Változtatások:
+- Rögzített Unity-verzió: 6000.3.2f1 (URP 17.3.0, Input System 1.17.0). A `.gitignore` már korábban elkészült.
+- Mappaszerkezet az `Assets/Skyforge` alatt; `Skyforge.Core` (Unity-független) és `Skyforge.Tests.EditMode` assembly.
+- `GameRules`: a két rács mérete és a 0,02 s-os időlépés.
+- README, haladási napló, a specifikáció Markdown-változata.
+- A termék neve a Project Settingsben `My project (1)` helyett `Skyforge`.
+
+Tesztek: a projekt parancssorból (batchmode) megnyílt és hiba nélkül lefordult; EditMode 3/3 sikeres (`ProjectSetupTests`). Az Editor grafikus felületén még nem ellenőrzött.
+
+Ismert hibák: nincs.
+
+Megjegyzés: a régi `My project (1).slnx` a gépen maradt, de már nem használt; a Unity `Skyforge.slnx` néven hozott létre újat. A git egyiket sem követi.
+
+### S02 – Rácsok és kamera
+
+**DONE, 2026-12-26**
+
+Változtatások:
+- `Assets/Skyforge/Scenes/Battle.unity`: az új fő jelenet a két ráccsal, a talajjal, a fénnyel és a kamerával. A build listájában a `SampleScene` helyére került; a `SampleScene` fájl megmaradt.
+- `ScreenLayout`, `Area` (Core): az egyetlen nézet felosztása. 1 mező = 1 egység, a harctér (0, 0) mezője a világ origója, a talaj felszíne y = −0,5.
+- `GridView`: rács kirajzolása; a helyi (x, y) koordináta a mező középpontja.
+- `CameraFitter`: ortografikus oldalnézet, amely a képarányhoz igazodva a teljes nézetet mutatja.
+- Az építőrács melletti 25 × 8 egységnyi `Info` terület az alkatrészeknek, cooldownoknak és kapitányjelzéseknek van fenntartva.
+- A színek, vonalvastagság és térközök hangolandók.
+
+Tesztek: EditMode 14/14 sikeres (rácsméretek, átfedésmentesség, talaj, kamera 16:9, 16:10, 4:3 és 21:9 képarányon). Renderelt kép átnézve 16:9, 4:3 és 21:9 képarányon. Az Editorban Play módban még nem ellenőrzött.
+
+Ismert hibák: nincs. 16:9-nél szélesebb képernyőn a nézet középen marad, ezért az építőrács nem ér ki a képernyő bal széléig.

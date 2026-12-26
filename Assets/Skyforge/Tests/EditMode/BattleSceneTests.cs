@@ -1,0 +1,78 @@
+using NUnit.Framework;
+using Skyforge.Core;
+using Skyforge.Game;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+
+namespace Skyforge.Tests
+{
+    public class BattleSceneTests
+    {
+        private const string ScenePath = "Assets/Skyforge/Scenes/Battle.unity";
+        private const float Tolerance = 0.001f;
+
+        [SetUp]
+        public void OpenScene() => EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
+
+        [TearDown]
+        public void CloseScene() => EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+
+        [Test]
+        public void BuildGrid_FillsItsArea()
+        {
+            var grid = GameObject.Find("BuildGrid").GetComponent<GridView>();
+            Assert.That(grid.Columns, Is.EqualTo(GameRules.BuildColumns));
+            Assert.That(grid.Rows, Is.EqualTo(GameRules.BuildRows));
+            AssertBoundsMatch(grid, ScreenLayout.Build);
+        }
+
+        [Test]
+        public void BattleGrid_FillsItsArea()
+        {
+            var grid = GameObject.Find("BattleGrid").GetComponent<GridView>();
+            Assert.That(grid.Columns, Is.EqualTo(GameRules.BattleColumns));
+            Assert.That(grid.Rows, Is.EqualTo(GameRules.BattleRows));
+            AssertBoundsMatch(grid, ScreenLayout.Battle);
+        }
+
+        [Test]
+        public void Ground_TouchesBattleGridAndSpansItsWidth()
+        {
+            Bounds ground = GameObject.Find("Ground").GetComponent<Renderer>().bounds;
+            Assert.That(ground.max.y, Is.EqualTo(ScreenLayout.GroundLevel).Within(Tolerance));
+            Assert.That(ground.min.x, Is.LessThan(ScreenLayout.Battle.XMin));
+            Assert.That(ground.max.x, Is.GreaterThan(ScreenLayout.Battle.XMax));
+        }
+
+        [TestCase(16f / 9f)]
+        [TestCase(16f / 10f)]
+        [TestCase(4f / 3f)]
+        [TestCase(21f / 9f)]
+        public void Camera_ShowsWholeViewFromTheSide(float aspect)
+        {
+            var camera = Camera.main;
+            camera.aspect = aspect;
+            camera.GetComponent<CameraFitter>().Fit();
+
+            Assert.That(camera.orthographic);
+            Assert.That(camera.transform.forward, Is.EqualTo(Vector3.forward));
+
+            float depth = -camera.transform.position.z;
+            Vector3 min = camera.ViewportToWorldPoint(new Vector3(0f, 0f, depth));
+            Vector3 max = camera.ViewportToWorldPoint(new Vector3(1f, 1f, depth));
+            Assert.That(min.x, Is.LessThanOrEqualTo(ScreenLayout.View.XMin + Tolerance));
+            Assert.That(min.y, Is.LessThanOrEqualTo(ScreenLayout.View.YMin + Tolerance));
+            Assert.That(max.x, Is.GreaterThanOrEqualTo(ScreenLayout.View.XMax - Tolerance));
+            Assert.That(max.y, Is.GreaterThanOrEqualTo(ScreenLayout.View.YMax - Tolerance));
+        }
+
+        private static void AssertBoundsMatch(GridView grid, Area area)
+        {
+            Bounds bounds = grid.GetComponent<Renderer>().bounds;
+            Assert.That(bounds.min.x, Is.EqualTo(area.XMin).Within(Tolerance));
+            Assert.That(bounds.min.y, Is.EqualTo(area.YMin).Within(Tolerance));
+            Assert.That(bounds.max.x, Is.EqualTo(area.XMax).Within(Tolerance));
+            Assert.That(bounds.max.y, Is.EqualTo(area.YMax).Within(Tolerance));
+        }
+    }
+}
