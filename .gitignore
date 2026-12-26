@@ -1,0 +1,70 @@
+# Unity által generált mappák (a projekt gyökerében)
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+
+# Az Assets mappa .meta fájljait mindig verziózni kell
+!/[Aa]ssets/**/*.meta
+
+# IDE-k gyorsítótárai és személyes beállításai
+.vs/
+.idea/
+/[Aa]ssets/Plugins/Editor/JetBrains*
+.gradle/
+ExportedObj/
+.consulo/
+
+# Unity által generált projekt- és solution-fájlok
+*.csproj
+*.unityproj
+*.sln
+*.slnx
+*.suo
+*.tmp
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+
+# Hibakeresési szimbólumok .meta fájljai
+*.pidb.meta
+*.pdb.meta
+*.mdb.meta
+
+# Összeomlási jelentések
+sysinfo.txt
+crashlytics-build.properties
+mono_crash.*
+
+# Buildek
+*.apk
+*.aab
+*.unitypackage
+*.unitypackage.meta
+*.app
+*_BackUpThisFolder_ButDontShipItWithYourGame/
+*_BurstDebugInformation_DoNotShip/
+
+# Addressables
+/[Aa]ssets/[Aa]ddressable[Aa]ssets[Dd]ata/*/*.bin*
+/[Aa]ssets/[Ss]treamingAssets/aa.meta
+/[Aa]ssets/[Ss]treamingAssets/aa/*
+
+# Automatikusan generált teszt-jelenetek
+/[Aa]ssets/[Ii]nit[Tt]est[Ss]cene*.unity*
+
+# Operációs rendszer fájljai
+.DS_Store
+Thumbs.db
+Desktop.ini
