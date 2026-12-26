@@ -6,6 +6,8 @@ namespace Skyforge.Tests
 {
     public class LandingPreviewTests
     {
+        private const float SlowPace = 0.4f;
+
         private static BattleSimulation BattleWithEnemies()
         {
             var battle = new BattleSimulation();
@@ -20,7 +22,7 @@ namespace Skyforge.Tests
             string.Join(",", unit.Structure.Parts.Select(part => $"{part.Cell}={part.Durability:R}"))));
 
         private static PartOutcome[] Outcomes(params string[] rows) =>
-            LandingPreview.Create(new BattleSimulation(), TestParts.Build(rows), GamePace.Start)
+            LandingPreview.Create(new BattleSimulation(), TestParts.Build(rows), SlowPace)
                 .Parts.Select(part => part.Outcome).ToArray();
 
         [Test]
@@ -34,7 +36,7 @@ namespace Skyforge.Tests
                 if (i % 10 == 0)
                 {
                     string before = StateOf(battle);
-                    LandingPreview.Create(battle, structure, GamePace.Start);
+                    LandingPreview.Create(battle, structure, SlowPace);
                     Assert.That(StateOf(battle), Is.EqualTo(before));
                 }
 
@@ -77,7 +79,7 @@ namespace Skyforge.Tests
         {
             var battle = new BattleSimulation();
             battle.Add(new BattleUnit(TestParts.Build("D"), Heading.Left, 0f, 0f));
-            LandingPreview preview = LandingPreview.Create(battle, TestParts.Build("w"), GamePace.Start);
+            LandingPreview preview = LandingPreview.Create(battle, TestParts.Build("w"), SlowPace);
             Assert.That(preview.Parts.Single().Outcome, Is.EqualTo(PartOutcome.Destroyed));
         }
 
@@ -85,20 +87,11 @@ namespace Skyforge.Tests
         public void Preview_IsShortAndTracksEveryFrame()
         {
             LandingPreview preview = LandingPreview.Create(
-                new BattleSimulation(), TestParts.Build("d", "w"), GamePace.Start);
+                new BattleSimulation(), TestParts.Build("d", "w"), SlowPace);
             Assert.That(preview.FrameCount * GameRules.FixedTimeStep, Is.InRange(2f, 4f));
             Assert.That(preview.Parts.All(part => part.Positions.Length == preview.FrameCount));
             Assert.That(preview.Parts[0].Positions[0].Y, Is.GreaterThan(7f));
             Assert.That(preview.Parts[0].Positions.Last().Y, Is.EqualTo(0f));
-        }
-
-        [Test]
-        public void Pace_StartsTwoAndAHalfTimesSlowerAndSpeedsUp()
-        {
-            Assert.That(GamePace.At(0f), Is.EqualTo(1f / 2.5f).Within(0.0001f));
-            Assert.That(GamePace.At(GamePace.SecondsUntilFinal / 2f), Is.EqualTo(0.7f).Within(0.0001f));
-            Assert.That(GamePace.At(GamePace.SecondsUntilFinal), Is.EqualTo(1f).Within(0.0001f));
-            Assert.That(GamePace.At(1000f), Is.EqualTo(1f).Within(0.0001f));
         }
     }
 }

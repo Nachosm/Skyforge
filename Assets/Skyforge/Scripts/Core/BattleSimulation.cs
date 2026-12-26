@@ -8,7 +8,11 @@ namespace Skyforge.Core
     /// <summary>A harctér összes egysége, fix időlépéssel léptetve.</summary>
     public class BattleSimulation
     {
+        /// <summary>Ennyi életerőt ad egy javítókészlet. Hangolandó.</summary>
+        public const float RepairAmount = 25f;
+
         private readonly List<BattleUnit> units = new List<BattleUnit>();
+        private readonly List<Pickup> pickups = new List<Pickup>();
         private readonly Action<string> log;
         private int stepCount;
 
@@ -16,14 +20,28 @@ namespace Skyforge.Core
         public BattleSimulation(Action<string> log = null) => this.log = log;
 
         public IReadOnlyList<BattleUnit> Units => units;
+        public IReadOnlyList<Pickup> Pickups => pickups;
         public Mothership Mothership { get; } = new Mothership();
+
+        /// <summary>Egy saját jármű felszedte a jutalmat.</summary>
+        public event Action<Pickup> PickupCollected;
 
         /// <summary>A szimuláció kezdete óta eltelt idő másodpercben.</summary>
         public float Time => stepCount * GameRules.FixedTimeStep;
 
         public void Add(BattleUnit unit) => units.Add(unit);
 
-        /// <summary>Független másolat napló nélkül; a léptetése nem hat erre a csatára.</summary>
+        /// <summary>Jutalom indul a képernyő jobb szélén kívülről.</summary>
+        public Pickup SendPickup(PickupType type, int row)
+        {
+            var pickup = new Pickup(type, ScreenLayout.View.XMax + 0.5f, row);
+            pickups.Add(pickup);
+            return pickup;
+        }
+
+        /// <summary>
+        /// Független másolat napló és jutalmak nélkül; a léptetése nem hat erre a csatára.
+        /// </summary>
         public BattleSimulation Clone()
         {
             var clone = new BattleSimulation { stepCount = stepCount };
@@ -81,6 +99,7 @@ namespace Skyforge.Core
             ResolveCollisions();
             RemoveStrandedUnits();
             RemoveUnitsThatLeft();
+            StepPickups();
         }
 
         /// <summary>
@@ -195,6 +214,36 @@ namespace Skyforge.Core
                 return true;
             });
         }
+
+        private void StepPickups()
+        {
+            for (int i = pickups.Count - 1; i >= 0; i--)
+            {
+                Pickup pickup = pickups[i];
+                pickup.Step(GameRules.FixedTimeStep);
+                if (IsTouchedByOwnUnit(pickup))
+                {
+                    pickups.RemoveAt(i);
+                    if (pickup.Type == PickupType.Repair)
+                    {
+                        Mothership.Repair(RepairAmount);
+                    }
+
+                    Log($"Felszedett jutalom: {pickup.Type}.");
+                    PickupCollected?.Invoke(pickup);
+                }
+                else if (pickup.X + 0.5f <= ScreenLayout.Battle.XMin)
+                {
+                    pickups.RemoveAt(i);
+                }
+            }
+        }
+
+        private bool IsTouchedByOwnUnit(Pickup pickup) => units.Exists(unit =>
+            unit.Heading == Heading.Right &&
+            unit.Structure.Parts.Any(part =>
+                Math.Abs(unit.PartX(part) - pickup.X) < 1f &&
+                Math.Abs(unit.PartY(part) - pickup.Height) < 1f));
 
         private void Log(string message) =>
             log?.Invoke($"[{Time.ToString("0.00", CultureInfo.InvariantCulture)} s] {message}");

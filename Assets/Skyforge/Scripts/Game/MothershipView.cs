@@ -13,6 +13,7 @@ namespace Skyforge.Game
         private const float HitStrength = 0.18f;
         private const float BlinkSeconds = 1.2f;
 
+        [Tooltip("Elhagyható; a menüben nincs.")]
         [SerializeField] private BattleRunner battle;
         [SerializeField] private Transform body;
 
@@ -27,7 +28,7 @@ namespace Skyforge.Game
 
         private void Update()
         {
-            float health = battle.Simulation.Mothership.Health;
+            float health = battle != null ? battle.Simulation.Mothership.Health : Mothership.MaxHealth;
             if (health < lastHealth)
             {
                 hitTime = HitSeconds;
@@ -41,7 +42,7 @@ namespace Skyforge.Game
             body.localPosition = new Vector3(shake.x, Mathf.Sin(time * 1.3f) * BobHeight + shake.y, 0f);
             body.localRotation = Quaternion.Euler(0f, 0f, Mathf.Sin(time * 0.9f) * TiltAngle);
 
-            bool hasPower = !battle.Simulation.Mothership.IsDestroyed;
+            bool hasPower = health > 0f;
             for (int i = 0; i < flames.Length; i++)
             {
                 flames[i].gameObject.SetActive(hasPower);

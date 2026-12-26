@@ -9,6 +9,8 @@ namespace Skyforge.Game
     public class MusicPlayer : MonoBehaviour
     {
         [SerializeField] private AudioClip[] tracks;
+
+        [Tooltip("Elhagyható; a menüben nincs.")]
         [SerializeField] private CaptainView captain;
 
         [Header("Hangolandó értékek")]
@@ -43,11 +45,13 @@ namespace Skyforge.Game
                 Play(next < tracks.Length ? next : Mathf.Min(1, tracks.Length - 1));
             }
 
-            float targetLevel = captain.IsSpeaking ? volumeWhileSpeaking : volume;
+            bool isSpeaking = captain != null && captain.IsSpeaking;
+            float targetLevel = isSpeaking ? volumeWhileSpeaking : volume;
             level = Mathf.MoveTowards(level, targetLevel, Time.unscaledDeltaTime * 0.6f);
             blend = Mathf.MoveTowards(blend, 1f, Time.unscaledDeltaTime / fadeSeconds);
-            current.volume = level * blend;
-            previous.volume = level * (1f - blend);
+            float channelLevel = level * AudioLevels.Get(AudioChannel.Music);
+            current.volume = channelLevel * blend;
+            previous.volume = channelLevel * (1f - blend);
             if (blend >= 1f && previous.isPlaying)
             {
                 previous.Stop();

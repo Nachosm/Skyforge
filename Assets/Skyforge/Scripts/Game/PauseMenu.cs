@@ -1,0 +1,59 @@
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+namespace Skyforge.Game
+{
+    /// <summary>Escape: a csata megáll, és megnyílik a menü. A játék végén a főmenübe lép.</summary>
+    public class PauseMenu : MonoBehaviour
+    {
+        [SerializeField] private BattleRunner battle;
+        [SerializeField] private MenuView menu;
+        [SerializeField] private InputActionAsset controls;
+
+        private InputAction pause;
+        private int closedFrame = -1;
+
+        public bool IsPaused => menu.IsOpen;
+
+        private void Awake()
+        {
+            pause = controls.FindAction("Menu/Back", throwIfNotFound: true);
+            pause.Enable();
+            menu.Close();
+        }
+
+        private void Update()
+        {
+            // Ami bezárta a menüt, ugyanabban a képkockában ne nyissa ki újra.
+            if (IsPaused || Time.frameCount == closedFrame || !pause.WasPressedThisFrame())
+            {
+                return;
+            }
+
+            if (battle.IsOver)
+            {
+                GameSession.OpenMenu();
+                return;
+            }
+
+            Time.timeScale = 0f;
+            ShowMain();
+        }
+
+        private void ShowMain() => menu.Open("Szünet", new List<MenuItem>
+        {
+            new MenuItem { Label = () => "Folytatás", Select = Resume },
+            new MenuItem { Label = () => SettingsPage.Title, Select = () => SettingsPage.Open(menu, ShowMain) },
+            new MenuItem { Label = () => "Pálya újrakezdése", Select = () => GameSession.StartLevel(GameSession.LevelIndex) },
+            new MenuItem { Label = () => "Kilépés a főmenübe", Select = GameSession.OpenMenu }
+        }, Resume);
+
+        private void Resume()
+        {
+            Time.timeScale = 1f;
+            closedFrame = Time.frameCount;
+            menu.Close();
+        }
+    }
+}

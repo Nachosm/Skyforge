@@ -17,7 +17,8 @@ namespace Skyforge.Game
         Warning,
         Alarm,
         PerfectBuild,
-        GameOver
+        GameOver,
+        Supply
     }
 
     /// <summary>A játék hangeffektjei. Az M gomb minden hangot némít, a zenét és a beszédet is.</summary>
@@ -42,11 +43,12 @@ namespace Skyforge.Game
         private AudioSource source;
         private InputAction mute;
 
-        public bool IsMuted => AudioListener.volume <= 0f;
+        public bool IsMuted => AudioLevels.IsMuted;
 
         private void Awake()
         {
             source = GetComponent<AudioSource>();
+            AudioLevels.Apply();
             mute = controls.FindAction("Build/Mute", throwIfNotFound: true);
         }
 
@@ -54,7 +56,7 @@ namespace Skyforge.Game
         {
             if (mute.WasPressedThisFrame())
             {
-                AudioListener.volume = IsMuted ? 1f : 0f;
+                AudioLevels.IsMuted = !AudioLevels.IsMuted;
             }
         }
 
@@ -70,7 +72,7 @@ namespace Skyforge.Game
             {
                 if (entry.sound == sound)
                 {
-                    source.PlayOneShot(entry.clip, entry.volume);
+                    source.PlayOneShot(entry.clip, entry.volume * AudioLevels.Get(AudioChannel.Effects));
                 }
             }
         }

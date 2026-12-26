@@ -15,7 +15,7 @@ A projekt az Universal Render Pipeline-t (URP) és az új Input Systemet haszná
 
 ## A játék célja
 
-Bírj ki 20 ellenséges hullámot úgy, hogy az anyahajó életereje ne fogyjon el. Négy hullámonként rövid szünet van.
+Bírd ki egy pálya összes hullámát úgy, hogy az anyahajó életereje ne fogyjon el. Három pálya van, 6, 8 és 8 hullámmal, közben rövid szünetekkel. A hullámokkal érkező ládákat egy járművel szedheted fel: a zöld javítja az anyahajót, a sárga egy ideig gyorsítja a cooldownokat.
 
 ## Irányítás
 
@@ -26,7 +26,8 @@ Bírj ki 20 ellenséges hullámot úgy, hogy az anyahajó életereje ne fogyjon 
 | Fel nyíl | A leeresztett alkatrész visszatétele |
 | Tab vagy le nyíl | Váltás a három építmény között |
 | Enter | Bevetés: a szerkesztett, kész vagy félkész építmény ledobása |
-| R | Új játék a győzelem vagy a vereség után |
+| R | Pálya újrakezdése a végén |
+| Esc | Szünet és menü |
 | M | Minden hang némítása |
 
 A kiosztás az `Assets/Skyforge/Input/SkyforgeControls.inputactions` fájlban módosítható.
@@ -41,8 +42,8 @@ A játék minden saját fájlja az `Assets/Skyforge` alatt van. A többi `Assets
 | `Tests/EditMode` | Automatikus tesztek a szabályokra és az adatokra | megvan |
 | `Tests/PlayMode` | Tesztek a futó jelenetben, szimulált billentyűzettel | megvan |
 | `Scripts/Game` | Megjelenítés, bemenet, felület | megvan |
-| `Scenes` | Játékjelenetek; a fő jelenet a `Battle` | megvan |
-| `Data` | Alkatrészadatok, katalógus, megjelenések, ellenféltervek, hullámterv, Perfect Build tervrajzok (ScriptableObject) | megvan |
+| `Scenes` | Játékjelenetek; a játék a `Menu` jelenettel indul, a csata a `Battle` | megvan |
+| `Data` | Alkatrészek, ellenfelek, pályák és hullámok, tervrajzok (ScriptableObject) | megvan |
 | `Input` | Billentyűkiosztás | megvan |
 | `Prefabs` | Alkatrészek, felületelemek, effektek | megvan |
 | `Art`, `Audio` | Modellek, anyagok, árnyaló, háttérképek, betűtípus, hangok | megvan |

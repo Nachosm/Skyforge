@@ -1,0 +1,74 @@
+using System.Collections;
+using NUnit.Framework;
+using Skyforge.Game;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
+using UnityEngine.TestTools;
+
+namespace Skyforge.Tests
+{
+    public class MenuTests : KeyboardTestBase
+    {
+        private MenuView menu;
+
+        protected override string SceneName => GameSession.MenuScene;
+        protected override void OnSceneLoaded() => menu = Object.FindFirstObjectByType<MenuView>();
+
+        [UnityTest]
+        public IEnumerator Settings_ChangeAndKeepTheVolumes()
+        {
+            AudioLevels.Set(AudioChannel.Music, 0.5f);
+            AudioLevels.Set(AudioChannel.Master, 1f);
+            yield return Press(Key.DownArrow, Key.Enter);
+            Assert.That(menu.Title, Is.EqualTo(SettingsPage.Title));
+
+            yield return Press(Key.LeftArrow, Key.LeftArrow);
+            Assert.That(AudioListener.volume, Is.EqualTo(0.8f).Within(0.001f));
+
+            yield return Press(Key.DownArrow, Key.RightArrow);
+            Assert.That(AudioLevels.Get(AudioChannel.Music), Is.EqualTo(0.6f).Within(0.001f));
+            Assert.That(menu.SelectedLabel, Does.Contain("60%"));
+
+            yield return Press(Key.Escape);
+            Assert.That(menu.Title, Is.EqualTo("Főmenü"));
+        }
+
+        [UnityTest]
+        public IEnumerator EveryLevel_CanBeStarted([Values(0, 1, 2)] int levelIndex)
+        {
+            yield return Press(Key.Enter);
+            Assert.That(menu.Title, Is.EqualTo("Pályák"));
+            for (int i = 0; i < levelIndex; i++)
+            {
+                yield return Press(Key.DownArrow);
+            }
+
+            yield return Press(Key.Enter);
+            yield return null;
+            Assert.That(SceneManager.GetActiveScene().name, Is.EqualTo(GameSession.BattleScene));
+            Assert.That(GameSession.LevelIndex, Is.EqualTo(levelIndex));
+            Assert.That(
+                Object.FindFirstObjectByType<EnemySpawner>().Schedule.WaveCount,
+                Is.EqualTo(new[] { 6, 8, 8 }[levelIndex]));
+        }
+
+        [UnityTest]
+        public IEnumerator Victory_LeadsToTheNextLevelAndIsRemembered()
+        {
+            GameSession.SetCompleted(0, false);
+            GameSession.StartLevel(0);
+            yield return null;
+            yield return null;
+            Object.FindFirstObjectByType<BattleRunner>().DeclareVictory();
+            yield return null;
+            yield return null;
+            Assert.That(GameSession.IsCompleted(0));
+
+            yield return Press(Key.Enter);
+            yield return null;
+            Assert.That(GameSession.LevelIndex, Is.EqualTo(1));
+            Assert.That(Object.FindFirstObjectByType<BattleRunner>().IsOver, Is.False);
+        }
+    }
+}

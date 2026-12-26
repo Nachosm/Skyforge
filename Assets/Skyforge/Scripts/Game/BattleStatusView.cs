@@ -1,7 +1,6 @@
 using Skyforge.Core;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.SceneManagement;
 
 namespace Skyforge.Game
 {
@@ -16,8 +15,15 @@ namespace Skyforge.Game
         [SerializeField] private Color defeatColor = Color.red;
 
         private InputAction restart;
+        private InputAction next;
+        private bool hasSavedVictory;
 
-        private void Awake() => restart = controls.FindAction("Build/Restart", throwIfNotFound: true);
+        private void Awake()
+        {
+            restart = controls.FindAction("Build/Restart", throwIfNotFound: true);
+            next = controls.FindAction("Menu/Select", throwIfNotFound: true);
+            next.Enable();
+        }
 
         private void Update()
         {
@@ -25,14 +31,38 @@ namespace Skyforge.Game
             healthLabel.text = $"Anyahajó: {Mathf.CeilToInt(health)} / {Mothership.MaxHealth:0}";
             endMessage.gameObject.SetActive(battle.IsOver);
             endMessage.color = battle.IsWon ? victoryColor : defeatColor;
-            endMessage.text = battle.IsWon
-                ? "Győzelem!\nMinden hullámot kibírtatok.\nR: új játék"
-                : "Az anyahajó elpusztult!\nR: újrakezdés";
-
-            if (battle.IsOver && restart.WasPressedThisFrame())
+            endMessage.text = DescribeEnd();
+            if (!battle.IsOver)
             {
-                SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+                return;
             }
+
+            if (battle.IsWon && !hasSavedVictory)
+            {
+                hasSavedVictory = true;
+                GameSession.SetCompleted(GameSession.LevelIndex, true);
+            }
+
+            if (restart.WasPressedThisFrame())
+            {
+                GameSession.StartLevel(GameSession.LevelIndex);
+            }
+            else if (battle.IsWon && battle.HasNextLevel && next.WasPressedThisFrame())
+            {
+                GameSession.StartLevel(GameSession.LevelIndex + 1);
+            }
+        }
+
+        private string DescribeEnd()
+        {
+            if (!battle.IsWon)
+            {
+                return "Az anyahajó elpusztult!\nR: újra     Esc: menü";
+            }
+
+            return battle.HasNextLevel
+                ? "Pálya teljesítve!\nEnter: következő pálya\nR: újra     Esc: menü"
+                : "Győzelem!\nMinden pályát kibírtál.\nR: újra     Esc: menü";
         }
     }
 }

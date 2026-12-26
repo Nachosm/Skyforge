@@ -54,13 +54,14 @@ A specifikáció hiányosságainak pótlása. A felhasználó 2026-12-26-án elf
 | Ledobás iránya | A szerkezet az építés helyéről függőlegesen ereszkedik; a hajtása a földet éréskor vagy a repülési magasság elérésekor indul. | S10 |
 | Ütközés utáni mozgás | Az egységek lendületmegmaradással szétpattannak (rugalmasság 0,3, legalább 1 mező/s), majd hajtásuk újra egymásnak viszi őket. Egy érintkezés így csak egyszer sebez, és az egységek nem haladnak át egymáson. Claude alapértéke, hangolandó. | S11 |
 | Anyahajó életereje | 100. Az áttörő ellenfél annyit sebez, amennyi a megmaradt tömege (Q). Claude alapértéke, hangolandó. | S12, S17 után |
-| Hullámok | 20 hullám, amelyet ki kell bírni; az utolsó után, ha nincs több ellenfél a pályán, a játékos győz (a felhasználó döntése). A szerkezetek és szünetek a `WavePlan` assetben hangolhatók. | S15, S17 után |
-| Szünetek | A 4., 8., 12. és 16. hullám után, amint elfogytak az ellenfelek, 30 valós másodperc; ilyenkor a kapitány beszél. A szünet a felhasználó döntése, a gyakoriság és a hossz Claude alapértéke, hangolandó. | S17 után |
+| Pályák és hullámok | Három pálya 6, 8 és 8 hullámmal (a felhasználó döntése): Peremváros, Vörös sivatag, Acélbolygó. Mindegyik az elejétől választható. A nehézség az ellenséges építmények méretétől, számától és a tempótól függ. Minden a `Data/Levels` assetekben hangolható. | S17 után |
+| Szünetek | Az 1. pályán 2, a másik kettőn 3 hullámonként, amint elfogytak az ellenfelek, 30 valós másodperc; ilyenkor a kapitány beszél. A szünet a felhasználó döntése, a gyakoriság és a hossz Claude alapértéke, hangolandó. | S17 után |
 | Pálya mozgása | A talaj, a harctér oszlopvonalai és a háttér folyamatosan balra mozognak, teljes tempónál 5 mező/s-mal (a felhasználó döntése). Ez látvány: a szimulációt nem befolyásolja. | S17 után |
+| Jutalmak | A hullámokkal érkező ládák, amelyeket saját jármű érintése szed fel (a felhasználó döntése). Javítókészlet: +25 életerő az anyahajónak. Gyors gyártás: 15 másodpercig 2,5-szer gyorsabb cooldown. Ellenfél nem szedi fel, a bal szélen elvész. A számok Claude alapértékei, hangolandók. | S17 után |
 | Az ellenfelek iránya | Minden ellenfél jobbról jön; a figyelmeztetés a talajt és a levegőt különbözteti meg. A jelzés 10 valós másodperccel előbb indul. Claude alapértéke, hangolandó. | S15 |
 | Perfect Build szabálya | Az egész szerkezetnek pontosan a rajz szerint kell állnia: hiányzó, fölösleges vagy tükrözött alkatrésszel nincs bónusz. A rácson elfoglalt hely és az alkatrészek mérete nem számít. Claude alapértéke, hangolandó. | S16 |
 | Perfect Build bónuszok | Kosfej +50% támadás, Páncélkocsi +60% tartósság, Légi lándzsa +40% sebesség, Üstökös +25% sebesség és támadás. A bónusz bevetéskor kerül minden alkatrészre, és széteséskor is megmarad. Claude alapértéke, hangolandó. | S16 |
-| Csata tempója | A játék 2,5-szer lassabban indul (0,4), és a játék során gyorsul (a felhasználó döntése). 8 perc alatt, egyenletesen éri el az eredeti sebességet (1,0). Az építés és a cooldownok valós időben futnak. Az utóbbi két mondat Claude alapértéke, hangolandó. | S13 |
+| Csata tempója | Az 1. pálya 2,5-szer lassabban indul (0,4), és a pálya során gyorsul (a felhasználó döntése). Pályánként: 0,40→0,65, 0,45→0,80 és 0,50→1,00, 4–5 perc alatt. Az építés, a cooldownok és a szünetek valós időben futnak. A számok Claude alapértékei, hangolandók. | S13, S17 után |
 | Mozgásképtelen egység | A talajon rekedt egység, amelyet semmi sem hajt, megsemmisül (a felhasználó döntése), saját és ellenséges egyaránt. Fél másodperc játékidő után tűnik el (Claude alapértéke, hangolandó). A még mozgó jármű hajtás nélküli alkatrészei, például a fúrók, megmaradnak. | S14 |
 | Építési helyek száma | 3. Tab vagy le nyíl vált; a cooldownok közösek, a leeresztett alkatrész váltáskor a kézben marad. Claude alapértéke, hangolandó. | S14 |
 
@@ -368,3 +369,27 @@ Változtatások:
 Tesztek: EditMode 164/164, PlayMode 23/23 sikeres. Renderelt kép átnézve a szünetről és a győzelemről. A zenét és a beszédet Claude nem tudta meghallgatni, és a 20 hullám nehézsége nincs végigjátszva.
 
 Ismert hibák: nincs.
+
+### Módosítás az S17 után – menü, három pálya, többszintes ellenfelek, jutalmak
+
+**DONE, 2026-12-26**, a felhasználó kérésére. A korábbi egyetlen, 20 hullámos tervet ez váltja fel.
+
+Változtatások:
+- `Menu` jelenet (a játék ezzel indul), `MenuView`, `MainMenu`: pályaválasztás, beállítások, kilépés; billentyűzettel és egérrel.
+- `PauseMenu`: Escape megállítja a csatát; onnan is elérhetők a beállítások, az újrakezdés és a főmenü.
+- `AudioLevels`, `SettingsPage`: külön hangerő a teljes hangnak, a zenének, az effekteknek és a kapitánynak; mentve maradnak.
+- `LevelDefinition`, `LevelList`, `Data/Levels`, `LevelLook`: három pálya saját hullámokkal, tempóval és színekkel. A teljesített pályák mentve maradnak.
+- Új, többszintes ellenfelek: harci torony (3 szint), légi erőd, bombázó, ostromtorony (4 szint), kolosszus (5 szint).
+- `Pickup` (Core), `SupplyController`: javítókészlet és gyors gyártás. Öt új vagy újra felvett kapitánymondat.
+
+Tesztek: EditMode 171/171, PlayMode 30/30 sikeres. Renderelt kép átnézve.
+
+Nehézségpróba egyszerű, mindig ugyanazt a két járművet bevető szimulált játékossal (egyszeri, nem része a teszteknek), az anyahajó végső életereje:
+
+| Bevetés | 1. pálya | 2. pálya | 3. pálya |
+|---|---|---|---|
+| 6,5 másodpercenként | 100 | 87 | 17 |
+| 10 másodpercenként | 100 | 80 | vereség |
+| 15 másodpercenként | 66 | vereség | vereség |
+
+Ismert hibák: nincs. Ember még nem játszotta végig a pályákat.

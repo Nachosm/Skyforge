@@ -17,6 +17,12 @@ namespace Skyforge.Game
 
             [Tooltip("Ennyivel az előző hullám kezdete után érkezik.")]
             [Min(1f)] public float delay;
+
+            [Tooltip("A hullámmal érkező jutalom.")]
+            public PickupType supply;
+
+            [Tooltip("A jutalom magassága; 0 a talaj.")]
+            [Range(0, 7)] public int supplyRow;
         }
 
         [SerializeField] private Entry[] waves;
@@ -32,6 +38,11 @@ namespace Skyforge.Game
 
         public IReadOnlyList<Wave<EnemyDesign>> Waves =>
             Array.ConvertAll(waves, entry => new Wave<EnemyDesign>(entry.enemies, entry.delay));
+
+        /// <summary>A hullámmal érkező jutalom és a magassága.</summary>
+        /// <param name="waveIndex">A hullám sorszáma, 0-tól.</param>
+        public (PickupType type, int row) GetSupply(int waveIndex) =>
+            (waves[waveIndex].supply, waves[waveIndex].supplyRow);
 
         public WaveSchedule<EnemyDesign> CreateSchedule() => 
             new WaveSchedule<EnemyDesign>(Waves, spacing, wavesPerBreak, breakSeconds);

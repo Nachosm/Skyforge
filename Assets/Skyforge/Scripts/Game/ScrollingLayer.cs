@@ -11,6 +11,10 @@ namespace Skyforge.Game
     {
         private static readonly int BaseMap = Shader.PropertyToID("_BaseMap");
 
+        // A menüben nincs csata, ott a háttér egyenletesen mozog.
+        private const float SpeedWithoutBattle = 2f;
+
+        [Tooltip("Elhagyható; a menüben nincs.")]
         [SerializeField] private BattleRunner battle;
 
         [Tooltip("A talaj sebességéhez viszonyítva: 1 a talaj, 0 a végtelen távoli háttér.")]
@@ -27,7 +31,8 @@ namespace Skyforge.Game
 
         private void Update()
         {
-            float offset = Mathf.Repeat(battle.TravelledDistance * parallax / cellsPerRepeat, 1f);
+            float distance = battle != null ? battle.TravelledDistance : Time.time * SpeedWithoutBattle;
+            float offset = Mathf.Repeat(distance * parallax / cellsPerRepeat, 1f);
             material.SetTextureOffset(BaseMap, new Vector2(offset, 0f));
         }
 

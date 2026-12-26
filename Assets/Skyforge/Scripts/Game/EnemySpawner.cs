@@ -13,14 +13,14 @@ namespace Skyforge.Game
     {
         [SerializeField] private BattleRunner battle;
         [SerializeField] private PartVisualLibrary visuals;
-        [SerializeField] private WavePlan plan;
+        [SerializeField] private SupplyController supplies;
 
         public WaveSchedule<EnemyDesign> Schedule { get; private set; }
 
         /// <summary>A következő hullámig hátralévő valós idő a jelenlegi tempónál.</summary>
         public float SecondsUntilNextWave => Schedule.SecondsUntilNextWave(battle.Pace);
 
-        private void Awake() => Schedule = plan.CreateSchedule();
+        private void Awake() => Schedule = battle.Level.Plan.CreateSchedule();
 
         private void Update()
         {
@@ -36,9 +36,19 @@ namespace Skyforge.Game
                 return;
             }
 
+            int launchedBefore = Schedule.LaunchedWaves;
             foreach (EnemyDesign design in Schedule.Tick(Time.deltaTime * battle.Pace, Time.deltaTime, enemiesRemain))
             {
                 Spawn(design);
+            }
+
+            if (Schedule.LaunchedWaves > launchedBefore)
+            {
+                (PickupType type, int row) = battle.Level.Plan.GetSupply(launchedBefore);
+                if (type != PickupType.None)
+                {
+                    supplies.Send(type, row);
+                }
             }
         }
 

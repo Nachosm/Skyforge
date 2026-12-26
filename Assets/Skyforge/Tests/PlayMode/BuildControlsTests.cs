@@ -5,59 +5,25 @@ using Skyforge.Core;
 using Skyforge.Game;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.InputSystem.LowLevel;
-using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
 
 namespace Skyforge.Tests
 {
     /// <summary>A Battle jelenetet szimulált billentyűzettel vezérli.</summary>
-    public class BuildControlsTests
+    public class BuildControlsTests : KeyboardTestBase
     {
-        private Keyboard keyboard;
         private BuildController controller;
         private EnemySpawner spawner;
-        private InputSettings.BackgroundBehavior originalBackgroundBehavior;
-        private InputSettings.EditorInputBehaviorInPlayMode originalEditorBehavior;
 
-        [UnitySetUp]
-        public IEnumerator SetUp()
+        protected override string SceneName => GameSession.BattleScene;
+
+        protected override void OnSceneLoaded()
         {
-            // A tesztek akkor is kapjanak bemenetet, ha a Game ablak nincs fókuszban.
-            InputSettings settings = InputSystem.settings;
-            originalBackgroundBehavior = settings.backgroundBehavior;
-            originalEditorBehavior = settings.editorInputBehaviorInPlayMode;
-            settings.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;
-            settings.editorInputBehaviorInPlayMode =
-                InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;
-
-            keyboard = InputSystem.AddDevice<Keyboard>();
-            yield return SceneManager.LoadSceneAsync("Battle");
             controller = Object.FindFirstObjectByType<BuildController>();
 
             // Az ellenfeleket a tesztek maguk küldik be.
             spawner = Object.FindFirstObjectByType<EnemySpawner>();
             spawner.enabled = false;
-        }
-
-        [TearDown]
-        public void TearDown()
-        {
-            Time.timeScale = 1f;
-            InputSystem.RemoveDevice(keyboard);
-            InputSystem.settings.backgroundBehavior = originalBackgroundBehavior;
-            InputSystem.settings.editorInputBehaviorInPlayMode = originalEditorBehavior;
-        }
-
-        private IEnumerator Press(params Key[] keys)
-        {
-            foreach (Key key in keys)
-            {
-                InputSystem.QueueStateEvent(keyboard, new KeyboardState(key));
-                yield return null;
-                InputSystem.QueueStateEvent(keyboard, new KeyboardState());
-                yield return null;
-            }
         }
 
         /// <summary>Leereszti a kiválasztott alkatrészt, a megadott oszlopba viszi és leejti.</summary>
@@ -360,7 +326,7 @@ namespace Skyforge.Tests
             yield return null;
             GameObject message = status.transform.Find("GameOver").gameObject;
             Assert.That(message.activeSelf);
-            Assert.That(message.GetComponent<TextMesh>().text, Does.StartWith("Győzelem"));
+            Assert.That(message.GetComponent<TextMesh>().text, Does.StartWith("Pálya teljesítve"));
             Assert.That(battle.IsOver);
         }
 
@@ -388,6 +354,57 @@ namespace Skyforge.Tests
             music.Play(1);
             yield return null;
             Assert.That(music.TrackIndex, Is.EqualTo(1));
+        }
+
+        [UnityTest]
+        public IEnumerator Pickups_AreCollectedAndHelp()
+        {
+            var battle = Object.FindFirstObjectByType<BattleRunner>();
+            var supplies = Object.FindFirstObjectByType<SupplyController>();
+            Mothership mothership = battle.Simulation.Mothership;
+            mothership.TakeDamage(40f);
+            supplies.Send(PickupType.Repair, 0);
+            supplies.Send(PickupType.FastBuild, 0);
+            yield return null;
+            Assert.That(supplies.VisibleCount, Is.EqualTo(2));
+
+            yield return DropInto(6);
+            yield return Press(Key.Enter);
+            Time.timeScale = 6f;
+            float limit = Time.time + 60f;
+            yield return new WaitUntil(() => supplies.VisibleCount == 0 || Time.time > limit);
+            Time.timeScale = 1f;
+            Assert.That(mothership.Health, Is.EqualTo(Mothership.MaxHealth - 40f + BattleSimulation.RepairAmount));
+            Assert.That(controller.FastBuildSeconds, Is.GreaterThan(0f));
+
+            // A gyors gyártás alatt a cooldown a névleges idő fele alatt lejár.
+            controller.StartFastBuild();
+            yield return Press(Key.RightArrow);
+            float cooldown = controller.SelectedPart.Stats.Cooldown;
+            yield return DropInto(0);
+            Assert.That(CoolingDownParts(), Does.Contain("wheel_large"));
+            yield return new WaitForSeconds(cooldown / 2f);
+            Assert.That(CoolingDownParts(), Does.Not.Contain("wheel_large"));
+        }
+
+        [UnityTest]
+        public IEnumerator Escape_PausesTheBattleAndTheBuilding()
+        {
+            var battle = Object.FindFirstObjectByType<BattleRunner>();
+            var pause = Object.FindFirstObjectByType<PauseMenu>();
+            Assert.That(pause.IsPaused, Is.False);
+
+            yield return Press(Key.Escape);
+            Assert.That(pause.IsPaused);
+            float distance = battle.TravelledDistance;
+            yield return Press(Key.DownArrow, Key.UpArrow);
+            Assert.That(battle.TravelledDistance, Is.EqualTo(distance));
+            Assert.That(controller.ActiveSlotIndex, Is.EqualTo(0), "a le nyíl most a menüt vezérli");
+
+            yield return Press(Key.Escape);
+            Assert.That(pause.IsPaused, Is.False);
+            yield return new WaitForSeconds(0.1f);
+            Assert.That(battle.TravelledDistance, Is.GreaterThan(distance));
         }
 
         [UnityTest]
@@ -463,7 +480,7 @@ namespace Skyforge.Tests
         public IEnumerator Battle_RunsSlowlyAtTheStart()
         {
             var battle = Object.FindFirstObjectByType<BattleRunner>();
-            Assert.That(battle.Pace, Is.EqualTo(GamePace.Start).Within(0.01f));
+            Assert.That(battle.Pace, Is.EqualTo(battle.Level.StartPace).Within(0.01f));
             float start = Time.time;
             yield return new WaitForSeconds(1f);
             Assert.That(battle.Simulation.Time / (Time.time - start), Is.InRange(0.35f, 0.5f));
@@ -479,7 +496,7 @@ namespace Skyforge.Tests
             yield return null;
             Assert.That(forecast.IsWarning, Is.False);
             string label = GameObject.Find("WaveLabel").GetComponent<TextMesh>().text;
-            Assert.That(label, Does.StartWith("1 / 20. hullám").And.EndsWith("mp"));
+            Assert.That(label, Does.StartWith("1 / 6. hullám").And.EndsWith("mp"));
 
             Time.timeScale = 5f;
             yield return new WaitUntil(() => forecast.IsWarning);

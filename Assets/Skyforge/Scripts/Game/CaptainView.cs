@@ -19,10 +19,12 @@ namespace Skyforge.Game
         Break1,
         Break2,
         Break3,
-        Break4,
         LastWave,
         Victory,
-        Defeat
+        Defeat,
+        SupplyIncoming,
+        RepairCollected,
+        FastBuildCollected
     }
 
     /// <summary>A kapitány kimondott és kiírt üzenetei a csata állásáról.</summary>
@@ -43,7 +45,7 @@ namespace Skyforge.Game
         private const float CriticalHealth = 0.4f;
         private const float NodAngle = 2f;
         private const float SpeechDelay = 0.4f;
-        private const int BreakLineCount = CaptainLine.Break4 - CaptainLine.Break1 + 1;
+        private const int BreakLineCount = CaptainLine.Break3 - CaptainLine.Break1 + 1;
 
         [SerializeField] private BattleRunner battle;
         [SerializeField] private EnemySpawner spawner;
@@ -64,10 +66,12 @@ namespace Skyforge.Game
         public string Message { get; private set; }
         public bool IsSpeaking => voice.isPlaying;
 
-        private void Start() => Say(CaptainLine.Intro);
+        private void Start() => Say(
+            CaptainLine.Intro, $"{GameSession.LevelIndex + 1}. pálya: {battle.Level.DisplayName}. Védd meg az anyahajót!");
 
         private void Update()
         {
+            voice.volume = AudioLevels.Get(AudioChannel.Voice);
             messageTime -= Time.deltaTime;
             alarmTime -= Time.deltaTime;
             float health = battle.Simulation.Mothership.Health;
@@ -109,6 +113,11 @@ namespace Skyforge.Game
 
         public void AnnouncePerfectBuild(string blueprintName) =>
             Say(CaptainLine.PerfectBuild, $"Tökéletes építés! {blueprintName}.");
+
+        public void AnnounceSupply() => Say(CaptainLine.SupplyIncoming);
+
+        public void AnnounceCollected(PickupType type) =>
+            Say(type == PickupType.Repair ? CaptainLine.RepairCollected : CaptainLine.FastBuildCollected);
 
         private void ReportEnd()
         {

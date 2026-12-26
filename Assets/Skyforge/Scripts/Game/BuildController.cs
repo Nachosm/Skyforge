@@ -14,6 +14,10 @@ namespace Skyforge.Game
         private const string ActionMapName = "Build";
         private const float PartDepth = -1f;
 
+        // Hangolandó: a gyors gyártás hossza valós másodpercben, és a cooldownok gyorsulása.
+        private const float FastBuildDuration = 15f;
+        private const float FastBuildFactor = 2.5f;
+
         [SerializeField] private InputActionAsset controls;
         [SerializeField] private PartCatalog catalog;
         [SerializeField] private PartVisualLibrary visuals;
@@ -42,6 +46,9 @@ namespace Skyforge.Game
         public int ActiveSlotIndex { get; private set; }
         public BuildGrid Grid => ActiveSlot.Grid;
         public PartDefinition SelectedPart => selector.Current;
+
+        /// <summary>A gyors gyártásból hátralévő idő; nulla, ha nem aktív.</summary>
+        public float FastBuildSeconds { get; private set; }
 
         /// <summary>Igaz, ha a kiválasztott alkatrész le van eresztve, és oszlopot választunk neki.</summary>
         public bool IsCarrying => carriedVisual != null;
@@ -82,9 +89,17 @@ namespace Skyforge.Game
                 return;
             }
 
+            // A szünet menüjében a billentyűk nem az építést vezérlik.
+            if (Time.timeScale <= 0f)
+            {
+                return;
+            }
+
+            float cooldownSpeed = FastBuildSeconds > 0f ? FastBuildFactor : 1f;
+            FastBuildSeconds = Mathf.Max(0f, FastBuildSeconds - Time.deltaTime);
             foreach (Cooldown cooldown in cooldowns.Values)
             {
-                cooldown.Tick(Time.deltaTime);
+                cooldown.Tick(Time.deltaTime * cooldownSpeed);
             }
 
             if (IsCarrying)
@@ -122,6 +137,9 @@ namespace Skyforge.Game
             UpdatePreview();
             Refresh();
         }
+
+        /// <summary>Egy ideig gyorsabban járnak le a cooldownok; újabb jutalom újraindítja.</summary>
+        public void StartFastBuild() => FastBuildSeconds = FastBuildDuration;
 
         private bool Pressed(string actionName) => actions[actionName].WasPressedThisFrame();
 

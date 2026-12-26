@@ -22,6 +22,7 @@ namespace Skyforge.Game
         /// <summary>A pálya sebessége a teljes tempónál, mező/s. Hangolandó.</summary>
         private const float GroundSpeed = 5f;
 
+        [SerializeField] private LevelList levels;
         [SerializeField] private BattleEffects effects;
 
         private readonly Dictionary<StructurePart, PartView> partViews = new Dictionary<StructurePart, PartView>();
@@ -33,8 +34,14 @@ namespace Skyforge.Game
 
         public BattleSimulation Simulation { get; } = new BattleSimulation(message => Debug.Log(message));
 
+        public LevelDefinition Level => levels.Levels[GameSession.LevelIndex];
+        public bool HasNextLevel => GameSession.LevelIndex + 1 < levels.Levels.Count;
+
         /// <summary>A csata jelenlegi tempója a valós időhöz képest.</summary>
-        public float Pace => GamePace.At(elapsedTime);
+        public float Pace => GamePace.At(elapsedTime, Level.StartPace, Level.FinalPace, Level.SecondsUntilFinalPace);
+
+        /// <summary>A legutóbbi időlépés óta eltelt, még nem szimulált játékidő.</summary>
+        public float UnsimulatedBattleTime => unsimulatedBattleTime;
 
         /// <summary>A játékos kibírta az összes hullámot.</summary>
         public bool IsWon { get; private set; }

@@ -12,5 +12,6 @@ namespace Skyforge.Core
         public bool IsDestroyed => Health <= 0f;
 
         public void TakeDamage(float damage) => Health = Math.Max(0f, Health - damage);
+        public void Repair(float amount) => Health = Math.Min(MaxHealth, Health + amount);
     }
 }
