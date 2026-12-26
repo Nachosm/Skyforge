@@ -38,7 +38,6 @@ namespace Skyforge.Tests
         [TearDown]
         public void TearDown()
         {
-            Time.timeScale = 1f;
             InputSystem.RemoveDevice(keyboard);
             InputSystem.settings.backgroundBehavior = originalBackgroundBehavior;
             InputSystem.settings.editorInputBehaviorInPlayMode = originalEditorBehavior;
@@ -55,34 +54,24 @@ namespace Skyforge.Tests
             }
         }
 
-        [UnityTest]
-        public IEnumerator Wasd_MovesOnlyTheCursor()
+        /// <summary>Leereszti a kiválasztott alkatrészt, a megadott oszlopba viszi és leejti.</summary>
+        private IEnumerator DropInto(int column)
         {
-            GridCell start = controller.Cursor;
-            PartDefinition part = controller.SelectedPart;
+            yield return Press(Key.Space);
+            Assert.That(controller.IsCarrying);
+            while (controller.CarriedColumn != column)
+            {
+                yield return Press(controller.CarriedColumn < column ? Key.RightArrow : Key.LeftArrow);
+            }
 
-            yield return Press(Key.D, Key.W, Key.W);
-            Assert.That(controller.Cursor, Is.EqualTo(start + new GridCell(1, 2)));
-
-            yield return Press(Key.A, Key.S, Key.S);
-            Assert.That(controller.Cursor, Is.EqualTo(start));
-            Assert.That(controller.SelectedPart, Is.EqualTo(part));
+            yield return Press(Key.Space);
         }
 
-        [UnityTest]
-        public IEnumerator Cursor_StopsAtTheEdges()
-        {
-            yield return Press(Enumerable.Repeat(Key.A, 10).Concat(Enumerable.Repeat(Key.S, 10)).ToArray());
-            Assert.That(controller.Cursor, Is.EqualTo(new GridCell(0, 0)));
-
-            yield return Press(Enumerable.Repeat(Key.D, 10).Concat(Enumerable.Repeat(Key.W, 10)).ToArray());
-            Assert.That(controller.Cursor, Is.EqualTo(new GridCell(6, 7)));
-        }
+        private PartType? TypeAt(int x, int y) => controller.Grid.GetPart(new GridCell(x, y))?.Type;
 
         [UnityTest]
         public IEnumerator Arrows_StepThroughAllPartsAndWrapAround()
         {
-            GridCell start = controller.Cursor;
             var palette = Object.FindFirstObjectByType<PartPalette>();
             Transform arrow = palette.transform.Find("SelectionArrow");
             string[] order =
@@ -105,7 +94,6 @@ namespace Skyforge.Tests
             Assert.That(controller.SelectedPart.VisualId, Is.EqualTo("wheel_small"));
             yield return Press(Key.LeftArrow);
             Assert.That(controller.SelectedPart.VisualId, Is.EqualTo("saucer"));
-            Assert.That(controller.Cursor, Is.EqualTo(start));
         }
 
         [UnityTest]
@@ -124,67 +112,103 @@ namespace Skyforge.Tests
         }
 
         [UnityTest]
-        public IEnumerator Space_PlacesOnlyOnFreeConnectedCells()
+        public IEnumerator Space_LowersThePartBelowItsSlot_AndArrowsMoveIt()
         {
-            GridCell first = controller.Cursor;
+            var palette = Object.FindFirstObjectByType<PartPalette>();
             Transform grid = GameObject.Find("BuildGrid").transform;
+
+            yield return Press(Key.RightArrow, Key.RightArrow);
+            PartDefinition part = controller.SelectedPart;
             int childrenBefore = grid.childCount;
 
             yield return Press(Key.Space);
-            Assert.That(controller.Grid.GetPart(first)?.Type, Is.EqualTo(PartType.Wheel));
+            Assert.That(controller.IsCarrying);
+            Assert.That(controller.CarriedColumn, Is.EqualTo(2));
+            Transform carried = grid.GetChild(childrenBefore);
+            Assert.That(carried.position.x, Is.EqualTo(palette.Slots[2].transform.position.x).Within(0.001f));
+            Assert.That(carried.position.y, Is.EqualTo(ScreenLayout.CarryHeight).Within(0.001f));
 
-            // Foglalt mező: a kerék marad.
-            yield return Press(Key.RightArrow, Key.RightArrow, Key.RightArrow, Key.RightArrow, Key.Space);
-            Assert.That(controller.SelectedPart.Type, Is.EqualTo(PartType.Drill));
-            Assert.That(controller.Grid.GetPart(first)?.Type, Is.EqualTo(PartType.Wheel));
+            // A nyilak innentől az alkatrészt viszik, a kiválasztás nem változik.
+            yield return Press(Key.RightArrow);
+            Assert.That(controller.CarriedColumn, Is.EqualTo(3));
+            yield return Press(Enumerable.Repeat(Key.LeftArrow, 9).ToArray());
+            Assert.That(controller.CarriedColumn, Is.EqualTo(0));
+            yield return Press(Enumerable.Repeat(Key.RightArrow, 9).ToArray());
+            Assert.That(controller.CarriedColumn, Is.EqualTo(6));
+            Assert.That(controller.SelectedPart, Is.EqualTo(part));
+            Assert.That(controller.Grid.PartCount, Is.EqualTo(0));
+        }
 
-            // Átlósan szomszédos mező: nincs kapcsolat.
-            yield return Press(Key.D, Key.W, Key.Space);
+        [UnityTest]
+        public IEnumerator DroppedPart_FallsToTheLowestFreeCell()
+        {
+            Transform grid = GameObject.Find("BuildGrid").transform;
+            int childrenBefore = grid.childCount;
+
+            yield return DropInto(3);
+            Assert.That(controller.IsCarrying, Is.False);
+            Assert.That(TypeAt(3, 0), Is.EqualTo(PartType.Wheel));
+
+            yield return Press(Key.RightArrow, Key.RightArrow);
+            yield return DropInto(3);
+            Assert.That(TypeAt(3, 1), Is.EqualTo(PartType.Rocket));
+
+            yield return new WaitForSeconds(0.6f);
+            Assert.That(grid.GetChild(childrenBefore).localPosition.y, Is.EqualTo(0f).Within(0.001f));
+            Assert.That(grid.GetChild(childrenBefore + 1).localPosition.y, Is.EqualTo(1f).Within(0.001f));
+        }
+
+        [UnityTest]
+        public IEnumerator UnconnectedColumn_IsRefusedAndThePartStaysInHand()
+        {
+            yield return DropInto(0);
+            yield return Press(Key.RightArrow);
+            yield return DropInto(2);
+
             Assert.That(controller.Grid.PartCount, Is.EqualTo(1));
+            Assert.That(controller.IsCarrying);
+            Assert.That(Object.FindFirstObjectByType<CursorView>().IsAllowed, Is.False);
+            Assert.That(CoolingDownParts(), Is.EqualTo(new[] { "wheel_small" }));
 
-            // Közvetlenül a kerék fölött már építhető.
-            yield return Press(Key.A, Key.Space);
-            Assert.That(controller.Grid.GetPart(first + GridCell.Up)?.Type, Is.EqualTo(PartType.Drill));
-            Assert.That(controller.Grid.PartCount, Is.EqualTo(2));
-            Assert.That(grid.childCount, Is.EqualTo(childrenBefore + 2));
+            yield return Press(Key.LeftArrow);
+            Assert.That(Object.FindFirstObjectByType<CursorView>().IsAllowed);
+            yield return Press(Key.Space);
+            Assert.That(TypeAt(1, 0), Is.EqualTo(PartType.Wheel));
+        }
+
+        [UnityTest]
+        public IEnumerator UpArrow_PutsThePartBackWithoutCooldown()
+        {
+            Transform grid = GameObject.Find("BuildGrid").transform;
+            int childrenBefore = grid.childCount;
+
+            yield return Press(Key.Space, Key.UpArrow);
+            Assert.That(controller.IsCarrying, Is.False);
+            Assert.That(grid.childCount, Is.EqualTo(childrenBefore));
+            Assert.That(CoolingDownParts(), Is.Empty);
         }
 
         [UnityTest]
         public IEnumerator Cooldown_BlocksOnlyThePartThatWasPlaced()
         {
-            GridCell first = controller.Cursor;
-            var cursorView = Object.FindFirstObjectByType<CursorView>();
-
-            yield return Press(Key.Space, Key.W);
-            Assert.That(cursorView.State, Is.EqualTo(CursorState.Waiting));
+            yield return DropInto(0);
             Assert.That(CoolingDownParts(), Is.EqualTo(new[] { "wheel_small" }));
 
-            // A kis kerék még töltődik.
+            // A kis kerék még töltődik, nem ereszthető le.
             yield return Press(Key.Space);
-            Assert.That(controller.Grid.PartCount, Is.EqualTo(1));
+            Assert.That(controller.IsCarrying, Is.False);
 
-            // A nagy kerék és a rakéta közben is használható.
-            yield return Press(Key.RightArrow, Key.Space, Key.W, Key.RightArrow, Key.Space, Key.W);
-            Assert.That(controller.Grid.PartCount, Is.EqualTo(3));
-            Assert.That(CoolingDownParts(), Is.EquivalentTo(new[] { "wheel_small", "wheel_large", "rocket_small" }));
+            // A nagy kerék közben is használható.
+            yield return Press(Key.RightArrow);
+            yield return DropInto(0);
+            Assert.That(controller.Grid.PartCount, Is.EqualTo(2));
 
-            // A kis kerék a saját ideje után újra beépíthető, a nagy kerék még nem.
-            yield return Press(Key.LeftArrow, Key.LeftArrow);
+            // A kis kerék a saját ideje után újra használható, a nagy kerék még nem.
+            yield return Press(Key.LeftArrow);
             yield return new WaitForSeconds(controller.SelectedPart.Stats.Cooldown);
-            Assert.That(controller.SelectedPart.VisualId, Is.EqualTo("wheel_small"));
-            Assert.That(cursorView.State, Is.EqualTo(CursorState.Allowed));
-            Assert.That(CoolingDownParts(), Does.Contain("wheel_large"));
-
-            yield return Press(Key.Space);
-            Assert.That(controller.Grid.GetPart(first + new GridCell(0, 3))?.Type, Is.EqualTo(PartType.Wheel));
-        }
-
-        [UnityTest]
-        public IEnumerator RefusedPlacement_DoesNotStartTheCooldown()
-        {
-            yield return Press(Key.Space, Key.RightArrow, Key.Space);
-            Assert.That(controller.Grid.PartCount, Is.EqualTo(1));
-            Assert.That(CoolingDownParts(), Is.EqualTo(new[] { "wheel_small" }));
+            Assert.That(CoolingDownParts(), Is.EqualTo(new[] { "wheel_large" }));
+            yield return DropInto(0);
+            Assert.That(controller.Grid.PartCount, Is.EqualTo(3));
         }
 
         [UnityTest]
@@ -198,29 +222,27 @@ namespace Skyforge.Tests
             yield return Press(Key.Enter);
             Assert.That(battle.Simulation.Units, Is.Empty);
 
-            GridCell first = controller.Cursor;
-            yield return Press(Key.Space, Key.W, Key.RightArrow, Key.Space);
+            yield return DropInto(3);
+            yield return Press(Key.RightArrow);
+            yield return DropInto(3);
             Transform wheel = grid.GetChild(childrenBefore);
-            Vector3 start = wheel.position;
+            float startX = wheel.position.x;
 
             yield return Press(Key.Enter);
             Assert.That(controller.Grid.PartCount, Is.EqualTo(0));
-            Assert.That(controller.Grid.CanPlace(first));
             Assert.That(grid.childCount, Is.EqualTo(childrenBefore));
             BattleUnit unit = battle.Simulation.Units.Single();
             Assert.That(unit.Structure.Parts.Count, Is.EqualTo(2));
 
             // Függőlegesen, az építés helyéről indul.
             yield return new WaitForSeconds(0.5f);
-            Assert.That(wheel.position.x, Is.EqualTo(start.x).Within(0.001f));
-            Assert.That(wheel.position.y, Is.LessThan(start.y).And.GreaterThan(start.y - 2f));
+            Assert.That(wheel.position.x, Is.EqualTo(startX).Within(0.001f));
+            Assert.That(wheel.position.y, Is.LessThan(ScreenLayout.Build.YMin).And.GreaterThan(0f));
 
-            Time.timeScale = 5f;
-            yield return new WaitForSeconds(5f);
-            Time.timeScale = 1f;
+            yield return new WaitForSeconds(2.5f);
             Assert.That(unit.IsOnGround);
             Assert.That(wheel.position.y, Is.EqualTo(0f).Within(0.001f));
-            Assert.That(wheel.position.x, Is.GreaterThan(start.x + 1f));
+            Assert.That(wheel.position.x, Is.GreaterThan(startX + 1f));
         }
 
         private static string[] CoolingDownParts() =>

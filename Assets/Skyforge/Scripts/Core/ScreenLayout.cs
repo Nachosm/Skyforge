@@ -10,10 +10,10 @@ namespace Skyforge.Core
     {
         // Hangolandó térközök. Ezekkel a teljes nézet pontosan 16:9 arányú.
         private const float GridGap = 0.75f;
-        private const float SelectionArrowGap = 0.9f;
+        private const float CarryRowHeight = 1.2f;
         private const float InfoGap = 1f;
-        private const float SideMargin = 1.8f;
-        private const float TopMargin = 0.375f;
+        private const float SideMargin = 2f;
+        private const float TopMargin = 0.3f;
         private const float VisibleGroundHeight = 1f;
 
         /// <summary>A talaj felszíne, közvetlenül az alsó sor alatt.</summary>
@@ -40,9 +40,15 @@ namespace Skyforge.Core
         /// <summary>A választósáv; minden építőoszlop fölött egy alkatrész van.</summary>
         public static readonly Area Palette = new Area(
             Build.XMin,
-            Build.YMax + SelectionArrowGap,
+            Build.YMax + CarryRowHeight,
             Build.XMax,
-            Build.YMax + SelectionArrowGap + 1f);
+            Build.YMax + CarryRowHeight + 1f);
+
+        /// <summary>
+        /// A választósáv és az építőrács közötti sor közepe: itt van a kiválasztást jelző nyíl,
+        /// és itt mozog a leeresztett alkatrész.
+        /// </summary>
+        public static readonly float CarryHeight = Build.YMax + CarryRowHeight / 2f;
 
         /// <summary>A feliratok és a kapitányjelzések helye az építőrács mellett.</summary>
         public static readonly Area Info = new Area(

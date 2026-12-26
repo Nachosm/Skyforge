@@ -16,9 +16,9 @@ A projekt az Universal Render Pipeline-t (URP) és az új Input Systemet haszná
 
 | Billentyű | Művelet |
 |---|---|
-| WASD | Kurzor mozgatása az építőrácson |
-| Bal / jobb nyíl | Váltás az alkatrészek között |
-| Space | Beépítés |
+| Bal / jobb nyíl | Alkatrész választása; leeresztés után az alkatrész mozgatása az oszlopok között |
+| Space | A kiválasztott alkatrész leeresztése, majd ledobása az oszlop legalsó szabad mezőjébe |
+| Fel nyíl | A leeresztett alkatrész visszatétele |
 | Enter | Bevetés: az elkészült vagy félkész szerkezet ledobása |
 
 A kiosztás az `Assets/Skyforge/Input/SkyforgeControls.inputactions` fájlban módosítható.

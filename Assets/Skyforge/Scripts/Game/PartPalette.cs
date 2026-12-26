@@ -30,8 +30,9 @@ namespace Skyforge.Game
             }
         }
 
-        public void Show(PartDefinition selected, IReadOnlyDictionary<PartDefinition, Cooldown> cooldowns)
+        public void Show(PartDefinition selected, IReadOnlyDictionary<PartDefinition, Cooldown> cooldowns, bool showArrow)
         {
+            selectionArrow.gameObject.SetActive(showArrow);
             selectedPartLabel.text = selected.DisplayName;
             foreach (PartSlotView slot in slots)
             {

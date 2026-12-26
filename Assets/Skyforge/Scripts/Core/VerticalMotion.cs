@@ -11,6 +11,9 @@ namespace Skyforge.Core
         public const float MaxSpeed = 4f;
         private const float Gravity = 10f;
         private const float Stiffness = 6f;
+        private const float DescentSpeed = 10f;
+        private const float DescentAcceleration = 30f;
+        private const float DescentBraking = 40f;
 
         // Kritikus csillapítás: túllendülés nélkül a leggyorsabb beállás.
         private static readonly float Damping = 2f * (float)Math.Sqrt(Stiffness);
@@ -23,6 +26,29 @@ namespace Skyforge.Core
         {
             Height = height;
             Velocity = velocity;
+        }
+
+        /// <summary>
+        /// Az anyahajóról ledobott szerkezet egy időlépése: gyorsan ereszkedik, és a
+        /// célmagasság előtt a megadott érkezési sebességre fékez.
+        /// </summary>
+        /// <returns>A becsapódás sebessége, ha most ért földet, egyébként nulla.</returns>
+        public float Descend(float targetHeight, float arrivalSpeed, float deltaTime)
+        {
+            float distance = Math.Max(0f, Height - targetHeight);
+            float brakingLimit = (float)Math.Sqrt(arrivalSpeed * arrivalSpeed + 2f * DescentBraking * distance);
+            float speed = Math.Min(-Velocity + DescentAcceleration * deltaTime, DescentSpeed);
+            Velocity = -Math.Min(speed, brakingLimit);
+            Height += Velocity * deltaTime;
+            if (Height > 0f)
+            {
+                return 0f;
+            }
+
+            // A fékezés az érkezési sebességet garantálja, az utolsó időlépés kerekítése nem számít.
+            Height = 0f;
+            Velocity = 0f;
+            return arrivalSpeed;
         }
 
         /// <summary>

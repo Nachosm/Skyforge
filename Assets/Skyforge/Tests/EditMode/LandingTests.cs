@@ -113,6 +113,21 @@ namespace Skyforge.Tests
             Assert.That(battle.Units.First().X, Is.GreaterThan(0.5f));
         }
 
+        [TestCase("w")]
+        [TestCase("rD")]
+        public void Drop_ReachesTheGroundWithinOneToTwoSeconds(string row)
+        {
+            var battle = new BattleSimulation();
+            BattleUnit unit = BattleUnit.Drop(TestParts.Build(row));
+            battle.Add(unit);
+            while (!unit.IsOnGround && battle.Time < 5f)
+            {
+                battle.Step();
+            }
+
+            Assert.That(battle.Time, Is.InRange(1f, 2f));
+        }
+
         [Test]
         public void SameStructure_AlwaysLandsTheSameWay()
         {

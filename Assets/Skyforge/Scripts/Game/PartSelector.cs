@@ -6,13 +6,14 @@ namespace Skyforge.Game
     public class PartSelector
     {
         private readonly IReadOnlyList<PartDefinition> parts;
-        private int index;
 
         public PartSelector(IReadOnlyList<PartDefinition> parts) => this.parts = parts;
 
-        public PartDefinition Current => parts[index];
+        /// <summary>A kiválasztott alkatrész helye a sorban, egyben az alatta lévő építőoszlop száma.</summary>
+        public int Index { get; private set; }
+        public PartDefinition Current => parts[Index];
 
-        public void SelectNext() => index = (index + 1) % parts.Count;
-        public void SelectPrevious() => index = (index + parts.Count - 1) % parts.Count;
+        public void SelectNext() => Index = (Index + 1) % parts.Count;
+        public void SelectPrevious() => Index = (Index + parts.Count - 1) % parts.Count;
     }
 }

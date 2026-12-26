@@ -9,53 +9,63 @@ namespace Skyforge.Tests
         private static readonly PartStats Wheel = new PartStats(PartType.Wheel, 2f, 2f, 4f, 1f, 10f, 8f, 1f);
         private static readonly PartStats Drill = new PartStats(PartType.Drill, 5f, 5f, 0f, 10f, 6f, 12f, 2f);
 
-        [TestCase(0, 0, true)]
-        [TestCase(6, 7, true)]
-        [TestCase(-1, 0, false)]
-        [TestCase(0, -1, false)]
-        [TestCase(7, 0, false)]
-        [TestCase(0, 8, false)]
-        public void FirstPart_CanBePlacedAnywhereInsideTheGrid(int x, int y, bool expected)
+        [Test]
+        public void FirstPart_FallsToTheBottomOfAnyColumn()
         {
-            var grid = new BuildGrid();
-            Assert.That(grid.TryPlace(new GridCell(x, y), Wheel), Is.EqualTo(expected));
-            Assert.That(grid.PartCount, Is.EqualTo(expected ? 1 : 0));
+            for (int column = 0; column < GameRules.BuildColumns; column++)
+            {
+                var grid = new BuildGrid();
+                Assert.That(grid.TryDrop(column, Wheel));
+                Assert.That(grid.GetPart(new GridCell(column, 0)), Is.EqualTo(Wheel));
+            }
         }
 
         [Test]
-        public void OccupiedCell_KeepsItsPart()
+        public void NextPart_LandsOnTopOfTheColumn()
         {
             var grid = new BuildGrid();
-            var cell = new GridCell(2, 3);
-            grid.TryPlace(cell, Wheel);
+            grid.TryDrop(2, Wheel);
+            Assert.That(grid.LandingCell(2), Is.EqualTo(new GridCell(2, 1)));
 
-            Assert.That(grid.TryPlace(cell, Drill), Is.False);
-            Assert.That(grid.GetPart(cell), Is.EqualTo(Wheel));
-            Assert.That(grid.PartCount, Is.EqualTo(1));
+            Assert.That(grid.TryDrop(2, Drill));
+            Assert.That(grid.GetPart(new GridCell(2, 0)), Is.EqualTo(Wheel));
+            Assert.That(grid.GetPart(new GridCell(2, 1)), Is.EqualTo(Drill));
+            Assert.That(grid.PartCount, Is.EqualTo(2));
         }
 
-        [TestCase(0, 1, true)]
-        [TestCase(0, -1, true)]
-        [TestCase(1, 0, true)]
-        [TestCase(-1, 0, true)]
-        [TestCase(1, 1, false)]
-        [TestCase(-1, 1, false)]
-        [TestCase(2, 0, false)]
-        public void NextPart_MustTouchAnotherPartOnOneOfFourSides(int dx, int dy, bool expected)
+        [TestCase(1, true)]
+        [TestCase(2, true)]
+        [TestCase(3, true)]
+        [TestCase(0, false)]
+        [TestCase(4, false)]
+        public void NextPart_MustTouchAnotherPart(int column, bool expected)
         {
             var grid = new BuildGrid();
-            var first = new GridCell(2, 3);
-            grid.TryPlace(first, Wheel);
+            grid.TryDrop(2, Wheel);
+            Assert.That(grid.CanDrop(column), Is.EqualTo(expected));
+            Assert.That(grid.TryDrop(column, Drill), Is.EqualTo(expected));
+            Assert.That(grid.PartCount, Is.EqualTo(expected ? 2 : 1));
+        }
 
-            Assert.That(grid.CanPlace(first + new GridCell(dx, dy)), Is.EqualTo(expected));
+        [Test]
+        public void FullColumn_AcceptsNoMoreParts()
+        {
+            var grid = new BuildGrid();
+            for (int i = 0; i < GameRules.BuildRows; i++)
+            {
+                Assert.That(grid.TryDrop(0, Wheel));
+            }
+
+            Assert.That(grid.TryDrop(0, Wheel), Is.False);
+            Assert.That(grid.PartCount, Is.EqualTo(GameRules.BuildRows));
         }
 
         [Test]
         public void CreateStructure_CopiesThePartsAndKeepsTheGrid()
         {
             var grid = new BuildGrid();
-            grid.TryPlace(new GridCell(2, 0), Wheel);
-            grid.TryPlace(new GridCell(2, 1), Drill);
+            grid.TryDrop(2, Wheel);
+            grid.TryDrop(2, Drill);
 
             Structure structure = grid.CreateStructure();
             structure.Remove(structure.GetPart(new GridCell(2, 1)));
@@ -73,7 +83,7 @@ namespace Skyforge.Tests
             {
                 for (int x = 0; x < GameRules.BuildColumns; x++)
                 {
-                    Assert.That(grid.TryPlace(new GridCell(x, y), Wheel));
+                    Assert.That(grid.TryDrop(x, Wheel));
                 }
             }
 

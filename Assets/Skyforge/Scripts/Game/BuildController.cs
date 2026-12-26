@@ -5,14 +5,17 @@ using UnityEngine.InputSystem;
 
 namespace Skyforge.Game
 {
-    /// <summary>A billentyűzetről vezérelt építés az építőrácson.</summary>
+    /// <summary>
+    /// A billentyűzetről vezérelt építés. A nyilak alkatrészt választanak; a leeresztett
+    /// alkatrészt oszlopról oszlopra viszik, amíg a játékos le nem ejti.
+    /// </summary>
     public class BuildController : MonoBehaviour
     {
         private const string ActionMapName = "Build";
         private const float PartDepth = -1f;
 
-        // Hangolandó kezdőmező.
-        private static readonly GridCell StartCell = new GridCell(3, 0);
+        // Hangolandó: mező/s, ekkora sebességgel esik a helyére a beépített alkatrész.
+        private const float PartFallSpeed = 25f;
 
         [SerializeField] private InputActionAsset controls;
         [SerializeField] private PartCatalog catalog;
@@ -26,12 +29,18 @@ namespace Skyforge.Game
 
         private readonly Dictionary<PartDefinition, Cooldown> cooldowns = new Dictionary<PartDefinition, Cooldown>();
         private Dictionary<GridCell, Transform> placedVisuals = new Dictionary<GridCell, Transform>();
+        private Transform carriedVisual;
         private InputActionMap actions;
         private PartSelector selector;
 
         public BuildGrid Grid { get; private set; } = new BuildGrid();
-        public GridCell Cursor { get; private set; } = StartCell;
         public PartDefinition SelectedPart => selector.Current;
+
+        /// <summary>Igaz, ha a kiválasztott alkatrész le van eresztve, és oszlopot választunk neki.</summary>
+        public bool IsCarrying => carriedVisual != null;
+
+        /// <summary>A leeresztett alkatrész oszlopa.</summary>
+        public int CarriedColumn { get; private set; }
 
         private void Awake()
         {
@@ -56,41 +65,69 @@ namespace Skyforge.Game
                 cooldown.Tick(Time.deltaTime);
             }
 
-            if (Pressed("PreviousPart")) selector.SelectPrevious();
-            if (Pressed("NextPart")) selector.SelectNext();
+            if (IsCarrying)
+            {
+                if (Pressed("Left")) CarryTo(CarriedColumn - 1);
+                if (Pressed("Right")) CarryTo(CarriedColumn + 1);
+                if (Pressed("Cancel")) PutBack();
+                else if (Pressed("Place")) DropCarriedPart();
+            }
+            else
+            {
+                if (Pressed("Left")) selector.SelectPrevious();
+                if (Pressed("Right")) selector.SelectNext();
+                if (Pressed("Place")) PickUpSelectedPart();
+            }
 
-            if (Pressed("Up")) MoveCursor(GridCell.Up);
-            if (Pressed("Down")) MoveCursor(GridCell.Down);
-            if (Pressed("Left")) MoveCursor(GridCell.Left);
-            if (Pressed("Right")) MoveCursor(GridCell.Right);
-
-            if (Pressed("Place")) PlaceSelectedPart();
             if (Pressed("Deploy")) DeployStructure();
 
+            MoveFallingParts();
             Refresh();
         }
 
         private bool Pressed(string actionName) => actions[actionName].WasPressedThisFrame();
 
-        private void MoveCursor(GridCell direction)
+        private void PickUpSelectedPart()
         {
-            GridCell target = Cursor + direction;
-            if (Grid.Contains(target))
+            if (cooldowns[SelectedPart].IsReady)
             {
-                Cursor = target;
+                carriedVisual = visuals.Create(SelectedPart.VisualId, gridOrigin, Vector3.zero).transform;
+                CarryTo(selector.Index);
             }
         }
 
-        private void PlaceSelectedPart()
+        private void CarryTo(int column)
         {
+            CarriedColumn = Mathf.Clamp(column, 0, GameRules.BuildColumns - 1);
+            float height = ScreenLayout.CarryHeight - gridOrigin.position.y;
+            carriedVisual.localPosition = new Vector3(CarriedColumn, height, PartDepth);
+        }
+
+        private void PutBack()
+        {
+            Destroy(carriedVisual.gameObject);
+            carriedVisual = null;
+        }
+
+        private void DropCarriedPart()
+        {
+            GridCell cell = Grid.LandingCell(CarriedColumn);
             PartStats stats = SelectedPart.Stats;
-            Cooldown cooldown = cooldowns[SelectedPart];
-            if (cooldown.IsReady && Grid.TryPlace(Cursor, stats))
+            if (Grid.TryDrop(CarriedColumn, stats))
             {
-                cooldown.Start(stats.Cooldown);
-                GameObject visual = visuals.Create(
-                    SelectedPart.VisualId, gridOrigin, new Vector3(Cursor.X, Cursor.Y, PartDepth));
-                placedVisuals.Add(Cursor, visual.transform);
+                cooldowns[SelectedPart].Start(stats.Cooldown);
+                placedVisuals.Add(cell, carriedVisual);
+                carriedVisual = null;
+            }
+        }
+
+        private void MoveFallingParts()
+        {
+            foreach (KeyValuePair<GridCell, Transform> placed in placedVisuals)
+            {
+                var target = new Vector3(placed.Key.X, placed.Key.Y, PartDepth);
+                placed.Value.localPosition = Vector3.MoveTowards(
+                    placed.Value.localPosition, target, PartFallSpeed * Time.deltaTime);
             }
         }
 
@@ -109,18 +146,17 @@ namespace Skyforge.Game
 
         private void Refresh()
         {
-            cursorView.Show(new Vector2(Cursor.X, Cursor.Y), GetCursorState());
-            palette.Show(SelectedPart, cooldowns);
-        }
-
-        private CursorState GetCursorState()
-        {
-            if (!Grid.CanPlace(Cursor))
+            palette.Show(SelectedPart, cooldowns, showArrow: !IsCarrying);
+            if (!IsCarrying)
             {
-                return CursorState.Blocked;
+                cursorView.Hide();
+                return;
             }
 
-            return cooldowns[SelectedPart].IsReady ? CursorState.Allowed : CursorState.Waiting;
+            // Tele oszlopnál a legfelső mező jelzi, hogy oda már nem fér alkatrész.
+            GridCell cell = Grid.LandingCell(CarriedColumn);
+            int visibleRow = Mathf.Min(cell.Y, GameRules.BuildRows - 1);
+            cursorView.Show(new Vector2(cell.X, visibleRow), Grid.CanDrop(CarriedColumn));
         }
     }
 }

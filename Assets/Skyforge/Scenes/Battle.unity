@@ -415,7 +415,7 @@ Transform:
   m_GameObject: {fileID: 359930476}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 7.5, y: 17.65, z: 0}
+  m_LocalPosition: {x: 7.5, y: 17.95, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -447,8 +447,8 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 420703511}
-  m_Text: "WASD: mozg\xE1s     Bal / jobb ny\xEDl: alkatr\xE9szv\xE1lt\xE1s     Space:
-    be\xE9p\xEDt\xE9s     Enter: bevet\xE9s"
+  m_Text: "Bal / jobb ny\xEDl: v\xE1laszt\xE1s, mozgat\xE1s     Space: leereszt\xE9s,
+    ledob\xE1s     Fel ny\xEDl: vissza     Enter: bevet\xE9s"
   m_OffsetZ: 0
   m_CharacterSize: 0.078125
   m_LineSpacing: 1
@@ -1214,7 +1214,7 @@ Camera:
   far clip plane: 50
   field of view: 60
   orthographic: 1
-  orthographic size: 13.349999
+  orthographic size: 13.5
   m_Depth: 0
   m_CullingMask:
     serializedVersion: 2
@@ -1239,7 +1239,7 @@ Transform:
   m_GameObject: {fileID: 1259057262}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 15.5, y: 8.5125, z: -10}
+  m_LocalPosition: {x: 15.5, y: 8.625, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1272,7 +1272,7 @@ Transform:
   m_GameObject: {fileID: 1674787246}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: -0.7071068, w: 0.7071068}
-  m_LocalPosition: {x: 0, y: -0.9499998, z: -1}
+  m_LocalPosition: {x: 0, y: -1.1000004, z: -1}
   m_LocalScale: {x: 0.5, y: 0.6, z: 0.1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1389,7 +1389,6 @@ MonoBehaviour:
   - {fileID: 1082491770}
   - {fileID: 2004244020}
   allowedMaterial: {fileID: 2100000, guid: 51a1a308d884fbc4da76f64e55c40e87, type: 2}
-  waitingMaterial: {fileID: 2100000, guid: 672b38c520e71fc4aa6069aacbf026b8, type: 2}
   blockedMaterial: {fileID: 2100000, guid: 3039f11089cf8aa429d085fa1c32370f, type: 2}
 --- !u!1 &2004244018
 GameObject:
@@ -1525,7 +1524,7 @@ Transform:
   m_GameObject: {fileID: 2045896083}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 17.65, z: 1}
+  m_LocalPosition: {x: 0, y: 17.95, z: 1}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:

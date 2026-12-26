@@ -39,17 +39,17 @@ A specifikáció hiányosságainak pótlása. A felhasználó 2026-12-26-án elf
 | Hangok | Alap hangeffektek az S17 részeként. | S17 |
 | Fizika | Saját, fix időlépésű C# szimuláció a `Skyforge.Core`-ban, a Unity beépített fizikája nélkül. | S06-tól |
 | Assetek | Csak ingyenesek, akkor letöltve, amikor egy lépéshez kellenek. A forrás és a licenc a `CREDITS.md`-be kerül. | főleg S17 |
-| Kapcsolódás építéskor | Az első alkatrész bárhová tehető, a többinek négy irány egyikében meglévőhöz kell csatlakoznia. Claude alapértéke, hangolandó. | S04 |
+| Kapcsolódás építéskor | Az első alkatrész bármelyik oszlopba eshet, a többi csak oda, ahol oldalával meglévőhöz ér; üres oszlop nem hagyható ki. Claude alapértéke, hangolandó. | S04 |
 | Építőrács mérete | 7 × 8 a specifikáció 6 × 8-a helyett, hogy mind a 7 alkatrész elférjen fölötte. A felhasználó döntése. | S04, S05 után |
 | Választósáv | Az építőrács fölött, mezőnyi méretű alkatrészekkel; pontosan annyi alkatrész választható, ahány oszlopa van a rácsnak. A cooldown az alkatrészen, a kiválasztott alatt lefelé mutató nyíl. A felhasználó döntése. | S04, S05 után |
-| Irányítás | WASD: kurzor, bal/jobb nyíl: alkatrészváltás, Space: beépítés. Számbillentyűk és Q nincs; minden méret külön alkatrész. A felhasználó döntése, felülírja a specifikáció 4. fejezetét. | S04, S05 után |
+| Irányítás | Két szakasz: a nyilak alkatrészt választanak, Space leereszti; ezután a nyilak oszlopról oszlopra viszik, Space ledobja az oszlop legalsó szabad mezőjébe. A magasság nem választható. A felhasználó döntése, felülírja a specifikáció 4. fejezetét. A fel nyíl (visszatétel) Claude kiegészítése. | S10 után |
 | Több csészealj | Minden csészealj a saját súlyát tartja, a célmagasság ettől nem nő: 5 − a többi alkatrész súlya. Claude alapértéke, hangolandó. | S07 |
 | Zuhanás emelőerő nélkül | Ha a célmagasság 0, a szerkezet csillapítás nélkül esik (10 mező/s², legfeljebb 4 mező/s). A simított beállás a talaj előtt lefékezné, és a becsapódási sebzés mindig 0 lenne. Claude alapértéke, hangolandó. | S07, S10 |
 | Kerék talajkontaktusa | Csak a talajon álló szerkezet legalsó sorában lévő kerék hajt. Claude alapértéke, hangolandó. | S08 |
 | Kilépés a harctérről | Az egység akkor törlődik, ha a haladási irányában teljesen elhagyta a harcteret; ez a naplóba kerül. A túloldalról érkező egység és a mozgásképtelen roncs nem törlődik. Claude alapértéke. | S08 |
 | Teherelosztás | A legalsó sor támaszkodik a talajra. Minden alkatrész a talajhoz vezető legrövidebb kapcsolati utakon, egyenlően adja tovább a súlyát; így az oldalt kilógó elem is terhel. A repülő szerkezet nincs terhelve. Claude alapértéke, hangolandó. | S09 |
 | Omlás üteme | Időlépésenként egy töréshullám; a leváló részek leesnek, és földet éréskor újra ellenőrzi őket a játék. Minden hullám legalább egy alkatrészt elpusztít, ezért külön iterációs korlát nem kell. Claude alapértéke. | S09 |
-| Ledobás sebessége | A bevetett szerkezetet az anyahajó fékezve engedi le, legfeljebb 2,5 mező/s-mal; a leváló vagy lelőtt részek 4 mező/s-ig gyorsulva zuhannak. 4-es ledobási sebességnél a kerék + fúró is mindig összetörne. Claude alapértéke, hangolandó. | S10 |
+| Ledobás sebessége | A bevetett szerkezet 1–2 másodperc alatt ér a talajra (a felhasználó döntése): legfeljebb 10 mező/s-mal ereszkedik, és a talaj előtt 2,5 mező/s-ra fékez, így a becsapódási sebzés nem nő. A leváló vagy lelőtt részek 4 mező/s-ig gyorsulva zuhannak. A számok hangolandók. | S10 |
 | Gyenge emelőerő | A felszálláshoz gyenge rakéta vagy csészealj is lassítja az esést (legkisebb szorzó 0,3), így a T04 szerint megmentheti a szerkezetet. Claude alapértéke, hangolandó. | S10 |
 | Ledobás iránya | A szerkezet az építés helyéről függőlegesen ereszkedik; a hajtása a földet éréskor vagy a repülési magasság elérésekor indul. | S10 |
 
@@ -214,3 +214,17 @@ Változtatások:
 Tesztek: EditMode 120/120, PlayMode 8/8 sikeres. Mindhárom kimenet reprodukálható: ép (kis kerék + kis fúró), részleges (kerék + 2 fúró + kerék egy oszlopban), teljes pusztulás (kis kerék + 2 nagy fúró). A T04 landolással együtt is teljesül. Renderelt kép átnézve, még a függőleges ereszkedés javítása előtt.
 
 Ismert hibák: nincs. Korlátok: a sérült alkatrész egyelőre nem különbözik az éptől (S17); az egységek áthaladnak egymáson (S11).
+
+### Módosítás az S10 után – oszlopos építés és gyorsabb ledobás
+
+**DONE, 2026-12-26**, a felhasználó kérésére. Az S04, S05 és S10 bejegyzéseiben szereplő WASD-kurzort, sárga kurzorállapotot és lassú ereszkedést ez váltja fel.
+
+Változtatások:
+- `BuildGrid`: az alkatrész oszlopba esik (`TryDrop`), mindig a legalsó szabad mezőbe.
+- `BuildController`: választás és mozgatás két szakaszban; töltődő alkatrész nem ereszthető le. Az esés rövid animáció.
+- `CursorView`: a keret a becsapódás helyét mutatja, csak leeresztett alkatrésznél látszik.
+- `VerticalMotion.Descend`: gyors ereszkedés fékezéssel; a `ScreenLayout` helyet ad a leeresztett alkatrésznek.
+
+Tesztek: EditMode 116/116, PlayMode 8/8 sikeres. Renderelt kép átnézve.
+
+Ismert hibák: nincs.

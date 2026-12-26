@@ -3,12 +3,14 @@ using System.Collections.Generic;
 namespace Skyforge.Core
 {
     /// <summary>
-    /// Az építőrács tartalma és a beépítés szabályai. A beépített alkatrész nem vehető
-    /// vissza, ezért eltávolító művelet szándékosan nincs.
+    /// Az építőrács tartalma és a beépítés szabályai. Az alkatrész mindig az oszlop legalsó
+    /// szabad mezőjébe esik. A beépített alkatrész nem vehető vissza, ezért eltávolító
+    /// művelet szándékosan nincs.
     /// </summary>
     public class BuildGrid
     {
         private readonly PartStats?[,] parts = new PartStats?[GameRules.BuildColumns, GameRules.BuildRows];
+        private readonly int[] columnHeights = new int[GameRules.BuildColumns];
 
         public int PartCount { get; private set; }
 
@@ -18,20 +20,25 @@ namespace Skyforge.Core
 
         public PartStats? GetPart(GridCell cell) => Contains(cell) ? parts[cell.X, cell.Y] : null;
 
-        /// <summary>Az első alkatrész bárhová kerülhet, a többinek meglévőhöz kell csatlakoznia.</summary>
-        public bool CanPlace(GridCell cell) =>
-            Contains(cell) &&
-            GetPart(cell) == null &&
-            (PartCount == 0 || HasNeighbour(cell));
+        /// <summary>Ide esne az alkatrész. Tele oszlopnál a rács fölötti sorba mutat.</summary>
+        public GridCell LandingCell(int column) => new GridCell(column, columnHeights[column]);
 
-        public bool TryPlace(GridCell cell, PartStats part)
+        /// <summary>Az első alkatrész bármelyik oszlopba eshet, a többinek meglévőhöz kell csatlakoznia.</summary>
+        public bool CanDrop(int column)
         {
-            if (!CanPlace(cell))
+            GridCell cell = LandingCell(column);
+            return Contains(cell) && (PartCount == 0 || HasNeighbour(cell));
+        }
+
+        public bool TryDrop(int column, PartStats part)
+        {
+            if (!CanDrop(column))
             {
                 return false;
             }
 
-            parts[cell.X, cell.Y] = part;
+            parts[column, columnHeights[column]] = part;
+            columnHeights[column]++;
             PartCount++;
             return true;
         }
