@@ -96,8 +96,8 @@ namespace Skyforge.Tests
         public void Pace_StartsTwoAndAHalfTimesSlowerAndSpeedsUp()
         {
             Assert.That(GamePace.At(0f), Is.EqualTo(1f / 2.5f).Within(0.0001f));
-            Assert.That(GamePace.At(150f), Is.EqualTo(0.7f).Within(0.0001f));
-            Assert.That(GamePace.At(300f), Is.EqualTo(1f).Within(0.0001f));
+            Assert.That(GamePace.At(GamePace.SecondsUntilFinal / 2f), Is.EqualTo(0.7f).Within(0.0001f));
+            Assert.That(GamePace.At(GamePace.SecondsUntilFinal), Is.EqualTo(1f).Within(0.0001f));
             Assert.That(GamePace.At(1000f), Is.EqualTo(1f).Within(0.0001f));
         }
     }

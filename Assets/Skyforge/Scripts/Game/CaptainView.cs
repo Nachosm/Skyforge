@@ -1,3 +1,4 @@
+using System;
 using System.Linq;
 using System.Text;
 using Skyforge.Core;
@@ -5,15 +6,44 @@ using UnityEngine;
 
 namespace Skyforge.Game
 {
-    /// <summary>A kapitány rövid üzenetei: közelgő hullámok iránya és az anyahajó állapota.</summary>
+    // A hangfájlok neve megegyezik az értékek nevével.
+    public enum CaptainLine
+    {
+        Intro,
+        WarningGround,
+        WarningAir,
+        WarningBoth,
+        Breakthrough,
+        Critical,
+        PerfectBuild,
+        Break1,
+        Break2,
+        Break3,
+        Break4,
+        LastWave,
+        Victory,
+        Defeat
+    }
+
+    /// <summary>A kapitány kimondott és kiírt üzenetei a csata állásáról.</summary>
     public class CaptainView : MonoBehaviour
     {
+        [Serializable]
+        private struct Entry
+        {
+            public CaptainLine line;
+            [TextArea] public string text;
+            public AudioClip clip;
+        }
+
         // Hangolandó értékek.
-        private const int LineLength = 24;
-        private const float MessageSeconds = 7f;
+        private const int LineLength = 22;
+        private const float ReadingSeconds = 2f;
         private const float AlarmSeconds = 3f;
         private const float CriticalHealth = 0.4f;
         private const float NodAngle = 2f;
+        private const float SpeechDelay = 0.4f;
+        private const int BreakLineCount = CaptainLine.Break4 - CaptainLine.Break1 + 1;
 
         [SerializeField] private BattleRunner battle;
         [SerializeField] private EnemySpawner spawner;
@@ -21,80 +51,120 @@ namespace Skyforge.Game
         [SerializeField] private Transform portrait;
         [SerializeField] private TextMesh messageLabel;
         [SerializeField] private SoundPlayer sounds;
+        [SerializeField] private AudioSource voice;
+        [SerializeField] private Entry[] entries;
 
         private float messageTime;
         private float alarmTime;
         private float lastHealth = Mothership.MaxHealth;
         private int announcedWave;
+        private WavePhase lastPhase;
         private bool hasReportedEnd;
 
         public string Message { get; private set; }
+        public bool IsSpeaking => voice.isPlaying;
 
-        private void Start() => Say("Itt a kapitány. Építs járműveket, mielőtt ideérnek!", MessageSeconds);
+        private void Start() => Say(CaptainLine.Intro);
 
         private void Update()
         {
             messageTime -= Time.deltaTime;
             alarmTime -= Time.deltaTime;
-
             float health = battle.Simulation.Mothership.Health;
+            WavePhase phase = spawner.Schedule.Phase;
+
             if (battle.IsOver)
             {
-                Say(string.Empty, 0f);
-                if (!hasReportedEnd)
-                {
-                    hasReportedEnd = true;
-                    sounds.Play(Sound.GameOver);
-                }
+                ReportEnd();
             }
             else if (health < lastHealth)
             {
                 alarmTime = AlarmSeconds;
                 sounds.Play(Sound.Alarm);
-                Say(health <= Mothership.MaxHealth * CriticalHealth
-                    ? "Áttörtek! Az anyahajó kritikus állapotban!"
-                    : "Áttörtek! Megsérült az anyahajó!", MessageSeconds);
+                Say(health <= Mothership.MaxHealth * CriticalHealth ? CaptainLine.Critical : CaptainLine.Breakthrough);
+            }
+            else if (phase == WavePhase.Break && lastPhase != WavePhase.Break)
+            {
+                int index = (spawner.Schedule.BreakNumber - 1) % BreakLineCount;
+                Say(CaptainLine.Break1 + index);
             }
             else if (forecast.IsWarning && announcedWave != spawner.Schedule.NextWaveNumber && alarmTime <= 0f)
             {
                 announcedWave = spawner.Schedule.NextWaveNumber;
                 sounds.Play(Sound.Warning);
-                Say(DescribeNextWave(), spawner.SecondsUntilNextWave);
+                AnnounceNextWave();
             }
             else if (messageTime <= 0f)
             {
-                Say(string.Empty, 0f);
+                ShowText(string.Empty);
             }
 
             lastHealth = health;
+            lastPhase = phase;
 
             // Beszéd közben finoman bólogat.
-            float nod = Message.Length > 0 ? Mathf.Sin(Time.time * 7f) * NodAngle : 0f;
+            float nod = IsSpeaking ? Mathf.Sin(Time.time * 7f) * NodAngle : 0f;
             portrait.localRotation = Quaternion.Euler(0f, 0f, nod);
         }
 
-        /// <summary>Rövid üzenet a játék más részeiből.</summary>
-        public void Announce(string message) => Say(message, MessageSeconds);
+        public void AnnouncePerfectBuild(string blueprintName) =>
+            Say(CaptainLine.PerfectBuild, $"Tökéletes építés! {blueprintName}.");
 
-        private void Say(string message, float seconds)
+        private void ReportEnd()
         {
-            Message = message;
-            messageTime = seconds;
-            messageLabel.text = Wrap(message);
+            // A végeredmény felirata középen van, itt csak a hang szól.
+            if (!hasReportedEnd)
+            {
+                hasReportedEnd = true;
+                sounds.Play(battle.IsWon ? Sound.PerfectBuild : Sound.GameOver);
+                Say(battle.IsWon ? CaptainLine.Victory : CaptainLine.Defeat);
+            }
+
+            ShowText(string.Empty);
         }
 
-        private string DescribeNextWave()
+        private void AnnounceNextWave()
         {
             var enemies = spawner.Schedule.NextEnemies;
             bool anyInAir = enemies.Any(IsFlying);
             bool anyOnGround = enemies.Any(design => !IsFlying(design));
+            bool isLast = spawner.Schedule.NextWaveNumber == spawner.Schedule.WaveCount;
+
             string where = anyInAir && anyOnGround ? "a talajon és a levegőben"
                 : anyInAir ? "a levegőben"
                 : "a talajon";
+            CaptainLine line = isLast ? CaptainLine.LastWave
+                : anyInAir && anyOnGround ? CaptainLine.WarningBoth
+                : anyInAir ? CaptainLine.WarningAir
+                : CaptainLine.WarningGround;
+
             var names = enemies
                 .GroupBy(design => design.DisplayName)
                 .Select(group => group.Count() > 1 ? $"{group.Key} ×{group.Count()}" : group.Key);
-            return $"Figyelem! Jobbról, {where}: {string.Join(", ", names)}.";
+            string opening = isLast ? "Utolsó hullám!" : "Figyelem!";
+            Say(line, $"{opening} Jobbról, {where}: {string.Join(", ", names)}.");
+            messageTime = spawner.SecondsUntilNextWave;
+        }
+
+        /// <param name="text">A kiírt szöveg, ha részletesebb a kimondottnál.</param>
+        private void Say(CaptainLine line, string text = null)
+        {
+            Entry entry = entries.First(candidate => candidate.line == line);
+            ShowText(text ?? entry.text);
+            messageTime = SpeechDelay + entry.clip.length + ReadingSeconds;
+
+            voice.Stop();
+            voice.clip = entry.clip;
+            voice.PlayDelayed(SpeechDelay);
+        }
+
+        private void ShowText(string text)
+        {
+            if (Message != text)
+            {
+                Message = text;
+                messageLabel.text = Wrap(text);
+            }
         }
 
         private static bool IsFlying(EnemyDesign design) => Lift.TargetHeight(design.CreateStructure()) > 0f;

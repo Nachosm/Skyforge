@@ -36,6 +36,36 @@ namespace Skyforge.Tests
         }
 
         [Test]
+        public void ScrollingTheColumns_KeepsTheGridArea()
+        {
+            var grid = GameObject.Find("BattleGrid").GetComponent<GridView>();
+            Mesh mesh = grid.GetComponent<MeshFilter>().sharedMesh;
+            foreach (float distance in new[] { 0.3f, 0.99f, 123.4f })
+            {
+                grid.ScrollColumns(distance);
+                mesh.RecalculateBounds();
+                AssertBoundsMatch(grid, ScreenLayout.Battle);
+            }
+        }
+
+        [Test]
+        public void Captain_HasTextAndVoiceForEveryLine()
+        {
+            var captain = new UnityEditor.SerializedObject(Object.FindFirstObjectByType<CaptainView>());
+            UnityEditor.SerializedProperty entries = captain.FindProperty("entries");
+            var lines = new System.Collections.Generic.HashSet<int>();
+            for (int i = 0; i < entries.arraySize; i++)
+            {
+                UnityEditor.SerializedProperty entry = entries.GetArrayElementAtIndex(i);
+                lines.Add(entry.FindPropertyRelative("line").intValue);
+                Assert.That(entry.FindPropertyRelative("text").stringValue, Is.Not.Empty);
+                Assert.That(entry.FindPropertyRelative("clip").objectReferenceValue, Is.Not.Null);
+            }
+
+            Assert.That(lines.Count, Is.EqualTo(System.Enum.GetValues(typeof(CaptainLine)).Length));
+        }
+
+        [Test]
         public void Palette_FillsItsArea()
         {
             var grid = GameObject.Find("PartPalette").GetComponent<GridView>();

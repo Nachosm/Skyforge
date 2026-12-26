@@ -53,12 +53,14 @@ A specifikáció hiányosságainak pótlása. A felhasználó 2026-12-26-án elf
 | Gyenge emelőerő | A felszálláshoz gyenge rakéta vagy csészealj is lassítja az esést (legkisebb szorzó 0,3), így a T04 szerint megmentheti a szerkezetet. Claude alapértéke, hangolandó. | S10 |
 | Ledobás iránya | A szerkezet az építés helyéről függőlegesen ereszkedik; a hajtása a földet éréskor vagy a repülési magasság elérésekor indul. | S10 |
 | Ütközés utáni mozgás | Az egységek lendületmegmaradással szétpattannak (rugalmasság 0,3, legalább 1 mező/s), majd hajtásuk újra egymásnak viszi őket. Egy érintkezés így csak egyszer sebez, és az egységek nem haladnak át egymáson. Claude alapértéke, hangolandó. | S11 |
-| Anyahajó életereje | 50. Az áttörő ellenfél annyit sebez, amennyi a megmaradt tömege (Q). Claude alapértéke, hangolandó. | S12 |
-| Hullámok | 6 hullámos terv, játékidőben mérve 8, 14, 14, 16, 18 és 20 másodperces szünetekkel (a kezdő tempónál az első 20, a többi kb. 30–40 valós másodperc). A terv végén elölről kezdődik, és körönként hullámonként eggyel több ellenfél jön: végtelen túlélés. Claude alapértéke, hangolandó; a pályarendszer továbbra is nyitott kérdés. | S15 |
+| Anyahajó életereje | 100. Az áttörő ellenfél annyit sebez, amennyi a megmaradt tömege (Q). Claude alapértéke, hangolandó. | S12, S17 után |
+| Hullámok | 20 hullám, amelyet ki kell bírni; az utolsó után, ha nincs több ellenfél a pályán, a játékos győz (a felhasználó döntése). A szerkezetek és szünetek a `WavePlan` assetben hangolhatók. | S15, S17 után |
+| Szünetek | A 4., 8., 12. és 16. hullám után, amint elfogytak az ellenfelek, 30 valós másodperc; ilyenkor a kapitány beszél. A szünet a felhasználó döntése, a gyakoriság és a hossz Claude alapértéke, hangolandó. | S17 után |
+| Pálya mozgása | A talaj, a harctér oszlopvonalai és a háttér folyamatosan balra mozognak, teljes tempónál 5 mező/s-mal (a felhasználó döntése). Ez látvány: a szimulációt nem befolyásolja. | S17 után |
 | Az ellenfelek iránya | Minden ellenfél jobbról jön; a figyelmeztetés a talajt és a levegőt különbözteti meg. A jelzés 10 valós másodperccel előbb indul. Claude alapértéke, hangolandó. | S15 |
 | Perfect Build szabálya | Az egész szerkezetnek pontosan a rajz szerint kell állnia: hiányzó, fölösleges vagy tükrözött alkatrésszel nincs bónusz. A rácson elfoglalt hely és az alkatrészek mérete nem számít. Claude alapértéke, hangolandó. | S16 |
 | Perfect Build bónuszok | Kosfej +50% támadás, Páncélkocsi +60% tartósság, Légi lándzsa +40% sebesség, Üstökös +25% sebesség és támadás. A bónusz bevetéskor kerül minden alkatrészre, és széteséskor is megmarad. Claude alapértéke, hangolandó. | S16 |
-| Csata tempója | A játék 2,5-szer lassabban indul (0,4), és a játék során gyorsul (a felhasználó döntése). 5 perc alatt, egyenletesen éri el az eredeti sebességet (1,0). Az építés és a cooldownok valós időben futnak. Az utóbbi két mondat Claude alapértéke, hangolandó. | S13 |
+| Csata tempója | A játék 2,5-szer lassabban indul (0,4), és a játék során gyorsul (a felhasználó döntése). 8 perc alatt, egyenletesen éri el az eredeti sebességet (1,0). Az építés és a cooldownok valós időben futnak. Az utóbbi két mondat Claude alapértéke, hangolandó. | S13 |
 | Mozgásképtelen egység | A talajon rekedt egység, amelyet semmi sem hajt, megsemmisül (a felhasználó döntése), saját és ellenséges egyaránt. Fél másodperc játékidő után tűnik el (Claude alapértéke, hangolandó). A még mozgó jármű hajtás nélküli alkatrészei, például a fúrók, megmaradnak. | S14 |
 | Építési helyek száma | 3. Tab vagy le nyíl vált; a cooldownok közösek, a leeresztett alkatrész váltáskor a kézben marad. Claude alapértéke, hangolandó. | S14 |
 
@@ -350,3 +352,19 @@ Változtatások:
 Tesztek: EditMode 161/161, PlayMode 20/20 sikeres, köztük a T10 (sérülés és megsemmisülés láthatósága). Renderelt kép átnézve; a robbanás felvillanása utána lett kisebbre véve. A hangokat Claude nem tudta meghallgatni.
 
 Ismert hibák: nincs. A hangerők, színek és effektméretek hangolandók.
+
+### Módosítás az S17 után – zene, beszélő kapitány, szünetek, 20 hullám, mozgó pálya, anyahajó
+
+**DONE, 2026-12-26**, a felhasználó kérésére. Az S15 ismétlődő, végtelen hullámtervét ez váltja fel.
+
+Változtatások:
+- `MusicPlayer`: négy saját szintetizált szám, a nyugodttól a feszültig, áttűnéssel. Mindegyik háromszor ismétlődik, kb. 1,5–2 percenként jön a következő; a kapitány beszéde alatt lehalkul.
+- `CaptainView`: 14 kimondott magyar mondat robotikus, lágy női hangon; a hullámoknál a felirat az ellenfeleket is felsorolja. Forrás: `CREDITS.md`.
+- `WaveSchedule`: véges terv, szünetek, győzelem. Új záró ellenfél: zászlóhajó.
+- `BattleRunner.TravelledDistance`, `ScrollingLayer`, `ScrollingGrid`: mozgó talaj, rács és háttér. A saját kerekek a talajhoz képest forognak.
+- `MothershipView`, `Prefabs/Mothership`: az anyahajó animált modellje az építőrács mellett: lebeg, villog, lángol, és áttöréskor megrázkódik. Az építési helyek kisebbek lettek.
+- Az M minden hangot némít.
+
+Tesztek: EditMode 164/164, PlayMode 23/23 sikeres. Renderelt kép átnézve a szünetről és a győzelemről. A zenét és a beszédet Claude nem tudta meghallgatni, és a 20 hullám nehézsége nincs végigjátszva.
+
+Ismert hibák: nincs.

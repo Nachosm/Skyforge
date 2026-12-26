@@ -16,19 +16,37 @@ namespace Skyforge.Core
         }
     }
 
-    /// <summary>
-    /// A hullámok ütemezése játékidőben. A terv végén elölről kezdi, és minden újabb körben
-    /// eggyel több ellenfél jön hullámonként, így a játék végtelen, de egyre nehezebb.
-    /// </summary>
+    public enum WavePhase
+    {
+        /// <summary>Visszaszámlálás a következő hullámig, játékidőben.</summary>
+        Countdown,
+
+        /// <summary>Szünet jön, amint a pályán lévő ellenfelek elfogytak.</summary>
+        ClearingBeforeBreak,
+
+        /// <summary>Szünet, valós időben; a végén indul a következő hullám.</summary>
+        Break,
+
+        /// <summary>Az utolsó hullám is elindult.</summary>
+        Finished
+    }
+
+    /// <summary>Véges számú hullám ütemezése, néhány hullámonként szünettel.</summary>
     public class WaveSchedule<T>
     {
         private readonly IReadOnlyList<Wave<T>> waves;
         private readonly float spacing;
+        private readonly int wavesPerBreak;
+        private readonly float breakSeconds;
         private readonly Queue<T> arriving = new Queue<T>();
         private float timeUntilNextEnemy;
+        private float timeUntilNextWave;
+        private float remainingBreak;
 
-        /// <param name="spacing">Az egy hullámon belüli ellenfelek közötti idő.</param>
-        public WaveSchedule(IReadOnlyList<Wave<T>> waves, float spacing)
+        /// <param name="spacing">Az egy hullámon belüli ellenfelek közötti játékidő.</param>
+        /// <param name="wavesPerBreak">Ennyi hullámonként van szünet; az utolsó után nincs.</param>
+        /// <param name="breakSeconds">A szünet hossza valós másodpercben.</param>
+        public WaveSchedule(IReadOnlyList<Wave<T>> waves, float spacing, int wavesPerBreak, float breakSeconds)
         {
             if (waves.Count == 0)
             {
@@ -37,29 +55,73 @@ namespace Skyforge.Core
 
             this.waves = waves;
             this.spacing = spacing;
-            PrepareWave(1);
+            this.wavesPerBreak = wavesPerBreak;
+            this.breakSeconds = breakSeconds;
+            timeUntilNextWave = waves[0].Delay;
         }
 
+        public int WaveCount => waves.Count;
+        public WavePhase Phase { get; private set; }
+
+        /// <summary>Az eddig elindult hullámok száma.</summary>
+        public int LaunchedWaves { get; private set; }
+
         /// <summary>A következő hullám sorszáma, 1-től.</summary>
-        public int NextWaveNumber { get; private set; }
-        public float TimeUntilNextWave { get; private set; }
+        public int NextWaveNumber => LaunchedWaves + 1;
 
-        /// <summary>A következő hullám ellenfelei, az érkezés sorrendjében.</summary>
-        public IReadOnlyList<T> NextEnemies { get; private set; }
+        /// <summary>Ennyi szünet kezdődött el vagy következik most.</summary>
+        public int BreakNumber => LaunchedWaves / wavesPerBreak;
 
-        /// <returns>A most érkező ellenfelek.</returns>
-        public List<T> Tick(float deltaTime)
+        /// <summary>A következő hullám ellenfelei, az érkezés sorrendjében; a végén üres.</summary>
+        public IReadOnlyList<T> NextEnemies =>
+            Phase == WavePhase.Finished ? Array.Empty<T>() : waves[LaunchedWaves].Enemies;
+
+        /// <summary>Minden hullám minden ellenfele megérkezett.</summary>
+        public bool HasEveryoneArrived => Phase == WavePhase.Finished && arriving.Count == 0;
+
+        /// <summary>A következő hullámig hátralévő valós idő; végtelen, ha még nem tudható.</summary>
+        public float SecondsUntilNextWave(float pace) => Phase switch
         {
-            timeUntilNextEnemy = Math.Max(0f, timeUntilNextEnemy - deltaTime);
-            TimeUntilNextWave -= deltaTime;
-            if (TimeUntilNextWave <= 0f)
-            {
-                foreach (T enemy in NextEnemies)
-                {
-                    arriving.Enqueue(enemy);
-                }
+            WavePhase.Countdown => timeUntilNextWave / pace,
+            WavePhase.Break => remainingBreak,
+            _ => float.PositiveInfinity
+        };
 
-                PrepareWave(NextWaveNumber + 1);
+        /// <param name="battleTime">Az eltelt játékidő.</param>
+        /// <param name="realTime">Az eltelt valós idő.</param>
+        /// <param name="enemiesRemain">Van-e még ellenfél a harctéren.</param>
+        /// <returns>A most érkező ellenfelek.</returns>
+        public List<T> Tick(float battleTime, float realTime, bool enemiesRemain)
+        {
+            timeUntilNextEnemy = Math.Max(0f, timeUntilNextEnemy - battleTime);
+            switch (Phase)
+            {
+                case WavePhase.Countdown:
+                    timeUntilNextWave -= battleTime;
+                    if (timeUntilNextWave <= 0f)
+                    {
+                        Launch();
+                    }
+
+                    break;
+
+                case WavePhase.ClearingBeforeBreak:
+                    if (!enemiesRemain && arriving.Count == 0)
+                    {
+                        Phase = WavePhase.Break;
+                        remainingBreak = breakSeconds;
+                    }
+
+                    break;
+
+                case WavePhase.Break:
+                    remainingBreak -= realTime;
+                    if (remainingBreak <= 0f)
+                    {
+                        Launch();
+                    }
+
+                    break;
             }
 
             var arrivals = new List<T>();
@@ -72,22 +134,22 @@ namespace Skyforge.Core
             return arrivals;
         }
 
-        private void PrepareWave(int number)
+        private void Launch()
         {
-            NextWaveNumber = number;
-            Wave<T> wave = waves[(number - 1) % waves.Count];
-            TimeUntilNextWave = wave.Delay;
-
-            // A ráadás a hullám elejére kerül: ott a leggyorsabb jön, nem ütközik a társaiba.
-            int completedRounds = (number - 1) / waves.Count;
-            var enemies = new List<T>();
-            for (int i = 0; i < completedRounds; i++)
+            foreach (T enemy in NextEnemies)
             {
-                enemies.Add(wave.Enemies[0]);
+                arriving.Enqueue(enemy);
             }
 
-            enemies.AddRange(wave.Enemies);
-            NextEnemies = enemies;
+            LaunchedWaves++;
+            if (LaunchedWaves == waves.Count)
+            {
+                Phase = WavePhase.Finished;
+                return;
+            }
+
+            timeUntilNextWave = waves[LaunchedWaves].Delay;
+            Phase = LaunchedWaves % wavesPerBreak == 0 ? WavePhase.ClearingBeforeBreak : WavePhase.Countdown;
         }
     }
 }

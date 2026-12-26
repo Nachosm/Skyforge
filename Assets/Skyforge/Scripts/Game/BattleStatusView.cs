@@ -11,7 +11,9 @@ namespace Skyforge.Game
         [SerializeField] private BattleRunner battle;
         [SerializeField] private InputActionAsset controls;
         [SerializeField] private TextMesh healthLabel;
-        [SerializeField] private GameObject gameOverMessage;
+        [SerializeField] private TextMesh endMessage;
+        [SerializeField] private Color victoryColor = Color.green;
+        [SerializeField] private Color defeatColor = Color.red;
 
         private InputAction restart;
 
@@ -21,7 +23,11 @@ namespace Skyforge.Game
         {
             float health = battle.Simulation.Mothership.Health;
             healthLabel.text = $"Anyahajó: {Mathf.CeilToInt(health)} / {Mothership.MaxHealth:0}";
-            gameOverMessage.SetActive(battle.IsOver);
+            endMessage.gameObject.SetActive(battle.IsOver);
+            endMessage.color = battle.IsWon ? victoryColor : defeatColor;
+            endMessage.text = battle.IsWon
+                ? "Győzelem!\nMinden hullámot kibírtatok.\nR: új játék"
+                : "Az anyahajó elpusztult!\nR: újrakezdés";
 
             if (battle.IsOver && restart.WasPressedThisFrame())
             {

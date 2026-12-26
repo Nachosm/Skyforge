@@ -32,7 +32,7 @@ namespace Skyforge.Game
         private void Update()
         {
             int wave = spawner.Schedule.NextWaveNumber;
-            waveLabel.text = $"{wave}. hullám: {Mathf.CeilToInt(spawner.SecondsUntilNextWave)} mp";
+            waveLabel.text = DescribeState();
             if (markedWave != wave)
             {
                 markedWave = wave;
@@ -44,6 +44,23 @@ namespace Skyforge.Game
             {
                 marker.SetActive(IsWarning && isLit);
             }
+        }
+
+        private string DescribeState()
+        {
+            WaveSchedule<EnemyDesign> schedule = spawner.Schedule;
+            switch (schedule.Phase)
+            {
+                case WavePhase.Finished:
+                    return "Utolsó hullám!";
+                case WavePhase.ClearingBeforeBreak:
+                    return "Szünet következik";
+            }
+
+            int seconds = Mathf.CeilToInt(spawner.SecondsUntilNextWave);
+            return schedule.Phase == WavePhase.Break && !IsWarning
+                ? $"Szünet: {seconds} mp"
+                : $"{schedule.NextWaveNumber} / {schedule.WaveCount}. hullám: {seconds} mp";
         }
 
         private void PlaceMarkers()

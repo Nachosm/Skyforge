@@ -20,7 +20,7 @@ namespace Skyforge.Game
         GameOver
     }
 
-    /// <summary>A játék hangeffektjei; M némít.</summary>
+    /// <summary>A játék hangeffektjei. Az M gomb minden hangot némít, a zenét és a beszédet is.</summary>
     [RequireComponent(typeof(AudioSource))]
     public class SoundPlayer : MonoBehaviour
     {
@@ -42,7 +42,7 @@ namespace Skyforge.Game
         private AudioSource source;
         private InputAction mute;
 
-        public bool IsMuted => source.mute;
+        public bool IsMuted => AudioListener.volume <= 0f;
 
         private void Awake()
         {
@@ -54,7 +54,7 @@ namespace Skyforge.Game
         {
             if (mute.WasPressedThisFrame())
             {
-                source.mute = !source.mute;
+                AudioListener.volume = IsMuted ? 1f : 0f;
             }
         }
 

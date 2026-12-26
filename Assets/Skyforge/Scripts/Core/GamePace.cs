@@ -12,7 +12,7 @@ namespace Skyforge.Core
         // Hangolandó értékek.
         public const float Start = 0.4f;
         public const float Final = 1f;
-        public const float SecondsUntilFinal = 300f;
+        public const float SecondsUntilFinal = 480f;
 
         public static float At(float elapsedSeconds)
         {

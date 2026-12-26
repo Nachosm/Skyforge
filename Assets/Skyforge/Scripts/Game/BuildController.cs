@@ -183,7 +183,7 @@ namespace Skyforge.Game
             if (blueprint != null)
             {
                 structure = blueprint.Blueprint.Upgrade(structure);
-                captain.Announce($"Tökéletes építés! {blueprint.DisplayName}.");
+                captain.AnnouncePerfectBuild(blueprint.DisplayName);
             }
 
             ActiveSlot.Deploy(battle, structure);

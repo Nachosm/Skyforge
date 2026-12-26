@@ -19,6 +19,9 @@ namespace Skyforge.Game
             public Vector3 Current;
         }
 
+        /// <summary>A pálya sebessége a teljes tempónál, mező/s. Hangolandó.</summary>
+        private const float GroundSpeed = 5f;
+
         [SerializeField] private BattleEffects effects;
 
         private readonly Dictionary<StructurePart, PartView> partViews = new Dictionary<StructurePart, PartView>();
@@ -33,8 +36,16 @@ namespace Skyforge.Game
         /// <summary>A csata jelenlegi tempója a valós időhöz képest.</summary>
         public float Pace => GamePace.At(elapsedTime);
 
-        /// <summary>Az anyahajó elpusztult; a harctér megáll.</summary>
-        public bool IsOver => Simulation.Mothership.IsDestroyed;
+        /// <summary>A játékos kibírta az összes hullámot.</summary>
+        public bool IsWon { get; private set; }
+
+        /// <summary>Győzelem, vagy elpusztult az anyahajó; a harctér megáll.</summary>
+        public bool IsOver => IsWon || Simulation.Mothership.IsDestroyed;
+
+        /// <summary>Az anyahajó által megtett látszólagos út; eszerint mozog a pálya.</summary>
+        public float TravelledDistance { get; private set; }
+
+        public void DeclareVictory() => IsWon = true;
 
         /// <summary>Egységet ad a harctérhez; a látványelemek innentől ehhez az objektumhoz tartoznak.</summary>
         public void Add(BattleUnit unit, IReadOnlyDictionary<GridCell, Transform> visualsByCell)
@@ -65,6 +76,7 @@ namespace Skyforge.Game
             }
 
             elapsedTime += Time.deltaTime;
+            TravelledDistance += GroundSpeed * Pace * Time.deltaTime;
             unsimulatedDropTime += Time.deltaTime;
             while (unsimulatedDropTime >= GameRules.FixedTimeStep)
             {
@@ -112,12 +124,15 @@ namespace Skyforge.Game
             foreach (BattleUnit unit in Simulation.Units)
             {
                 float blend = unit.IsDropping ? dropBlend : battleBlend;
+
+                // A saját járművek a mozgó talajhoz képest is haladnak, a kerekük gyorsabban forog.
+                float visibleSpeed = unit.Heading == Heading.Right ? unit.Speed + GroundSpeed : unit.Speed;
                 foreach (StructurePart part in unit.Structure.Parts)
                 {
                     aliveParts.Add(part);
                     PartView view = partViews[part];
                     view.Visual.transform.position = Vector3.Lerp(view.Previous, view.Current, blend);
-                    view.Visual.Animate(unit.Speed * Pace, unit.IsOnGround, Time.deltaTime);
+                    view.Visual.Animate(visibleSpeed * Pace, unit.IsOnGround, Time.deltaTime);
                     ShowDamage(view, part);
                 }
             }

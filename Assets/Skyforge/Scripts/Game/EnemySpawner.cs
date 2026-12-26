@@ -1,10 +1,14 @@
 using System.Collections.Generic;
+using System.Linq;
 using Skyforge.Core;
 using UnityEngine;
 
 namespace Skyforge.Game
 {
-    /// <summary>A hullámterv szerint küldi be az ellenfeleket a harctér jobb széléről.</summary>
+    /// <summary>
+    /// A hullámterv szerint küldi be az ellenfeleket a harctér jobb széléről. Az utolsó
+    /// hullám után, ha már nincs ellenfél a pályán, a játékos győzött.
+    /// </summary>
     public class EnemySpawner : MonoBehaviour
     {
         [SerializeField] private BattleRunner battle;
@@ -14,7 +18,7 @@ namespace Skyforge.Game
         public WaveSchedule<EnemyDesign> Schedule { get; private set; }
 
         /// <summary>A következő hullámig hátralévő valós idő a jelenlegi tempónál.</summary>
-        public float SecondsUntilNextWave => Schedule.TimeUntilNextWave / battle.Pace;
+        public float SecondsUntilNextWave => Schedule.SecondsUntilNextWave(battle.Pace);
 
         private void Awake() => Schedule = plan.CreateSchedule();
 
@@ -25,7 +29,14 @@ namespace Skyforge.Game
                 return;
             }
 
-            foreach (EnemyDesign design in Schedule.Tick(Time.deltaTime * battle.Pace))
+            bool enemiesRemain = battle.Simulation.Units.Any(unit => unit.Heading == Heading.Left);
+            if (Schedule.HasEveryoneArrived && !enemiesRemain)
+            {
+                battle.DeclareVictory();
+                return;
+            }
+
+            foreach (EnemyDesign design in Schedule.Tick(Time.deltaTime * battle.Pace, Time.deltaTime, enemiesRemain))
             {
                 Spawn(design);
             }

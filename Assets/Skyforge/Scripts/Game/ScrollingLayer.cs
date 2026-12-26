@@ -3,8 +3,8 @@ using UnityEngine;
 namespace Skyforge.Game
 {
     /// <summary>
-    /// Vízszintesen ismétlődő háttérréteg. A csata tempójában balra úszik, mintha az
-    /// anyahajó folyamatosan haladna előre; a távolabbi réteg lassabb.
+    /// Vízszintesen ismétlődő réteg, amely a pályával együtt balra mozog, mintha az
+    /// anyahajó folyamatosan haladna előre. A távolabbi réteg lassabb.
     /// </summary>
     [RequireComponent(typeof(Renderer))]
     public class ScrollingLayer : MonoBehaviour
@@ -13,12 +13,11 @@ namespace Skyforge.Game
 
         [SerializeField] private BattleRunner battle;
 
-        [Tooltip("Mező/s a teljes tempónál. Hangolandó.")]
-        [SerializeField] private float speed = 1f;
+        [Tooltip("A talaj sebességéhez viszonyítva: 1 a talaj, 0 a végtelen távoli háttér.")]
+        [SerializeField, Range(0f, 1f)] private float parallax = 1f;
 
         private Material material;
         private float cellsPerRepeat;
-        private float offset;
 
         private void Awake()
         {
@@ -28,12 +27,7 @@ namespace Skyforge.Game
 
         private void Update()
         {
-            if (battle.IsOver)
-            {
-                return;
-            }
-
-            offset = Mathf.Repeat(offset + speed * battle.Pace * Time.deltaTime / cellsPerRepeat, 1f);
+            float offset = Mathf.Repeat(battle.TravelledDistance * parallax / cellsPerRepeat, 1f);
             material.SetTextureOffset(BaseMap, new Vector2(offset, 0f));
         }
 

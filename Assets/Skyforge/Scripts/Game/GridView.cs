@@ -17,6 +17,9 @@ namespace Skyforge.Game
 
         private const float LineOffset = -0.01f;
 
+        private const int VerticesPerQuad = 4;
+
+        private readonly List<Vector3> vertices = new List<Vector3>();
         private Mesh mesh;
 
         public int Columns => columns;
@@ -42,7 +45,7 @@ namespace Skyforge.Game
 
         private Mesh BuildMesh()
         {
-            var vertices = new List<Vector3>();
+            vertices.Clear();
             var background = new List<int>();
             var lines = new List<int>();
 
@@ -60,6 +63,9 @@ namespace Skyforge.Game
                 AddQuad(vertices, lines, lineLeft, bottom, lineLeft + lineWidth, top, LineOffset);
             }
 
+            // Álló jobb szél, hogy mozgó oszlopvonalaknál se legyen nyitott a rács.
+            AddQuad(vertices, lines, right - lineWidth, bottom, right, top, LineOffset);
+
             for (int y = 0; y <= rows; y++)
             {
                 float lineBottom = Mathf.Clamp(bottom + y - lineWidth / 2f, bottom, top - lineWidth);
@@ -72,6 +78,37 @@ namespace Skyforge.Game
             result.SetTriangles(lines, 1);
             result.RecalculateBounds();
             return result;
+        }
+
+        /// <summary>
+        /// Balra tolja a belső oszlopvonalakat, körbefordulva; a rács széle és mérete nem változik.
+        /// </summary>
+        /// <param name="distance">Az összes elmozdulás mezőben.</param>
+        public void ScrollColumns(float distance)
+        {
+            const float left = -0.5f;
+            float right = columns - 0.5f;
+            float shift = Mathf.Repeat(distance, 1f);
+            for (int x = 1; x <= columns; x++)
+            {
+                float lineLeft = Mathf.Clamp(left + x - shift - lineWidth / 2f, left, right - lineWidth);
+
+                // Az első négyszög a háttér, utána az oszlopvonalak jönnek balról jobbra.
+                int first = (1 + x) * VerticesPerQuad;
+                SetX(first, lineLeft);
+                SetX(first + 1, lineLeft);
+                SetX(first + 2, lineLeft + lineWidth);
+                SetX(first + 3, lineLeft + lineWidth);
+            }
+
+            mesh.SetVertices(vertices);
+        }
+
+        private void SetX(int index, float x)
+        {
+            Vector3 vertex = vertices[index];
+            vertex.x = x;
+            vertices[index] = vertex;
         }
 
         private static void AddQuad(

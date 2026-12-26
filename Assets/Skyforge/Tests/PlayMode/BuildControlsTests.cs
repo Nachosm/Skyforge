@@ -351,6 +351,46 @@ namespace Skyforge.Tests
         }
 
         [UnityTest]
+        public IEnumerator Victory_IsShownAndSpoken()
+        {
+            var battle = Object.FindFirstObjectByType<BattleRunner>();
+            var status = Object.FindFirstObjectByType<BattleStatusView>();
+            battle.DeclareVictory();
+            yield return null;
+            yield return null;
+            GameObject message = status.transform.Find("GameOver").gameObject;
+            Assert.That(message.activeSelf);
+            Assert.That(message.GetComponent<TextMesh>().text, Does.StartWith("Győzelem"));
+            Assert.That(battle.IsOver);
+        }
+
+        [UnityTest]
+        public IEnumerator GroundMovesAndMothershipReactsToDamage()
+        {
+            var battle = Object.FindFirstObjectByType<BattleRunner>();
+            var ship = Object.FindFirstObjectByType<MothershipView>();
+            float start = battle.TravelledDistance;
+            yield return new WaitForSeconds(0.5f);
+            Assert.That(battle.TravelledDistance, Is.GreaterThan(start + 0.5f));
+            Assert.That(ship.IsShaking, Is.False);
+
+            battle.Simulation.Mothership.TakeDamage(5f);
+            yield return null;
+            yield return null;
+            Assert.That(ship.IsShaking);
+        }
+
+        [UnityTest]
+        public IEnumerator Music_MovesOnToTheNextTrack()
+        {
+            var music = Object.FindFirstObjectByType<MusicPlayer>();
+            Assert.That(music.TrackIndex, Is.EqualTo(0));
+            music.Play(1);
+            yield return null;
+            Assert.That(music.TrackIndex, Is.EqualTo(1));
+        }
+
+        [UnityTest]
         public IEnumerator M_MutesTheSounds()
         {
             var sounds = Object.FindFirstObjectByType<SoundPlayer>();
@@ -439,7 +479,7 @@ namespace Skyforge.Tests
             yield return null;
             Assert.That(forecast.IsWarning, Is.False);
             string label = GameObject.Find("WaveLabel").GetComponent<TextMesh>().text;
-            Assert.That(label, Does.StartWith("1. hullám").And.EndsWith("mp"));
+            Assert.That(label, Does.StartWith("1 / 20. hullám").And.EndsWith("mp"));
 
             Time.timeScale = 5f;
             yield return new WaitUntil(() => forecast.IsWarning);

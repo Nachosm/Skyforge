@@ -13,6 +13,10 @@ Oldalnézetes, 2.5D retrofuturisztikus játék: a játékos moduláris járműve
 
 A projekt az Universal Render Pipeline-t (URP) és az új Input Systemet használja.
 
+## A játék célja
+
+Bírj ki 20 ellenséges hullámot úgy, hogy az anyahajó életereje ne fogyjon el. Négy hullámonként rövid szünet van.
+
 ## Irányítás
 
 | Billentyű | Művelet |
@@ -22,8 +26,8 @@ A projekt az Universal Render Pipeline-t (URP) és az új Input Systemet haszná
 | Fel nyíl | A leeresztett alkatrész visszatétele |
 | Tab vagy le nyíl | Váltás a három építmény között |
 | Enter | Bevetés: a szerkesztett, kész vagy félkész építmény ledobása |
-| R | Újrakezdés, ha az anyahajó elpusztult |
-| M | Némítás |
+| R | Új játék a győzelem vagy a vereség után |
+| M | Minden hang némítása |
 
 A kiosztás az `Assets/Skyforge/Input/SkyforgeControls.inputactions` fájlban módosítható.
 

@@ -36,7 +36,7 @@ namespace Skyforge.Tests
         public void GroundEnemies_InOneWave_ArriveFasterFirst()
         {
             var plan = AssetDatabase.LoadAssetAtPath<WavePlan>("Assets/Skyforge/Data/WavePlan.asset");
-            Assert.That(plan.Waves, Is.Not.Empty);
+            Assert.That(plan.Waves.Count, Is.EqualTo(20));
             foreach (Wave<EnemyDesign> wave in plan.Waves)
             {
                 Assert.That(wave.Enemies, Is.Not.Empty.And.All.Not.Null);

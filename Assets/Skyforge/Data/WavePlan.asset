@@ -26,15 +26,87 @@ MonoBehaviour:
   - enemies:
     - {fileID: 11400000, guid: 10a9d6d6be53a1c44b40945f1592b22d, type: 2}
     - {fileID: 11400000, guid: 10a9d6d6be53a1c44b40945f1592b22d, type: 2}
-    delay: 16
+    delay: 15
+  - enemies:
+    - {fileID: 11400000, guid: 9d182111e9fc6cc408b4ad7f93fc38a0, type: 2}
+    - {fileID: 11400000, guid: c5107f7df4e5aaa489d2463de409e0aa, type: 2}
+    delay: 14
   - enemies:
     - {fileID: 11400000, guid: 10a9d6d6be53a1c44b40945f1592b22d, type: 2}
     - {fileID: 11400000, guid: 9d182111e9fc6cc408b4ad7f93fc38a0, type: 2}
+    delay: 14
+  - enemies:
+    - {fileID: 11400000, guid: 431ddeb51097a8b46b27b33a1094f497, type: 2}
     - {fileID: 11400000, guid: c5107f7df4e5aaa489d2463de409e0aa, type: 2}
-    delay: 18
+    delay: 15
+  - enemies:
+    - {fileID: 11400000, guid: 10a9d6d6be53a1c44b40945f1592b22d, type: 2}
+    - {fileID: 11400000, guid: 10a9d6d6be53a1c44b40945f1592b22d, type: 2}
+    - {fileID: 11400000, guid: 9d182111e9fc6cc408b4ad7f93fc38a0, type: 2}
+    delay: 15
+  - enemies:
+    - {fileID: 11400000, guid: 9d182111e9fc6cc408b4ad7f93fc38a0, type: 2}
+    - {fileID: 11400000, guid: 9d182111e9fc6cc408b4ad7f93fc38a0, type: 2}
+    - {fileID: 11400000, guid: c5107f7df4e5aaa489d2463de409e0aa, type: 2}
+    delay: 14
+  - enemies:
+    - {fileID: 11400000, guid: 10a9d6d6be53a1c44b40945f1592b22d, type: 2}
+    - {fileID: 11400000, guid: 431ddeb51097a8b46b27b33a1094f497, type: 2}
+    delay: 15
+  - enemies:
+    - {fileID: 11400000, guid: 10a9d6d6be53a1c44b40945f1592b22d, type: 2}
+    - {fileID: 11400000, guid: 10a9d6d6be53a1c44b40945f1592b22d, type: 2}
+    - {fileID: 11400000, guid: 431ddeb51097a8b46b27b33a1094f497, type: 2}
+    delay: 15
   - enemies:
     - {fileID: 11400000, guid: 9d182111e9fc6cc408b4ad7f93fc38a0, type: 2}
     - {fileID: 11400000, guid: 431ddeb51097a8b46b27b33a1094f497, type: 2}
     - {fileID: 11400000, guid: c5107f7df4e5aaa489d2463de409e0aa, type: 2}
-    delay: 20
+    delay: 16
+  - enemies:
+    - {fileID: 11400000, guid: 10a9d6d6be53a1c44b40945f1592b22d, type: 2}
+    - {fileID: 11400000, guid: 10a9d6d6be53a1c44b40945f1592b22d, type: 2}
+    - {fileID: 11400000, guid: 10a9d6d6be53a1c44b40945f1592b22d, type: 2}
+    delay: 15
+  - enemies:
+    - {fileID: 11400000, guid: 9d182111e9fc6cc408b4ad7f93fc38a0, type: 2}
+    - {fileID: 11400000, guid: 9d182111e9fc6cc408b4ad7f93fc38a0, type: 2}
+    - {fileID: 11400000, guid: 431ddeb51097a8b46b27b33a1094f497, type: 2}
+    delay: 15
+  - enemies:
+    - {fileID: 11400000, guid: 10a9d6d6be53a1c44b40945f1592b22d, type: 2}
+    - {fileID: 11400000, guid: 431ddeb51097a8b46b27b33a1094f497, type: 2}
+    - {fileID: 11400000, guid: 431ddeb51097a8b46b27b33a1094f497, type: 2}
+    delay: 16
+  - enemies:
+    - {fileID: 11400000, guid: 10a9d6d6be53a1c44b40945f1592b22d, type: 2}
+    - {fileID: 11400000, guid: 10a9d6d6be53a1c44b40945f1592b22d, type: 2}
+    - {fileID: 11400000, guid: 9d182111e9fc6cc408b4ad7f93fc38a0, type: 2}
+    - {fileID: 11400000, guid: 431ddeb51097a8b46b27b33a1094f497, type: 2}
+    delay: 16
+  - enemies:
+    - {fileID: 11400000, guid: 431ddeb51097a8b46b27b33a1094f497, type: 2}
+    - {fileID: 11400000, guid: 431ddeb51097a8b46b27b33a1094f497, type: 2}
+    - {fileID: 11400000, guid: c5107f7df4e5aaa489d2463de409e0aa, type: 2}
+    delay: 16
+  - enemies:
+    - {fileID: 11400000, guid: 10a9d6d6be53a1c44b40945f1592b22d, type: 2}
+    - {fileID: 11400000, guid: 10a9d6d6be53a1c44b40945f1592b22d, type: 2}
+    - {fileID: 11400000, guid: 10a9d6d6be53a1c44b40945f1592b22d, type: 2}
+    - {fileID: 11400000, guid: 9d182111e9fc6cc408b4ad7f93fc38a0, type: 2}
+    delay: 16
+  - enemies:
+    - {fileID: 11400000, guid: 9d182111e9fc6cc408b4ad7f93fc38a0, type: 2}
+    - {fileID: 11400000, guid: 431ddeb51097a8b46b27b33a1094f497, type: 2}
+    - {fileID: 11400000, guid: 431ddeb51097a8b46b27b33a1094f497, type: 2}
+    - {fileID: 11400000, guid: c5107f7df4e5aaa489d2463de409e0aa, type: 2}
+    delay: 17
+  - enemies:
+    - {fileID: 11400000, guid: 10a9d6d6be53a1c44b40945f1592b22d, type: 2}
+    - {fileID: 11400000, guid: 10a9d6d6be53a1c44b40945f1592b22d, type: 2}
+    - {fileID: 11400000, guid: a57fb41acb55b7748bad1968db8f14ed, type: 2}
+    - {fileID: 11400000, guid: c5107f7df4e5aaa489d2463de409e0aa, type: 2}
+    delay: 18
   spacing: 3
+  wavesPerBreak: 4
+  breakSeconds: 30

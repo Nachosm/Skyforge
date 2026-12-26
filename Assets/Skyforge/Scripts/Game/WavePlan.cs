@@ -24,9 +24,16 @@ namespace Skyforge.Game
         [Tooltip("Az egy hullámon belüli ellenfelek közötti idő.")]
         [SerializeField, Min(0.5f)] private float spacing = 3f;
 
+        [Tooltip("Ennyi hullámonként van szünet.")]
+        [SerializeField, Min(1)] private int wavesPerBreak = 4;
+
+        [Tooltip("A szünet hossza valós másodpercben.")]
+        [SerializeField, Min(1f)] private float breakSeconds = 30f;
+
         public IReadOnlyList<Wave<EnemyDesign>> Waves =>
             Array.ConvertAll(waves, entry => new Wave<EnemyDesign>(entry.enemies, entry.delay));
 
-        public WaveSchedule<EnemyDesign> CreateSchedule() => new WaveSchedule<EnemyDesign>(Waves, spacing);
+        public WaveSchedule<EnemyDesign> CreateSchedule() => 
+            new WaveSchedule<EnemyDesign>(Waves, spacing, wavesPerBreak, breakSeconds);
     }
 }
