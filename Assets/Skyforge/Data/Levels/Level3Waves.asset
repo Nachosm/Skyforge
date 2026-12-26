@@ -34,7 +34,7 @@ MonoBehaviour:
   - enemies:
     - {fileID: 11400000, guid: 0de554307d032424d9fd5a0d03198cd8, type: 2}
     delay: 15
-    supply: 2
+    supply: 1
     supplyRow: 0
   - enemies:
     - {fileID: 11400000, guid: ed0d6bb6d0a8e64458df1414ccd4b54a, type: 2}

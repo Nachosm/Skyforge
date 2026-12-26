@@ -6,7 +6,7 @@ namespace Skyforge.Core
     public class Mothership
     {
         // Hangolandó érték.
-        public const float MaxHealth = 100f;
+        public const float MaxHealth = 50f;
 
         public float Health { get; private set; } = MaxHealth;
         public bool IsDestroyed => Health <= 0f;

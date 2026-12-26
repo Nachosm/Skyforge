@@ -3,6 +3,7 @@ using NUnit.Framework;
 using Skyforge.Game;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
 
@@ -28,10 +29,51 @@ namespace Skyforge.Tests
 
             yield return Press(Key.DownArrow, Key.RightArrow);
             Assert.That(AudioLevels.Get(AudioChannel.Music), Is.EqualTo(0.6f).Within(0.001f));
-            Assert.That(menu.SelectedLabel, Does.Contain("60%"));
+            Assert.That(menu.SelectedValue, Does.Contain("60%"));
 
             yield return Press(Key.Escape);
             Assert.That(menu.Title, Is.EqualTo("Főmenü"));
+        }
+
+        [UnityTest]
+        public IEnumerator Mouse_AdjustsEveryVolume()
+        {
+            Mouse mouse = InputSystem.AddDevice<Mouse>();
+            try
+            {
+                yield return Press(Key.DownArrow, Key.Enter);
+                var channels = (AudioChannel[])System.Enum.GetValues(typeof(AudioChannel));
+                foreach (AudioChannel channel in channels)
+                {
+                    AudioLevels.Set(channel, 1f);
+                }
+
+                yield return null;
+                for (int i = 0; i < channels.Length; i++)
+                {
+                    Bounds value = menu.GetValueBounds(i);
+                    yield return Click(mouse, new Vector3(value.min.x + 0.1f, value.center.y));
+                    yield return Click(mouse, new Vector3(value.min.x + 0.1f, value.center.y));
+                    Assert.That(AudioLevels.Get(channels[i]), Is.EqualTo(0.8f).Within(0.001f), $"{channels[i]}: -");
+
+                    value = menu.GetValueBounds(i);
+                    yield return Click(mouse, new Vector3(value.max.x - 0.1f, value.center.y));
+                    Assert.That(AudioLevels.Get(channels[i]), Is.EqualTo(0.9f).Within(0.001f), $"{channels[i]}: +");
+                }
+            }
+            finally
+            {
+                InputSystem.RemoveDevice(mouse);
+            }
+        }
+
+        private static IEnumerator Click(Mouse mouse, Vector3 worldPosition)
+        {
+            Vector2 position = Camera.main.WorldToScreenPoint(worldPosition);
+            InputSystem.QueueStateEvent(mouse, new MouseState { position = position }.WithButton(MouseButton.Left));
+            yield return null;
+            InputSystem.QueueStateEvent(mouse, new MouseState { position = position });
+            yield return null;
         }
 
         [UnityTest]

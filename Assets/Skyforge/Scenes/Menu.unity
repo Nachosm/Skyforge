@@ -153,6 +153,8 @@ MonoBehaviour:
   titleLabel: {fileID: 2133427315}
   detailLabel: {fileID: 606223257}
   itemTemplate: {fileID: 821447176}
+  valueTemplate: {fileID: 403850485}
+  lineHeight: 1.65
   normalColor: {r: 0.8, g: 0.86, b: 0.92, a: 1}
   selectedColor: {r: 0.45, g: 1, b: 0.75, a: 1}
 --- !u!4 &1095803
@@ -171,6 +173,7 @@ Transform:
   - {fileID: 2133427313}
   - {fileID: 821447178}
   - {fileID: 606223255}
+  - {fileID: 403850487}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &36994062
@@ -537,6 +540,7 @@ MonoBehaviour:
     clip: {fileID: 8300000, guid: aa6d4542b3b1a7542b8b57eded95378c, type: 3}
     volume: 0.6
   controls: {fileID: -944628639613478452, guid: 81f1cbaaf3e201d4aa06f7433c2ba639, type: 3}
+  voiceSample: {fileID: 8300000, guid: 8897483a84480dd42b23df9e7bc76575, type: 3}
 --- !u!82 &168667831
 AudioSource:
   m_ObjectHideFlags: 0
@@ -739,6 +743,110 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 349395335}
   m_Mesh: {fileID: 10210, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &403850484
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 403850487}
+  - component: {fileID: 403850486}
+  - component: {fileID: 403850485}
+  m_Layer: 0
+  m_Name: ValueTemplate
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!102 &403850485
+TextMesh:
+  serializedVersion: 3
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 403850484}
+  m_Text: 
+  m_OffsetZ: 0
+  m_CharacterSize: 0.15234375
+  m_LineSpacing: 1
+  m_Anchor: 3
+  m_Alignment: 0
+  m_TabSize: 4
+  m_FontSize: 64
+  m_FontStyle: 0
+  m_RichText: 1
+  m_Font: {fileID: 12800000, guid: aaef16b9c95da864f9add428a2ace06c, type: 3}
+  m_Color:
+    serializedVersion: 2
+    rgba: 4294967295
+--- !u!23 &403850486
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 403850484}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: aaef16b9c95da864f9add428a2ace06c, type: 3}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!4 &403850487
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 403850484}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 10.4, y: 10.4, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1095803}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &436484644
 GameObject:
   m_ObjectHideFlags: 0
@@ -871,7 +979,7 @@ Transform:
   m_GameObject: {fileID: 606223254}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 3, y: 3.2, z: 0}
+  m_LocalPosition: {x: 3, y: 2.4, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1075,6 +1183,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.MainMenu
   menu: {fileID: 1095802}
+  sounds: {fileID: 168667830}
   levels: {fileID: 11400000, guid: 79b53a5878f4f9f4dac72edb3ed19360, type: 2}
 --- !u!4 &774516107
 Transform:
@@ -1119,7 +1228,7 @@ TextMesh:
   m_GameObject: {fileID: 821447175}
   m_Text: 
   m_OffsetZ: 0
-  m_CharacterSize: 0.0975
+  m_CharacterSize: 0.15234375
   m_LineSpacing: 1
   m_Anchor: 3
   m_Alignment: 0
@@ -1824,7 +1933,7 @@ TextMesh:
   m_GameObject: {fileID: 2133427312}
   m_Text: 
   m_OffsetZ: 0
-  m_CharacterSize: 0.121874996
+  m_CharacterSize: 0.14625
   m_LineSpacing: 1
   m_Anchor: 3
   m_Alignment: 0

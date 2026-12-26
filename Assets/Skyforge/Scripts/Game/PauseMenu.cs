@@ -9,6 +9,7 @@ namespace Skyforge.Game
     {
         [SerializeField] private BattleRunner battle;
         [SerializeField] private MenuView menu;
+        [SerializeField] private SoundPlayer sounds;
         [SerializeField] private InputActionAsset controls;
 
         private InputAction pause;
@@ -44,7 +45,7 @@ namespace Skyforge.Game
         private void ShowMain() => menu.Open("Szünet", new List<MenuItem>
         {
             new MenuItem { Label = () => "Folytatás", Select = Resume },
-            new MenuItem { Label = () => SettingsPage.Title, Select = () => SettingsPage.Open(menu, ShowMain) },
+            new MenuItem { Label = () => SettingsPage.Title, Select = () => SettingsPage.Open(menu, sounds, ShowMain) },
             new MenuItem { Label = () => "Pálya újrakezdése", Select = () => GameSession.StartLevel(GameSession.LevelIndex) },
             new MenuItem { Label = () => "Kilépés a főmenübe", Select = GameSession.OpenMenu }
         }, Resume);

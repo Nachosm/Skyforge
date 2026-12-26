@@ -515,6 +515,22 @@ namespace Skyforge.Tests
         }
 
         [UnityTest]
+        public IEnumerator Forecast_MarksEveryStoreyOfTheEnemies()
+        {
+            // Az 1. pálya utolsó hulláma: légi támadó a 4. szinten és egy háromszintes torony.
+            var forecast = Object.FindFirstObjectByType<WaveForecastView>();
+            while (spawner.Schedule.NextWaveNumber < spawner.Schedule.WaveCount)
+            {
+                spawner.Schedule.Tick(0.5f, 0.5f, false);
+            }
+
+            yield return null;
+            Assert.That(
+                forecast.Markers.Select(marker => marker.transform.position.y),
+                Is.EquivalentTo(new[] { 0f, 1f, 2f, 4f }));
+        }
+
+        [UnityTest]
         public IEnumerator Captain_ReportsTheBreakthrough()
         {
             var battle = Object.FindFirstObjectByType<BattleRunner>();

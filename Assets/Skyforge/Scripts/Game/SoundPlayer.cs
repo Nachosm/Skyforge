@@ -39,8 +39,12 @@ namespace Skyforge.Game
         [SerializeField] private Entry[] entries;
         [SerializeField] private InputActionAsset controls;
 
+        [Tooltip("Egy kapitánymondat, amellyel a beszéd hangereje kipróbálható.")]
+        [SerializeField] private AudioClip voiceSample;
+
         private readonly Dictionary<Sound, float> lastPlayed = new Dictionary<Sound, float>();
         private AudioSource source;
+        private AudioSource sampleSource;
         private InputAction mute;
 
         public bool IsMuted => AudioLevels.IsMuted;
@@ -58,6 +62,18 @@ namespace Skyforge.Game
             {
                 AudioLevels.IsMuted = !AudioLevels.IsMuted;
             }
+        }
+
+        public void PlayVoiceSample()
+        {
+            if (sampleSource == null)
+            {
+                sampleSource = gameObject.AddComponent<AudioSource>();
+                sampleSource.clip = voiceSample;
+            }
+
+            sampleSource.volume = AudioLevels.Get(AudioChannel.Voice);
+            sampleSource.Play();
         }
 
         public void Play(Sound sound)

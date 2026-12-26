@@ -7,6 +7,7 @@ namespace Skyforge.Game
     public class MainMenu : MonoBehaviour
     {
         [SerializeField] private MenuView menu;
+        [SerializeField] private SoundPlayer sounds;
         [SerializeField] private LevelList levels;
 
         private void Start() => ShowMain();
@@ -14,7 +15,7 @@ namespace Skyforge.Game
         private void ShowMain() => menu.Open("Főmenü", new List<MenuItem>
         {
             new MenuItem { Label = () => "Játék", Select = ShowLevels },
-            new MenuItem { Label = () => SettingsPage.Title, Select = () => SettingsPage.Open(menu, ShowMain) },
+            new MenuItem { Label = () => SettingsPage.Title, Select = () => SettingsPage.Open(menu, sounds, ShowMain) },
             new MenuItem { Label = () => "Kilépés", Select = Application.Quit }
         });
 
@@ -25,7 +26,7 @@ namespace Skyforge.Game
             {
                 int index = i;
                 LevelDefinition level = levels.Levels[i];
-                string mark = GameSession.IsCompleted(i) ? "  (teljesítve)" : string.Empty;
+                string mark = GameSession.IsCompleted(i) ? "  (kész)" : string.Empty;
                 items.Add(new MenuItem
                 {
                     Label = () => $"{index + 1}. {level.DisplayName}{mark}",

@@ -53,7 +53,7 @@ A specifikáció hiányosságainak pótlása. A felhasználó 2026-12-26-án elf
 | Gyenge emelőerő | A felszálláshoz gyenge rakéta vagy csészealj is lassítja az esést (legkisebb szorzó 0,3), így a T04 szerint megmentheti a szerkezetet. Claude alapértéke, hangolandó. | S10 |
 | Ledobás iránya | A szerkezet az építés helyéről függőlegesen ereszkedik; a hajtása a földet éréskor vagy a repülési magasság elérésekor indul. | S10 |
 | Ütközés utáni mozgás | Az egységek lendületmegmaradással szétpattannak (rugalmasság 0,3, legalább 1 mező/s), majd hajtásuk újra egymásnak viszi őket. Egy érintkezés így csak egyszer sebez, és az egységek nem haladnak át egymáson. Claude alapértéke, hangolandó. | S11 |
-| Anyahajó életereje | 100. Az áttörő ellenfél annyit sebez, amennyi a megmaradt tömege (Q). Claude alapértéke, hangolandó. | S12, S17 után |
+| Anyahajó életereje | 50 (a felhasználó döntése). Az áttörő ellenfél annyit sebez, amennyi a megmaradt tömege (Q); ez Claude alapértéke, hangolandó. | S12, S17 után |
 | Pályák és hullámok | Három pálya 6, 8 és 8 hullámmal (a felhasználó döntése): Peremváros, Vörös sivatag, Acélbolygó. Mindegyik az elejétől választható. A nehézség az ellenséges építmények méretétől, számától és a tempótól függ. Minden a `Data/Levels` assetekben hangolható. | S17 után |
 | Szünetek | Az 1. pályán 2, a másik kettőn 3 hullámonként, amint elfogytak az ellenfelek, 30 valós másodperc; ilyenkor a kapitány beszél. A szünet a felhasználó döntése, a gyakoriság és a hossz Claude alapértéke, hangolandó. | S17 után |
 | Pálya mozgása | A talaj, a harctér oszlopvonalai és a háttér folyamatosan balra mozognak, teljes tempónál 5 mező/s-mal (a felhasználó döntése). Ez látvány: a szimulációt nem befolyásolja. | S17 után |
@@ -393,3 +393,26 @@ Nehézségpróba egyszerű, mindig ugyanazt a két járművet bevető szimulált
 | 15 másodpercenként | 66 | vereség | vereség |
 
 Ismert hibák: nincs. Ember még nem játszotta végig a pályákat.
+
+### Javítások a menü után
+
+**DONE, 2026-12-26**, a felhasználó visszajelzésére.
+
+- Hiba: a beállításokban egérrel csak a zene volt állítható. A kattintás a teljes sor közepéhez képest döntött, ezért a hosszabb feliratoknál a „−” is hangosított. Most az érték külön oszlopban van, és csak az számít. Új teszt mind a négy hangerőt egérrel ellenőrzi.
+- A kapitány hangerejének állításakor egy próbamondat szól.
+- Nagyobb menübetűk.
+- A hullám-előrejelzés minden szintet jelez, amelyet valamelyik érkező ellenfél elfoglal.
+- Az anyahajó életereje 50. Emiatt a 3. pálya 4. hulláma javítókészletet hoz.
+
+Tesztek: EditMode 171/171, PlayMode 32/32 sikeres. Renderelt kép átnézve.
+
+Nehézségpróba 50 életerővel, egyszeri szimulált játékosokkal (az anyahajó végső életereje; az idő egy jármű megépítésére értendő):
+
+| Játékos | 1. pálya | 2. pálya | 3. pálya |
+|---|---|---|---|
+| Egyszerű, 6,5 mp | 50 | 37 | vereség a 8. hullámban |
+| Egyszerű, 10 mp | 50 | 30 | vereség |
+| Ügyes (kétszintes légi járművel is), 5 mp | 50 | 50 | 33 |
+| Ügyes, 6 mp | 50 | 50 | vereség a 8. hullámban |
+
+Ismert hibák: nincs.

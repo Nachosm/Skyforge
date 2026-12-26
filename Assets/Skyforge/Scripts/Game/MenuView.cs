@@ -10,6 +10,9 @@ namespace Skyforge.Game
     {
         public Func<string> Label;
 
+        /// <summary>Állítható menüpontnál az érték, külön oszlopban: „-  50%  +”.</summary>
+        public Func<string> Value;
+
         /// <summary>A kijelölt menüponthoz tartozó magyarázat; elhagyható.</summary>
         public Func<string> Detail;
         public Action Select;
@@ -21,8 +24,6 @@ namespace Skyforge.Game
     /// <summary>Billentyűzettel és egérrel is kezelhető, egyoszlopos menü.</summary>
     public class MenuView : MonoBehaviour
     {
-        private const float LineHeight = 1.25f;
-
         [SerializeField] private InputActionAsset controls;
         [SerializeField] private SoundPlayer sounds;
         [SerializeField] private TextMesh titleLabel;
@@ -30,10 +31,15 @@ namespace Skyforge.Game
 
         [Tooltip("Kikapcsolt minta; az első menüpont helyén.")]
         [SerializeField] private TextMesh itemTemplate;
+
+        [Tooltip("Kikapcsolt minta az állítható menüpontok értékéhez, az első sorban.")]
+        [SerializeField] private TextMesh valueTemplate;
+        [SerializeField, Min(0.1f)] private float lineHeight = 1.25f;
         [SerializeField] private Color normalColor = Color.white;
         [SerializeField] private Color selectedColor = Color.green;
 
         private readonly List<TextMesh> labels = new List<TextMesh>();
+        private readonly List<TextMesh> values = new List<TextMesh>();
         private IReadOnlyList<MenuItem> items = Array.Empty<MenuItem>();
         private InputActionMap actions;
         private Action back;
@@ -43,7 +49,10 @@ namespace Skyforge.Game
         public bool IsOpen => gameObject.activeSelf;
         public string Title => titleLabel.text;
         public int SelectedIndex { get; private set; }
-        public string SelectedLabel => items[SelectedIndex].Label();
+        public string SelectedValue => items[SelectedIndex].Value();
+
+        /// <summary>Az érték helye a képernyő síkjában; a bal fele csökkent, a jobb növel.</summary>
+        public Bounds GetValueBounds(int index) => values[index].GetComponent<Renderer>().bounds;
 
         /// <param name="onBack">Escape hatására fut; elhagyható.</param>
         public void Open(string title, IReadOnlyList<MenuItem> menuItems, Action onBack = null, int selectedIndex = 0)
@@ -58,21 +67,27 @@ namespace Skyforge.Game
 
             // Az a billentyű, amely megnyitotta, itt már ne számítson.
             openedFrame = Time.frameCount;
-            foreach (TextMesh label in labels)
-            {
-                Destroy(label.gameObject);
-            }
-
-            labels.Clear();
-            for (int i = 0; i < items.Count; i++)
-            {
-                TextMesh label = Instantiate(itemTemplate, itemTemplate.transform.parent);
-                label.transform.localPosition += Vector3.down * (i * LineHeight);
-                label.gameObject.SetActive(true);
-                labels.Add(label);
-            }
+            Rebuild(labels, itemTemplate);
+            Rebuild(values, valueTemplate);
 
             Refresh();
+        }
+
+        private void Rebuild(List<TextMesh> lines, TextMesh template)
+        {
+            foreach (TextMesh line in lines)
+            {
+                Destroy(line.gameObject);
+            }
+
+            lines.Clear();
+            for (int i = 0; i < items.Count; i++)
+            {
+                TextMesh line = Instantiate(template, template.transform.parent);
+                line.transform.localPosition += Vector3.down * (i * lineHeight);
+                line.gameObject.SetActive(true);
+                lines.Add(line);
+            }
         }
 
         public void Close() => gameObject.SetActive(false);
@@ -133,18 +148,16 @@ namespace Skyforge.Game
             Vector2 position = Camera.main.ScreenToWorldPoint(pointer);
             for (int i = 0; i < labels.Count; i++)
             {
-                Bounds bounds = labels[i].GetComponent<Renderer>().bounds;
-                if (Mathf.Abs(position.y - bounds.center.y) > LineHeight / 2f ||
-                    position.x < bounds.min.x || position.x > bounds.max.x)
+                bool isOnValue = items[i].Value != null && IsOver(GetValueBounds(i), position);
+                if (!isOnValue && !IsOver(labels[i].GetComponent<Renderer>().bounds, position))
                 {
                     continue;
                 }
 
                 SelectedIndex = i;
-                if (isClicked && items[i].Adjust != null)
+                if (isClicked && isOnValue)
                 {
-                    // A felirat jobb felén kattintva nő, a bal felén csökken.
-                    Adjust(items[i], position.x < bounds.center.x ? -1 : 1);
+                    Adjust(items[i], position.x < GetValueBounds(i).center.x ? -1 : 1);
                 }
                 else if (isClicked)
                 {
@@ -154,6 +167,10 @@ namespace Skyforge.Game
                 return;
             }
         }
+
+        private bool IsOver(Bounds bounds, Vector2 position) =>
+            Mathf.Abs(position.y - bounds.center.y) <= lineHeight / 2f &&
+            position.x >= bounds.min.x && position.x <= bounds.max.x;
 
         private bool Pressed(string actionName) => actions[actionName].WasPressedThisFrame();
 
@@ -186,7 +203,8 @@ namespace Skyforge.Game
             for (int i = 0; i < items.Count; i++)
             {
                 labels[i].text = items[i].Label();
-                labels[i].color = i == SelectedIndex ? selectedColor : normalColor;
+                values[i].text = items[i].Value?.Invoke() ?? string.Empty;
+                labels[i].color = values[i].color = i == SelectedIndex ? selectedColor : normalColor;
             }
 
             detailLabel.text = items[SelectedIndex].Detail?.Invoke() ?? string.Empty;

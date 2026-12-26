@@ -20,14 +20,14 @@ namespace Skyforge.Tests
             var battle = new BattleSimulation();
             var collected = new List<PickupType>();
             battle.PickupCollected += pickup => collected.Add(pickup.Type);
-            battle.Mothership.TakeDamage(60f);
+            battle.Mothership.TakeDamage(40f);
             battle.SendPickup(PickupType.Repair, 0);
             battle.Add(new BattleUnit(TestParts.Build("w"), Heading.Right, 15f, 0f));
 
             Run(battle, 5f);
             Assert.That(collected, Is.EqualTo(new[] { PickupType.Repair }));
             Assert.That(battle.Pickups, Is.Empty);
-            Assert.That(battle.Mothership.Health, Is.EqualTo(Mothership.MaxHealth - 60f + BattleSimulation.RepairAmount));
+            Assert.That(battle.Mothership.Health, Is.EqualTo(Mothership.MaxHealth - 40f + BattleSimulation.RepairAmount));
         }
 
         [Test]

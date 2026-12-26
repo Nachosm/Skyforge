@@ -7,7 +7,7 @@ namespace Skyforge.Game
 {
     /// <summary>
     /// A következő hullám sorszáma és ideje, valamint a harctér jobb szélén villogó nyilak
-    /// azokon a magasságokon, ahol az ellenfelek érkeznek.
+    /// minden szinten, amelyet valamelyik érkező ellenfél elfoglal.
     /// </summary>
     public class WaveForecastView : MonoBehaviour
     {
@@ -63,6 +63,12 @@ namespace Skyforge.Game
                 : $"{schedule.NextWaveNumber} / {schedule.WaveCount}. hullám: {seconds} mp";
         }
 
+        private static IEnumerable<float> OccupiedHeights(Structure structure)
+        {
+            float lowest = Lift.TargetHeight(structure);
+            return structure.Parts.Select(part => lowest + part.Cell.Y - structure.LowestRow);
+        }
+
         private void PlaceMarkers()
         {
             foreach (GameObject marker in markers)
@@ -72,7 +78,8 @@ namespace Skyforge.Game
 
             markers.Clear();
             IEnumerable<float> heights = spawner.Schedule.NextEnemies
-                .Select(design => Lift.TargetHeight(design.CreateStructure()))
+                .Select(design => design.CreateStructure())
+                .SelectMany(OccupiedHeights)
                 .Distinct();
             foreach (float height in heights)
             {
