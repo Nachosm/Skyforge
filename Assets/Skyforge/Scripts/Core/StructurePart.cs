@@ -1,3 +1,5 @@
+using System;
+
 namespace Skyforge.Core
 {
     /// <summary>
@@ -10,10 +12,17 @@ namespace Skyforge.Core
         public GridCell Cell { get; }
         public PartStats Stats { get; }
 
+        /// <summary>Az aktuális tartósság; nullánál az alkatrész megsemmisült.</summary>
+        public float Durability { get; private set; }
+        public bool IsDestroyed => Durability <= 0f;
+
         public StructurePart(GridCell cell, PartStats stats)
         {
             Cell = cell;
             Stats = stats;
+            Durability = stats.Durability;
         }
+
+        public void TakeDamage(float damage) => Durability = Math.Max(0f, Durability - damage);
     }
 }

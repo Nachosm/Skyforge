@@ -38,6 +38,7 @@ namespace Skyforge.Tests
         [TearDown]
         public void TearDown()
         {
+            Time.timeScale = 1f;
             InputSystem.RemoveDevice(keyboard);
             InputSystem.settings.backgroundBehavior = originalBackgroundBehavior;
             InputSystem.settings.editorInputBehaviorInPlayMode = originalEditorBehavior;
@@ -184,6 +185,42 @@ namespace Skyforge.Tests
             yield return Press(Key.Space, Key.RightArrow, Key.Space);
             Assert.That(controller.Grid.PartCount, Is.EqualTo(1));
             Assert.That(CoolingDownParts(), Is.EqualTo(new[] { "wheel_small" }));
+        }
+
+        [UnityTest]
+        public IEnumerator Enter_DropsTheStructureWhichLandsAndDrivesOff()
+        {
+            var battle = Object.FindFirstObjectByType<BattleRunner>();
+            Transform grid = GameObject.Find("BuildGrid").transform;
+            int childrenBefore = grid.childCount;
+
+            // Üres rácsnál nincs mit bevetni.
+            yield return Press(Key.Enter);
+            Assert.That(battle.Simulation.Units, Is.Empty);
+
+            GridCell first = controller.Cursor;
+            yield return Press(Key.Space, Key.W, Key.RightArrow, Key.Space);
+            Transform wheel = grid.GetChild(childrenBefore);
+            Vector3 start = wheel.position;
+
+            yield return Press(Key.Enter);
+            Assert.That(controller.Grid.PartCount, Is.EqualTo(0));
+            Assert.That(controller.Grid.CanPlace(first));
+            Assert.That(grid.childCount, Is.EqualTo(childrenBefore));
+            BattleUnit unit = battle.Simulation.Units.Single();
+            Assert.That(unit.Structure.Parts.Count, Is.EqualTo(2));
+
+            // Függőlegesen, az építés helyéről indul.
+            yield return new WaitForSeconds(0.5f);
+            Assert.That(wheel.position.x, Is.EqualTo(start.x).Within(0.001f));
+            Assert.That(wheel.position.y, Is.LessThan(start.y).And.GreaterThan(start.y - 2f));
+
+            Time.timeScale = 5f;
+            yield return new WaitForSeconds(5f);
+            Time.timeScale = 1f;
+            Assert.That(unit.IsOnGround);
+            Assert.That(wheel.position.y, Is.EqualTo(0f).Within(0.001f));
+            Assert.That(wheel.position.x, Is.GreaterThan(start.x + 1f));
         }
 
         private static string[] CoolingDownParts() =>

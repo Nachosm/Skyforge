@@ -42,7 +42,7 @@ namespace Skyforge.Tests
         }
 
         [Test]
-        public void OverloadedStructure_DropsItsRemainsWhichCannotMove()
+        public void OverloadedStructure_LeavesTheRemainsWhereTheyWere()
         {
             BattleSimulation battle = Battle(Grounded("d", "d", "d", "w"));
 
@@ -50,10 +50,6 @@ namespace Skyforge.Tests
             BattleUnit remains = battle.Units.Single();
             Assert.That(remains.Structure.Parts.Count, Is.EqualTo(2));
             Assert.That(remains.Height, Is.EqualTo(2f), "a megmaradt rész a helyéről indul");
-
-            Run(battle, 3f);
-            Assert.That(battle.Units.Single().IsOnGround);
-            Assert.That(battle.Units.Single().Speed, Is.EqualTo(0f));
         }
 
         [Test]
@@ -71,10 +67,12 @@ namespace Skyforge.Tests
             battle.Step();
             Assert.That(battle.Units.Single().Structure.Parts.Count, Is.EqualTo(3));
 
-            // A maradék leesik, és stabilan megáll a talajon.
-            Run(battle, 2f);
-            Assert.That(battle.Units.Single().IsOnGround);
-            Assert.That(battle.Units.Single().Structure.Parts.Count, Is.EqualTo(3));
+            // A maradék leesik; a két kerék a becsapódáskor eltörik, a mozgásképtelen fúró megáll.
+            Run(battle, 3f);
+            BattleUnit drill = battle.Units.Single();
+            Assert.That(drill.Structure.Parts.Single().Stats.Type, Is.EqualTo(PartType.Drill));
+            Assert.That(drill.IsOnGround);
+            Assert.That(drill.Speed, Is.EqualTo(0f));
         }
 
         [Test]
@@ -86,17 +84,19 @@ namespace Skyforge.Tests
             Assert.That(battle.Units.Single(), Is.SameAs(unit));
         }
 
-        [Test]
-        public void T05_LosingTheRocket_MakesTheRestFall()
+        [TestCase("RW", 1, TestName = "T05: a rakéta elvesztése után a kerék leesik és túléli")]
+        [TestCase("RD", 0, TestName = "T05: a rakéta elvesztése után a fúró leesik és összetörik")]
+        public void T05_LosingTheRocket_MakesTheRestFall(string row, int expectedUnits)
         {
-            var unit = new BattleUnit(TestParts.Build("Rd"), Heading.Right, 0f, 4f);
+            var unit = new BattleUnit(TestParts.Build(row), Heading.Right, 0f, 4f);
             StructurePart rocket = unit.Structure.GetPart(new GridCell(0, 0));
 
             BattleSimulation battle = Battle(unit.BreakApart(new[] { rocket }).ToArray());
             Assert.That(battle.Units.Single().Height, Is.EqualTo(4f));
 
             Run(battle, 3f);
-            Assert.That(battle.Units.Single().IsOnGround);
+            Assert.That(battle.Units.Count, Is.EqualTo(expectedUnits));
+            Assert.That(battle.Units.All(piece => piece.IsOnGround));
         }
 
         [Test]

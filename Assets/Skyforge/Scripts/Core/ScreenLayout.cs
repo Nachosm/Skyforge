@@ -31,6 +31,12 @@ namespace Skyforge.Core
             Battle.XMin + GameRules.BuildColumns,
             Battle.YMax + GridGap + GameRules.BuildRows);
 
+        /// <summary>
+        /// Az építőrács alsó sorának magassága a harctér koordinátáiban. A két rács oszlopai
+        /// egymás alatt vannak, ezért a szerkezet az építés helyéről függőlegesen eshet le.
+        /// </summary>
+        public static readonly float BuildRowZeroHeight = Build.YMin - Battle.YMin;
+
         /// <summary>A választósáv; minden építőoszlop fölött egy alkatrész van.</summary>
         public static readonly Area Palette = new Area(
             Build.XMin,

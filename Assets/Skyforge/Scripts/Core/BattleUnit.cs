@@ -12,7 +12,15 @@ namespace Skyforge.Core
     /// <summary>Egy önállóan mozgó szerkezet a harctéren.</summary>
     public class BattleUnit
     {
+        // Az anyahajó fékezve engedi le a szerkezetet; a leváló részek szabadon zuhannak. Hangolandó.
+        private const float MaxDropSpeed = 2.5f;
+
+        // Ennyire kell megközelíteni a célmagasságot, hogy az ereszkedés véget érjen.
+        private const float ArrivalTolerance = 0.1f;
+
         private readonly VerticalMotion vertical;
+        private readonly float maxFallSpeed;
+        private bool isDropping;
 
         public Structure Structure { get; }
         public Heading Heading { get; }
@@ -27,18 +35,30 @@ namespace Skyforge.Core
         public float Speed { get; private set; }
         public bool IsOnGround => vertical.IsOnGround;
 
+        /// <summary>A legutóbbi időlépésben történt földet érés sebessége, egyébként nulla.</summary>
+        public float ImpactSpeed { get; private set; }
+
         public BattleUnit(Structure structure, Heading heading, float x, float height)
-            : this(structure, heading, x, new VerticalMotion(height), 0f)
+            : this(structure, heading, x, new VerticalMotion(height), 0f, VerticalMotion.MaxSpeed)
         {
         }
 
-        private BattleUnit(Structure structure, Heading heading, float x, VerticalMotion vertical, float speed)
+        private BattleUnit(
+            Structure structure, Heading heading, float x, VerticalMotion vertical, float speed, float maxFallSpeed)
         {
             Structure = structure;
             Heading = heading;
             X = x;
             Speed = speed;
             this.vertical = vertical;
+            this.maxFallSpeed = maxFallSpeed;
+        }
+
+        /// <summary>A bevetett szerkezet az építőrácson elfoglalt helyéről indul lefelé.</summary>
+        public static BattleUnit Drop(Structure structure)
+        {
+            var motion = new VerticalMotion(ScreenLayout.BuildRowZeroHeight + structure.LowestRow);
+            return new BattleUnit(structure, Heading.Right, 0f, motion, 0f, MaxDropSpeed) { isDropping = true };
         }
 
         /// <summary>
@@ -51,7 +71,17 @@ namespace Skyforge.Core
 
         public void Step(float deltaTime)
         {
-            vertical.Step(Lift.TargetHeight(Structure), deltaTime);
+            float targetHeight = Lift.TargetHeight(Structure);
+            ImpactSpeed = vertical.Step(targetHeight, deltaTime, maxFallSpeed * Lift.FallFactor(Structure));
+
+            // A ledobott szerkezet függőlegesen érkezik, a hajtása csak utána indul el.
+            bool hasArrived = targetHeight > 0f ? Height <= targetHeight + ArrivalTolerance : IsOnGround;
+            isDropping = isDropping && !hasArrived;
+            if (isDropping)
+            {
+                return;
+            }
+
             Speed = Drive.Approach(Speed, Drive.TargetSpeed(Structure, IsOnGround), deltaTime);
             X += (int)Heading * Speed * deltaTime;
         }
@@ -74,7 +104,7 @@ namespace Skyforge.Core
             {
                 float height = Height + component.LowestRow - previousLowestRow;
                 var motion = new VerticalMotion(height, vertical.Velocity);
-                pieces.Add(new BattleUnit(component, Heading, X, motion, Speed));
+                pieces.Add(new BattleUnit(component, Heading, X, motion, Speed, VerticalMotion.MaxSpeed));
             }
 
             return pieces;

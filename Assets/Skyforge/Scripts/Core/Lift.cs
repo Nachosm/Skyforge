@@ -9,11 +9,39 @@ namespace Skyforge.Core
         private const float RocketBaseHeight = 1f;
         private const float SaucerHeight = 5f;
 
+        private const float SmallestFallFactor = 0.3f;
+
         /// <summary>
         /// Az a magasság, amelyen a szerkezet legalsó sora lebegne. Nulla, ha nincs, ami a
         /// levegőben tartsa. A szerkezet teteje nem kerülhet a harctér legfelső sora fölé.
         /// </summary>
         public static float TargetHeight(Structure structure)
+        {
+            float? height = UnlimitedHeight(structure);
+            if (height == null)
+            {
+                return 0f;
+            }
+
+            int rows = structure.HighestRow - structure.LowestRow + 1;
+            float highestAllowed = GameRules.BattleRows - rows;
+            return Math.Max(0f, Math.Min(height.Value, highestAllowed));
+        }
+
+        /// <summary>
+        /// A zuhanás sebességének szorzója. Emelőerő nélkül 1; a felszálláshoz gyenge
+        /// emelőerő is lassít, annál jobban, minél kevesebb hiányzik a lebegéshez.
+        /// </summary>
+        public static float FallFactor(Structure structure)
+        {
+            float? height = UnlimitedHeight(structure);
+            return height == null
+                ? 1f
+                : Math.Max(SmallestFallFactor, Math.Min(-height.Value / structure.TotalMass, 1f));
+        }
+
+        /// <summary>A korlátozás nélküli célmagasság; null, ha semmi sem emel.</summary>
+        private static float? UnlimitedHeight(Structure structure)
         {
             bool hasRocket = false;
             bool hasSaucer = false;
@@ -34,24 +62,18 @@ namespace Skyforge.Core
                 }
             }
 
-            float height;
             if (hasSaucer)
             {
                 // Minden csészealj a saját súlyát tartja; több csészealj sem emel magasabbra.
-                height = SaucerHeight - weightWithoutSaucers;
-            }
-            else if (hasRocket)
-            {
-                height = RocketBaseHeight - weight;
-            }
-            else
-            {
-                return 0f;
+                return SaucerHeight - weightWithoutSaucers;
             }
 
-            int rows = structure.HighestRow - structure.LowestRow + 1;
-            float highestAllowed = GameRules.BattleRows - rows;
-            return Math.Max(0f, Math.Min(height, highestAllowed));
+            if (hasRocket)
+            {
+                return RocketBaseHeight - weight;
+            }
+
+            return null;
         }
     }
 }

@@ -30,16 +30,16 @@ namespace Skyforge.Core
                 unit.Step(GameRules.FixedTimeStep);
             }
 
-            BreakOverloadedParts();
+            ResolveGroundContact();
             RemoveUnitsThatLeft();
         }
 
         /// <summary>
-        /// Időlépésenként egy töréshullám. A leváló részek leesnek, és földet éréskor újra
-        /// ellenőrizzük őket, így az omlás fokozatos. Minden hullám legalább egy alkatrészt
-        /// elpusztít, ezért az omlás biztosan véget ér.
+        /// A becsapódás és a túlterhelés törései. Időlépésenként egy töréshullám van: a leváló
+        /// részek leesnek, és földet éréskor újra ellenőrizzük őket, így az omlás fokozatos.
+        /// Minden hullám legalább egy alkatrészt elpusztít, ezért az omlás biztosan véget ér.
         /// </summary>
-        private void BreakOverloadedParts()
+        private void ResolveGroundContact()
         {
             for (int i = units.Count - 1; i >= 0; i--)
             {
@@ -49,16 +49,23 @@ namespace Skyforge.Core
                     continue;
                 }
 
-                List<StructurePart> overloaded = StructuralLoad.FindOverloaded(unit.Structure);
-                if (overloaded.Count == 0)
+                string cause = "Becsapódás";
+                List<StructurePart> destroyed = Landing.ApplyDamage(unit.Structure, unit.ImpactSpeed);
+                if (destroyed.Count == 0)
+                {
+                    cause = "Túlterhelés";
+                    destroyed = StructuralLoad.FindOverloaded(unit.Structure);
+                }
+
+                if (destroyed.Count == 0)
                 {
                     continue;
                 }
 
-                List<BattleUnit> pieces = unit.BreakApart(overloaded);
+                List<BattleUnit> pieces = unit.BreakApart(destroyed);
                 units.RemoveAt(i);
                 units.InsertRange(i, pieces);
-                Log($"Túlterhelés miatt eltört {overloaded.Count} alkatrész, {pieces.Count} rész maradt.");
+                Log($"{cause} miatt eltört {destroyed.Count} alkatrész, {pieces.Count} rész maradt.");
             }
         }
 

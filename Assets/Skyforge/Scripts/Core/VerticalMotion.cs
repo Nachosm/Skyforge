@@ -29,21 +29,27 @@ namespace Skyforge.Core
         /// Egy fix időlépés. Pozitív célmagasságnál a szerkezet simán beáll rá, nullánál
         /// fékezés nélkül zuhan, hogy a talajnak a saját sebességével csapódjon.
         /// </summary>
-        public void Step(float targetHeight, float deltaTime)
+        /// <returns>A becsapódás sebessége, ha most ért földet, egyébként nulla.</returns>
+        public float Step(float targetHeight, float deltaTime, float maxFallSpeed = MaxSpeed)
         {
+            bool wasInAir = !IsOnGround;
             float acceleration = targetHeight > 0f
                 ? Stiffness * (targetHeight - Height) - Damping * Velocity
                 : -Gravity;
 
             float velocity = Velocity + acceleration * deltaTime;
-            Velocity = Math.Max(-MaxSpeed, Math.Min(velocity, MaxSpeed));
+            Velocity = Math.Max(-maxFallSpeed, Math.Min(velocity, MaxSpeed));
             Height += Velocity * deltaTime;
 
-            if (Height <= 0f)
+            if (Height > 0f)
             {
-                Height = 0f;
-                Velocity = Math.Max(0f, Velocity);
+                return 0f;
             }
+
+            float impactSpeed = wasInAir ? -Velocity : 0f;
+            Height = 0f;
+            Velocity = 0f;
+            return impactSpeed;
         }
     }
 }

@@ -19,15 +19,17 @@ namespace Skyforge.Game
         [SerializeField] private PartVisualLibrary visuals;
         [SerializeField] private PartPalette palette;
         [SerializeField] private CursorView cursorView;
+        [SerializeField] private BattleRunner battle;
 
         [Tooltip("A rács, amelynek helyi (x, y) koordinátája az (x, y) mező középpontja.")]
         [SerializeField] private Transform gridOrigin;
 
         private readonly Dictionary<PartDefinition, Cooldown> cooldowns = new Dictionary<PartDefinition, Cooldown>();
+        private Dictionary<GridCell, Transform> placedVisuals = new Dictionary<GridCell, Transform>();
         private InputActionMap actions;
         private PartSelector selector;
 
-        public BuildGrid Grid { get; } = new BuildGrid();
+        public BuildGrid Grid { get; private set; } = new BuildGrid();
         public GridCell Cursor { get; private set; } = StartCell;
         public PartDefinition SelectedPart => selector.Current;
 
@@ -63,6 +65,7 @@ namespace Skyforge.Game
             if (Pressed("Right")) MoveCursor(GridCell.Right);
 
             if (Pressed("Place")) PlaceSelectedPart();
+            if (Pressed("Deploy")) DeployStructure();
 
             Refresh();
         }
@@ -85,8 +88,23 @@ namespace Skyforge.Game
             if (cooldown.IsReady && Grid.TryPlace(Cursor, stats))
             {
                 cooldown.Start(stats.Cooldown);
-                visuals.Create(SelectedPart.VisualId, gridOrigin, new Vector3(Cursor.X, Cursor.Y, PartDepth));
+                GameObject visual = visuals.Create(
+                    SelectedPart.VisualId, gridOrigin, new Vector3(Cursor.X, Cursor.Y, PartDepth));
+                placedVisuals.Add(Cursor, visual.transform);
             }
+        }
+
+        /// <summary>A kész vagy félkész szerkezet a harctérre kerül, a rács kiürül.</summary>
+        private void DeployStructure()
+        {
+            if (Grid.PartCount == 0)
+            {
+                return;
+            }
+
+            battle.Deploy(Grid.CreateStructure(), placedVisuals);
+            Grid = new BuildGrid();
+            placedVisuals = new Dictionary<GridCell, Transform>();
         }
 
         private void Refresh()

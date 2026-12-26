@@ -2,7 +2,7 @@
 
 Specifikáció: [Docs/SKYFORGE_SPEC.md](Docs/SKYFORGE_SPEC.md) · Körönként egy Sxx lépés, a következőhöz mindig engedély kell. Minden kész lépés külön commit.
 
-**Következő lépés:** S10 – Ledobás és landolás (engedélyre vár)
+**Következő lépés:** S11 – Ütközési harc, P4 (engedélyre vár)
 
 ## Állapot
 
@@ -17,7 +17,7 @@ Specifikáció: [Docs/SKYFORGE_SPEC.md](Docs/SKYFORGE_SPEC.md) · Körönként e
 | S07 | Súly és emelőerő (P1) | DONE | 2026-12-26 |
 | S08 | Sebesség és talajkontaktus (P2) | DONE | 2026-12-26 |
 | S09 | Teherbírás (P3) | DONE | 2026-12-26 |
-| S10 | Ledobás és landolás | TODO | |
+| S10 | Ledobás és landolás | DONE | 2026-12-26 |
 | S11 | Ütközési harc (P4) | TODO | |
 | S12 | Saját és ellenséges építmények | TODO | |
 | S13 | Automatikus bevetési előnézet | TODO | |
@@ -49,6 +49,9 @@ A specifikáció hiányosságainak pótlása. A felhasználó 2026-12-26-án elf
 | Kilépés a harctérről | Az egység akkor törlődik, ha a haladási irányában teljesen elhagyta a harcteret; ez a naplóba kerül. A túloldalról érkező egység és a mozgásképtelen roncs nem törlődik. Claude alapértéke. | S08 |
 | Teherelosztás | A legalsó sor támaszkodik a talajra. Minden alkatrész a talajhoz vezető legrövidebb kapcsolati utakon, egyenlően adja tovább a súlyát; így az oldalt kilógó elem is terhel. A repülő szerkezet nincs terhelve. Claude alapértéke, hangolandó. | S09 |
 | Omlás üteme | Időlépésenként egy töréshullám; a leváló részek leesnek, és földet éréskor újra ellenőrzi őket a játék. Minden hullám legalább egy alkatrészt elpusztít, ezért külön iterációs korlát nem kell. Claude alapértéke. | S09 |
+| Ledobás sebessége | A bevetett szerkezetet az anyahajó fékezve engedi le, legfeljebb 2,5 mező/s-mal; a leváló vagy lelőtt részek 4 mező/s-ig gyorsulva zuhannak. 4-es ledobási sebességnél a kerék + fúró is mindig összetörne. Claude alapértéke, hangolandó. | S10 |
+| Gyenge emelőerő | A felszálláshoz gyenge rakéta vagy csészealj is lassítja az esést (legkisebb szorzó 0,3), így a T04 szerint megmentheti a szerkezetet. Claude alapértéke, hangolandó. | S10 |
+| Ledobás iránya | A szerkezet az építés helyéről függőlegesen ereszkedik; a hajtása a földet éréskor vagy a repülési magasság elérésekor indul. | S10 |
 
 ## Napló
 
@@ -196,3 +199,18 @@ Változtatások:
 Tesztek: EditMode 108/108, PlayMode 7/7 sikeres. Köztük a T03 (túl sok fúró: omlás), a T04 (rakétával túléli), a T05 zuhanás része és a T09 (a működő rész továbbhalad). A képernyőn nincs látható változás.
 
 Ismert hibák: nincs. Korlát: a leváló részek egymáson áthaladva esnek a talajig, mert ütközés csak az S11-től van. Ugyancsak ott készül el a T05 kilövés és másodlagos törés része.
+
+### S10 – Ledobás és landolás
+
+**DONE, 2026-12-26**
+
+Változtatások:
+- `Landing` (Core): D_land = 0,15 · Q · v², elosztva a talajt érő alkatrészek között. `StructurePart.Durability`: aktuális tartósság.
+- `BattleUnit.Drop`, `VerticalMotion`, `Lift.FallFactor`: fékezett, függőleges ledobás; a becsapódás sebessége.
+- `BattleSimulation`: a becsapódás és a túlterhelés külön ellenőrzése, naplózással.
+- `BattleRunner`: a szimuláció futtatása a jelenetben, az alkatrészek mozgatása és az elpusztultak eltüntetése. A napló a Unity Console-ban olvasható.
+- `BuildController`: Enter bevetés; utána az építőrács kiürül, a cooldownok futnak tovább.
+
+Tesztek: EditMode 120/120, PlayMode 8/8 sikeres. Mindhárom kimenet reprodukálható: ép (kis kerék + kis fúró), részleges (kerék + 2 fúró + kerék egy oszlopban), teljes pusztulás (kis kerék + 2 nagy fúró). A T04 landolással együtt is teljesül. Renderelt kép átnézve, még a függőleges ereszkedés javítása előtt.
+
+Ismert hibák: nincs. Korlátok: a sérült alkatrész egyelőre nem különbözik az éptől (S17); az egységek áthaladnak egymáson (S11).
