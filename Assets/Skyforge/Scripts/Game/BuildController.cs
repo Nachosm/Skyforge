@@ -23,13 +23,16 @@ namespace Skyforge.Game
         [SerializeField] private PartPalette palette;
         [SerializeField] private CursorView cursorView;
         [SerializeField] private BattleRunner battle;
+        [SerializeField] private LandingPreviewView preview;
 
         [Tooltip("A rács, amelynek helyi (x, y) koordinátája az (x, y) mező középpontja.")]
         [SerializeField] private Transform gridOrigin;
 
         private readonly Dictionary<PartDefinition, Cooldown> cooldowns = new Dictionary<PartDefinition, Cooldown>();
         private Dictionary<GridCell, Transform> placedVisuals = new Dictionary<GridCell, Transform>();
+        private Dictionary<GridCell, PartDefinition> placedParts = new Dictionary<GridCell, PartDefinition>();
         private Transform carriedVisual;
+        private bool isPreviewOutdated;
         private InputActionMap actions;
         private PartSelector selector;
 
@@ -62,6 +65,7 @@ namespace Skyforge.Game
         {
             if (battle.IsOver)
             {
+                preview.Hide();
                 return;
             }
 
@@ -87,6 +91,7 @@ namespace Skyforge.Game
             if (Pressed("Deploy")) DeployStructure();
 
             MoveFallingParts();
+            UpdatePreview();
             Refresh();
         }
 
@@ -106,12 +111,14 @@ namespace Skyforge.Game
             CarriedColumn = Mathf.Clamp(column, 0, GameRules.BuildColumns - 1);
             float height = ScreenLayout.CarryHeight - gridOrigin.position.y;
             carriedVisual.localPosition = new Vector3(CarriedColumn, height, PartDepth);
+            isPreviewOutdated = true;
         }
 
         private void PutBack()
         {
             Destroy(carriedVisual.gameObject);
             carriedVisual = null;
+            isPreviewOutdated = true;
         }
 
         private void DropCarriedPart()
@@ -122,7 +129,9 @@ namespace Skyforge.Game
             {
                 cooldowns[SelectedPart].Start(stats.Cooldown);
                 placedVisuals.Add(cell, carriedVisual);
+                placedParts.Add(cell, SelectedPart);
                 carriedVisual = null;
+                isPreviewOutdated = true;
             }
         }
 
@@ -147,6 +156,31 @@ namespace Skyforge.Game
             battle.Add(BattleUnit.Drop(Grid.CreateStructure()), placedVisuals);
             Grid = new BuildGrid();
             placedVisuals = new Dictionary<GridCell, Transform>();
+            placedParts = new Dictionary<GridCell, PartDefinition>();
+            isPreviewOutdated = true;
+        }
+
+        /// <summary>
+        /// Az előnézet azt mutatja, mi történne, ha most bevetnénk a szerkezetet, a
+        /// leeresztett alkatrésszel együtt, ha az beépíthető.
+        /// </summary>
+        private void UpdatePreview()
+        {
+            if (!isPreviewOutdated)
+            {
+                return;
+            }
+
+            isPreviewOutdated = false;
+            var parts = new Dictionary<GridCell, PartDefinition>(placedParts);
+            Structure structure = Grid.CreateStructure();
+            if (IsCarrying && Grid.CanDrop(CarriedColumn))
+            {
+                structure = Grid.CreateStructureWith(CarriedColumn, SelectedPart.Stats);
+                parts.Add(Grid.LandingCell(CarriedColumn), SelectedPart);
+            }
+
+            preview.Show(structure, parts);
         }
 
         private void Refresh()

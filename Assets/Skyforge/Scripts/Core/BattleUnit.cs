@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 
 namespace Skyforge.Core
@@ -22,7 +23,6 @@ namespace Skyforge.Core
         private const float ArrivalTolerance = 0.1f;
 
         private readonly VerticalMotion vertical;
-        private bool isDropping;
 
         public Structure Structure { get; }
         public Heading Heading { get; }
@@ -44,7 +44,7 @@ namespace Skyforge.Core
         public float VelocityX
         {
             get => (int)Heading * Speed;
-            set => Speed = isDropping ? 0f : (int)Heading * value;
+            set => Speed = IsDropping ? 0f : (int)Heading * value;
         }
 
         public float VelocityY
@@ -62,6 +62,9 @@ namespace Skyforge.Core
             X += distanceX;
             vertical.Push(distanceY);
         }
+
+        /// <summary>A bevetett szerkezet még ereszkedik; ilyenkor valós időben halad.</summary>
+        public bool IsDropping { get; private set; }
 
         /// <summary>A legutóbbi időlépésben történt földet érés sebessége, egyébként nulla.</summary>
         public float ImpactSpeed { get; private set; }
@@ -84,7 +87,7 @@ namespace Skyforge.Core
         public static BattleUnit Drop(Structure structure)
         {
             var motion = new VerticalMotion(ScreenLayout.BuildRowZeroHeight + structure.LowestRow);
-            return new BattleUnit(structure, Heading.Right, 0f, motion, 0f) { isDropping = true };
+            return new BattleUnit(structure, Heading.Right, 0f, motion, 0f) { IsDropping = true };
         }
 
         /// <summary>
@@ -108,21 +111,39 @@ namespace Skyforge.Core
         {
             float targetHeight = Lift.TargetHeight(Structure);
             float fallFactor = Lift.FallFactor(Structure);
-            ImpactSpeed = isDropping
-                ? vertical.Descend(targetHeight, DropArrivalSpeed * fallFactor, deltaTime)
+            float arrivalSpeed = DropArrivalSpeed * fallFactor;
+            ImpactSpeed = IsDropping
+                ? vertical.Descend(targetHeight, arrivalSpeed, deltaTime)
                 : vertical.Step(targetHeight, deltaTime, VerticalMotion.MaxSpeed * fallFactor);
 
             // A ledobott szerkezet függőlegesen érkezik, a hajtása csak utána indul el.
             bool hasArrived = targetHeight > 0f ? Height <= targetHeight + ArrivalTolerance : IsOnGround;
-            isDropping = isDropping && !hasArrived;
-            if (isDropping)
+            if (IsDropping && !hasArrived)
             {
                 return;
             }
 
+            if (IsDropping && !IsOnGround)
+            {
+                // A repülő szerkezet a fékezés végén ne lendüljön a célmagassága alá.
+                VelocityY = Math.Max(VelocityY, -arrivalSpeed);
+            }
+
+            IsDropping = false;
+
             Speed = Drive.Approach(Speed, Drive.TargetSpeed(Structure, IsOnGround), deltaTime);
             X += (int)Heading * Speed * deltaTime;
         }
+
+        /// <summary>A becsapódás elszámolása után hívandó, hogy ne sebezzen kétszer.</summary>
+        public void ClearImpact() => ImpactSpeed = 0f;
+
+        /// <summary>Független másolat a jelenlegi állapottal.</summary>
+        public BattleUnit Clone() =>
+            new BattleUnit(Structure.Clone(), Heading, X, new VerticalMotion(Height, VelocityY), Speed)
+            {
+                IsDropping = IsDropping
+            };
 
         /// <summary>
         /// Eltávolítja a megsemmisült alkatrészeket, és a megmaradt összefüggő részeket külön

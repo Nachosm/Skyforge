@@ -2,7 +2,7 @@
 
 Specifikáció: [Docs/SKYFORGE_SPEC.md](Docs/SKYFORGE_SPEC.md) · Körönként egy Sxx lépés, a következőhöz mindig engedély kell. Minden kész lépés külön commit.
 
-**Következő lépés:** S13 – Automatikus bevetési előnézet (engedélyre vár)
+**Következő lépés:** S14 – Több párhuzamos építmény (engedélyre vár)
 
 ## Állapot
 
@@ -20,7 +20,7 @@ Specifikáció: [Docs/SKYFORGE_SPEC.md](Docs/SKYFORGE_SPEC.md) · Körönként e
 | S10 | Ledobás és landolás | DONE | 2026-12-26 |
 | S11 | Ütközési harc (P4) | DONE | 2026-12-26 |
 | S12 | Saját és ellenséges építmények | DONE | 2026-12-26 |
-| S13 | Automatikus bevetési előnézet | TODO | |
+| S13 | Automatikus bevetési előnézet | DONE | 2026-12-26 |
 | S14 | Több párhuzamos építmény | TODO | |
 | S15 | Ellenséges hullámok és kapitány | TODO | |
 | S16 | Perfect Build tervrajzok | TODO | |
@@ -49,12 +49,13 @@ A specifikáció hiányosságainak pótlása. A felhasználó 2026-12-26-án elf
 | Kilépés a harctérről | Az egység akkor törlődik, ha a haladási irányában teljesen elhagyta a harcteret; ez a naplóba kerül. A túloldalról érkező egység és a mozgásképtelen roncs nem törlődik. Claude alapértéke. | S08 |
 | Teherelosztás | A legalsó sor támaszkodik a talajra. Minden alkatrész a talajhoz vezető legrövidebb kapcsolati utakon, egyenlően adja tovább a súlyát; így az oldalt kilógó elem is terhel. A repülő szerkezet nincs terhelve. Claude alapértéke, hangolandó. | S09 |
 | Omlás üteme | Időlépésenként egy töréshullám; a leváló részek leesnek, és földet éréskor újra ellenőrzi őket a játék. Minden hullám legalább egy alkatrészt elpusztít, ezért külön iterációs korlát nem kell. Claude alapértéke. | S09 |
-| Ledobás sebessége | A bevetett szerkezet 1–2 másodperc alatt ér a talajra (a felhasználó döntése): legfeljebb 10 mező/s-mal ereszkedik, és a talaj előtt 2,5 mező/s-ra fékez, így a becsapódási sebzés nem nő. A leváló vagy lelőtt részek 4 mező/s-ig gyorsulva zuhannak. A számok hangolandók. | S10 |
+| Ledobás sebessége | A bevetett szerkezet kb. fél másodperc alatt ér a talajra (a felhasználó kérése: a csatánál gyorsabb legyen), a csata tempójától függetlenül. Legfeljebb 20 mező/s-mal ereszkedik, és a talaj előtt 2,5 mező/s-ra fékez, így a becsapódási sebzés nem nő. A leváló vagy lelőtt részek 4 mező/s-ig gyorsulva zuhannak, a csata tempójában. A számok hangolandók. | S10, S13 |
 | Gyenge emelőerő | A felszálláshoz gyenge rakéta vagy csészealj is lassítja az esést (legkisebb szorzó 0,3), így a T04 szerint megmentheti a szerkezetet. Claude alapértéke, hangolandó. | S10 |
 | Ledobás iránya | A szerkezet az építés helyéről függőlegesen ereszkedik; a hajtása a földet éréskor vagy a repülési magasság elérésekor indul. | S10 |
 | Ütközés utáni mozgás | Az egységek lendületmegmaradással szétpattannak (rugalmasság 0,3, legalább 1 mező/s), majd hajtásuk újra egymásnak viszi őket. Egy érintkezés így csak egyszer sebez, és az egységek nem haladnak át egymáson. Claude alapértéke, hangolandó. | S11 |
 | Anyahajó életereje | 50. Az áttörő ellenfél annyit sebez, amennyi a megmaradt tömege (Q). Claude alapértéke, hangolandó. | S12 |
-| Ellenfelek ideiglenes üteme | Az első 6 másodperc után, majd 12 másodpercenként egy, a három terv sorban ismétlődik. A hullámokat az S15 váltja be. Claude alapértéke, hangolandó. | S12 |
+| Ellenfelek ideiglenes üteme | Az első 6, majd 12 másodpercenként egy, játékidőben mérve; a kezdő tempónál ez valós időben 15 és kb. 30 másodperc. A három terv sorban ismétlődik. A hullámokat az S15 váltja be. Claude alapértéke, hangolandó. | S12 |
+| Csata tempója | A játék 2,5-szer lassabban indul (0,4), és a játék során gyorsul (a felhasználó döntése). 5 perc alatt, egyenletesen éri el az eredeti sebességet (1,0). Az építés és a cooldownok valós időben futnak. Az utóbbi két mondat Claude alapértéke, hangolandó. | S13 |
 
 ## Napló
 
@@ -258,3 +259,25 @@ Változtatások:
 Tesztek: EditMode 131/131, PlayMode 10/10 sikeres. A saját–saját ütközést (T06) az S11 tesztje fedi le. Renderelt kép átnézve.
 
 Ismert hibák: nincs. Korlát: a hajtás nélkül maradt fúró roncsként a helyén marad és elzárja az utat, amíg össze nem törik; az ellenfelek egymással is ütközhetnek (a specifikáció P4 pontja szerint).
+
+### Módosítás az S12 után – lassabb, gyorsuló csata és gyorsabb ledobás
+
+**DONE, 2026-12-26**, a felhasználó kérésére.
+
+Változtatások:
+- `GamePace` (Core): a csata tempója az eltelt idő szerint; itt hangolható a kezdő és a végső sebesség és a gyorsulás hossza.
+- `BattleRunner`: a csata lassítva, a ledobás valós időben fut (`StepBattle`, `StepDrops`). A fix időlépés és a sebzések nem változtak. A látvány az időlépések között simított, így a lassú mozgás sem akadozik.
+- `EnemySpawner`: az ellenfelek érkezése is a csata tempóját követi.
+
+### S13 – Automatikus bevetési előnézet
+
+**DONE, 2026-12-26**
+
+Változtatások:
+- `LandingPreview` (Core): a harctér másolatán lefuttatja a valódi szimulációt, és alkatrészenként megadja a mozgást és a várható állapotot. `Clone` metódusok a szimulációs osztályokon.
+- `LandingPreviewView`: ismétlődő, áttetsző előnézet; halványkék (ép, 40%), sárga (sérült, 50%), piros (elpusztul, 55%). Kb. 3 másodpercenként újraszámol a csata aktuális állásából.
+- `BuildController`: az előnézet minden leeresztéskor, mozgatáskor, beépítéskor és bevetéskor frissül, a leeresztett alkatrészt is beleszámítva.
+
+Tesztek (a tempómódosítással együtt): EditMode 137/137, PlayMode 12/12 sikeres. Köztük a T07: az előnézet nem módosítja a csatát, és nem fogyaszt cooldownt. Renderelt kép átnézve.
+
+Ismert hibák: nincs. Az előnézet becslés: a közben érkező ellenfeleket nem látja előre.

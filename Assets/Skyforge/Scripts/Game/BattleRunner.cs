@@ -5,17 +5,30 @@ using UnityEngine;
 namespace Skyforge.Game
 {
     /// <summary>
-    /// Valós időben futtatja a harctér szimulációját, és az alkatrészek látványát a
-    /// szimulált helyükre mozgatja.
+    /// Futtatja a harctér szimulációját, és az alkatrészek látványát a szimulált helyükre
+    /// mozgatja. A csata a <see cref="GamePace"/> szerint lassított, a ledobás valós idejű.
     /// </summary>
     public class BattleRunner : MonoBehaviour
     {
-        private readonly Dictionary<StructurePart, Transform> partVisuals = new Dictionary<StructurePart, Transform>();
+        /// <summary>Egy alkatrész látványa és a két legutóbbi időlépésben elfoglalt helye.</summary>
+        private class PartView
+        {
+            public Transform Visual;
+            public Vector3 Previous;
+            public Vector3 Current;
+        }
+
+        private readonly Dictionary<StructurePart, PartView> partViews = new Dictionary<StructurePart, PartView>();
         private readonly HashSet<StructurePart> aliveParts = new HashSet<StructurePart>();
         private readonly List<StructurePart> removedParts = new List<StructurePart>();
-        private float unsimulatedTime;
+        private float elapsedTime;
+        private float unsimulatedBattleTime;
+        private float unsimulatedDropTime;
 
         public BattleSimulation Simulation { get; } = new BattleSimulation(message => Debug.Log(message));
+
+        /// <summary>A csata jelenlegi tempója a valós időhöz képest.</summary>
+        public float Pace => GamePace.At(elapsedTime);
 
         /// <summary>Az anyahajó elpusztult; a harctér megáll.</summary>
         public bool IsOver => Simulation.Mothership.IsDestroyed;
@@ -27,11 +40,12 @@ namespace Skyforge.Game
             {
                 Transform visual = visualsByCell[part.Cell];
                 visual.SetParent(transform, worldPositionStays: true);
-                partVisuals.Add(part, visual);
+                Vector3 position = PositionOf(unit, part);
+                visual.position = position;
+                partViews.Add(part, new PartView { Visual = visual, Previous = position, Current = position });
             }
 
             Simulation.Add(unit);
-            MoveVisuals();
         }
 
         private void Update()
@@ -41,30 +55,59 @@ namespace Skyforge.Game
                 return;
             }
 
-            unsimulatedTime += Time.deltaTime;
-            while (unsimulatedTime >= GameRules.FixedTimeStep && !IsOver)
+            elapsedTime += Time.deltaTime;
+            unsimulatedDropTime += Time.deltaTime;
+            while (unsimulatedDropTime >= GameRules.FixedTimeStep)
             {
-                unsimulatedTime -= GameRules.FixedTimeStep;
-                Simulation.Step();
+                unsimulatedDropTime -= GameRules.FixedTimeStep;
+                Simulation.StepDrops();
+                RecordPositions(ofDroppingUnits: true);
+            }
+
+            unsimulatedBattleTime += Time.deltaTime * Pace;
+            while (unsimulatedBattleTime >= GameRules.FixedTimeStep && !IsOver)
+            {
+                unsimulatedBattleTime -= GameRules.FixedTimeStep;
+                Simulation.StepBattle();
+                RecordPositions(ofDroppingUnits: false);
             }
 
             MoveVisuals();
             RemoveVisualsOfLostParts();
         }
 
+        private void RecordPositions(bool ofDroppingUnits)
+        {
+            foreach (BattleUnit unit in Simulation.Units)
+            {
+                if (unit.IsDropping != ofDroppingUnits)
+                {
+                    continue;
+                }
+
+                foreach (StructurePart part in unit.Structure.Parts)
+                {
+                    PartView view = partViews[part];
+                    view.Previous = view.Current;
+                    view.Current = PositionOf(unit, part);
+                }
+            }
+        }
+
+        /// <summary>A két utolsó időlépés között simít, hogy a lassított csata se akadozzon.</summary>
         private void MoveVisuals()
         {
+            float dropBlend = unsimulatedDropTime / GameRules.FixedTimeStep;
+            float battleBlend = unsimulatedBattleTime / GameRules.FixedTimeStep;
             aliveParts.Clear();
             foreach (BattleUnit unit in Simulation.Units)
             {
-                int lowestRow = unit.Structure.LowestRow;
+                float blend = unit.IsDropping ? dropBlend : battleBlend;
                 foreach (StructurePart part in unit.Structure.Parts)
                 {
                     aliveParts.Add(part);
-                    partVisuals[part].position = new Vector3(
-                        unit.X + part.Cell.X,
-                        unit.Height + part.Cell.Y - lowestRow,
-                        0f);
+                    PartView view = partViews[part];
+                    view.Visual.position = Vector3.Lerp(view.Previous, view.Current, blend);
                 }
             }
         }
@@ -72,7 +115,7 @@ namespace Skyforge.Game
         private void RemoveVisualsOfLostParts()
         {
             removedParts.Clear();
-            foreach (StructurePart part in partVisuals.Keys)
+            foreach (StructurePart part in partViews.Keys)
             {
                 if (!aliveParts.Contains(part))
                 {
@@ -82,9 +125,12 @@ namespace Skyforge.Game
 
             foreach (StructurePart part in removedParts)
             {
-                Destroy(partVisuals[part].gameObject);
-                partVisuals.Remove(part);
+                Destroy(partViews[part].Visual.gameObject);
+                partViews.Remove(part);
             }
         }
+
+        private static Vector3 PositionOf(BattleUnit unit, StructurePart part) =>
+            new Vector3(unit.PartX(part), unit.PartY(part), 0f);
     }
 }

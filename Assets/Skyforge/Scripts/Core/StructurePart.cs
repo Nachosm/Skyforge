@@ -23,6 +23,9 @@ namespace Skyforge.Core
             Durability = stats.Durability;
         }
 
+        /// <summary>Független másolat a jelenlegi tartóssággal.</summary>
+        public StructurePart Clone() => new StructurePart(Cell, Stats) { Durability = Durability };
+
         public void TakeDamage(float damage) => Durability = Math.Max(0f, Durability - damage);
     }
 }

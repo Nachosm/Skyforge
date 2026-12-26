@@ -115,7 +115,7 @@ namespace Skyforge.Tests
 
         [TestCase("w")]
         [TestCase("rD")]
-        public void Drop_ReachesTheGroundWithinOneToTwoSeconds(string row)
+        public void Drop_ReachesTheGroundInAboutHalfASecond(string row)
         {
             var battle = new BattleSimulation();
             BattleUnit unit = BattleUnit.Drop(TestParts.Build(row));
@@ -125,7 +125,7 @@ namespace Skyforge.Tests
                 battle.Step();
             }
 
-            Assert.That(battle.Time, Is.InRange(1f, 2f));
+            Assert.That(battle.Time, Is.InRange(0.4f, 0.8f));
         }
 
         [Test]

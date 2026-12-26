@@ -702,6 +702,7 @@ MonoBehaviour:
   palette: {fileID: 2045896084}
   cursorView: {fileID: 1977724562}
   battle: {fileID: 688543274}
+  preview: {fileID: 810466716}
   gridOrigin: {fileID: 30867903}
 --- !u!4 &805792924
 Transform:
@@ -710,6 +711,56 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 805792922}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &810466715
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 810466717}
+  - component: {fileID: 810466716}
+  m_Layer: 0
+  m_Name: LandingPreview
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &810466716
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 810466715}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e565a6ed7af2353458a7cbb07bb107d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.LandingPreviewView
+  battle: {fileID: 688543274}
+  visuals: {fileID: 11400000, guid: a1b89b829fdb16440bb02293d945cc29, type: 2}
+  intactMaterial: {fileID: 2100000, guid: 85779d33a63175a47918c1839f94fc24, type: 2}
+  damagedMaterial: {fileID: 2100000, guid: e478f2e6b8bb27e4eb973cb849d9b8a2, type: 2}
+  destroyedMaterial: {fileID: 2100000, guid: ebcd39a5012fcc14d885da9d94d61369, type: 2}
+  pause: 0.6
+--- !u!4 &810466717
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 810466715}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
@@ -1930,3 +1981,4 @@ SceneRoots:
   - {fileID: 688543275}
   - {fileID: 1700991198}
   - {fileID: 1658141032}
+  - {fileID: 810466717}

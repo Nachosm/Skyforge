@@ -11,9 +11,9 @@ namespace Skyforge.Core
         public const float MaxSpeed = 4f;
         private const float Gravity = 10f;
         private const float Stiffness = 6f;
-        private const float DescentSpeed = 10f;
-        private const float DescentAcceleration = 30f;
-        private const float DescentBraking = 40f;
+        private const float DescentSpeed = 20f;
+        private const float DescentAcceleration = 100f;
+        private const float DescentBraking = 120f;
 
         // Kritikus csillapítás: túllendülés nélkül a leggyorsabb beállás.
         private static readonly float Damping = 2f * (float)Math.Sqrt(Stiffness);

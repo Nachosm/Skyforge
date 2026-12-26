@@ -241,11 +241,11 @@ namespace Skyforge.Tests
             Assert.That(unit.Structure.Parts.Count, Is.EqualTo(2));
 
             // Függőlegesen, az építés helyéről indul.
-            yield return new WaitForSeconds(0.5f);
+            yield return new WaitForSeconds(0.25f);
             Assert.That(wheel.position.x, Is.EqualTo(startX).Within(0.001f));
             Assert.That(wheel.position.y, Is.LessThan(ScreenLayout.Build.YMin).And.GreaterThan(0f));
 
-            yield return new WaitForSeconds(2.5f);
+            yield return new WaitForSeconds(3.5f);
             Assert.That(unit.IsOnGround);
             Assert.That(wheel.position.y, Is.EqualTo(0f).Within(0.001f));
             Assert.That(wheel.position.x, Is.GreaterThan(startX + 1f));
@@ -268,10 +268,45 @@ namespace Skyforge.Tests
             StructurePart ownWheel = battle.Simulation.Units.Single(unit => unit.Heading == Heading.Right).Structure.Parts[0];
             float untouched = ownWheel.Durability;
 
-            Time.timeScale = 4f;
-            yield return new WaitForSeconds(9f);
+            Time.timeScale = 8f;
+            yield return new WaitForSeconds(24f);
             Assert.That(enemyParts.Any(part => part.Durability < part.Stats.Durability), "az ellenfél sérült");
             Assert.That(ownWheel.Durability, Is.LessThan(untouched));
+        }
+
+        [UnityTest]
+        public IEnumerator T07_Preview_AppearsWhileTheBattleGoesOn()
+        {
+            var battle = Object.FindFirstObjectByType<BattleRunner>();
+            var preview = Object.FindFirstObjectByType<LandingPreviewView>();
+            BattleUnit enemy = spawner.SpawnNext();
+            float enemyStart = enemy.X;
+            Assert.That(preview.GhostCount, Is.EqualTo(0));
+
+            // Az előnézet magától, a leeresztéskor megjelenik.
+            yield return Press(Key.Space);
+            Assert.That(preview.GhostCount, Is.EqualTo(1));
+            yield return new WaitForSeconds(1.5f);
+            Assert.That(enemy.X, Is.LessThan(enemyStart));
+            Assert.That(battle.Simulation.Units.Single(), Is.SameAs(enemy));
+            Assert.That(CoolingDownParts(), Is.Empty);
+
+            // Követi a rácsot: két beépített alkatrész, majd bevetés után semmi.
+            yield return Press(Key.Space, Key.RightArrow);
+            yield return DropInto(0);
+            Assert.That(preview.GhostCount, Is.EqualTo(2));
+            yield return Press(Key.Enter);
+            Assert.That(preview.GhostCount, Is.EqualTo(0));
+        }
+
+        [UnityTest]
+        public IEnumerator Battle_RunsSlowlyAtTheStart()
+        {
+            var battle = Object.FindFirstObjectByType<BattleRunner>();
+            Assert.That(battle.Pace, Is.EqualTo(GamePace.Start).Within(0.01f));
+            float start = Time.time;
+            yield return new WaitForSeconds(1f);
+            Assert.That(battle.Simulation.Time / (Time.time - start), Is.InRange(0.35f, 0.5f));
         }
 
         [UnityTest]

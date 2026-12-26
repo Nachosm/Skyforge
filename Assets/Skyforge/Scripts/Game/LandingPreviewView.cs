@@ -1,0 +1,113 @@
+using System.Collections.Generic;
+using Skyforge.Core;
+using UnityEngine;
+
+namespace Skyforge.Game
+{
+    /// <summary>
+    /// Ismétlődő, áttetsző előnézet a szerkezet várható landolásáról. Az alkatrész színe a
+    /// várható állapota: halványkék ép, sárga sérült, piros elpusztul.
+    /// </summary>
+    public class LandingPreviewView : MonoBehaviour
+    {
+        // A valódi alkatrészek mögött, de a rács előtt.
+        private const float GhostDepth = 0.45f;
+
+        [SerializeField] private BattleRunner battle;
+        [SerializeField] private PartVisualLibrary visuals;
+        [SerializeField] private Material intactMaterial;
+        [SerializeField] private Material damagedMaterial;
+        [SerializeField] private Material destroyedMaterial;
+
+        [Tooltip("Szünet két lejátszás között, másodpercben. Hangolandó.")]
+        [SerializeField, Min(0f)] private float pause = 0.6f;
+
+        private readonly Dictionary<GridCell, GameObject> ghosts = new Dictionary<GridCell, GameObject>();
+        private Structure structure;
+        private LandingPreview current;
+        private float playTime;
+
+        public int GhostCount => ghosts.Count;
+
+        public void Show(Structure shownStructure, IReadOnlyDictionary<GridCell, PartDefinition> parts)
+        {
+            Hide();
+            if (shownStructure.Parts.Count == 0)
+            {
+                return;
+            }
+
+            structure = shownStructure;
+            foreach (KeyValuePair<GridCell, PartDefinition> part in parts)
+            {
+                ghosts.Add(part.Key, visuals.Create(part.Value.VisualId, transform, Vector3.zero));
+            }
+
+            Restart();
+        }
+
+        public void Hide()
+        {
+            foreach (GameObject ghost in ghosts.Values)
+            {
+                Destroy(ghost);
+            }
+
+            ghosts.Clear();
+            current = null;
+        }
+
+        private void Update()
+        {
+            if (current == null)
+            {
+                return;
+            }
+
+            playTime += Time.deltaTime;
+            if (playTime >= current.FrameCount * GameRules.FixedTimeStep + pause)
+            {
+                // Újraszámolva ismétel, így követi a csata közben megváltozott helyzetet.
+                Restart();
+            }
+
+            MoveGhosts();
+        }
+
+        private void Restart()
+        {
+            playTime = 0f;
+            current = LandingPreview.Create(battle.Simulation, structure, battle.Pace);
+            foreach (LandingPreview.PartTrack part in current.Parts)
+            {
+                Material material = part.Outcome switch
+                {
+                    PartOutcome.Intact => intactMaterial,
+                    PartOutcome.Damaged => damagedMaterial,
+                    _ => destroyedMaterial
+                };
+
+                foreach (Renderer ghostRenderer in ghosts[part.Cell].GetComponentsInChildren<Renderer>(true))
+                {
+                    ghostRenderer.sharedMaterial = material;
+                }
+            }
+
+            MoveGhosts();
+        }
+
+        private void MoveGhosts()
+        {
+            int frame = Mathf.Min((int)(playTime / GameRules.FixedTimeStep), current.FrameCount - 1);
+            foreach (LandingPreview.PartTrack part in current.Parts)
+            {
+                (float x, float y) = part.Positions[frame];
+                GameObject ghost = ghosts[part.Cell];
+                ghost.transform.position = new Vector3(x, y, GhostDepth);
+
+                // Csak a harctéren látszik, az építőrácsot nem takarja.
+                ghost.SetActive(y <= GameRules.BattleRows - 1 && x <= GameRules.BattleColumns - 1);
+            }
+        }
+    }
+}

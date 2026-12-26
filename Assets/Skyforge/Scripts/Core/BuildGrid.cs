@@ -44,9 +44,19 @@ namespace Skyforge.Core
         }
 
         /// <summary>A rács jelenlegi tartalma önálló szerkezetként; a rács nem változik.</summary>
-        public Structure CreateStructure()
+        public Structure CreateStructure() => new Structure(CreateParts());
+
+        /// <summary>A szerkezet, amely akkor jönne létre, ha az alkatrész most leesne az oszlopba.</summary>
+        public Structure CreateStructureWith(int column, PartStats part)
         {
-            var structureParts = new List<StructurePart>(PartCount);
+            List<StructurePart> structureParts = CreateParts();
+            structureParts.Add(new StructurePart(LandingCell(column), part));
+            return new Structure(structureParts);
+        }
+
+        private List<StructurePart> CreateParts()
+        {
+            var structureParts = new List<StructurePart>(PartCount + 1);
             for (int y = 0; y < GameRules.BuildRows; y++)
             {
                 for (int x = 0; x < GameRules.BuildColumns; x++)
@@ -58,7 +68,7 @@ namespace Skyforge.Core
                 }
             }
 
-            return new Structure(structureParts);
+            return structureParts;
         }
 
         private bool HasNeighbour(GridCell cell)

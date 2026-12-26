@@ -11,7 +11,7 @@ namespace Skyforge.Game
         [SerializeField] private PartVisualLibrary visuals;
         [SerializeField] private EnemyDesign[] designs;
 
-        [Header("Hangolandó értékek")]
+        [Header("Hangolandó értékek, a csata tempójával lassítva")]
         [SerializeField, Min(0f)] private float firstDelay = 6f;
         [SerializeField, Min(1f)] private float interval = 12f;
 
@@ -27,7 +27,7 @@ namespace Skyforge.Game
                 return;
             }
 
-            remainingTime -= Time.deltaTime;
+            remainingTime -= Time.deltaTime * battle.Pace;
             if (remainingTime <= 0f)
             {
                 remainingTime += interval;

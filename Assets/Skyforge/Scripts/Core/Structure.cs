@@ -31,6 +31,9 @@ namespace Skyforge.Core
 
         public IReadOnlyList<StructurePart> Parts => parts;
 
+        /// <summary>Független másolat; az alkatrészek állapota is másolódik.</summary>
+        public Structure Clone() => new Structure(parts.Select(part => part.Clone()));
+
         // A befoglaló méretek csak nem üres szerkezetnél értelmezettek.
         // A sorok szerinti rendezés miatt az első alkatrész van legalul, az utolsó legfölül.
         public int LowestRow => parts[0].Cell.Y;

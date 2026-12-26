@@ -23,13 +23,58 @@ namespace Skyforge.Core
 
         public void Add(BattleUnit unit) => units.Add(unit);
 
-        /// <summary>Egy <see cref="GameRules.FixedTimeStep"/> hosszú időlépés.</summary>
+        /// <summary>Független másolat napló nélkül; a léptetése nem hat erre a csatára.</summary>
+        public BattleSimulation Clone()
+        {
+            var clone = new BattleSimulation { stepCount = stepCount };
+            foreach (BattleUnit unit in units)
+            {
+                clone.Add(unit.Clone());
+            }
+
+            return clone;
+        }
+
+        /// <summary>Egy <see cref="GameRules.FixedTimeStep"/> hosszú időlépés minden egységnek.</summary>
         public void Step()
+        {
+            StepDrops();
+            StepBattle();
+        }
+
+        /// <summary>
+        /// Egy időlépés csak az ereszkedő szerkezeteknek. Külön hívható, így a ledobás a csata
+        /// tempójától függetlenül gyors maradhat.
+        /// </summary>
+        public void StepDrops()
+        {
+            if (!units.Exists(unit => unit.IsDropping))
+            {
+                return;
+            }
+
+            foreach (BattleUnit unit in units)
+            {
+                if (unit.IsDropping)
+                {
+                    unit.Step(GameRules.FixedTimeStep);
+                }
+            }
+
+            ResolveGroundContact();
+            ResolveCollisions();
+        }
+
+        /// <summary>Egy időlépés a harctér többi egységének.</summary>
+        public void StepBattle()
         {
             stepCount++;
             foreach (BattleUnit unit in units)
             {
-                unit.Step(GameRules.FixedTimeStep);
+                if (!unit.IsDropping)
+                {
+                    unit.Step(GameRules.FixedTimeStep);
+                }
             }
 
             ResolveGroundContact();
@@ -54,6 +99,7 @@ namespace Skyforge.Core
 
                 string cause = "Becsapódás";
                 List<StructurePart> destroyed = Landing.ApplyDamage(unit.Structure, unit.ImpactSpeed);
+                unit.ClearImpact();
                 if (destroyed.Count == 0)
                 {
                     cause = "Túlterhelés";
