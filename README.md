@@ -15,7 +15,7 @@ A projekt az Universal Render Pipeline-t (URP) és az új Input Systemet haszná
 
 ## A játék célja
 
-Bírd ki egy pálya összes hullámát úgy, hogy az anyahajó életereje ne fogyjon el. Három pálya van, 6, 8 és 8 hullámmal, közben rövid szünetekkel. A hullámokkal érkező ládákat egy járművel szedheted fel: a zöld javítja az anyahajót, a sárga egy ideig gyorsítja a cooldownokat.
+Bírd ki egy pálya összes hullámát úgy, hogy az anyahajó életereje ne fogyjon el. Öt pálya van, mindegyik más alkatrészkészlettel, közben rövid szünetekkel. A hullámokkal érkező ládákat egy járművel szedheted fel: a zöld javítja az anyahajót, a sárga egy ideig gyorsítja a cooldownokat.
 
 ## Irányítás
 

@@ -13,10 +13,19 @@ MonoBehaviour:
   m_Name: Level2
   m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.LevelDefinition
   displayName: "V\xF6r\xF6s sivatag"
-  description: "T\xF6bbszintes tornyok \xE9s l\xE9gi er\u0151d\xF6k."
+  description: "\xDAj: l\xE1nctalp, ballon, p\xE1nc\xE9llemez. P\xE1nc\xE9losok \xE9s
+    tornyok."
   plan: {fileID: 11400000, guid: 7718a93c86259fa4ba258ce67d67add5, type: 2}
-  startPace: 0.45
-  finalPace: 0.8
+  parts:
+  - {fileID: 11400000, guid: cba36c1e078fa184a9d53ac1fba51abc, type: 2}
+  - {fileID: 11400000, guid: cac33479eae0dab4284939e3b8dbfba9, type: 2}
+  - {fileID: 11400000, guid: 7c83e046df19fb04bbf6afbdc7383bc3, type: 2}
+  - {fileID: 11400000, guid: 971ddf3987c47ea4ca2b1c1246a71b7a, type: 2}
+  - {fileID: 11400000, guid: 2a4716e478a48884db060a45de109d55, type: 2}
+  - {fileID: 11400000, guid: b18dc160af59d684bb39d9afba5458f2, type: 2}
+  - {fileID: 11400000, guid: 8c520246115588c489e307adb0836e20, type: 2}
+  startPace: 0.43
+  finalPace: 0.75
   secondsUntilFinalPace: 280
   skyColor: {r: 0.09, g: 0.03, b: 0.05, a: 1}
   backgroundTint: {r: 1, g: 0.66, b: 0.52, a: 1}

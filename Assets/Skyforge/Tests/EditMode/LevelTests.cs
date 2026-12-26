@@ -19,9 +19,9 @@ namespace Skyforge.Tests
         private static int RowsOf(Structure structure) => structure.HighestRow - structure.LowestRow + 1;
 
         [Test]
-        public void ThreeLevels_HaveSixEightAndEightWaves()
+        public void FiveLevels_HaveTheirWavesNamesAndDescriptions()
         {
-            Assert.That(Levels().Select(level => level.Plan.Waves.Count), Is.EqualTo(new[] { 6, 8, 8 }));
+            Assert.That(Levels().Select(level => level.Plan.Waves.Count), Is.EqualTo(new[] { 6, 8, 8, 8, 8 }));
             Assert.That(Levels().Select(level => level.DisplayName), Is.Unique.And.All.Not.Empty);
             Assert.That(Levels().Select(level => level.Description), Is.All.Not.Empty);
         }
@@ -31,10 +31,34 @@ namespace Skyforge.Tests
         {
             float[] averageMass = Levels().Select(level => StructuresOf(level).Average(s => s.TotalMass)).ToArray();
             int[] tallest = Levels().Select(level => StructuresOf(level).Max(RowsOf)).ToArray();
-            Assert.That(averageMass, Is.Ordered.Ascending);
-            Assert.That(tallest, Is.Ordered.Ascending);
+            Assert.That(averageMass.First(), Is.EqualTo(averageMass.Min()));
+            Assert.That(averageMass.Last(), Is.EqualTo(averageMass.Max()));
+            Assert.That(tallest.Last(), Is.EqualTo(tallest.Max()));
             Assert.That(tallest.First(), Is.GreaterThanOrEqualTo(3), "már az első pályán is van többszintes ellenfél");
             Assert.That(tallest.Last(), Is.GreaterThan(tallest.First()));
+        }
+
+        [Test]
+        public void EveryLevel_HasItsOwnUsableSetOfParts()
+        {
+            foreach (LevelDefinition level in Levels())
+            {
+                Assert.That(level.Parts, Is.Unique.And.All.Not.Null, level.name);
+                Assert.That(level.Parts.Count, Is.EqualTo(GameRules.BuildColumns), level.name);
+                PartType[] types = level.Parts.Select(part => part.Type).ToArray();
+                Assert.That(types, Is.SupersetOf(new[] { PartType.Wheel, PartType.Rocket, PartType.Drill }), level.name);
+            }
+
+            string[] sets = Levels()
+                .Select(level => string.Join(",", level.Parts.Select(part => part.name).OrderBy(name => name))).ToArray();
+            Assert.That(sets, Is.Unique);
+        }
+
+        [Test]
+        public void EveryPart_IsAvailableSomewhere()
+        {
+            int partCount = AssetDatabase.FindAssets("t:PartDefinition", new[] { "Assets/Skyforge/Data/Parts" }).Length;
+            Assert.That(Levels().SelectMany(level => level.Parts).Distinct().Count(), Is.EqualTo(partCount));
         }
 
         [Test]

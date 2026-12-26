@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Skyforge.Game
@@ -9,6 +10,9 @@ namespace Skyforge.Game
         [SerializeField] private string displayName;
         [SerializeField, TextArea] private string description;
         [SerializeField] private WavePlan plan;
+
+        [Tooltip("A pályán használható alkatrészek, építőoszloponként egy.")]
+        [SerializeField] private PartDefinition[] parts;
 
         [Header("A csata tempója: a játékidő és a valós idő aránya")]
         [SerializeField, Range(0.1f, 2f)] private float startPace = 0.4f;
@@ -22,6 +26,7 @@ namespace Skyforge.Game
         public string DisplayName => displayName;
         public string Description => description;
         public WavePlan Plan => plan;
+        public IReadOnlyList<PartDefinition> Parts => parts;
         public float StartPace => startPace;
         public float FinalPace => finalPace;
         public float SecondsUntilFinalPace => secondsUntilFinalPace;

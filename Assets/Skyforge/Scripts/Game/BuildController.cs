@@ -19,7 +19,6 @@ namespace Skyforge.Game
         private const float FastBuildFactor = 2.5f;
 
         [SerializeField] private InputActionAsset controls;
-        [SerializeField] private PartCatalog catalog;
         [SerializeField] private PartVisualLibrary visuals;
         [SerializeField] private PartPalette palette;
         [SerializeField] private CursorView cursorView;
@@ -59,10 +58,11 @@ namespace Skyforge.Game
         private void Awake()
         {
             actions = controls.FindActionMap(ActionMapName, throwIfNotFound: true);
-            selector = new PartSelector(catalog.Parts);
-            palette.Initialize(catalog, visuals);
-            blueprintList.Initialize(blueprints, catalog, visuals);
-            foreach (PartDefinition part in catalog.Parts)
+            IReadOnlyList<PartDefinition> parts = battle.Level.Parts;
+            selector = new PartSelector(parts);
+            palette.Initialize(parts, visuals);
+            blueprintList.Initialize(blueprints.BuildableFrom(parts), parts, visuals);
+            foreach (PartDefinition part in parts)
             {
                 cooldowns.Add(part, new Cooldown());
             }
@@ -196,7 +196,7 @@ namespace Skyforge.Game
             }
 
             Structure structure = Grid.CreateStructure();
-            BlueprintDefinition blueprint = blueprints.FindMatch(structure);
+            BlueprintDefinition blueprint = blueprintList.FindMatch(structure);
             sounds.Play(blueprint != null ? Sound.PerfectBuild : Sound.Deploy);
             if (blueprint != null)
             {
@@ -229,7 +229,7 @@ namespace Skyforge.Game
             }
 
             // A tervrajz már a leeresztett alkatrésszel is jelez, és az előnézet a bónusszal számol.
-            BlueprintDefinition blueprint = structure.Parts.Count > 0 ? blueprints.FindMatch(structure) : null;
+            BlueprintDefinition blueprint = structure.Parts.Count > 0 ? blueprintList.FindMatch(structure) : null;
             blueprintList.Show(blueprint);
             preview.Show(blueprint != null ? blueprint.Blueprint.Upgrade(structure) : structure, parts);
         }

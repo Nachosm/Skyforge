@@ -16,7 +16,7 @@ namespace Skyforge.Tests
     /// </summary>
     public abstract class KeyboardTestBase
     {
-        private const int LevelCount = 3;
+        private const int LevelCount = 5;
 
         private static readonly AudioChannel[] Channels = (AudioChannel[])Enum.GetValues(typeof(AudioChannel));
 

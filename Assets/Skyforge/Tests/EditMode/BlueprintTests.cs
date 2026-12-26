@@ -71,37 +71,48 @@ namespace Skyforge.Tests
         }
 
         [Test]
-        public void EveryBlueprint_CanBeBuiltAndIsAWorkingVehicle()
+        public void OfferedBlueprints_CanBeBuiltOnTheirLevelAndWork()
         {
-            PartDefinition[] parts = AssetDatabase
-                .LoadAssetAtPath<PartCatalog>("Assets/Skyforge/Data/PartCatalog.asset").Parts.ToArray();
-            foreach (BlueprintDefinition definition in Definitions())
+            var book = AssetDatabase.LoadAssetAtPath<BlueprintBook>("Assets/Skyforge/Data/BlueprintBook.asset");
+            var levels = AssetDatabase.LoadAssetAtPath<LevelList>("Assets/Skyforge/Data/LevelList.asset");
+            foreach (LevelDefinition level in levels.Levels)
             {
-                // Az építőrács szabályai szerint, alulról fölfelé, kis alkatrészekből.
-                var grid = new BuildGrid();
-                foreach (KeyValuePair<GridCell, PartType> placed in
-                    definition.GetPattern().OrderBy(entry => entry.Key.Y).ThenBy(entry => entry.Key.X))
+                IReadOnlyList<BlueprintDefinition> offered = book.BuildableFrom(level.Parts);
+                Assert.That(offered.Count, Is.EqualTo(4), level.name);
+                foreach (BlueprintDefinition definition in offered)
                 {
-                    Assert.That(grid.LandingCell(placed.Key.X), Is.EqualTo(placed.Key), definition.name);
-                    Assert.That(
-                        grid.TryDrop(placed.Key.X, parts.First(part => part.Type == placed.Value).Stats),
-                        definition.name);
+                    AssertWorks(definition, level);
                 }
-
-                Structure structure = grid.CreateStructure();
-                Assert.That(Definitions().Single(other => other.Blueprint.Matches(structure)), Is.EqualTo(definition));
-
-                var battle = new BattleSimulation();
-                BattleUnit unit = BattleUnit.Drop(definition.Blueprint.Upgrade(structure));
-                battle.Add(unit);
-                for (int i = 0; i < 150; i++)
-                {
-                    battle.Step();
-                }
-
-                Assert.That(battle.Units.Single(), Is.SameAs(unit), $"{definition.name}: épen landol");
-                Assert.That(unit.Speed, Is.GreaterThan(0f), definition.name);
             }
+        }
+
+        private static void AssertWorks(BlueprintDefinition definition, LevelDefinition level)
+        {
+            string label = $"{level.name}, {definition.name}";
+
+            // Az építőrács szabályai szerint, alulról fölfelé, a pálya első megfelelő alkatrészeiből.
+            var grid = new BuildGrid();
+            foreach (KeyValuePair<GridCell, PartType> placed in
+                definition.GetPattern().OrderBy(entry => entry.Key.Y).ThenBy(entry => entry.Key.X))
+            {
+                Assert.That(grid.LandingCell(placed.Key.X), Is.EqualTo(placed.Key), label);
+                PartStats stats = level.Parts.First(part => part.Type == placed.Value).Stats;
+                Assert.That(grid.TryDrop(placed.Key.X, stats), label);
+            }
+
+            Structure structure = grid.CreateStructure();
+            Assert.That(Definitions().Single(other => other.Blueprint.Matches(structure)), Is.EqualTo(definition));
+
+            var battle = new BattleSimulation();
+            BattleUnit unit = BattleUnit.Drop(definition.Blueprint.Upgrade(structure));
+            battle.Add(unit);
+            for (int i = 0; i < 150; i++)
+            {
+                battle.Step();
+            }
+
+            Assert.That(battle.Units.Single(), Is.SameAs(unit), $"{label}: épen landol");
+            Assert.That(unit.Speed, Is.GreaterThan(0f), label);
         }
     }
 }

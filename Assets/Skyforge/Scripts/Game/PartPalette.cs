@@ -14,14 +14,15 @@ namespace Skyforge.Game
         [SerializeField] private PartSlotView slotPrefab;
         [SerializeField] private Transform selectionArrow;
         [SerializeField] private TextMesh selectedPartLabel;
+        [SerializeField] private TextMesh statsLabel;
 
         private readonly List<PartSlotView> slots = new List<PartSlotView>();
 
         public IReadOnlyList<PartSlotView> Slots => slots;
 
-        public void Initialize(PartCatalog catalog, PartVisualLibrary visuals)
+        public void Initialize(IReadOnlyList<PartDefinition> parts, PartVisualLibrary visuals)
         {
-            foreach (PartDefinition part in catalog.Parts)
+            foreach (PartDefinition part in parts)
             {
                 PartSlotView slot = Instantiate(slotPrefab, transform);
                 slot.transform.localPosition = new Vector3(slots.Count, 0f, SlotDepth);
@@ -34,6 +35,7 @@ namespace Skyforge.Game
         {
             selectionArrow.gameObject.SetActive(showArrow);
             selectedPartLabel.text = selected.DisplayName;
+            statsLabel.text = DescribeStats(selected.Stats);
             foreach (PartSlotView slot in slots)
             {
                 slot.ShowCooldown(cooldowns[slot.Part]);
@@ -45,5 +47,9 @@ namespace Skyforge.Game
                 }
             }
         }
+
+        private static string DescribeStats(PartStats stats) =>
+            $"Súly {stats.Weight:0}   Sebesség {stats.Speed:0}   Támadás {stats.Attack:0}\n" +
+            $"Tartósság {stats.Durability:0}   Teherbírás {stats.LoadCapacity:0}";
     }
 }

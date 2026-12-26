@@ -18,21 +18,20 @@ namespace Skyforge.Tests
                 .Select(AssetDatabase.LoadAssetAtPath<PartDefinition>)
                 .ToArray();
 
-        [TestCase(PartType.Wheel, 2)]
-        [TestCase(PartType.Rocket, 2)]
-        [TestCase(PartType.Drill, 2)]
-        [TestCase(PartType.Saucer, 1)]
+        [TestCase(PartType.Wheel, 4)]
+        [TestCase(PartType.Rocket, 4)]
+        [TestCase(PartType.Drill, 4)]
+        [TestCase(PartType.Saucer, 2)]
+        [TestCase(PartType.Armor, 2)]
         public void EachType_HasItsVariants(PartType type, int expectedCount)
         {
             Assert.That(LoadParts().Count(part => part.Type == type), Is.EqualTo(expectedCount));
         }
 
         [Test]
-        public void Catalog_HasExactlyOnePartForEachBuildColumn()
+        public void Parts_HaveDistinctStats()
         {
-            var catalog = AssetDatabase.LoadAssetAtPath<PartCatalog>("Assets/Skyforge/Data/PartCatalog.asset");
-            Assert.That(catalog.Parts, Is.Unique.And.All.Not.Null);
-            Assert.That(catalog.Parts.Count, Is.EqualTo(GameRules.BuildColumns));
+            Assert.That(LoadParts().Select(part => part.Stats), Is.Unique);
         }
 
         [Test]
@@ -63,9 +62,9 @@ namespace Skyforge.Tests
             {
                 PartStats stats = part.Stats;
                 bool isRocket = part.Type == PartType.Rocket;
-                bool isDrill = part.Type == PartType.Drill;
+                bool isPassive = part.Type == PartType.Drill || part.Type == PartType.Armor;
                 Assert.That(stats.Weight < 0f, Is.EqualTo(isRocket), $"{part.name}: csak a rakéta emel");
-                Assert.That(stats.Speed == 0f, Is.EqualTo(isDrill), $"{part.name}: csak a fúró mozgásképtelen");
+                Assert.That(stats.Speed == 0f, Is.EqualTo(isPassive), $"{part.name}: csak a fúró és a páncél nem hajt");
             }
         }
 

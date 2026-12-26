@@ -10,8 +10,9 @@ namespace Skyforge.Tests
     public class PartPrefabTests
     {
         private static IEnumerable<string> VisualIds() => AssetDatabase
-            .LoadAssetAtPath<PartCatalog>("Assets/Skyforge/Data/PartCatalog.asset")
-            .Parts.Select(part => part.VisualId);
+            .FindAssets("t:PartDefinition", new[] { "Assets/Skyforge/Data/Parts" })
+            .Select(AssetDatabase.GUIDToAssetPath)
+            .Select(path => AssetDatabase.LoadAssetAtPath<PartDefinition>(path).VisualId);
 
         private static GameObject Create(string visualId) => AssetDatabase
             .LoadAssetAtPath<PartVisualLibrary>("Assets/Skyforge/Data/PartVisualLibrary.asset")

@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8fe9137c00ce3704485582a8bda43f72, type: 3}
+  m_Name: Level5
+  m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.LevelDefinition
+  displayName: "Ac\xE9lbolyg\xF3"
+  description: "\xDAj: falt\xF6r\u0151 kos. Hatalmas \xE9p\xEDtm\xE9nyek, a v\xE9g\xE9n
+    a Kolosszus."
+  plan: {fileID: 11400000, guid: 19fbaeb91f745fc4983f997c0dd2ef89, type: 2}
+  parts:
+  - {fileID: 11400000, guid: cac33479eae0dab4284939e3b8dbfba9, type: 2}
+  - {fileID: 11400000, guid: 5d1ef6081e7af614b921b26266f8d04e, type: 2}
+  - {fileID: 11400000, guid: b9e6d19f609aa784aa6b41b0b0bb3b23, type: 2}
+  - {fileID: 11400000, guid: b7b7353b86208554ba3b262046e6f316, type: 2}
+  - {fileID: 11400000, guid: 2a4716e478a48884db060a45de109d55, type: 2}
+  - {fileID: 11400000, guid: 87cab57a73ed31d45b0a1771e5d06e53, type: 2}
+  - {fileID: 11400000, guid: 8c520246115588c489e307adb0836e20, type: 2}
+  startPace: 0.48
+  finalPace: 0.9
+  secondsUntilFinalPace: 300
+  skyColor: {r: 0.02, g: 0.06, b: 0.09, a: 1}
+  backgroundTint: {r: 0.55, g: 0.9, b: 1, a: 1}

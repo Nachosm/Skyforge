@@ -13,8 +13,16 @@ MonoBehaviour:
   m_Name: Level1
   m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.LevelDefinition
   displayName: "Peremv\xE1ros"
-  description: "K\xF6nny\u0171 kezd\xE9s, a v\xE9g\xE9n egy harci toronnyal."
+  description: "Alapk\xE9szlet. A v\xE9g\xE9n egy harci torony v\xE1r."
   plan: {fileID: 11400000, guid: 36c304249b902504bb8774285dd27d01, type: 2}
+  parts:
+  - {fileID: 11400000, guid: cba36c1e078fa184a9d53ac1fba51abc, type: 2}
+  - {fileID: 11400000, guid: 5d1ef6081e7af614b921b26266f8d04e, type: 2}
+  - {fileID: 11400000, guid: 7c83e046df19fb04bbf6afbdc7383bc3, type: 2}
+  - {fileID: 11400000, guid: b9e6d19f609aa784aa6b41b0b0bb3b23, type: 2}
+  - {fileID: 11400000, guid: 2a4716e478a48884db060a45de109d55, type: 2}
+  - {fileID: 11400000, guid: b18dc160af59d684bb39d9afba5458f2, type: 2}
+  - {fileID: 11400000, guid: 4779ce75f8218664dbd7489e6e78d213, type: 2}
   startPace: 0.4
   finalPace: 0.65
   secondsUntilFinalPace: 240

@@ -12,11 +12,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8fe9137c00ce3704485582a8bda43f72, type: 3}
   m_Name: Level3
   m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.LevelDefinition
-  displayName: "Ac\xE9lbolyg\xF3"
-  description: "Hatalmas \xE9p\xEDtm\xE9nyek, a v\xE9g\xE9n a Kolosszus."
+  displayName: "J\xE9ghold"
+  description: "\xDAj: turb\xF3ker\xE9k, ionhajt\xF3m\u0171, k\xF6rf\u0171r\xE9sz,
+    energiapajzs. Gyors ellenfelek."
   plan: {fileID: 11400000, guid: 2d9b1b2dc9a3cc8479e1288812105fe3, type: 2}
-  startPace: 0.5
-  finalPace: 1
-  secondsUntilFinalPace: 300
-  skyColor: {r: 0.02, g: 0.06, b: 0.09, a: 1}
-  backgroundTint: {r: 0.55, g: 0.9, b: 1, a: 1}
+  parts:
+  - {fileID: 11400000, guid: 5d1ef6081e7af614b921b26266f8d04e, type: 2}
+  - {fileID: 11400000, guid: ad55da737de83984bbb45f1ae7801118, type: 2}
+  - {fileID: 11400000, guid: b9e6d19f609aa784aa6b41b0b0bb3b23, type: 2}
+  - {fileID: 11400000, guid: 4659be60a62f18c418e9b6e5a81f1ff2, type: 2}
+  - {fileID: 11400000, guid: 7b4919b11d8b4b94eabeb5fb487220c1, type: 2}
+  - {fileID: 11400000, guid: b18dc160af59d684bb39d9afba5458f2, type: 2}
+  - {fileID: 11400000, guid: ff0cee3eb35a8e140b8ec53b22a19fa8, type: 2}
+  startPace: 0.45
+  finalPace: 0.8
+  secondsUntilFinalPace: 290
+  skyColor: {r: 0.03, g: 0.06, b: 0.11, a: 1}
+  backgroundTint: {r: 0.72, g: 0.92, b: 1, a: 1}

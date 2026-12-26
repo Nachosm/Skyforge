@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Linq;
 using NUnit.Framework;
 using Skyforge.Game;
 using UnityEngine;
@@ -77,7 +78,7 @@ namespace Skyforge.Tests
         }
 
         [UnityTest]
-        public IEnumerator EveryLevel_CanBeStarted([Values(0, 1, 2)] int levelIndex)
+        public IEnumerator EveryLevel_CanBeStarted([Values(0, 1, 2, 3, 4)] int levelIndex)
         {
             yield return Press(Key.Enter);
             Assert.That(menu.Title, Is.EqualTo("Pályák"));
@@ -91,8 +92,11 @@ namespace Skyforge.Tests
             Assert.That(SceneManager.GetActiveScene().name, Is.EqualTo(GameSession.BattleScene));
             Assert.That(GameSession.LevelIndex, Is.EqualTo(levelIndex));
             Assert.That(
+                Object.FindFirstObjectByType<PartPalette>().Slots.Select(slot => slot.Part),
+                Is.EqualTo(Object.FindFirstObjectByType<BattleRunner>().Level.Parts));
+            Assert.That(
                 Object.FindFirstObjectByType<EnemySpawner>().Schedule.WaveCount,
-                Is.EqualTo(new[] { 6, 8, 8 }[levelIndex]));
+                Is.EqualTo(new[] { 6, 8, 8, 8, 8 }[levelIndex]));
         }
 
         [UnityTest]

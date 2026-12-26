@@ -14,6 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.BlueprintBook
   blueprints:
   - {fileID: 11400000, guid: 924c4757d7241b94faafe78126ae94c7, type: 2}
-  - {fileID: 11400000, guid: 131358de6c49a0148a62853d591f5913, type: 2}
   - {fileID: 11400000, guid: 1545067c62de6aa4fb4aeb24f0d9f937, type: 2}
   - {fileID: 11400000, guid: 26c52ea5d3b6e8b4c9450d4c3f078a31, type: 2}
+  - {fileID: 11400000, guid: 62d72282e779531478d52abf862b6d55, type: 2}
+  - {fileID: 11400000, guid: d477f3a31cbfea84587257179df1e3ae, type: 2}
+  - {fileID: 11400000, guid: 131358de6c49a0148a62853d591f5913, type: 2}

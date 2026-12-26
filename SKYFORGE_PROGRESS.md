@@ -54,14 +54,16 @@ A specifikáció hiányosságainak pótlása. A felhasználó 2026-12-26-án elf
 | Ledobás iránya | A szerkezet az építés helyéről függőlegesen ereszkedik; a hajtása a földet éréskor vagy a repülési magasság elérésekor indul. | S10 |
 | Ütközés utáni mozgás | Az egységek lendületmegmaradással szétpattannak (rugalmasság 0,3, legalább 1 mező/s), majd hajtásuk újra egymásnak viszi őket. Egy érintkezés így csak egyszer sebez, és az egységek nem haladnak át egymáson. Claude alapértéke, hangolandó. | S11 |
 | Anyahajó életereje | 50 (a felhasználó döntése). Az áttörő ellenfél annyit sebez, amennyi a megmaradt tömege (Q); ez Claude alapértéke, hangolandó. | S12, S17 után |
-| Pályák és hullámok | Három pálya 6, 8 és 8 hullámmal (a felhasználó döntése): Peremváros, Vörös sivatag, Acélbolygó. Mindegyik az elejétől választható. A nehézség az ellenséges építmények méretétől, számától és a tempótól függ. Minden a `Data/Levels` assetekben hangolható. | S17 után |
-| Szünetek | Az 1. pályán 2, a másik kettőn 3 hullámonként, amint elfogytak az ellenfelek, 30 valós másodperc; ilyenkor a kapitány beszél. A szünet a felhasználó döntése, a gyakoriság és a hossz Claude alapértéke, hangolandó. | S17 után |
+| Pályák és hullámok | Öt pálya 6, 8, 8, 8 és 8 hullámmal (a pályák száma a felhasználó döntése): Peremváros, Vörös sivatag, Jéghold, Viharöv, Acélbolygó. Mindegyik az elejétől választható. A nehézség az ellenséges építmények méretétől, számától és a tempótól függ. Minden a `Data/Levels` assetekben hangolható. | S17 után |
+| Alkatrészkészletek | Összesen 16 alkatrész; minden pályán más 7 használható, oszloponként egy (a felhasználó döntése). Az összeállítás és az értékek Claude alapértékei, hangolandók. | S17 után |
+| Páncél típus | Új alkatrésztípus: nem hajt és nem emel, csak véd. A magában maradó páncél mozgásképtelen, ezért megsemmisül. | S17 után |
+| Szünetek | Az 1. pályán 2, a többin 3 hullámonként, amint elfogytak az ellenfelek, 30 valós másodperc; ilyenkor a kapitány beszél. A szünet a felhasználó döntése, a gyakoriság és a hossz Claude alapértéke, hangolandó. | S17 után |
 | Pálya mozgása | A talaj, a harctér oszlopvonalai és a háttér folyamatosan balra mozognak, teljes tempónál 5 mező/s-mal (a felhasználó döntése). Ez látvány: a szimulációt nem befolyásolja. | S17 után |
 | Jutalmak | A hullámokkal érkező ládák, amelyeket saját jármű érintése szed fel (a felhasználó döntése). Javítókészlet: +25 életerő az anyahajónak. Gyors gyártás: 15 másodpercig 2,5-szer gyorsabb cooldown. Ellenfél nem szedi fel, a bal szélen elvész. A számok Claude alapértékei, hangolandók. | S17 után |
 | Az ellenfelek iránya | Minden ellenfél jobbról jön; a figyelmeztetés a talajt és a levegőt különbözteti meg. A jelzés 10 valós másodperccel előbb indul. Claude alapértéke, hangolandó. | S15 |
 | Perfect Build szabálya | Az egész szerkezetnek pontosan a rajz szerint kell állnia: hiányzó, fölösleges vagy tükrözött alkatrésszel nincs bónusz. A rácson elfoglalt hely és az alkatrészek mérete nem számít. Claude alapértéke, hangolandó. | S16 |
-| Perfect Build bónuszok | Kosfej +50% támadás, Páncélkocsi +60% tartósság, Légi lándzsa +40% sebesség, Üstökös +25% sebesség és támadás. A bónusz bevetéskor kerül minden alkatrészre, és széteséskor is megmarad. Claude alapértéke, hangolandó. | S16 |
-| Csata tempója | Az 1. pálya 2,5-szer lassabban indul (0,4), és a pálya során gyorsul (a felhasználó döntése). Pályánként: 0,40→0,65, 0,45→0,80 és 0,50→1,00, 4–5 perc alatt. Az építés, a cooldownok és a szünetek valós időben futnak. A számok Claude alapértékei, hangolandók. | S13, S17 után |
+| Perfect Build bónuszok | Kosfej +50% támadás, Páncélkocsi +60% tartósság, Légi lándzsa +40% sebesség, Üstökös +25% sebesség és támadás, Bástya +70% tartósság, Rohampajzs +50% sebesség. Pályánként az első négy olyan rajz érhető el, amely az ottani alkatrészekből megépíthető. A bónusz bevetéskor kerül minden alkatrészre, és széteséskor is megmarad. Claude alapértéke, hangolandó. | S16 |
+| Csata tempója | Az 1. pálya 2,5-szer lassabban indul (0,4), és a pálya során gyorsul (a felhasználó döntése). Pályánként: 0,40→0,65, 0,43→0,75, 0,45→0,80, 0,46→0,85 és 0,48→0,90, 4–5 perc alatt. Az építés, a cooldownok és a szünetek valós időben futnak. A számok Claude alapértékei, hangolandók. | S13, S17 után |
 | Mozgásképtelen egység | A talajon rekedt egység, amelyet semmi sem hajt, megsemmisül (a felhasználó döntése), saját és ellenséges egyaránt. Fél másodperc játékidő után tűnik el (Claude alapértéke, hangolandó). A még mozgó jármű hajtás nélküli alkatrészei, például a fúrók, megmaradnak. | S14 |
 | Építési helyek száma | 3. Tab vagy le nyíl vált; a cooldownok közösek, a leeresztett alkatrész váltáskor a kézben marad. Claude alapértéke, hangolandó. | S14 |
 
@@ -414,5 +416,41 @@ Nehézségpróba 50 életerővel, egyszeri szimulált játékosokkal (az anyahaj
 | Egyszerű, 10 mp | 50 | 30 | vereség |
 | Ügyes (kétszintes légi járművel is), 5 mp | 50 | 50 | 33 |
 | Ügyes, 6 mp | 50 | 50 | vereség a 8. hullámban |
+
+Ismert hibák: nincs.
+
+### Módosítás – új alkatrészek, öt pálya, pályánkénti készlet
+
+**DONE, 2026-12-26**, a felhasználó kérésére. A korábbi 3. pálya (Acélbolygó) az 5. lett.
+
+Új alkatrészek (a betűk a specifikáció jelölései):
+
+| Alkatrész | Típus | m | q | v | a | c | d | Cooldown |
+|---|---|---|---|---|---|---|---|---|
+| Lánctalp | kerék | 5 | 6 | 5 | 3 | 30 | 24 | 4 s |
+| Turbókerék | kerék | 3 | 3 | 9 | 1 | 8 | 8 | 4 s |
+| Ballon | rakéta | -6 | 2 | 1 | 0 | 3 | 4 | 3 s |
+| Ionhajtómű | rakéta | -3 | 3 | 12 | 2 | 4 | 6 | 5 s |
+| Páncéllemez | páncél | 4 | 4 | 0 | 2 | 25 | 30 | 3 s |
+| Energiapajzs | páncél | 1 | 1 | 0 | 1 | 12 | 17 | 4 s |
+| Körfűrész | fúró | 3 | 3 | 0 | 14 | 5 | 9 | 3 s |
+| Faltörő kos | fúró | 12 | 12 | 0 | 26 | 16 | 28 | 7 s |
+| Csatakorong | csészealj | 5 | 5 | 8 | 4 | 18 | 22 | 9 s |
+
+Változtatások:
+- `LevelDefinition.Parts`: a pálya hét alkatrésze; a `PartCatalog` megszűnt.
+- `PartPalette`: a kiválasztott alkatrész értékei a neve alatt olvashatók.
+- `BlueprintBook.BuildableFrom`: csak a pályán megépíthető tervrajzok jelennek meg. Két új rajz: Bástya, Rohampajzs.
+- Öt új ellenfél az új alkatrészekből: páncélos, léghajó, száguldó, faltörő, csatakorong.
+
+Tesztek: EditMode 174/174, PlayMode 34/34 sikeres. Renderelt kép átnézve.
+
+Nehézségpróba egyszeri szimulált játékossal, amely a pálya készletéből épít (az anyahajó végső életereje; az idő egy jármű megépítésére értendő):
+
+| Építési idő | 1. | 2. | 3. | 4. | 5. |
+|---|---|---|---|---|---|
+| 5 mp | 50 | 37 | 26 | 27 | 33 |
+| 7 mp | 50 | 37 | 21 | 14 | vereség |
+| 9 mp | 50 | 37 | vereség | vereség | vereség |
 
 Ismert hibák: nincs.

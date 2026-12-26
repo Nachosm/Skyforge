@@ -27,3 +27,21 @@ MonoBehaviour:
     prefab: {fileID: 6116815376224112439, guid: f7d47669f6b3438419a4c1c6d6d188cb, type: 3}
   - visualId: saucer
     prefab: {fileID: 5917089596366955172, guid: cee45a75831384d4490bddf3409e0041, type: 3}
+  - visualId: track
+    prefab: {fileID: 4373791847187820604, guid: 9e7f4664dbde44c4bb23aa15a67d07d3, type: 3}
+  - visualId: wheel_turbo
+    prefab: {fileID: 4373791847187820604, guid: 9b193241bfbf9df4a81e511eb9903dee, type: 3}
+  - visualId: balloon
+    prefab: {fileID: 4373791847187820604, guid: e2c4f5cb7aae39440a47ab8d2a6a5095, type: 3}
+  - visualId: ion_engine
+    prefab: {fileID: 4373791847187820604, guid: 06861be7a5a0212459caa876bd6677a3, type: 3}
+  - visualId: armor_plate
+    prefab: {fileID: 4373791847187820604, guid: 769614bccf8091c468334059c20310e7, type: 3}
+  - visualId: energy_shield
+    prefab: {fileID: 4373791847187820604, guid: 6ea5eb35e28b0514cb89ae0d99ce9ccb, type: 3}
+  - visualId: circular_saw
+    prefab: {fileID: 4373791847187820604, guid: 6e9665d2d9030e245beab7ce855b939f, type: 3}
+  - visualId: battering_ram
+    prefab: {fileID: 4373791847187820604, guid: 4e69f0f673761ec46a88a70abce69e66, type: 3}
+  - visualId: saucer_heavy
+    prefab: {fileID: 4373791847187820604, guid: 53221ced7ccfcbe4dba6a8808e63f354, type: 3}

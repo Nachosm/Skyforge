@@ -6,6 +6,9 @@ namespace Skyforge.Core
         Wheel = 0,
         Rocket = 1,
         Drill = 2,
-        Saucer = 3
+        Saucer = 3,
+
+        /// <summary>Passzív védelem: nem hajt és nem emel, de sokat kibír.</summary>
+        Armor = 4
     }
 }
