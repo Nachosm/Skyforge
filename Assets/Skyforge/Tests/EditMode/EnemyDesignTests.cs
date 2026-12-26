@@ -14,16 +14,13 @@ namespace Skyforge.Tests
                 .Select(AssetDatabase.GUIDToAssetPath)
                 .Select(AssetDatabase.LoadAssetAtPath<EnemyDesign>);
 
-        private static Structure StructureOf(EnemyDesign design) => new Structure(
-            design.GetMirroredParts().Select(placed => new StructurePart(placed.Key, placed.Value.Stats)));
-
         [Test]
         public void Designs_AreConnectedStableAndMobile()
         {
             Assert.That(Designs(), Is.Not.Empty);
             foreach (EnemyDesign design in Designs())
             {
-                Structure structure = StructureOf(design);
+                Structure structure = design.CreateStructure();
                 Assert.That(structure.FindComponents().Count, Is.EqualTo(1), design.name);
 
                 bool isGrounded = Lift.TargetHeight(structure) <= 0f;
@@ -36,11 +33,28 @@ namespace Skyforge.Tests
         }
 
         [Test]
+        public void GroundEnemies_InOneWave_ArriveFasterFirst()
+        {
+            var plan = AssetDatabase.LoadAssetAtPath<WavePlan>("Assets/Skyforge/Data/WavePlan.asset");
+            Assert.That(plan.Waves, Is.Not.Empty);
+            foreach (Wave<EnemyDesign> wave in plan.Waves)
+            {
+                Assert.That(wave.Enemies, Is.Not.Empty.And.All.Not.Null);
+                float[] speeds = wave.Enemies
+                    .Select(design => design.CreateStructure())
+                    .Where(structure => Lift.TargetHeight(structure) <= 0f)
+                    .Select(structure => Drive.TargetSpeed(structure, true))
+                    .ToArray();
+                Assert.That(speeds, Is.Ordered.Descending);
+            }
+        }
+
+        [Test]
         public void DrillsOfTheEnemy_FaceThePlayer()
         {
             foreach (EnemyDesign design in Designs())
             {
-                Structure structure = StructureOf(design);
+                Structure structure = design.CreateStructure();
                 Assert.That(
                     structure.Parts.Any(part =>
                         part.Cell.X == structure.LeftmostColumn && part.Stats.Type == PartType.Drill),

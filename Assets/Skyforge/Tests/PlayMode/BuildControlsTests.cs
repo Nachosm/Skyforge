@@ -296,7 +296,7 @@ namespace Skyforge.Tests
         public IEnumerator Enemy_ArrivesMirroredFromTheRightAndFightsTheOwnUnit()
         {
             var battle = Object.FindFirstObjectByType<BattleRunner>();
-            BattleUnit enemy = spawner.SpawnNext();
+            BattleUnit enemy = spawner.Spawn(spawner.Schedule.NextEnemies[0]);
             StructurePart[] enemyParts = enemy.Structure.Parts.ToArray();
             Transform[] visuals = battle.transform.Cast<Transform>().ToArray();
             Assert.That(visuals.Length, Is.EqualTo(enemyParts.Length));
@@ -320,7 +320,7 @@ namespace Skyforge.Tests
         {
             var battle = Object.FindFirstObjectByType<BattleRunner>();
             var preview = Object.FindFirstObjectByType<LandingPreviewView>();
-            BattleUnit enemy = spawner.SpawnNext();
+            BattleUnit enemy = spawner.Spawn(spawner.Schedule.NextEnemies[0]);
             float enemyStart = enemy.X;
             Assert.That(preview.GhostCount, Is.EqualTo(0));
 
@@ -348,6 +348,45 @@ namespace Skyforge.Tests
             float start = Time.time;
             yield return new WaitForSeconds(1f);
             Assert.That(battle.Simulation.Time / (Time.time - start), Is.InRange(0.35f, 0.5f));
+        }
+
+        [UnityTest]
+        public IEnumerator NextWave_IsForecastWithTimeDirectionAndHeight()
+        {
+            var battle = Object.FindFirstObjectByType<BattleRunner>();
+            var forecast = Object.FindFirstObjectByType<WaveForecastView>();
+            var captain = Object.FindFirstObjectByType<CaptainView>();
+            spawner.enabled = true;
+            yield return null;
+            Assert.That(forecast.IsWarning, Is.False);
+            string label = GameObject.Find("WaveLabel").GetComponent<TextMesh>().text;
+            Assert.That(label, Does.StartWith("1. hullám").And.EndsWith("mp"));
+
+            Time.timeScale = 5f;
+            yield return new WaitUntil(() => forecast.IsWarning);
+            yield return null;
+            Assert.That(battle.Simulation.Units, Is.Empty);
+            Assert.That(captain.Message, Does.Contain("Jobbról").And.Contain("talajon"));
+            Assert.That(forecast.Markers.Count, Is.EqualTo(1));
+            Vector3 marker = forecast.Markers[0].transform.position;
+            Assert.That(marker.x, Is.GreaterThan(ScreenLayout.Battle.XMax));
+            Assert.That(marker.y, Is.EqualTo(0f));
+
+            yield return new WaitForSeconds(WaveForecastView.WarningSeconds + 0.5f);
+            Assert.That(battle.Simulation.Units.Count, Is.EqualTo(1));
+            Assert.That(spawner.Schedule.NextWaveNumber, Is.EqualTo(2));
+            Assert.That(forecast.IsWarning, Is.False);
+        }
+
+        [UnityTest]
+        public IEnumerator Captain_ReportsTheBreakthrough()
+        {
+            var battle = Object.FindFirstObjectByType<BattleRunner>();
+            var captain = Object.FindFirstObjectByType<CaptainView>();
+            yield return null;
+            battle.Simulation.Mothership.TakeDamage(5f);
+            yield return null;
+            Assert.That(captain.Message, Does.Contain("Áttörtek"));
         }
 
         [UnityTest]

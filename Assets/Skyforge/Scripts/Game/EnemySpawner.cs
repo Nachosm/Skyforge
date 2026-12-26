@@ -4,21 +4,19 @@ using UnityEngine;
 
 namespace Skyforge.Game
 {
-    /// <summary>Egyenletes időközönként, sorban küldi be a terveket a harctér jobb széléről.</summary>
+    /// <summary>A hullámterv szerint küldi be az ellenfeleket a harctér jobb széléről.</summary>
     public class EnemySpawner : MonoBehaviour
     {
         [SerializeField] private BattleRunner battle;
         [SerializeField] private PartVisualLibrary visuals;
-        [SerializeField] private EnemyDesign[] designs;
+        [SerializeField] private WavePlan plan;
 
-        [Header("Hangolandó értékek, a csata tempójával lassítva")]
-        [SerializeField, Min(0f)] private float firstDelay = 6f;
-        [SerializeField, Min(1f)] private float interval = 12f;
+        public WaveSchedule<EnemyDesign> Schedule { get; private set; }
 
-        private float remainingTime;
-        private int nextDesign;
+        /// <summary>A következő hullámig hátralévő valós idő a jelenlegi tempónál.</summary>
+        public float SecondsUntilNextWave => Schedule.TimeUntilNextWave / battle.Pace;
 
-        private void Awake() => remainingTime = firstDelay;
+        private void Awake() => Schedule = plan.CreateSchedule();
 
         private void Update()
         {
@@ -27,30 +25,23 @@ namespace Skyforge.Game
                 return;
             }
 
-            remainingTime -= Time.deltaTime * battle.Pace;
-            if (remainingTime <= 0f)
+            foreach (EnemyDesign design in Schedule.Tick(Time.deltaTime * battle.Pace))
             {
-                remainingTime += interval;
-                SpawnNext();
+                Spawn(design);
             }
         }
 
-        public BattleUnit SpawnNext()
+        public BattleUnit Spawn(EnemyDesign design)
         {
-            EnemyDesign design = designs[nextDesign];
-            nextDesign = (nextDesign + 1) % designs.Length;
-
-            var structureParts = new List<StructurePart>();
             var visualsByCell = new Dictionary<GridCell, Transform>();
             foreach (KeyValuePair<GridCell, PartDefinition> placed in design.GetMirroredParts())
             {
-                structureParts.Add(new StructurePart(placed.Key, placed.Value.Stats));
                 GameObject visual = visuals.Create(placed.Value.VisualId, battle.transform, Vector3.zero);
                 visual.GetComponent<PartVisual>().ShowAsEnemy();
                 visualsByCell.Add(placed.Key, visual.transform);
             }
 
-            BattleUnit unit = BattleUnit.Arrive(new Structure(structureParts));
+            BattleUnit unit = BattleUnit.Arrive(design.CreateStructure());
             battle.Add(unit, visualsByCell);
             return unit;
         }

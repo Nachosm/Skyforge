@@ -26,6 +26,18 @@ namespace Skyforge.Game
 
         public string DisplayName => displayName;
 
+        /// <summary>Új, ép szerkezet a balra néző terv alapján.</summary>
+        public Structure CreateStructure()
+        {
+            var parts = new List<StructurePart>();
+            foreach (KeyValuePair<GridCell, PartDefinition> placed in GetMirroredParts())
+            {
+                parts.Add(new StructurePart(placed.Key, placed.Value.Stats));
+            }
+
+            return new Structure(parts);
+        }
+
         /// <summary>Az alkatrészek a balra néző, tükrözött helyükön.</summary>
         public Dictionary<GridCell, PartDefinition> GetMirroredParts()
         {
