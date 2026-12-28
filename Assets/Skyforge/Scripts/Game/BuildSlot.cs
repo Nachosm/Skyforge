@@ -52,10 +52,10 @@ namespace Skyforge.Game
 
         /// <summary>A hely kiürül, a szerkezet a harctérre kerül.</summary>
         /// <param name="structure">A rács tartalma, az esetleges bónuszokkal.</param>
-        public void Deploy(BattleRunner battle, Structure structure)
+        public void Deploy(BattleRunner battle, Structure structure, bool isReinforced)
         {
-            battle.Add(BattleUnit.Drop(structure), visuals);
-            Grid = new BuildGrid();
+            battle.Add(BattleUnit.Drop(structure, isReinforced), visuals);
+            Grid = new BuildGrid { LockedRows = Grid.LockedRows };
             visuals = new Dictionary<GridCell, Transform>();
             parts = new Dictionary<GridCell, PartDefinition>();
         }

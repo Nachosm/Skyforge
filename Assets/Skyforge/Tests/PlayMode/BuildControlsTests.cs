@@ -383,10 +383,10 @@ namespace Skyforge.Tests
             yield return new WaitUntil(() => supplies.VisibleCount == 0 || Time.time > limit);
             Time.timeScale = 1f;
             Assert.That(mothership.Health, Is.EqualTo(Mothership.MaxHealth - 40f + BattleSimulation.RepairAmount));
-            Assert.That(controller.FastBuildSeconds, Is.GreaterThan(0f));
+            Assert.That(controller.Workshop.FastBuildSeconds, Is.GreaterThan(0f));
 
             // A gyors gyártás alatt a cooldown a névleges idő fele alatt lejár.
-            controller.StartFastBuild();
+            controller.Apply(Cargo.FastBuild);
             yield return Press(Key.RightArrow);
             float cooldown = controller.SelectedPart.Stats.Cooldown;
             yield return DropInto(0);
@@ -629,6 +629,53 @@ namespace Skyforge.Tests
             Assert.That(
                 battle.Simulation.Mothership.Health,
                 Is.EqualTo(Mothership.MaxHealth - enemy.BreakthroughDamage).Within(0.001f));
+        }
+
+        [UnityTest]
+        public IEnumerator ArrivingThreats_LockTheGridAndSlowTheCooldowns()
+        {
+            var labels = Object.FindFirstObjectByType<EnemyLabels>();
+            var view = Object.FindFirstObjectByType<WorkshopView>();
+            var captain = Object.FindFirstObjectByType<CaptainView>();
+            EnemyDesign design = spawner.Schedule.NextEnemies[0].Design;
+            BattleUnit enemy = spawner.Spawn(new EnemyOrder(design, Cargo.GridLock));
+            yield return null;
+            Assert.That(labels.Texts.Single(), Does.Contain("Grid lock"));
+            Assert.That(view.IsLockVisible, Is.False);
+
+            enemy.Push(-ScreenLayout.Battle.Width - 5f, 0f);
+            yield return new WaitUntil(() => controller.Workshop.LockedRows > 0);
+            yield return null;
+            yield return null;
+            Assert.That(view.IsLockVisible);
+            Assert.That(captain.Message, Does.Contain("upstairs"));
+
+            yield return DropInto(3);
+            Assert.That(TypeAt(3, 0), Is.Null);
+            Assert.That(TypeAt(3, Workshop.RowsPerLock), Is.EqualTo(PartType.Wheel));
+
+            controller.Apply(Cargo.CooldownJam);
+            yield return null;
+            Assert.That(view.Effects, Does.Contain("Cooldown jam"));
+        }
+
+        [UnityTest]
+        public IEnumerator EveryCargo_HasACrateAndAName()
+        {
+            EnemyDesign design = spawner.Schedule.NextEnemies[0].Design;
+            var labels = Object.FindFirstObjectByType<EnemyLabels>();
+            foreach (Cargo cargo in System.Enum.GetValues(typeof(Cargo)))
+            {
+                if (cargo != Cargo.None)
+                {
+                    BattleUnit enemy = spawner.Spawn(new EnemyOrder(design, cargo));
+                    Assert.That(enemy.Cargos, Is.EqualTo(new[] { cargo }));
+                }
+            }
+
+            yield return null;
+            Assert.That(labels.Texts, Is.Unique);
+            Assert.That(labels.Texts.All(text => text.Contains("<color")));
         }
 
         [UnityTest]

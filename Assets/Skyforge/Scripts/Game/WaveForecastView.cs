@@ -48,7 +48,7 @@ namespace Skyforge.Game
 
         private string DescribeState()
         {
-            WaveSchedule<EnemyDesign> schedule = spawner.Schedule;
+            WaveSchedule<EnemyOrder> schedule = spawner.Schedule;
             switch (schedule.Phase)
             {
                 case WavePhase.Finished:
@@ -80,7 +80,7 @@ namespace Skyforge.Game
 
             markers.Clear();
             IEnumerable<float> heights = spawner.Schedule.NextEnemies
-                .Select(design => design.CreateStructure())
+                .Select(order => order.Design.CreateStructure())
                 .SelectMany(OccupiedHeights)
                 .Distinct();
             foreach (float height in heights)

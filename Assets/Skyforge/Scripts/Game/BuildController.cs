@@ -14,10 +14,6 @@ namespace Skyforge.Game
         private const string ActionMapName = "Build";
         private const float PartDepth = -1f;
 
-        // Hangolandó: a gyors gyártás hossza valós másodpercben, és a cooldownok gyorsulása.
-        private const float FastBuildDuration = 15f;
-        private const float FastBuildFactor = 2.5f;
-
         [SerializeField] private InputActionAsset controls;
         [SerializeField] private PartVisualLibrary visuals;
         [SerializeField] private PartPalette palette;
@@ -48,8 +44,8 @@ namespace Skyforge.Game
         public BuildGrid Grid => ActiveSlot.Grid;
         public PartDefinition SelectedPart => selector.Current;
 
-        /// <summary>A gyors gyártásból hátralévő idő; nulla, ha nem aktív.</summary>
-        public float FastBuildSeconds { get; private set; }
+        /// <summary>Az építést segítő és hátráltató hatások.</summary>
+        public Workshop Workshop { get; } = new Workshop();
 
         /// <summary>Igaz, ha a kiválasztott alkatrész le van eresztve, és oszlopot választunk neki.</summary>
         public bool IsCarrying => carriedVisual != null;
@@ -75,6 +71,7 @@ namespace Skyforge.Game
                 slots[i] = new BuildSlot(i + 1);
             }
 
+            battle.Simulation.BrokeThrough += OnBrokeThrough;
             SelectSlot(0);
             Refresh();
         }
@@ -97,11 +94,10 @@ namespace Skyforge.Game
                 return;
             }
 
-            float cooldownSpeed = FastBuildSeconds > 0f ? FastBuildFactor : 1f;
-            FastBuildSeconds = Mathf.Max(0f, FastBuildSeconds - Time.deltaTime);
+            UpdateWorkshop();
             foreach (Cooldown cooldown in cooldowns.Values)
             {
-                cooldown.Tick(Time.deltaTime * cooldownSpeed);
+                cooldown.Tick(Time.deltaTime * Workshop.CooldownSpeed);
             }
 
             if (IsCarrying)
@@ -140,8 +136,38 @@ namespace Skyforge.Game
             Refresh();
         }
 
-        /// <summary>Egy ideig gyorsabban járnak le a cooldownok; újabb jutalom újraindítja.</summary>
-        public void StartFastBuild() => FastBuildSeconds = FastBuildDuration;
+        private bool IsLandingSafe => Workshop.SafeLandingSeconds > 0f;
+
+        private void UpdateWorkshop()
+        {
+            bool wasLandingSafe = IsLandingSafe;
+            Workshop.Tick(Time.deltaTime);
+            isPreviewOutdated |= wasLandingSafe != IsLandingSafe;
+            foreach (BuildSlot slot in slots)
+            {
+                isPreviewOutdated |= slot.Grid.LockedRows != Workshop.LockedRows;
+                slot.Grid.LockedRows = Workshop.LockedRows;
+            }
+        }
+
+        /// <summary>A csomag hatása az építésre; a jutalom és az ártó csomag is ide érkezik.</summary>
+        public void Apply(Cargo cargo)
+        {
+            Workshop.Apply(cargo);
+            isPreviewOutdated = true;
+        }
+
+        private void OnBrokeThrough(BattleUnit enemy)
+        {
+            foreach (Cargo cargo in enemy.Cargos)
+            {
+                if (!cargo.IsReward())
+                {
+                    Apply(cargo);
+                    captain.ExplainBreakthrough(cargo);
+                }
+            }
+        }
 
         private bool Pressed(string actionName) => actions[actionName].WasPressedThisFrame();
 
@@ -206,7 +232,7 @@ namespace Skyforge.Game
                 captain.AnnouncePerfectBuild(blueprint.DisplayName);
             }
 
-            ActiveSlot.Deploy(battle, structure);
+            ActiveSlot.Deploy(battle, structure, IsLandingSafe);
             isPreviewOutdated = true;
         }
 
@@ -233,7 +259,7 @@ namespace Skyforge.Game
             // A tervrajz már a leeresztett alkatrésszel is jelez, és az előnézet a bónusszal számol.
             BlueprintDefinition blueprint = structure.Parts.Count > 0 ? blueprintList.FindMatch(structure) : null;
             blueprintList.Show(blueprint);
-            preview.Show(blueprint != null ? blueprint.Blueprint.Upgrade(structure) : structure, parts);
+            preview.Show(blueprint != null ? blueprint.Blueprint.Upgrade(structure) : structure, parts, IsLandingSafe);
         }
 
         private void Refresh()

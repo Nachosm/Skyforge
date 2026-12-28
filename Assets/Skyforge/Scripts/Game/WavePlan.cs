@@ -15,6 +15,9 @@ namespace Skyforge.Game
             [Tooltip("Az érkezés sorrendjében; a gyorsabb jöjjön előbb, különben a társába ütközik.")]
             public EnemyDesign[] enemies;
 
+            [Tooltip("Az ellenfelek csomagjai, ugyanabban a sorrendben; a hiányzó helyeken nincs.")]
+            public Cargo[] cargo;
+
             [Tooltip("Ennyivel az előző hullám kezdete után érkezik.")]
             [Min(1f)] public float delay;
 
@@ -39,15 +42,26 @@ namespace Skyforge.Game
         [Tooltip("Üres pályán legfeljebb ennyi valós másodperc múlva jön a következő hullám.")]
         [SerializeField, Min(1f)] private float idleSeconds = 10f;
 
-        public IReadOnlyList<Wave<EnemyDesign>> Waves =>
-            Array.ConvertAll(waves, entry => new Wave<EnemyDesign>(entry.enemies, entry.delay));
+        public IReadOnlyList<Wave<EnemyOrder>> Waves =>
+            Array.ConvertAll(waves, entry => new Wave<EnemyOrder>(CreateOrders(entry), entry.delay));
+
+        private static EnemyOrder[] CreateOrders(Entry entry)
+        {
+            var orders = new EnemyOrder[entry.enemies.Length];
+            for (int i = 0; i < orders.Length; i++)
+            {
+                orders[i] = new EnemyOrder(entry.enemies[i], i < entry.cargo.Length ? entry.cargo[i] : Cargo.None);
+            }
+
+            return orders;
+        }
 
         /// <summary>A hullámmal érkező jutalom és a magassága.</summary>
         /// <param name="waveIndex">A hullám sorszáma, 0-tól.</param>
         public (PickupType type, int row) GetSupply(int waveIndex) =>
             (waves[waveIndex].supply, waves[waveIndex].supplyRow);
 
-        public WaveSchedule<EnemyDesign> CreateSchedule() => 
-            new WaveSchedule<EnemyDesign>(Waves, spacing, wavesPerBreak, breakSeconds, idleSeconds);
+        public WaveSchedule<EnemyOrder> CreateSchedule() =>
+            new WaveSchedule<EnemyOrder>(Waves, spacing, wavesPerBreak, breakSeconds, idleSeconds);
     }
 }

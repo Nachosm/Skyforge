@@ -15,7 +15,7 @@ namespace Skyforge.Game
         [SerializeField] private PartVisualLibrary visuals;
         [SerializeField] private SupplyController supplies;
 
-        public WaveSchedule<EnemyDesign> Schedule { get; private set; }
+        public WaveSchedule<EnemyOrder> Schedule { get; private set; }
 
         /// <summary>A következő hullámig hátralévő valós idő a jelenlegi tempónál.</summary>
         public float SecondsUntilNextWave => Schedule.SecondsUntilNextWave(battle.Pace);
@@ -41,9 +41,9 @@ namespace Skyforge.Game
             }
 
             int launchedBefore = Schedule.LaunchedWaves;
-            foreach (EnemyDesign design in Schedule.Tick(Time.deltaTime * battle.Pace, Time.deltaTime, enemiesRemain))
+            foreach (EnemyOrder order in Schedule.Tick(Time.deltaTime * battle.Pace, Time.deltaTime, enemiesRemain))
             {
-                Spawn(design);
+                Spawn(order);
             }
 
             if (Schedule.LaunchedWaves > launchedBefore)
@@ -57,17 +57,23 @@ namespace Skyforge.Game
             }
         }
 
-        public BattleUnit Spawn(EnemyDesign design)
+        public BattleUnit Spawn(EnemyOrder order)
         {
+            Structure structure = order.Design.CreateStructure(order.Cargo);
             var visualsByCell = new Dictionary<GridCell, Transform>();
-            foreach (KeyValuePair<GridCell, PartDefinition> placed in design.GetMirroredParts())
+            foreach (KeyValuePair<GridCell, PartDefinition> placed in order.Design.GetMirroredParts())
             {
                 GameObject visual = visuals.Create(placed.Value.VisualId, battle.transform, Vector3.zero);
                 visual.GetComponent<PartVisual>().ShowAsEnemy();
                 visualsByCell.Add(placed.Key, visual.transform);
+                Cargo cargo = structure.GetPart(placed.Key).Cargo;
+                if (cargo != Cargo.None)
+                {
+                    supplies.AttachCrate(cargo, visual.transform);
+                }
             }
 
-            BattleUnit unit = BattleUnit.Arrive(design.CreateStructure());
+            BattleUnit unit = BattleUnit.Arrive(structure);
             battle.Add(unit, visualsByCell);
             return unit;
         }

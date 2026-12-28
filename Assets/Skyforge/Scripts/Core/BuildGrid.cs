@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 
 namespace Skyforge.Core
@@ -12,7 +13,13 @@ namespace Skyforge.Core
         private readonly PartStats?[,] parts = new PartStats?[GameRules.BuildColumns, GameRules.BuildRows];
         private readonly int[] columnHeights = new int[GameRules.BuildColumns];
 
+        // Az első alkatrész sora; oldalra is innen folytatható, ha az alsó sorok zárolva voltak.
+        private int baseRow;
+
         public int PartCount { get; private set; }
+
+        /// <summary>Ennyi alsó sorba most nem lehet építeni; a már ott lévő alkatrészek maradnak.</summary>
+        public int LockedRows { get; set; }
 
         public bool Contains(GridCell cell) =>
             cell.X >= 0 && cell.X < GameRules.BuildColumns &&
@@ -21,7 +28,8 @@ namespace Skyforge.Core
         public PartStats? GetPart(GridCell cell) => Contains(cell) ? parts[cell.X, cell.Y] : null;
 
         /// <summary>Ide esne az alkatrész. Tele oszlopnál a rács fölötti sorba mutat.</summary>
-        public GridCell LandingCell(int column) => new GridCell(column, columnHeights[column]);
+        public GridCell LandingCell(int column) => new GridCell(
+            column, Math.Max(columnHeights[column], Math.Max(LockedRows, PartCount > 0 ? baseRow : 0)));
 
         /// <summary>Az első alkatrész bármelyik oszlopba eshet, a többinek meglévőhöz kell csatlakoznia.</summary>
         public bool CanDrop(int column)
@@ -37,8 +45,14 @@ namespace Skyforge.Core
                 return false;
             }
 
-            parts[column, columnHeights[column]] = part;
-            columnHeights[column]++;
+            int row = LandingCell(column).Y;
+            if (PartCount == 0)
+            {
+                baseRow = row;
+            }
+
+            parts[column, row] = part;
+            columnHeights[column] = row + 1;
             PartCount++;
             return true;
         }

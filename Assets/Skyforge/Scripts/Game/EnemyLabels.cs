@@ -6,7 +6,7 @@ using UnityEngine;
 namespace Skyforge.Game
 {
     /// <summary>
-    /// Minden ellenfél fölött olvasható, mennyit vesz el az anyahajótól, ha átér. Áttöréskor a
+    /// Minden ellenfél fölött olvasható a csomagja, és hogy mennyit vesz el az anyahajótól, ha átér. Áttöréskor a
     /// levont életerő a bal szélen nagyban is megjelenik.
     /// </summary>
     public class EnemyLabels : MonoBehaviour
@@ -67,7 +67,9 @@ namespace Skyforge.Game
                 Mathf.Min(x, ScreenLayout.Battle.XMax), top + GapAbove, labelTemplate.transform.position.z);
         }
 
-        private static string Describe(BattleUnit unit) => $"-{unit.BreakthroughDamage:0}";
+        /// <summary>A csomagok neve soronként, alattuk a várható sebzés.</summary>
+        private static string Describe(BattleUnit unit) => string.Join(
+            "\n", unit.Cargos.Select(CargoTexts.ColoredNameOf).Append($"-{unit.BreakthroughDamage:0}"));
 
         private void ShowPopup(BattleUnit unit)
         {

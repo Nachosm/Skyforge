@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Skyforge.Core;
 using UnityEngine;
 
@@ -27,7 +28,8 @@ namespace Skyforge.Game
         public string DisplayName => displayName.Text;
 
         /// <summary>Új, ép szerkezet a balra néző terv alapján.</summary>
-        public Structure CreateStructure()
+        /// <param name="cargo">A csomag; a hátsó, legfelső olyan alkatrész viszi, amelyik nem fúró.</param>
+        public Structure CreateStructure(Cargo cargo = Cargo.None)
         {
             var parts = new List<StructurePart>();
             foreach (KeyValuePair<GridCell, PartDefinition> placed in GetMirroredParts())
@@ -35,6 +37,11 @@ namespace Skyforge.Game
                 parts.Add(new StructurePart(placed.Key, placed.Value.Stats));
             }
 
+            parts
+                .Where(part => part.Stats.Type != PartType.Drill)
+                .OrderBy(part => part.Cell.Y)
+                .ThenBy(part => part.Cell.X)
+                .Last().Cargo = cargo;
             return new Structure(parts);
         }
 

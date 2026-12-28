@@ -16,6 +16,7 @@ MonoBehaviour:
   - enemies:
     - {fileID: 11400000, guid: 431ddeb51097a8b46b27b33a1094f497, type: 2}
     - {fileID: 11400000, guid: c5107f7df4e5aaa489d2463de409e0aa, type: 2}
+    cargo: 
     delay: 6
     supply: 0
     supplyRow: 0
@@ -23,16 +24,19 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 10a9d6d6be53a1c44b40945f1592b22d, type: 2}
     - {fileID: 11400000, guid: 10a9d6d6be53a1c44b40945f1592b22d, type: 2}
     - {fileID: 11400000, guid: 9d182111e9fc6cc408b4ad7f93fc38a0, type: 2}
+    cargo: 000000000200000004000000
     delay: 10
     supply: 2
     supplyRow: 0
   - enemies:
     - {fileID: 11400000, guid: c4f635fdf3ea6e847b990a20a2736eab, type: 2}
+    cargo: 05000000
     delay: 11
     supply: 1
     supplyRow: 0
   - enemies:
     - {fileID: 11400000, guid: 0de554307d032424d9fd5a0d03198cd8, type: 2}
+    cargo: 03000000
     delay: 11
     supply: 1
     supplyRow: 0
@@ -40,6 +44,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: ed0d6bb6d0a8e64458df1414ccd4b54a, type: 2}
     - {fileID: 11400000, guid: 431ddeb51097a8b46b27b33a1094f497, type: 2}
     - {fileID: 11400000, guid: c4f635fdf3ea6e847b990a20a2736eab, type: 2}
+    cargo: 040000000000000006000000
     delay: 16
     supply: 2
     supplyRow: 0
@@ -47,6 +52,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 10a9d6d6be53a1c44b40945f1592b22d, type: 2}
     - {fileID: 11400000, guid: 3aa34ceb16267874393d9f2523563dcd, type: 2}
     - {fileID: 11400000, guid: f62f3a371133f8348a8c20f924c16473, type: 2}
+    cargo: 010000000400000005000000
     delay: 16
     supply: 1
     supplyRow: 0
@@ -54,6 +60,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: d5ab8f32f0248204fb8ee22019889f50, type: 2}
     - {fileID: 11400000, guid: c4f635fdf3ea6e847b990a20a2736eab, type: 2}
     - {fileID: 11400000, guid: 4633335fe6c6983429ec9481f4bb1687, type: 2}
+    cargo: 060000000300000005000000
     delay: 17
     supply: 2
     supplyRow: 0
@@ -61,6 +68,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: ed0d6bb6d0a8e64458df1414ccd4b54a, type: 2}
     - {fileID: 11400000, guid: 10a9d6d6be53a1c44b40945f1592b22d, type: 2}
     - {fileID: 11400000, guid: 4633335fe6c6983429ec9481f4bb1687, type: 2}
+    cargo: 010000000000000004000000
     delay: 18
     supply: 1
     supplyRow: 0

@@ -6,39 +6,56 @@ using UnityEngine;
 
 namespace Skyforge.Game
 {
-    /// <summary>A hullámokkal érkező jutalmak: látvány, hang és a felszedés hatása.</summary>
+    /// <summary>A hullámokkal érkező és az ellenfelekből kiszabaduló jutalmak: látvány, hang és a felszedés hatása.</summary>
     public class SupplyController : MonoBehaviour
     {
         [Serializable]
         private struct Entry
         {
-            public PickupType type;
+            public Cargo cargo;
             public GameObject prefab;
         }
 
         private const float SwingAngle = 8f;
         private const float SwingSpeed = 3f;
+        private const float AttachedCrateSize = 0.6f;
+        private const float AttachedCrateDepth = -0.8f;
 
         [SerializeField] private BattleRunner battle;
         [SerializeField] private BuildController builder;
         [SerializeField] private CaptainView captain;
         [SerializeField] private SoundPlayer sounds;
-        [SerializeField] private TextMesh fastBuildLabel;
         [SerializeField] private Entry[] entries;
 
         private readonly Dictionary<Pickup, Transform> visuals = new Dictionary<Pickup, Transform>();
 
         public int VisibleCount => visuals.Count;
 
-        private void Start() => battle.Simulation.PickupCollected += OnCollected;
-
-        public Pickup Send(PickupType type, int row)
+        private void Awake()
         {
-            Pickup pickup = battle.Simulation.SendPickup(type, row);
-            GameObject prefab = entries.First(entry => entry.type == type).prefab;
-            visuals.Add(pickup, Instantiate(prefab, transform).transform);
+            battle.Simulation.PickupSent += ShowPickup;
+            battle.Simulation.PickupCollected += OnCollected;
+        }
+
+        public Pickup Send(PickupType type, int row) => battle.Simulation.SendPickup(type, row);
+
+        /// <summary>A csomag ládája az őt szállító alkatrészen.</summary>
+        public void AttachCrate(Cargo cargo, Transform part)
+        {
+            Transform crate = CreateCrate(cargo, part);
+            crate.localPosition = new Vector3(0f, 0f, AttachedCrateDepth);
+            crate.localScale = Vector3.one * AttachedCrateSize;
+        }
+
+        private Transform CreateCrate(Cargo cargo, Transform parent) =>
+            Instantiate(entries.First(entry => entry.cargo == cargo).prefab, parent).transform;
+
+        private void ShowPickup(Pickup pickup)
+        {
+            Transform visual = CreateCrate((Cargo)pickup.Type, transform);
+            visual.position = new Vector3(pickup.X, pickup.Height, 0f);
+            visuals.Add(pickup, visual);
             captain.AnnounceSupply();
-            return pickup;
         }
 
         private void Update()
@@ -57,21 +74,11 @@ namespace Skyforge.Game
                     new Vector3(x, visual.Key.Height, 0f),
                     Quaternion.Euler(0f, 0f, Mathf.Sin(Time.time * SwingSpeed) * SwingAngle));
             }
-
-            fastBuildLabel.text = builder.FastBuildSeconds > 0f
-                ? Localization.Text(
-                    $"Fast build: {Mathf.CeilToInt(builder.FastBuildSeconds)} s",
-                    $"Gyors gyártás: {Mathf.CeilToInt(builder.FastBuildSeconds)} mp")
-                : string.Empty;
         }
 
         private void OnCollected(Pickup pickup)
         {
-            if (pickup.Type == PickupType.FastBuild)
-            {
-                builder.StartFastBuild();
-            }
-
+            builder.Apply((Cargo)pickup.Type);
             sounds.Play(Sound.Supply);
             captain.AnnounceCollected(pickup.Type);
         }

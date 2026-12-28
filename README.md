@@ -23,6 +23,13 @@ Bírd ki egy pálya összes hullámát úgy, hogy az anyahajó életereje ne fog
 - A rakéta és a ballon súlya negatív: két egységnyi súly egy szintet jelent. Az építőrács mellett olvasható, melyik szinten fog repülni a jármű, és épen érkezik-e.
 - Pályánként két tervrajz van felül, egy földi és egy légi. Aki pontosan megépíti, bónuszt kap; az azonos típusú alkatrészek felcserélhetők.
 
+## Csomagok
+
+Az ellenfelek ládákat vihetnek. A fölöttük lévő felirat megmondja, mi van benne, és mennyi életerőt visz el az ellenfél, ha átér.
+
+- **Jutalom** (javítókészlet, gyors gyártás, védett érkezés): pusztítsd el a szállítóját, majd szedd fel egy járművel. Védett érkezés alatt a ledobott jármű nem sérül és nem omlik össze.
+- **Ártó csomag:** csak akkor hat, ha átér. A bomba többet sebez, a rácszár egy ideig letiltja az építőrács alsó sorait, a töltéslassító lassítja a cooldownokat.
+
 ## Nyelv
 
 A játék angolul indul. A *Settings → Language* sorban magyarra váltható, a kapitány hangja is.

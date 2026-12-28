@@ -25,7 +25,10 @@ namespace Skyforge.Game
         Defeat,
         SupplyIncoming,
         RepairCollected,
-        FastBuildCollected
+        FastBuildCollected,
+        SafeLandingCollected,
+        GridLocked,
+        CooldownJammed
     }
 
     /// <summary>A kapitány kimondott és kiírt üzenetei a csata állásáról.</summary>
@@ -67,6 +70,7 @@ namespace Skyforge.Game
         private float alarmTime;
         private float lastHealth = Mothership.MaxHealth;
         private int announcedWave;
+        private Cargo breakthroughCargo;
         private WavePhase lastPhase;
         private bool hasReportedEnd;
 
@@ -93,8 +97,9 @@ namespace Skyforge.Game
                 sounds.Play(Sound.Alarm);
                 float loss = lastHealth - health;
                 Say(
-                    health <= Mothership.MaxHealth * CriticalHealth ? CaptainLine.Critical : CaptainLine.Breakthrough,
+                    ChooseBreakthroughLine(health),
                     Localization.Text($"Hull: -{loss:0}", $"Anyahajó: -{loss:0}"));
+                breakthroughCargo = Cargo.None;
             }
             else if (phase == WavePhase.Break && lastPhase != WavePhase.Break)
             {
@@ -127,7 +132,22 @@ namespace Skyforge.Game
         public void AnnounceSupply() => Say(CaptainLine.SupplyIncoming);
 
         public void AnnounceCollected(PickupType type) =>
-            Say(type == PickupType.Repair ? CaptainLine.RepairCollected : CaptainLine.FastBuildCollected);
+            Say(type switch
+            {
+                PickupType.Repair => CaptainLine.RepairCollected,
+                PickupType.FastBuild => CaptainLine.FastBuildCollected,
+                _ => CaptainLine.SafeLandingCollected
+            });
+
+        /// <summary>A most átjutó ellenfél csomagja; az áttörés üzenete ezt magyarázza el.</summary>
+        public void ExplainBreakthrough(Cargo cargo) => breakthroughCargo = cargo;
+
+        private CaptainLine ChooseBreakthroughLine(float health) => breakthroughCargo switch
+        {
+            Cargo.GridLock => CaptainLine.GridLocked,
+            Cargo.CooldownJam => CaptainLine.CooldownJammed,
+            _ => health <= Mothership.MaxHealth * CriticalHealth ? CaptainLine.Critical : CaptainLine.Breakthrough
+        };
 
         private void ReportEnd()
         {
@@ -145,8 +165,8 @@ namespace Skyforge.Game
         private void AnnounceNextWave()
         {
             var enemies = spawner.Schedule.NextEnemies;
-            bool anyInAir = enemies.Any(IsFlying);
-            bool anyOnGround = enemies.Any(design => !IsFlying(design));
+            bool anyInAir = enemies.Any(order => IsFlying(order.Design));
+            bool anyOnGround = enemies.Any(order => !IsFlying(order.Design));
             bool isLast = spawner.Schedule.NextWaveNumber == spawner.Schedule.WaveCount;
 
             CaptainLine line = isLast ? CaptainLine.LastWave
@@ -155,7 +175,7 @@ namespace Skyforge.Game
                 : CaptainLine.WarningGround;
 
             var names = enemies
-                .GroupBy(design => design.DisplayName)
+                .GroupBy(order => order.DisplayName)
                 .Select(group => group.Count() > 1 ? $"{group.Key} ×{group.Count()}" : group.Key);
             Say(line, string.Join(", ", names));
             messageTime = spawner.SecondsUntilNextWave;

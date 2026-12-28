@@ -26,6 +26,9 @@ namespace Skyforge.Core
         /// <summary>Egy saját jármű felszedte a jutalmat.</summary>
         public event Action<Pickup> PickupCollected;
 
+        /// <summary>Jutalom jelent meg a harctéren.</summary>
+        public event Action<Pickup> PickupSent;
+
         /// <summary>Egy ellenfél átjutott a bal oldalon, és megsebezte az anyahajót.</summary>
         public event Action<BattleUnit> BrokeThrough;
 
@@ -35,11 +38,29 @@ namespace Skyforge.Core
         public void Add(BattleUnit unit) => units.Add(unit);
 
         /// <summary>Jutalom indul a képernyő jobb szélén kívülről.</summary>
-        public Pickup SendPickup(PickupType type, int row)
+        public Pickup SendPickup(PickupType type, int row) =>
+            AddPickup(type, ScreenLayout.View.XMax + 0.5f, row);
+
+        private Pickup AddPickup(PickupType type, float x, float height)
         {
-            var pickup = new Pickup(type, ScreenLayout.View.XMax + 0.5f, row);
+            var pickup = new Pickup(type, x, height);
             pickups.Add(pickup);
+            PickupSent?.Invoke(pickup);
             return pickup;
+        }
+
+        /// <summary>Az elpusztult alkatrészeken szállított jutalmak kiszabadulnak.</summary>
+        private void ReleaseRewards(BattleUnit unit, IEnumerable<StructurePart> destroyed)
+        {
+            foreach (StructurePart part in destroyed)
+            {
+                if (part.Cargo.IsReward())
+                {
+                    float x = Math.Min(unit.PartX(part), ScreenLayout.Battle.XMax);
+                    AddPickup((PickupType)part.Cargo, x, unit.PartY(part));
+                    Log($"Kiszabadult jutalom: {part.Cargo}.");
+                }
+            }
         }
 
         /// <summary>
@@ -121,6 +142,12 @@ namespace Skyforge.Core
                     continue;
                 }
 
+                if (unit.IsReinforced)
+                {
+                    unit.ClearImpact();
+                    continue;
+                }
+
                 string cause = "Becsapódás";
                 List<StructurePart> destroyed = Landing.ApplyDamage(unit.Structure, unit.ImpactSpeed);
                 unit.ClearImpact();
@@ -180,6 +207,7 @@ namespace Skyforge.Core
 
         private void ReplaceWithPieces(int unitIndex, List<StructurePart> destroyed, string cause)
         {
+            ReleaseRewards(units[unitIndex], destroyed);
             List<BattleUnit> pieces = units[unitIndex].BreakApart(destroyed);
             units.RemoveAt(unitIndex);
             units.InsertRange(unitIndex, pieces);
@@ -192,6 +220,7 @@ namespace Skyforge.Core
             {
                 if (unit.IsStranded)
                 {
+                    ReleaseRewards(unit, unit.Structure.Parts);
                     Log($"Egy {unit.Structure.Parts.Count} alkatrészes, mozgásképtelen rész megsemmisült.");
                 }
 
@@ -205,6 +234,7 @@ namespace Skyforge.Core
             {
                 if (unit.IsKnockedOut)
                 {
+                    ReleaseRewards(unit, unit.Structure.Parts);
                     Log($"Egy {unit.Structure.Parts.Count} alkatrészes ellenfél a pályáról kilökve megsemmisült.");
                 }
 

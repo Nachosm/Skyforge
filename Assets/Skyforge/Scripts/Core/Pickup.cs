@@ -9,7 +9,10 @@ namespace Skyforge.Core
         Repair = 1,
 
         /// <summary>Egy ideig gyorsabban járnak le a cooldownok.</summary>
-        FastBuild = 2
+        FastBuild = 2,
+
+        /// <summary>Egy ideig a ledobott szerkezetek érkezéskor nem sérülnek és nem törnek el.</summary>
+        SafeLanding = 3
     }
 
     /// <summary>Balra sodródó jutalom, amelyet a saját járművek szedhetnek fel.</summary>

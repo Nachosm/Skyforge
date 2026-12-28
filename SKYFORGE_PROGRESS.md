@@ -549,3 +549,35 @@ Ismert hibák: nincs. Ember még nem játszotta végig az új beállításokkal.
 - A leeresztett alkatrész a fel nyíl mellett Backspace-szel is visszatehető, cooldown nélkül. Amíg alkatrész van a kézben, felirat jelzi a lehetőséget.
 
 Tesztek: EditMode 193/193, PlayMode 40/40 sikeres.
+
+### Módosítás – csomagok az ellenfeleken, védett érkezés
+
+**DONE, 2026-12-28**, a felhasználó kérésére.
+
+Egy ellenfél egyik alkatrésze csomagot vihet; láda jelzi rajta, a neve az ellenfél fölött és a kapitány felsorolásában olvasható. Ha az alkatrész elpusztul, a jutalom kiszabadul, és járművel felszedhető; az ártó csomag ilyenkor hatástalan.
+
+| Csomag | Mikor hat | Hatás (hangolandó) |
+|---|---|---|
+| Javítókészlet | felszedve | +25 életerő |
+| Gyors gyártás | felszedve | 15 mp-ig 2,5× gyorsabb cooldown |
+| Védett érkezés (új) | felszedve | 20 mp-ig a ledobott szerkezet nem sérül, és a saját súlya alatt sem törik el |
+| Bomba | ha átér | +10 sebzés az anyahajón |
+| Rácszár | ha átér | 20 mp-ig nem lehet az alsó 2 sorba építeni; minden további zár még 2 sor, legfeljebb 6 |
+| Töltéslassító | ha átér | 20 mp-ig fele olyan gyors cooldown |
+
+- A zárolt sorokban már álló alkatrészek megmaradnak, és az építmény bevethető.
+- A csomagokat a hullámtervek `cargo` mezője adja meg, ellenfelenként.
+- Három új kapitánymondat mindkét nyelven.
+
+Tesztek: EditMode 208/208, PlayMode 42/42 sikeres. Renderelt kép átnézve. A beszédet Claude nem tudta meghallgatni.
+
+Nehézségpróba egyszeri szimulált játékossal, amely a tervrajzokat építi (az anyahajó végső életereje; a szimuláció a rácszárat nem veszi figyelembe):
+
+| Építési idő | 1. | 2. | 3. | 4. | 5. |
+|---|---|---|---|---|---|
+| 8 mp | 50 | 50 | 50 | 50 | 50 |
+| 11 mp | 50 | 50 | 37 | 50 | 26 |
+| 14 mp | 50 | 37 | 50 | 37 | 25 |
+| 14 mp, a tervrajzok bónusza nélkül | 50 | 37 | 50 | 25 | vereség |
+
+Ismert hibák: nincs.

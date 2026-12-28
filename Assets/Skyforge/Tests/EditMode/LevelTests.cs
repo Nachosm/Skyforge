@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using NUnit.Framework;
 using Skyforge.Core;
@@ -13,7 +14,7 @@ namespace Skyforge.Tests
 
         private static Structure[] StructuresOf(LevelDefinition level) => level.Plan.Waves
             .SelectMany(wave => wave.Enemies)
-            .Select(design => design.CreateStructure())
+            .Select(order => order.Design.CreateStructure())
             .ToArray();
 
         private static int RowsOf(Structure structure) => structure.HighestRow - structure.LowestRow + 1;
@@ -63,11 +64,11 @@ namespace Skyforge.Tests
         [Test]
         public void GroundEnemies_InOneWave_ArriveFasterFirst()
         {
-            foreach (Wave<EnemyDesign> wave in Levels().SelectMany(level => level.Plan.Waves))
+            foreach (Wave<EnemyOrder> wave in Levels().SelectMany(level => level.Plan.Waves))
             {
-                Assert.That(wave.Enemies, Is.Not.Empty.And.All.Not.Null);
+                Assert.That(wave.Enemies.Select(order => order.Design), Is.Not.Empty.And.All.Not.Null);
                 float[] speeds = wave.Enemies
-                    .Select(design => design.CreateStructure())
+                    .Select(order => order.Design.CreateStructure())
                     .Where(structure => Lift.TargetHeight(structure) <= 0f)
                     .Select(structure => Drive.TargetSpeed(structure, true))
                     .ToArray();
@@ -84,6 +85,21 @@ namespace Skyforge.Tests
                     .Select(wave => level.Plan.GetSupply(wave).type).ToArray();
                 Assert.That(supplies, Is.SupersetOf(new[] { PickupType.Repair, PickupType.FastBuild }), level.name);
             }
+        }
+
+        [Test]
+        public void EnemiesOfEveryLevel_CarryEveryKindOfCargo()
+        {
+            var used = new HashSet<Cargo>();
+            foreach (LevelDefinition level in Levels())
+            {
+                Cargo[] cargos = level.Plan.Waves.SelectMany(wave => wave.Enemies).Select(order => order.Cargo).ToArray();
+                Assert.That(cargos.Any(cargo => cargo.IsReward()), level.name);
+                Assert.That(cargos.Any(cargo => cargo > Cargo.SafeLanding), level.name);
+                used.UnionWith(cargos);
+            }
+
+            Assert.That(used.Count, Is.EqualTo(System.Enum.GetValues(typeof(Cargo)).Length));
         }
 
         [Test]

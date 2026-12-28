@@ -34,13 +34,16 @@ namespace Skyforge.Game
         private Structure structure;
         private LandingPreview current;
         private float playTime;
+        private bool isReinforced;
 
         public int GhostCount => ghosts.Count;
         public string Summary => summaryLabel.text;
 
-        public void Show(Structure shownStructure, IReadOnlyDictionary<GridCell, PartDefinition> parts)
+        public void Show(
+            Structure shownStructure, IReadOnlyDictionary<GridCell, PartDefinition> parts, bool reinforced)
         {
             Hide();
+            isReinforced = reinforced;
             if (shownStructure.Parts.Count == 0)
             {
                 return;
@@ -87,7 +90,7 @@ namespace Skyforge.Game
         private void Restart()
         {
             playTime = 0f;
-            current = LandingPreview.Create(battle.Simulation, structure, battle.Pace);
+            current = LandingPreview.Create(battle.Simulation, structure, battle.Pace, isReinforced);
             foreach (LandingPreview.PartTrack part in current.Parts)
             {
                 Material material = part.Outcome switch

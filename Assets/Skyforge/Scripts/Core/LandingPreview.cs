@@ -46,10 +46,11 @@ namespace Skyforge.Core
         }
 
         /// <param name="pace">A csata jelenlegi tempója; ledobás közben eszerint haladnak a többiek.</param>
-        public static LandingPreview Create(BattleSimulation battle, Structure structure, float pace)
+        /// <param name="isReinforced">Védett érkezéssel számoljon-e.</param>
+        public static LandingPreview Create(BattleSimulation battle, Structure structure, float pace, bool isReinforced = false)
         {
             BattleSimulation simulation = battle.Clone();
-            BattleUnit dropped = BattleUnit.Drop(structure.Clone());
+            BattleUnit dropped = BattleUnit.Drop(structure.Clone(), isReinforced);
             var parts = new List<StructurePart>(dropped.Structure.Parts);
             simulation.Add(dropped);
 

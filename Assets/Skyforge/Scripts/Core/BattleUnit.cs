@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace Skyforge.Core
 {
@@ -27,6 +28,9 @@ namespace Skyforge.Core
 
         /// <summary>Egyetlen szerkezet tömege legfeljebb ennyit sebez az anyahajón. Hangolandó.</summary>
         public const float MaxHullDamage = 25f;
+
+        /// <summary>Az átjutó bomba ennyivel sebez többet. Hangolandó.</summary>
+        public const float BombDamage = 10f;
 
         private readonly VerticalMotion vertical;
         private float strandedTime;
@@ -82,9 +86,24 @@ namespace Skyforge.Core
 
         /// <summary>
         /// Ennyit vesz el az anyahajótól, ha átér: minél több maradt belőle, annál többet, de
-        /// legfeljebb <see cref="MaxHullDamage"/> értéket.
+        /// legfeljebb <see cref="MaxHullDamage"/> értéket. A bombák sebzése ehhez jön.
         /// </summary>
-        public float BreakthroughDamage => Math.Min(Structure.TotalMass, MaxHullDamage);
+        public float BreakthroughDamage =>
+            Math.Min(Structure.TotalMass, MaxHullDamage) + BombDamage * CargoOf(Cargo.Bomb).Count();
+
+        /// <summary>Az alkatrészek, amelyek a megadott csomagot viszik.</summary>
+        public IEnumerable<StructurePart> CargoOf(Cargo cargo) =>
+            Structure.Parts.Where(part => part.Cargo == cargo);
+
+        /// <summary>Az egység összes csomagja.</summary>
+        public IEnumerable<Cargo> Cargos =>
+            Structure.Parts.Where(part => part.Cargo != Cargo.None).Select(part => part.Cargo);
+
+        /// <summary>
+        /// Védett érkezés: a földet érés nem sebzi, és a saját súlya alatt sem törik el, amíg
+        /// egy ütközés szét nem szakítja.
+        /// </summary>
+        public bool IsReinforced { get; private set; }
 
         /// <summary>
         /// Igaz, ha az egység már egy ideje a talajon van, és nincs, ami mozgassa. Az ilyen
@@ -113,10 +132,14 @@ namespace Skyforge.Core
         }
 
         /// <summary>A bevetett szerkezet az építőrácson elfoglalt helyéről indul lefelé.</summary>
-        public static BattleUnit Drop(Structure structure)
+        public static BattleUnit Drop(Structure structure, bool isReinforced = false)
         {
             var motion = new VerticalMotion(ScreenLayout.BuildRowZeroHeight + structure.LowestRow);
-            return new BattleUnit(structure, Heading.Right, 0f, motion, 0f) { IsDropping = true };
+            return new BattleUnit(structure, Heading.Right, 0f, motion, 0f)
+            {
+                IsDropping = true,
+                IsReinforced = isReinforced
+            };
         }
 
         /// <summary>
@@ -175,6 +198,7 @@ namespace Skyforge.Core
             {
                 IsDropping = IsDropping,
                 HasFought = HasFought,
+                IsReinforced = IsReinforced,
                 strandedTime = strandedTime
             };
 
