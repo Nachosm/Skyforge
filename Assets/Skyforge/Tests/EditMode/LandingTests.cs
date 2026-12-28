@@ -30,14 +30,38 @@ namespace Skyforge.Tests
         public void Damage_IsSharedByThePartsTouchingTheGround()
         {
             Structure structure = TestParts.Build(
-                "d.",
-                "wW");
+                "w.",
+                "dD");
             Landing.ApplyDamage(structure, 2f);
 
-            // 0,15 · 11 · 2² = 6,6, két alkatrész között elosztva.
-            Assert.That(structure.GetPart(new GridCell(0, 0)).Durability, Is.EqualTo(8f - 3.3f).Within(Tolerance));
-            Assert.That(structure.GetPart(new GridCell(1, 0)).Durability, Is.EqualTo(15f - 3.3f).Within(Tolerance));
-            Assert.That(structure.GetPart(new GridCell(0, 1)).Durability, Is.EqualTo(12f));
+            // 0,15 · 15 · 2² = 9, két alkatrész között elosztva.
+            Assert.That(structure.GetPart(new GridCell(0, 0)).Durability, Is.EqualTo(12f - 4.5f).Within(Tolerance));
+            Assert.That(structure.GetPart(new GridCell(1, 0)).Durability, Is.EqualTo(18f - 4.5f).Within(Tolerance));
+            Assert.That(structure.GetPart(new GridCell(0, 1)).Durability, Is.EqualTo(8f));
+        }
+
+        [TestCase("w", TestName = "Egyetlen kerék")]
+        [TestCase("wwd", TestName = "Kerekek mellett a talajt érő fúró is ép marad")]
+        [TestCase("dd", "ww", TestName = "Kétszintes jármű")]
+        [TestCase("dd", "ww", "WW", TestName = "Háromszintes jármű")]
+        public void LandingOnWheels_IsUndamaged(params string[] rows)
+        {
+            StructurePart[] parts = Drop(rows).Units.Single().Structure.Parts.ToArray();
+            Assert.That(parts.Length, Is.EqualTo(TestParts.Build(rows).Parts.Count));
+            Assert.That(parts.All(part => part.Durability == part.Stats.Durability));
+        }
+
+        [Test]
+        public void HardFallOnWheels_StillHurtsButLess()
+        {
+            Structure onWheels = TestParts.Build("d", "w");
+            Structure onDrill = TestParts.Build("w", "d");
+            Landing.ApplyDamage(onWheels, 4f);
+            Landing.ApplyDamage(onDrill, 4f);
+
+            // 0,15 · 7 · (4 − 3)² = 1,05
+            Assert.That(onWheels.GetPart(new GridCell(0, 0)).Durability, Is.EqualTo(8f - 1.05f).Within(Tolerance));
+            Assert.That(onDrill.GetPart(new GridCell(0, 0)).IsDestroyed);
         }
 
         [Test]
@@ -65,17 +89,17 @@ namespace Skyforge.Tests
         [Test]
         public void T04_Rocket_SavesTheSameStructure()
         {
-            Assert.That(PartCount(Drop("d", "d", "w")), Is.LessThan(3));
-            Assert.That(PartCount(Drop("r", "d", "d", "w")), Is.EqualTo(4));
+            Assert.That(PartCount(Drop("D", "d", "w")), Is.LessThan(3));
+            Assert.That(PartCount(Drop("r", "D", "d", "w")), Is.EqualTo(4));
         }
 
         [Test]
         public void LandingDamage_IsAppliedOnlyOnce()
         {
-            StructurePart wheel = Drop("d", "w").Units.Single().Structure.GetPart(new GridCell(0, 0));
+            StructurePart rocket = Drop("rD").Units.Single().Structure.GetPart(new GridCell(0, 0));
 
-            // 0,15 · 7 · 2,5² = 6,5625
-            Assert.That(wheel.Durability, Is.EqualTo(8f - 6.5625f).Within(Tolerance));
+            // A rakéta lassít: 0,15 · 12 · (0,3 · 2,5)² = 1,0125, két alkatrész között elosztva.
+            Assert.That(rocket.Durability, Is.EqualTo(6f - 0.50625f).Within(Tolerance));
         }
 
         [Test]

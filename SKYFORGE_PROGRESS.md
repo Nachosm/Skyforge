@@ -463,3 +463,16 @@ Ismert hibák: nincs.
 - Javítás: az az ellenfél, amely saját járművel ütközött, és ettől teljesen kirepül a jobb szélen, megsemmisül és felrobban. A még csak érkező, a társaival összekoccanó, vagy a lökés ellenére is előre haladó nehéz ellenfél megmarad.
 
 Tesztek: EditMode 177/177, PlayMode 35/35 sikeres; a hibát előidéző teszt a javítás előtt megbukott.
+
+### Módosítás – sértetlen érkezés kerekeken, egyszerűbb magasság
+
+**DONE, 2026-12-28**, a felhasználó tesztelése alapján.
+
+- Kerékre érkezve a bevetett szerkezet sértetlen. A talajt érő kerekek rugózása 3 mező/s sebességet nyel el, és az egész szerkezetet védi. Kerék nélkül a földet érés továbbra is sebez.
+- A kerekek teherbírása nőtt: kis kerék 10 → 16, turbókerék 8 → 14, nagy kerék 20 → 28, lánctalp 30 → 42.
+- Két egység súly jelent egy szintet (eddig egy), és a magasság mindig egész szintre kerekül. Egy rakéta már elbír egy kis fúrót.
+- Könnyebb nehéz alkatrészek: nagy fúró 8 → 6, faltörő kos 12 → 8 súly.
+- Építés közben felirat jelzi a várható szintet, a súlyt és azt, hogy épen érkezik-e a szerkezet. A harctér szintjei számozottak.
+- Az ellenfelekre ugyanezek a szabályok érvényesek, ezért a légi ellenfelek alacsonyabban jönnek.
+
+Tesztek: EditMode 184/184, PlayMode 36/36 sikeres. Renderelt kép átnézve.

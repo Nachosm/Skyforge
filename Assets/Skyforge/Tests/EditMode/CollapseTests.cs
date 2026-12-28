@@ -67,9 +67,11 @@ namespace Skyforge.Tests
             battle.Step();
             Assert.That(battle.Units.Single().Structure.Parts.Count, Is.EqualTo(3));
 
-            // A maradék leesik; a két kerék a becsapódáskor eltörik, a mozgásképtelen fúró pedig megsemmisül.
+            // A maradék a kerekeire esik, ezért túléli, és továbbgurul.
             Run(battle, 3f);
-            Assert.That(battle.Units, Is.Empty);
+            BattleUnit remains = battle.Units.Single();
+            Assert.That(remains.Structure.Parts.Count, Is.EqualTo(3));
+            Assert.That(remains.Speed, Is.GreaterThan(0f));
         }
 
         [Test]

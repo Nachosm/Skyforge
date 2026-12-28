@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using Skyforge.Core;
 using UnityEngine;
 
@@ -6,7 +7,8 @@ namespace Skyforge.Game
 {
     /// <summary>
     /// Ismétlődő, áttetsző előnézet a szerkezet várható landolásáról. Az alkatrész színe a
-    /// várható állapota: halványkék ép, sárga sérült, piros elpusztul.
+    /// várható állapota: halványkék ép, sárga sérült, piros elpusztul. Felirat is jelzi a
+    /// várható magasságot, a súlyt és az érkezés eredményét.
     /// </summary>
     public class LandingPreviewView : MonoBehaviour
     {
@@ -19,6 +21,12 @@ namespace Skyforge.Game
         [SerializeField] private Material damagedMaterial;
         [SerializeField] private Material destroyedMaterial;
 
+        [Header("Felirat")]
+        [SerializeField] private TextMesh summaryLabel;
+        [SerializeField] private Color intactColor = Color.green;
+        [SerializeField] private Color damagedColor = Color.yellow;
+        [SerializeField] private Color destroyedColor = Color.red;
+
         [Tooltip("Szünet két lejátszás között, másodpercben. Hangolandó.")]
         [SerializeField, Min(0f)] private float pause = 0.6f;
 
@@ -28,6 +36,7 @@ namespace Skyforge.Game
         private float playTime;
 
         public int GhostCount => ghosts.Count;
+        public string Summary => summaryLabel.text;
 
         public void Show(Structure shownStructure, IReadOnlyDictionary<GridCell, PartDefinition> parts)
         {
@@ -55,6 +64,7 @@ namespace Skyforge.Game
 
             ghosts.Clear();
             current = null;
+            summaryLabel.text = string.Empty;
         }
 
         private void Update()
@@ -94,7 +104,24 @@ namespace Skyforge.Game
                 }
             }
 
+            ShowSummary();
             MoveGhosts();
+        }
+
+        private void ShowSummary()
+        {
+            int destroyed = current.Parts.Count(part => part.Outcome == PartOutcome.Destroyed);
+            int damaged = current.Parts.Count(part => part.Outcome == PartOutcome.Damaged);
+            summaryLabel.color = destroyed > 0 ? destroyedColor : damaged > 0 ? damagedColor : intactColor;
+
+            // A szinteket a harctér szélén lévő számok jelölik, alulról 1-től.
+            int lowest = Mathf.RoundToInt(Lift.TargetHeight(structure)) + 1;
+            int highest = lowest + structure.HighestRow - structure.LowestRow;
+            string levels = lowest == highest ? $"{lowest}." : $"{lowest}–{highest}.";
+            string outcome = destroyed > 0 ? $"{destroyed} alkatrész elpusztul"
+                : damaged > 0 ? $"{damaged} alkatrész megsérül"
+                : "Épen érkezik";
+            summaryLabel.text = $"{levels} szint     Súly: {structure.Parts.Sum(part => part.Stats.Weight):0}\n{outcome}";
         }
 
         private void MoveGhosts()

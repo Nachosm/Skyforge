@@ -15,7 +15,7 @@ MonoBehaviour:
   displayName: "Falt\xF6r\u0151 kos"
   type: 2
   visualId: battering_ram
-  weight: 12
+  weight: 8
   mass: 12
   speed: 0
   attack: 26

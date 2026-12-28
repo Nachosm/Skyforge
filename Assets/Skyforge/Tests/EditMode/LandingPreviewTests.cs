@@ -51,8 +51,10 @@ namespace Skyforge.Tests
         [Test]
         public void Outcomes_ShowIntactDamagedAndDestroyedParts()
         {
-            // A kerék megsérül, a rajta lévő fúró ép marad.
-            Assert.That(Outcomes("d", "w"), Is.EqualTo(new[] { PartOutcome.Damaged, PartOutcome.Intact }));
+            // Kerékre érkezve minden ép marad; kerék nélkül a talajt érő részek megsérülnek.
+            Assert.That(Outcomes("d", "w"), Is.All.EqualTo(PartOutcome.Intact));
+            Assert.That(Outcomes("d.", "Dr"), Is.EquivalentTo(
+                new[] { PartOutcome.Damaged, PartOutcome.Damaged, PartOutcome.Intact }));
             Assert.That(Outcomes("D", "D", "w"), Is.All.EqualTo(PartOutcome.Destroyed));
             Assert.That(Outcomes("S"), Is.EqualTo(new[] { PartOutcome.Intact }));
         }

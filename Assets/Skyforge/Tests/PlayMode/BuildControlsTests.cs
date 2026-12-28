@@ -492,6 +492,20 @@ namespace Skyforge.Tests
         }
 
         [UnityTest]
+        public IEnumerator PreviewSummary_TellsTheLevelWeightAndOutcome()
+        {
+            var preview = Object.FindFirstObjectByType<LandingPreviewView>();
+            Assert.That(preview.Summary, Is.Empty);
+
+            yield return Press(Key.Space);
+            Assert.That(preview.Summary, Does.Contain("1. szint").And.Contain("Súly: 2").And.Contain("Épen érkezik"));
+            yield return Press(Key.UpArrow, Key.RightArrow, Key.RightArrow, Key.Space);
+            Assert.That(preview.Summary, Does.Contain("4. szint").And.Contain("Súly: -4"));
+            yield return Press(Key.UpArrow, Key.RightArrow, Key.RightArrow, Key.Space);
+            Assert.That(preview.Summary, Does.Contain("1 alkatrész elpusztul"));
+        }
+
+        [UnityTest]
         public IEnumerator Battle_RunsSlowlyAtTheStart()
         {
             var battle = Object.FindFirstObjectByType<BattleRunner>();
@@ -532,7 +546,7 @@ namespace Skyforge.Tests
         [UnityTest]
         public IEnumerator Forecast_MarksEveryStoreyOfTheEnemies()
         {
-            // Az 1. pálya utolsó hulláma: légi támadó a 4. szinten és egy háromszintes torony.
+            // Az 1. pálya utolsó hulláma: légi támadó a 3 magasságban és egy háromszintes torony.
             var forecast = Object.FindFirstObjectByType<WaveForecastView>();
             while (spawner.Schedule.NextWaveNumber < spawner.Schedule.WaveCount)
             {
@@ -542,7 +556,7 @@ namespace Skyforge.Tests
             yield return null;
             Assert.That(
                 forecast.Markers.Select(marker => marker.transform.position.y),
-                Is.EquivalentTo(new[] { 0f, 1f, 2f, 4f }));
+                Is.EquivalentTo(new[] { 0f, 1f, 2f, 3f }));
         }
 
         [UnityTest]

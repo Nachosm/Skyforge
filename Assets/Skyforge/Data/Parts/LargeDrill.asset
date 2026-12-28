@@ -15,7 +15,7 @@ MonoBehaviour:
   displayName: "Nagy f\xFAr\xF3"
   type: 2
   visualId: drill_large
-  weight: 8
+  weight: 6
   mass: 8
   speed: 0
   attack: 18

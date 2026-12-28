@@ -9,11 +9,15 @@ namespace Skyforge.Core
         private const float RocketBaseHeight = 1f;
         private const float SaucerHeight = 5f;
 
+        // Két egység súly egy szint: egyetlen alkatrész nem viszi el teljesen a magasságot.
+        private const float HeightPerWeight = 0.5f;
+
         private const float SmallestFallFactor = 0.3f;
 
         /// <summary>
         /// Az a magasság, amelyen a szerkezet legalsó sora lebegne. Nulla, ha nincs, ami a
-        /// levegőben tartsa. A szerkezet teteje nem kerülhet a harctér legfelső sora fölé.
+        /// levegőben tartsa. Mindig egész szint, így a szerkezet sorai pontosan egy magasságban
+        /// vannak az ellenfelekéivel. A szerkezet teteje nem kerülhet a harctér legfelső sora fölé.
         /// </summary>
         public static float TargetHeight(Structure structure)
         {
@@ -25,7 +29,8 @@ namespace Skyforge.Core
 
             int rows = structure.HighestRow - structure.LowestRow + 1;
             float highestAllowed = GameRules.BattleRows - rows;
-            return Math.Max(0f, Math.Min(height.Value, highestAllowed));
+            float level = (float)Math.Floor(height.Value + 0.5f);
+            return Math.Max(0f, Math.Min(level, highestAllowed));
         }
 
         /// <summary>
@@ -65,12 +70,12 @@ namespace Skyforge.Core
             if (hasSaucer)
             {
                 // Minden csészealj a saját súlyát tartja; több csészealj sem emel magasabbra.
-                return SaucerHeight - weightWithoutSaucers;
+                return SaucerHeight - HeightPerWeight * weightWithoutSaucers;
             }
 
             if (hasRocket)
             {
-                return RocketBaseHeight - weight;
+                return RocketBaseHeight - HeightPerWeight * weight;
             }
 
             return null;
