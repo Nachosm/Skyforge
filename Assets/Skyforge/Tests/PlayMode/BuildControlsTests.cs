@@ -355,6 +355,32 @@ namespace Skyforge.Tests
         }
 
         [UnityTest]
+        public IEnumerator Defeat_BreaksTheMothershipApart()
+        {
+            var battle = Object.FindFirstObjectByType<BattleRunner>();
+            var ship = Object.FindFirstObjectByType<MothershipView>();
+            battle.Simulation.Mothership.TakeDamage(Mothership.MaxHealth);
+            yield return null;
+            Assert.That(ship.IsBroken, Is.False, "előbb robbanások rázzák");
+            yield return new WaitForSeconds(2f);
+            Assert.That(ship.IsBroken);
+            Assert.That(ship.HasDeparted, Is.False);
+        }
+
+        [UnityTest]
+        public IEnumerator Victory_SendsTheMothershipOffTheScreen()
+        {
+            var battle = Object.FindFirstObjectByType<BattleRunner>();
+            var ship = Object.FindFirstObjectByType<MothershipView>();
+            battle.DeclareVictory();
+            yield return new WaitForSeconds(0.3f);
+            Assert.That(ship.HasDeparted, Is.False);
+            yield return new WaitForSeconds(4f);
+            Assert.That(ship.HasDeparted);
+            Assert.That(ship.IsBroken, Is.False);
+        }
+
+        [UnityTest]
         public IEnumerator Music_MovesOnToTheNextTrack()
         {
             var music = Object.FindFirstObjectByType<MusicPlayer>();

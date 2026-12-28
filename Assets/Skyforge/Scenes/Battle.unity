@@ -6626,11 +6626,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 01d372d8d65afd844a0550cd589e0c8c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.MusicPlayer
-  tracks:
-  - {fileID: 8300000, guid: 4c4e51800ee45be45802cea400f3264e, type: 3}
-  - {fileID: 8300000, guid: 7f535cde43b174546883c26fc22dcc25, type: 3}
-  - {fileID: 8300000, guid: b63a5118de0718e42970ae4449e12787, type: 3}
-  - {fileID: 8300000, guid: 5fc004ff6862bfb41a02f306d4517377, type: 3}
+  tracks: []
+  battle: {fileID: 688543274}
   captain: {fileID: 950681030}
   volume: 0.32
   volumeWhileSpeaking: 0.12
@@ -8060,6 +8057,18 @@ PrefabInstance:
       propertyPath: battle
       value: 
       objectReference: {fileID: 688543274}
+    - target: {fileID: 1818780497679969118, guid: 6f41de511c2cdd64da716fb86f797528, type: 3}
+      propertyPath: sounds
+      value: 
+      objectReference: {fileID: 168667830}
+    - target: {fileID: 1818780497679969118, guid: 6f41de511c2cdd64da716fb86f797528, type: 3}
+      propertyPath: sparksPrefab
+      value: 
+      objectReference: {fileID: 6347787535737465042, guid: 9bc6be2ca15ee0e40b160c38b4dabe57, type: 3}
+    - target: {fileID: 1818780497679969118, guid: 6f41de511c2cdd64da716fb86f797528, type: 3}
+      propertyPath: explosionPrefab
+      value: 
+      objectReference: {fileID: 3704699031161184989, guid: 5cd57f257ff3dff43b3255cd4fff4b26, type: 3}
     - target: {fileID: 3188137235254638840, guid: 6f41de511c2cdd64da716fb86f797528, type: 3}
       propertyPath: m_Name
       value: Mothership

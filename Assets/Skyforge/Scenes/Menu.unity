@@ -1717,6 +1717,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.MusicPlayer
   tracks:
   - {fileID: 8300000, guid: 4c4e51800ee45be45802cea400f3264e, type: 3}
+  - {fileID: 8300000, guid: aea0e3215582b861035c3a4f26ab5866, type: 3}
   captain: {fileID: 0}
   volume: 0.32
   volumeWhileSpeaking: 0.12

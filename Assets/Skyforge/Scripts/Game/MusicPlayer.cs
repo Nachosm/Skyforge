@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Skyforge.Game
@@ -8,7 +9,11 @@ namespace Skyforge.Game
     /// </summary>
     public class MusicPlayer : MonoBehaviour
     {
+        [Tooltip("Pálya nélkül, vagyis a menüben ezek szólnak.")]
         [SerializeField] private AudioClip[] tracks;
+
+        [Tooltip("Elhagyható; ha van, a pálya saját számai szólnak.")]
+        [SerializeField] private BattleRunner battle;
 
         [Tooltip("Elhagyható; a menüben nincs.")]
         [SerializeField] private CaptainView captain;
@@ -19,6 +24,7 @@ namespace Skyforge.Game
         [SerializeField, Min(1)] private int loopsPerTrack = 3;
         [SerializeField, Min(0.1f)] private float fadeSeconds = 3f;
 
+        private IReadOnlyList<AudioClip> playlist;
         private AudioSource current;
         private AudioSource previous;
         private float remainingTime;
@@ -32,6 +38,8 @@ namespace Skyforge.Game
             current = CreateSource();
             previous = CreateSource();
             level = volume;
+            playlist = battle != null ? battle.Level.Music : tracks;
+
             Play(0);
         }
 
@@ -42,7 +50,7 @@ namespace Skyforge.Game
             {
                 // A végén a nyugodt nyitószám kimarad, a feszültebbek ismétlődnek.
                 int next = TrackIndex + 1;
-                Play(next < tracks.Length ? next : Mathf.Min(1, tracks.Length - 1));
+                Play(next < playlist.Count ? next : Mathf.Min(1, playlist.Count - 1));
             }
 
             bool isSpeaking = captain != null && captain.IsSpeaking;
@@ -62,10 +70,10 @@ namespace Skyforge.Game
         {
             TrackIndex = index;
             (current, previous) = (previous, current);
-            current.clip = tracks[index];
+            current.clip = playlist[index];
             current.volume = 0f;
             current.Play();
-            remainingTime = tracks[index].length * loopsPerTrack;
+            remainingTime = playlist[index].length * loopsPerTrack;
             blend = 0f;
         }
 

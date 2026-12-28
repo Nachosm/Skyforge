@@ -103,6 +103,18 @@ namespace Skyforge.Tests
         }
 
         [Test]
+        public void EveryLevel_HasItsOwnMusic()
+        {
+            foreach (LevelDefinition level in Levels())
+            {
+                Assert.That(level.Music.Count, Is.GreaterThanOrEqualTo(3), level.name);
+                Assert.That(level.Music, Is.Unique.And.All.Not.Null, level.name);
+            }
+
+            Assert.That(Levels().Select(level => level.Music[0]), Is.Unique);
+        }
+
+        [Test]
         public void Pace_GrowsInEqualStepsFromStageToStage()
         {
             Assert.That(GamePace.At(0, 3, 0.4f, 1f), Is.EqualTo(0.4f).Within(0.0001f));

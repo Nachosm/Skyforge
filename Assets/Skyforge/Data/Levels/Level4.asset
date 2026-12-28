@@ -33,5 +33,9 @@ MonoBehaviour:
   difficulty: 2
   startPace: 0.39
   finalPace: 0.53
+  music:
+  - {fileID: 8300000, guid: 11e6e475ebe02e14891cf5543c1a9365, type: 3}
+  - {fileID: 8300000, guid: 7f535cde43b174546883c26fc22dcc25, type: 3}
+  - {fileID: 8300000, guid: 5fc004ff6862bfb41a02f306d4517377, type: 3}
   skyColor: {r: 0.03, g: 0.06, b: 0.11, a: 1}
   backgroundTint: {r: 0.72, g: 0.92, b: 1, a: 1}

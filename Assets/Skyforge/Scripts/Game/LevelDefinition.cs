@@ -32,6 +32,8 @@ namespace Skyforge.Game
         [SerializeField, Range(0.1f, 2f)] private float finalPace = 1f;
 
         [Header("Hangulat")]
+        [Tooltip("A pálya zenéi, a nyugodttól a feszültig.")]
+        [SerializeField] private AudioClip[] music;
         [SerializeField] private Color skyColor = Color.black;
         [SerializeField] private Color backgroundTint = Color.white;
 
@@ -43,6 +45,7 @@ namespace Skyforge.Game
         public Difficulty Difficulty => difficulty;
         public float StartPace => startPace;
         public float FinalPace => finalPace;
+        public IReadOnlyList<AudioClip> Music => music;
         public Color SkyColor => skyColor;
         public Color BackgroundTint => backgroundTint;
     }

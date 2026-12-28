@@ -581,3 +581,13 @@ Nehézségpróba egyszeri szimulált játékossal, amely a tervrajzokat építi 
 | 14 mp, a tervrajzok bónusza nélkül | 50 | 37 | 50 | 25 | vereség |
 
 Ismert hibák: nincs.
+
+### Módosítás – az anyahajó animációi, több zene
+
+**DONE, 2026-12-28**, a felhasználó kérésére.
+
+- Áttöréskor az anyahajó találatot kap: robbanások a hajótesten, vörös felvillanás, hátralökődés, a sebzéssel arányosan. 40% életerő alatt időnként szikrázik.
+- Vereségkor robbanássorozat után darabokra törik; győzelemkor hátrahúzódik, majd kirepül a képernyőről.
+- Hat új, saját szintetizált szám, így összesen tíz van. Minden pálya saját nyitószámmal indul (`LevelDefinition.Music`), a menüben két szám váltakozik.
+
+Tesztek: EditMode 209/209, PlayMode 44/44 sikeres. Renderelt kép átnézve. A zenét Claude nem tudta meghallgatni.
