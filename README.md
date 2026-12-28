@@ -33,7 +33,7 @@ A játék angolul indul. A *Settings → Language* sorban magyarra váltható, a
 |---|---|
 | Bal / jobb nyíl | Alkatrész választása; leeresztés után az alkatrész mozgatása az oszlopok között |
 | Space | A kiválasztott alkatrész leeresztése, majd ledobása az oszlop legalsó szabad mezőjébe |
-| Fel nyíl | A leeresztett alkatrész visszatétele |
+| Fel nyíl vagy Backspace | A leeresztett alkatrész visszatétele |
 | Tab vagy le nyíl | Váltás a három építmény között |
 | Enter | Bevetés: a szerkesztett, kész vagy félkész építmény ledobása |
 | R | Pálya újrakezdése a végén |

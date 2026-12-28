@@ -29,6 +29,9 @@ namespace Skyforge.Game
         [SerializeField] private CaptainView captain;
         [SerializeField] private SoundPlayer sounds;
 
+        [Tooltip("Csak akkor látszik, amikor van leeresztett alkatrész.")]
+        [SerializeField] private GameObject putBackHint;
+
         [Tooltip("A rács, amelynek helyi (x, y) koordinátája az (x, y) mező középpontja.")]
         [SerializeField] private Transform gridOrigin;
 
@@ -236,6 +239,7 @@ namespace Skyforge.Game
         private void Refresh()
         {
             palette.Show(SelectedPart, cooldowns, showArrow: !IsCarrying);
+            putBackHint.SetActive(IsCarrying);
             if (!IsCarrying)
             {
                 cursorView.Hide();

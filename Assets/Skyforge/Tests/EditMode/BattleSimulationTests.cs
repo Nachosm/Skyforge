@@ -145,6 +145,20 @@ namespace Skyforge.Tests
         }
 
         [Test]
+        public void HugeEnemyBreakingThrough_TakesALimitedAmount()
+        {
+            var battle = new BattleSimulation();
+            BattleUnit announced = null;
+            battle.BrokeThrough += unit => announced = unit;
+            BattleUnit enemy = Unit("WWWWWWWW", x: -5f, heading: Heading.Left);
+            Assert.That(enemy.Structure.TotalMass, Is.GreaterThan(BattleUnit.MaxHullDamage));
+            battle.Add(enemy);
+            Run(battle, 4f);
+            Assert.That(announced, Is.SameAs(enemy));
+            Assert.That(battle.Mothership.Health, Is.EqualTo(Mothership.MaxHealth - BattleUnit.MaxHullDamage));
+        }
+
+        [Test]
         public void OwnUnitLeaving_DoesNotDamageTheMothership()
         {
             var battle = new BattleSimulation();

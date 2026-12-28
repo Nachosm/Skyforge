@@ -36,6 +36,9 @@ namespace Skyforge.Game
         [Tooltip("A szünet hossza valós másodpercben.")]
         [SerializeField, Min(1f)] private float breakSeconds = 30f;
 
+        [Tooltip("Üres pályán legfeljebb ennyi valós másodperc múlva jön a következő hullám.")]
+        [SerializeField, Min(1f)] private float idleSeconds = 10f;
+
         public IReadOnlyList<Wave<EnemyDesign>> Waves =>
             Array.ConvertAll(waves, entry => new Wave<EnemyDesign>(entry.enemies, entry.delay));
 
@@ -45,6 +48,6 @@ namespace Skyforge.Game
             (waves[waveIndex].supply, waves[waveIndex].supplyRow);
 
         public WaveSchedule<EnemyDesign> CreateSchedule() => 
-            new WaveSchedule<EnemyDesign>(Waves, spacing, wavesPerBreak, breakSeconds);
+            new WaveSchedule<EnemyDesign>(Waves, spacing, wavesPerBreak, breakSeconds, idleSeconds);
     }
 }

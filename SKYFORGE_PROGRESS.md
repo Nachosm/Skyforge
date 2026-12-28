@@ -537,3 +537,15 @@ Nehézségpróba a 2026-12-28-i módosítások után, egyszeri szimulált játé
 | 14 mp, bónusz nélkül | 50 | 29 | 37 | 21 | 42 |
 
 Ismert hibák: nincs. Ember még nem játszotta végig az új beállításokkal.
+
+### Módosítás – látható áttörési sebzés, pörgősebb kezdés, visszarakás
+
+**DONE, 2026-12-28**, a felhasználó tesztelése alapján.
+
+- Minden ellenfél fölött olvasható, mennyi életerőt vesz el, ha átér; az érték csökken, ahogy alkatrészeket veszít. Áttöréskor a levont érték a bal szélen és a kapitány üzenetében is megjelenik.
+- Egy szerkezet tömege legfeljebb 25 életerőt vehet el (eddig nem volt felső határ, a Kolosszus 73-at vitt volna).
+- Ha a pálya üres, legfeljebb 10 valós másodperc múlva jön a következő hullám, az első is. A szünet 30 helyett 15 másodperc. Az első szakasz hullámai 30%-kal sűrűbben jönnek, és az 1. pálya első hullámában egy gyorsabb ellenfél is van.
+- Kezdő és záró tempó: 0,36–0,45 / 0,37–0,48 / 0,38–0,50 / 0,39–0,53 / 0,40–0,55. A tempó továbbra is csak a szünetek után nő.
+- A leeresztett alkatrész a fel nyíl mellett Backspace-szel is visszatehető, cooldown nélkül. Amíg alkatrész van a kézben, felirat jelzi a lehetőséget.
+
+Tesztek: EditMode 193/193, PlayMode 40/40 sikeres.

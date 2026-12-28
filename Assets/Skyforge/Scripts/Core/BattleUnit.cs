@@ -25,6 +25,9 @@ namespace Skyforge.Core
         // Ennyi játékidő után semmisül meg a talajon rekedt, hajtás nélküli egység. Hangolandó.
         private const float StrandedLifetime = 0.5f;
 
+        /// <summary>Egyetlen szerkezet tömege legfeljebb ennyit sebez az anyahajón. Hangolandó.</summary>
+        public const float MaxHullDamage = 25f;
+
         private readonly VerticalMotion vertical;
         private float strandedTime;
 
@@ -76,6 +79,12 @@ namespace Skyforge.Core
         /// </summary>
         public bool IsKnockedOut => Heading == Heading.Left && HasFought && VelocityX > 0f &&
             X + Structure.LeftmostColumn - 0.5f >= ScreenLayout.Battle.XMax;
+
+        /// <summary>
+        /// Ennyit vesz el az anyahajótól, ha átér: minél több maradt belőle, annál többet, de
+        /// legfeljebb <see cref="MaxHullDamage"/> értéket.
+        /// </summary>
+        public float BreakthroughDamage => Math.Min(Structure.TotalMass, MaxHullDamage);
 
         /// <summary>
         /// Igaz, ha az egység már egy ideje a talajon van, és nincs, ami mozgassa. Az ilyen

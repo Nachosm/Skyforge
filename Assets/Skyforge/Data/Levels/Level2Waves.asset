@@ -15,24 +15,24 @@ MonoBehaviour:
   waves:
   - enemies:
     - {fileID: 11400000, guid: 9d182111e9fc6cc408b4ad7f93fc38a0, type: 2}
-    delay: 9
+    delay: 6
     supply: 0
     supplyRow: 0
   - enemies:
     - {fileID: 11400000, guid: 10a9d6d6be53a1c44b40945f1592b22d, type: 2}
     - {fileID: 11400000, guid: 10a9d6d6be53a1c44b40945f1592b22d, type: 2}
-    delay: 14
+    delay: 10
     supply: 2
     supplyRow: 0
   - enemies:
     - {fileID: 11400000, guid: 431ddeb51097a8b46b27b33a1094f497, type: 2}
     - {fileID: 11400000, guid: c5107f7df4e5aaa489d2463de409e0aa, type: 2}
-    delay: 15
+    delay: 11
     supply: 1
     supplyRow: 0
   - enemies:
     - {fileID: 11400000, guid: f62f3a371133f8348a8c20f924c16473, type: 2}
-    delay: 15
+    delay: 11
     supply: 0
     supplyRow: 0
   - enemies:
@@ -63,4 +63,5 @@ MonoBehaviour:
     supplyRow: 0
   spacing: 3
   wavesPerBreak: 3
-  breakSeconds: 30
+  breakSeconds: 15
+  idleSeconds: 10

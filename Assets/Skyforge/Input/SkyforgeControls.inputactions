@@ -115,6 +115,17 @@
                 },
                 {
                     "name": "",
+                    "id": "a39717e8-40e0-4f73-8080-e300eff26bc2",
+                    "path": "<Keyboard>/backspace",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Cancel",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
                     "id": "3166a5b1-509f-4235-bf54-73431acf2d4a",
                     "path": "<Keyboard>/space",
                     "interactions": "",

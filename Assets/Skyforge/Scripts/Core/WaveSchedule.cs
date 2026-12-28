@@ -38,6 +38,7 @@ namespace Skyforge.Core
         private readonly float spacing;
         private readonly int wavesPerBreak;
         private readonly float breakSeconds;
+        private readonly float idleSeconds;
         private readonly Queue<T> arriving = new Queue<T>();
         private float timeUntilNextEnemy;
         private float timeUntilNextWave;
@@ -46,7 +47,12 @@ namespace Skyforge.Core
         /// <param name="spacing">Az egy hullámon belüli ellenfelek közötti játékidő.</param>
         /// <param name="wavesPerBreak">Ennyi hullámonként van szünet; az utolsó után nincs.</param>
         /// <param name="breakSeconds">A szünet hossza valós másodpercben.</param>
-        public WaveSchedule(IReadOnlyList<Wave<T>> waves, float spacing, int wavesPerBreak, float breakSeconds)
+        /// <param name="idleSeconds">
+        /// Ha a pálya üres, legfeljebb ennyi valós másodperc múlva jön a következő hullám.
+        /// </param>
+        public WaveSchedule(
+            IReadOnlyList<Wave<T>> waves, float spacing, int wavesPerBreak, float breakSeconds,
+            float idleSeconds = float.PositiveInfinity)
         {
             if (waves.Count == 0)
             {
@@ -57,6 +63,7 @@ namespace Skyforge.Core
             this.spacing = spacing;
             this.wavesPerBreak = wavesPerBreak;
             this.breakSeconds = breakSeconds;
+            this.idleSeconds = idleSeconds;
             timeUntilNextWave = waves[0].Delay;
         }
 
@@ -105,6 +112,12 @@ namespace Skyforge.Core
             switch (Phase)
             {
                 case WavePhase.Countdown:
+                    if (!enemiesRemain && arriving.Count == 0 && realTime > 0f)
+                    {
+                        float pace = battleTime / realTime;
+                        timeUntilNextWave = Math.Min(timeUntilNextWave, idleSeconds * pace);
+                    }
+
                     timeUntilNextWave -= battleTime;
                     if (timeUntilNextWave <= 0f)
                     {

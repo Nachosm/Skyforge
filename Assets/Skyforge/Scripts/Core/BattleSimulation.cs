@@ -26,6 +26,9 @@ namespace Skyforge.Core
         /// <summary>Egy saját jármű felszedte a jutalmat.</summary>
         public event Action<Pickup> PickupCollected;
 
+        /// <summary>Egy ellenfél átjutott a bal oldalon, és megsebezte az anyahajót.</summary>
+        public event Action<BattleUnit> BrokeThrough;
+
         /// <summary>A szimuláció kezdete óta eltelt idő másodpercben.</summary>
         public float Time => stepCount * GameRules.FixedTimeStep;
 
@@ -225,9 +228,9 @@ namespace Skyforge.Core
                 }
                 else
                 {
-                    // Az áttörő ellenfél annál nagyobbat üt, minél több maradt belőle.
-                    float damage = unit.Structure.TotalMass;
+                    float damage = unit.BreakthroughDamage;
                     Mothership.TakeDamage(damage);
+                    BrokeThrough?.Invoke(unit);
                     Log($"Egy {partCount} alkatrészes ellenfél áttört a bal oldalon, az anyahajó sebzése: {damage:0}.");
                 }
 

@@ -91,14 +91,18 @@ namespace Skyforge.Game
             {
                 alarmTime = AlarmSeconds;
                 sounds.Play(Sound.Alarm);
-                Say(health <= Mothership.MaxHealth * CriticalHealth ? CaptainLine.Critical : CaptainLine.Breakthrough);
+                float loss = lastHealth - health;
+                Say(
+                    health <= Mothership.MaxHealth * CriticalHealth ? CaptainLine.Critical : CaptainLine.Breakthrough,
+                    Localization.Text($"Hull: -{loss:0}", $"Anyahajó: -{loss:0}"));
             }
             else if (phase == WavePhase.Break && lastPhase != WavePhase.Break)
             {
                 int index = (spawner.Schedule.BreakNumber - 1) % BreakLineCount;
                 Say(CaptainLine.Break1 + index);
             }
-            else if (forecast.IsWarning && announcedWave != spawner.Schedule.NextWaveNumber && alarmTime <= 0f)
+            else if (forecast.IsWarning && announcedWave != spawner.Schedule.NextWaveNumber &&
+                alarmTime <= 0f && messageTime <= ReadingSeconds)
             {
                 announcedWave = spawner.Schedule.NextWaveNumber;
                 sounds.Play(Sound.Warning);

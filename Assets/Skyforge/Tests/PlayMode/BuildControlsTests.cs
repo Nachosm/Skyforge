@@ -157,6 +157,14 @@ namespace Skyforge.Tests
             Assert.That(controller.IsCarrying, Is.False);
             Assert.That(grid.childCount, Is.EqualTo(childrenBefore));
             Assert.That(CoolingDownParts(), Is.Empty);
+
+            // A Backspace is visszateszi; a lehetőséget felirat jelzi.
+            Assert.That(GameObject.Find("PutBackHint"), Is.Null);
+            yield return Press(Key.Space);
+            Assert.That(GameObject.Find("PutBackHint"), Is.Not.Null);
+            yield return Press(Key.Backspace);
+            Assert.That(controller.IsCarrying, Is.False);
+            Assert.That(CoolingDownParts(), Is.Empty);
         }
 
         [UnityTest]
@@ -531,7 +539,7 @@ namespace Skyforge.Tests
             Assert.That(battle.Pace, Is.EqualTo(battle.Level.StartPace).Within(0.01f));
             float start = Time.time;
             yield return new WaitForSeconds(1f);
-            Assert.That(battle.Simulation.Time / (Time.time - start), Is.InRange(0.25f, 0.35f));
+            Assert.That(battle.Simulation.Time / (Time.time - start), Is.InRange(0.3f, 0.42f));
         }
 
         [UnityTest]
@@ -568,13 +576,11 @@ namespace Skyforge.Tests
             var captain = Object.FindFirstObjectByType<CaptainView>();
             spawner.enabled = true;
             yield return null;
-            Assert.That(forecast.IsWarning, Is.False);
             string label = GameObject.Find("WaveLabel").GetComponent<TextMesh>().text;
             Assert.That(label, Does.StartWith("Wave 1 / 6").And.EndsWith(" s"));
 
             Time.timeScale = 5f;
-            yield return new WaitUntil(() => forecast.IsWarning);
-            yield return null;
+            yield return new WaitUntil(() => forecast.IsWarning && captain.Message.Contains("Drill cart"));
             Assert.That(battle.Simulation.Units, Is.Empty);
             Assert.That(captain.Message, Does.Contain("Drill cart"));
             Assert.That(forecast.Markers.Count, Is.EqualTo(1));
@@ -582,7 +588,8 @@ namespace Skyforge.Tests
             Assert.That(marker.x, Is.GreaterThan(ScreenLayout.Battle.XMax));
             Assert.That(marker.y, Is.EqualTo(0f));
 
-            yield return new WaitForSeconds(WaveForecastView.WarningSeconds + 0.5f);
+            yield return new WaitUntil(() => spawner.Schedule.LaunchedWaves == 1);
+            yield return null;
             Assert.That(battle.Simulation.Units.Count, Is.EqualTo(1));
             Assert.That(spawner.Schedule.NextWaveNumber, Is.EqualTo(2));
             Assert.That(forecast.IsWarning, Is.False);
@@ -602,6 +609,26 @@ namespace Skyforge.Tests
             Assert.That(
                 forecast.Markers.Select(marker => marker.transform.position.y),
                 Is.EquivalentTo(new[] { 0f, 1f, 2f, 3f }));
+        }
+
+        [UnityTest]
+        public IEnumerator EnemyDamage_IsShownAboveItAndWhenItBreaksThrough()
+        {
+            var battle = Object.FindFirstObjectByType<BattleRunner>();
+            var labels = Object.FindFirstObjectByType<EnemyLabels>();
+            BattleUnit enemy = spawner.Spawn(spawner.Schedule.NextEnemies[0]);
+            string damage = $"-{enemy.BreakthroughDamage:0}";
+            yield return null;
+            Assert.That(labels.Texts.Single(), Does.StartWith(damage));
+
+            enemy.Push(-ScreenLayout.Battle.Width - 5f, 0f);
+            yield return new WaitUntil(() => battle.Simulation.Units.Count == 0);
+            yield return null;
+            Assert.That(labels.LastPopup, Does.StartWith(damage));
+            Assert.That(labels.Texts, Is.Empty);
+            Assert.That(
+                battle.Simulation.Mothership.Health,
+                Is.EqualTo(Mothership.MaxHealth - enemy.BreakthroughDamage).Within(0.001f));
         }
 
         [UnityTest]

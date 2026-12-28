@@ -96,6 +96,17 @@ namespace Skyforge.Tests
         }
 
         [Test]
+        public void EmptyField_BringsTheNextWaveSooner()
+        {
+            WaveSchedule<string> Impatient() => new WaveSchedule<string>(
+                new[] { new Wave<string>(new[] { "a" }, 20f), new Wave<string>(new[] { "b" }, 20f) },
+                spacing: 0.5f, wavesPerBreak: 5, breakSeconds: 8f, idleSeconds: 3f);
+
+            Assert.That(Run(Impatient(), 6f, pace: 0.5f), Is.EqualTo(new[] { (3f, "a"), (6f, "b") }));
+            Assert.That(Run(Impatient(), 6f, enemiesRemain: true), Is.Empty);
+        }
+
+        [Test]
         public void AfterTheLastWave_TheScheduleIsFinished()
         {
             WaveSchedule<string> schedule = Schedule();

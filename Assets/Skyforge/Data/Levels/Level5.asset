@@ -31,7 +31,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 724b91359de0b4e4091f6fd4ef6b20b6, type: 2}
   - {fileID: 11400000, guid: e6c3aa902678ed74290c5bb53dbf2e1b, type: 2}
   difficulty: 3
-  startPace: 0.36
+  startPace: 0.4
   finalPace: 0.55
   skyColor: {r: 0.06, g: 0.05, b: 0.09, a: 1}
   backgroundTint: {r: 0.72, g: 0.66, b: 0.95, a: 1}
