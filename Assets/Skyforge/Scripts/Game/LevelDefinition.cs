@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Skyforge.Core;
 using UnityEngine;
 
 namespace Skyforge.Game
@@ -8,7 +9,8 @@ namespace Skyforge.Game
         Easy,
         Medium,
         Hard,
-        VeryHard
+        VeryHard,
+        Extreme
     }
 
     /// <summary>Egy pálya: hullámok, tempó és hangulat.</summary>
@@ -34,6 +36,16 @@ namespace Skyforge.Game
         [SerializeField, Range(0.1f, 2f)] private float startPace = 0.4f;
         [SerializeField, Range(0.1f, 2f)] private float finalPace = 1f;
 
+        [Header("Üldözött főellenség; lövedék nélkül nincs")]
+        [Tooltip("Az ionágyú lövedéke; a hajó az egész pályán ezzel lő.")]
+        [SerializeField] private EnemyDesign bossProjectile;
+
+        [Tooltip("Két lövés közötti játékidő.")]
+        [SerializeField, Min(1.5f)] private float shotInterval = 7f;
+
+        [Tooltip("Ezekre a sorokra lő felváltva; 0 a talaj.")]
+        [SerializeField] private int[] shotRows;
+
         [Header("Hangulat")]
         [Tooltip("A pálya zenéi, a nyugodttól a feszültig.")]
         [SerializeField] private AudioClip[] music;
@@ -49,6 +61,9 @@ namespace Skyforge.Game
         public Difficulty Difficulty => difficulty;
         public float StartPace => startPace;
         public float FinalPace => finalPace;
+        public bool HasBoss => bossProjectile != null;
+        public EnemyDesign BossProjectile => bossProjectile;
+        public IonCannon CreateCannon() => new IonCannon(shotRows, shotInterval);
         public IReadOnlyList<AudioClip> Music => music;
         public Color SkyColor => skyColor;
         public Color BackgroundTint => backgroundTint;

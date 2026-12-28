@@ -18,11 +18,11 @@ namespace Skyforge.Tests
                 .Select(AssetDatabase.LoadAssetAtPath<PartDefinition>)
                 .ToArray();
 
-        [TestCase(PartType.Wheel, 4)]
-        [TestCase(PartType.Rocket, 4)]
-        [TestCase(PartType.Drill, 4)]
-        [TestCase(PartType.Saucer, 2)]
-        [TestCase(PartType.Armor, 2)]
+        [TestCase(PartType.Wheel, 6)]
+        [TestCase(PartType.Rocket, 6)]
+        [TestCase(PartType.Drill, 6)]
+        [TestCase(PartType.Saucer, 3)]
+        [TestCase(PartType.Armor, 3)]
         public void EachType_HasItsVariants(PartType type, int expectedCount)
         {
             Assert.That(LoadParts().Count(part => part.Type == type), Is.EqualTo(expectedCount));

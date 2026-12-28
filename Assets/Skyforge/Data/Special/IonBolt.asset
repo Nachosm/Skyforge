@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1572b0488289c574597d75ca578cfd45, type: 3}
+  m_Name: IonBolt
+  m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.PartDefinition
+  displayName:
+    english: Ion bolt
+    hungarian: "Ionl\xF6ved\xE9k"
+  type: 1
+  visualId: ion_bolt
+  weight: -4
+  mass: 4
+  speed: 9
+  attack: 12
+  loadCapacity: 5
+  durability: 6
+  cooldown: 1

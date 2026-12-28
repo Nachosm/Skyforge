@@ -65,7 +65,8 @@ namespace Skyforge.Game
             Difficulty.Easy => Localization.Text("easy", "könnyű"),
             Difficulty.Medium => Localization.Text("medium", "közepes"),
             Difficulty.Hard => Localization.Text("hard", "nehéz"),
-            _ => Localization.Text("very hard", "nagyon nehéz")
+            Difficulty.VeryHard => Localization.Text("very hard", "nagyon nehéz"),
+            _ => Localization.Text("extreme", "extrém")
         };
     }
 }

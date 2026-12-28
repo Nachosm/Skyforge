@@ -601,3 +601,38 @@ Tesztek: EditMode 209/209, PlayMode 44/44 sikeres. Renderelt kép átnézve. A z
 - Amelyik tervrajzhoz hiányzik egy típus a készletből, az a csatában halványan látszik.
 
 Tesztek: EditMode 213/213, PlayMode 45/45 sikeres. Renderelt kép átnézve.
+
+### Módosítás – nyolc új alkatrész, három új pálya, főellenség
+
+**DONE, 2026-12-28**, a felhasználó kérésére. Így 24 alkatrész és nyolc pálya van.
+
+| Alkatrész | Típus | m | q | v | a | c | d | Cooldown |
+|---|---|---|---|---|---|---|---|---|
+| Lépegető | kerék | 4 | 5 | 5 | 6 | 50 | 28 | 4 s |
+| Légpárna | kerék | 1 | 2 | 7 | 1 | 18 | 10 | 3 s |
+| Gyorsítórakéta | rakéta | -5 | 5 | 16 | 8 | 5 | 7 | 6 s |
+| Légcsavar | rakéta | -5 | 3 | 5 | 4 | 10 | 12 | 4 s |
+| Lézerlándzsa | fúró | 4 | 4 | 0 | 22 | 5 | 7 | 5 s |
+| Őrlőhenger | fúró | 5 | 5 | 0 | 16 | 14 | 22 | 4 s |
+| Erődfal | páncél | 8 | 9 | 0 | 3 | 45 | 55 | 6 s |
+| Drón | csészealj | 1 | 2 | 9 | 3 | 8 | 8 | 5 s |
+
+- Új pályák: 6. Mérgező mocsár, 7. Aszteroidaöv, 8. Az üldözés; pályánként két tervrajzzal, saját készlettel, színekkel és zenével. Öt új ellenfél: lépkedő, ágyúnaszád, dárda, vadászdrón, erőd.
+- Főellenség (`BossController`, `IonCannon`, `EnemyDesign.isBoss`): a kalóz zászlóhajó a 8. pályán végig előttünk menekül, és ionágyúval lő. A lövés előtt a célzott sorban jel villog. A lövedék az ellenfelekhez hasonlóan jön, és járművel felfogható; ha átér, 4 életerőt vesz el.
+- Az utolsó hullámban a hajó a harctérre ér, és a jobb oldalon megáll. A külső részei letörhetők, de csak a magja elpusztításával győzhető le. Külön zene és kapitánymondat kíséri.
+- A lövedékek és a főellenség áthaladnak a saját oldaluk egységein.
+
+Tesztek: EditMode 220/220, PlayMode 51/51 sikeres. Renderelt kép átnézve. A beszédet és a zenét Claude nem tudta meghallgatni.
+
+Nehézségpróba egyszeri szimulált játékossal, amely csak a pálya két tervrajzát építi (az anyahajó végső életereje):
+
+| Építési idő | 6. | 7. | 8. |
+|---|---|---|---|
+| 8 mp | 50 | 50 | 46 |
+| 11 mp | 50 | 50 | 37 |
+| 14 mp | 50 | 25 | 29 |
+| 14 mp, a tervrajzok bónusza nélkül | 16 | vereség | 30 |
+
+A főellenség elleni harc ebben a próbában 1,5–3 percig tartott.
+
+Ismert hibák: nincs. Ember még nem játszotta végig az új pályákat.

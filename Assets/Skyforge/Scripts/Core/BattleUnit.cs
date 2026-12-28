@@ -35,6 +35,12 @@ namespace Skyforge.Core
         private readonly VerticalMotion vertical;
         private float strandedTime;
 
+        // A lövedék és a főellenség nem a súlya szerint repül, hanem ezen a magasságon marad.
+        private float? fixedHeight;
+
+        // A főellenség eddig halad balra, és itt megáll.
+        private float holdLeft = float.NegativeInfinity;
+
         public Structure Structure { get; }
         public Heading Heading { get; }
 
@@ -77,11 +83,24 @@ namespace Skyforge.Core
         /// <summary>Ütközött már az ellenkező oldal egységével.</summary>
         public bool HasFought { get; set; }
 
+        /// <summary>A főellenség magja; ha elpusztul, vele az egész hajó. Másnál null.</summary>
+        public StructurePart Core { get; private set; }
+        public bool IsBoss => Core != null;
+
+        /// <summary>Kilőtt lövedék, amely a megadott sorban egyenesen repül.</summary>
+        public bool IsProjectile { get; private set; }
+
+        /// <summary>A lövedék és a főellenség a saját oldalának egységein áthalad.</summary>
+        public bool PassesThroughAllies => IsProjectile || IsBoss;
+
+        /// <summary>Nem a talajon támaszkodik, ezért a becsapódás és a túlterhelés nem törheti el.</summary>
+        public bool IgnoresGroundLoad => IsReinforced || fixedHeight != null;
+
         /// <summary>
         /// Igaz, ha az ellenfelet egy saját jármű a jobb szélen teljesen kilökte a harctérről.
         /// A még csak érkező, vagy a lökés ellenére is előre haladó ellenfél nem számít ide.
         /// </summary>
-        public bool IsKnockedOut => Heading == Heading.Left && HasFought && VelocityX > 0f &&
+        public bool IsKnockedOut => Heading == Heading.Left && HasFought && !IsBoss && VelocityX > 0f &&
             X + Structure.LeftmostColumn - 0.5f >= ScreenLayout.Battle.XMax;
 
         /// <summary>
@@ -151,6 +170,28 @@ namespace Skyforge.Core
             return new BattleUnit(structure, Heading.Left, x, Lift.TargetHeight(structure));
         }
 
+        /// <summary>Lövedék a megadott helyről, a megadott sorban balra.</summary>
+        public static BattleUnit Fire(Structure structure, float x, int row) =>
+            new BattleUnit(structure, Heading.Left, x - structure.LeftmostColumn, row)
+            {
+                fixedHeight = row,
+                IsProjectile = true
+            };
+
+        /// <summary>A főellenség a jobb szélről érkezik, és a megadott oszlopnál megáll.</summary>
+        /// <param name="core">A szerkezet magja.</param>
+        /// <param name="holdLeft">A bal széle legfeljebb eddig jön előre.</param>
+        public static BattleUnit ArriveBoss(Structure structure, StructurePart core, float holdLeft)
+        {
+            float x = ScreenLayout.View.XMax + 0.5f - structure.LeftmostColumn;
+            return new BattleUnit(structure, Heading.Left, x, 0f)
+            {
+                fixedHeight = 0f,
+                holdLeft = holdLeft,
+                Core = core
+            };
+        }
+
         /// <summary>
         /// Igaz, ha a szerkezet a haladási irányában teljes egészében elhagyta a harcteret.
         /// A másik oldalon kívül lévő, még csak érkező egység nem számít kilépettnek.
@@ -161,7 +202,7 @@ namespace Skyforge.Core
 
         public void Step(float deltaTime)
         {
-            float targetHeight = Lift.TargetHeight(Structure);
+            float targetHeight = fixedHeight ?? Lift.TargetHeight(Structure);
             float fallFactor = Lift.FallFactor(Structure);
             float arrivalSpeed = DropArrivalSpeed * fallFactor;
             ImpactSpeed = IsDropping
@@ -183,8 +224,10 @@ namespace Skyforge.Core
 
             IsDropping = false;
 
-            float targetSpeed = Drive.TargetSpeed(Structure, IsOnGround);
-            strandedTime = IsOnGround && targetSpeed <= 0f ? strandedTime + deltaTime : 0f;
+            float stoppingDistance = Speed > 0f ? Drive.StoppingDistance(Speed) : 0f;
+            bool isHolding = X + Structure.LeftmostColumn - stoppingDistance <= holdLeft;
+            float targetSpeed = isHolding ? 0f : Drive.TargetSpeed(Structure, IsOnGround);
+            strandedTime = fixedHeight == null && IsOnGround && targetSpeed <= 0f ? strandedTime + deltaTime : 0f;
             Speed = Drive.Approach(Speed, targetSpeed, deltaTime);
             X += (int)Heading * Speed * deltaTime;
         }
@@ -193,19 +236,27 @@ namespace Skyforge.Core
         public void ClearImpact() => ImpactSpeed = 0f;
 
         /// <summary>Független másolat a jelenlegi állapottal.</summary>
-        public BattleUnit Clone() =>
-            new BattleUnit(Structure.Clone(), Heading, X, new VerticalMotion(Height, VelocityY), Speed)
+        public BattleUnit Clone()
+        {
+            Structure structure = Structure.Clone();
+            return new BattleUnit(structure, Heading, X, new VerticalMotion(Height, VelocityY), Speed)
             {
+                Core = IsBoss ? structure.GetPart(Core.Cell) : null,
+                IsProjectile = IsProjectile,
+                fixedHeight = fixedHeight,
+                holdLeft = holdLeft,
                 IsDropping = IsDropping,
                 HasFought = HasFought,
                 IsReinforced = IsReinforced,
                 strandedTime = strandedTime
             };
+        }
 
         /// <summary>
         /// Eltávolítja a megsemmisült alkatrészeket, és a megmaradt összefüggő részeket külön
         /// egységként adja vissza. Minden rész a jelenlegi helyéről, a jelenlegi sebességgel
-        /// folytatja, a saját emelőerejével és hajtásával. Ez az egység utána nem használható.
+        /// folytatja, a saját emelőerejével és hajtásával. A főellenségből csak a magot tartalmazó
+        /// rész marad meg. Ez az egység utána nem használható.
         /// </summary>
         public List<BattleUnit> BreakApart(IEnumerable<StructurePart> destroyedParts)
         {
@@ -218,9 +269,22 @@ namespace Skyforge.Core
             var pieces = new List<BattleUnit>();
             foreach (Structure component in Structure.FindComponents())
             {
-                float height = Height + component.LowestRow - previousLowestRow;
+                if (IsBoss && component.GetPart(Core.Cell) != Core)
+                {
+                    continue;
+                }
+
+                float rise = component.LowestRow - previousLowestRow;
+                float height = Height + rise;
                 var motion = new VerticalMotion(height, vertical.Velocity);
-                pieces.Add(new BattleUnit(component, Heading, X, motion, Speed) { HasFought = HasFought });
+                pieces.Add(new BattleUnit(component, Heading, X, motion, Speed)
+                {
+                    HasFought = HasFought,
+                    Core = Core,
+                    IsProjectile = IsProjectile,
+                    fixedHeight = fixedHeight + rise,
+                    holdLeft = holdLeft
+                });
             }
 
             return pieces;

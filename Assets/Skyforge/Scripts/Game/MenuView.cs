@@ -39,7 +39,7 @@ namespace Skyforge.Game
         [SerializeField] private Color selectedColor = Color.green;
 
         // Ennyi sor fér ki teljes méretben; több sornál a betűk és a sorközök arányosan kisebbek.
-        private const float FullSizeLines = 6f;
+        private const float FullSizeLines = 5.5f;
 
         private readonly List<TextMesh> labels = new List<TextMesh>();
         private readonly List<TextMesh> values = new List<TextMesh>();
@@ -91,7 +91,7 @@ namespace Skyforge.Game
             {
                 TextMesh line = Instantiate(template, template.transform.parent);
                 line.transform.localPosition += Vector3.down * (i * lineHeight * compactness);
-                line.transform.localScale *= Mathf.Lerp(0.6f, 1f, compactness);
+                line.transform.localScale *= Mathf.Lerp(0.5f, 1f, compactness);
                 line.gameObject.SetActive(true);
                 lines.Add(line);
             }

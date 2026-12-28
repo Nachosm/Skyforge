@@ -15,7 +15,7 @@ A projekt az Universal Render Pipeline-t (URP) és az új Input Systemet haszná
 
 ## A játék célja
 
-Bírd ki egy pálya összes hullámát úgy, hogy az anyahajó életereje ne fogyjon el. Öt pálya van, egyre nehezebbek, mindegyik más alkatrészkészlettel. Néhány hullámonként rövid szünet jön; utána gyorsabb a csata. A hullámokkal érkező ládákat egy járművel szedheted fel: a zöld javítja az anyahajót, a sárga egy ideig gyorsítja a cooldownokat.
+Bírd ki egy pálya összes hullámát úgy, hogy az anyahajó életereje ne fogyjon el. Nyolc pálya van, egyre nehezebbek, mindegyik más alkatrészkészlettel. Néhány hullámonként rövid szünet jön; utána gyorsabb a csata. A hullámokkal érkező ládákat egy járművel szedheted fel: a zöld javítja az anyahajót, a sárga egy ideig gyorsítja a cooldownokat.
 
 ## Eszközválasztás
 
@@ -41,6 +41,10 @@ Az ellenfelek ládákat vihetnek. A fölöttük lévő felirat megmondja, mi van
 
 - **Jutalom** (javítókészlet, gyors gyártás, védett érkezés): pusztítsd el a szállítóját, majd szedd fel egy járművel. Védett érkezés alatt a ledobott jármű nem sérül és nem omlik össze.
 - **Ártó csomag:** csak akkor hat, ha átér. A bomba többet sebez, a rácszár egy ideig letiltja az építőrács alsó sorait, a töltéslassító lassítja a cooldownokat.
+
+## Az üldözés (8. pálya)
+
+A kalóz zászlóhajó előttünk menekül, és ionágyúval lő. Lövés előtt kék jel villog abban a sorban, ahová céloz: ha egy járműved ott van, felfogja a lövedéket, különben az anyahajót éri. Az utolsó hullámban a hajó szembefordul. A burkolatán át kell törni, és az izzó magját elpusztítani; a mag tartóssága a hajó fölött olvasható.
 
 ## Nyelv
 

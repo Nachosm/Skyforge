@@ -20,9 +20,9 @@ namespace Skyforge.Tests
         private static int RowsOf(Structure structure) => structure.HighestRow - structure.LowestRow + 1;
 
         [Test]
-        public void FiveLevels_HaveTheirWavesNamesAndDescriptions()
+        public void AllLevels_HaveTheirWavesNamesAndDescriptions()
         {
-            Assert.That(Levels().Select(level => level.Plan.Waves.Count), Is.EqualTo(new[] { 6, 8, 8, 8, 8 }));
+            Assert.That(Levels().Select(level => level.Plan.Waves.Count), Is.EqualTo(new[] { 6, 8, 8, 8, 8, 8, 8, 8 }));
             Assert.That(Levels().Select(level => level.DisplayName), Is.Unique.And.All.Not.Empty);
             Assert.That(Levels().Select(level => level.Description), Is.All.Not.Empty);
             Assert.That(Levels().Select(level => level.Advice), Is.All.Not.Empty);

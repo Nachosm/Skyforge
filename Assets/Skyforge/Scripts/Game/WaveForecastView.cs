@@ -65,9 +65,10 @@ namespace Skyforge.Game
                     $"{schedule.NextWaveNumber} / {schedule.WaveCount}. hullám: {seconds} mp");
         }
 
-        private static IEnumerable<float> OccupiedHeights(Structure structure)
+        private static IEnumerable<float> OccupiedHeights(EnemyDesign design)
         {
-            float lowest = Lift.TargetHeight(structure);
+            Structure structure = design.CreateStructure();
+            float lowest = design.FlightHeight;
             return structure.Parts.Select(part => lowest + part.Cell.Y - structure.LowestRow);
         }
 
@@ -80,8 +81,7 @@ namespace Skyforge.Game
 
             markers.Clear();
             IEnumerable<float> heights = spawner.Schedule.NextEnemies
-                .Select(order => order.Design.CreateStructure())
-                .SelectMany(OccupiedHeights)
+                .SelectMany(order => OccupiedHeights(order.Design))
                 .Distinct();
             foreach (float height in heights)
             {

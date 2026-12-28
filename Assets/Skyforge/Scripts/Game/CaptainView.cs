@@ -28,7 +28,9 @@ namespace Skyforge.Game
         FastBuildCollected,
         SafeLandingCollected,
         GridLocked,
-        CooldownJammed
+        CooldownJammed,
+        BossIntro,
+        BossArrives
     }
 
     /// <summary>A kapitány kimondott és kiírt üzenetei a csata állásáról.</summary>
@@ -77,7 +79,7 @@ namespace Skyforge.Game
         public string Message { get; private set; }
         public bool IsSpeaking => voice.isPlaying;
 
-        private void Start() => Say(CaptainLine.Intro);
+        private void Start() => Say(battle.Level.HasBoss ? CaptainLine.BossIntro : CaptainLine.Intro);
 
         private void Update()
         {
@@ -169,7 +171,8 @@ namespace Skyforge.Game
             bool anyOnGround = enemies.Any(order => !IsFlying(order.Design));
             bool isLast = spawner.Schedule.NextWaveNumber == spawner.Schedule.WaveCount;
 
-            CaptainLine line = isLast ? CaptainLine.LastWave
+            CaptainLine line = enemies.Any(order => order.Design.IsBoss) ? CaptainLine.BossArrives
+                : isLast ? CaptainLine.LastWave
                 : anyInAir && anyOnGround ? CaptainLine.WarningBoth
                 : anyInAir ? CaptainLine.WarningAir
                 : CaptainLine.WarningGround;
@@ -216,7 +219,7 @@ namespace Skyforge.Game
             }
         }
 
-        private static bool IsFlying(EnemyDesign design) => Lift.TargetHeight(design.CreateStructure()) > 0f;
+        private static bool IsFlying(EnemyDesign design) => design.FlightHeight > 0f;
 
         private static string Wrap(string message)
         {

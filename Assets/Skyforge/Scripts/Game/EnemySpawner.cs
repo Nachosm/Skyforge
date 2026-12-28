@@ -59,23 +59,35 @@ namespace Skyforge.Game
 
         public BattleUnit Spawn(EnemyOrder order)
         {
-            Structure structure = order.Design.CreateStructure(order.Cargo);
+            BattleUnit unit = order.Design.CreateUnit(order.Cargo);
+            Add(unit, order.Design);
+            return unit;
+        }
+
+        /// <summary>Lövedék a megadott helyről, a megadott sorba.</summary>
+        public BattleUnit Fire(EnemyDesign projectile, float x, int row)
+        {
+            BattleUnit unit = BattleUnit.Fire(projectile.CreateStructure(), x, row);
+            Add(unit, projectile);
+            return unit;
+        }
+
+        private void Add(BattleUnit unit, EnemyDesign design)
+        {
             var visualsByCell = new Dictionary<GridCell, Transform>();
-            foreach (KeyValuePair<GridCell, PartDefinition> placed in order.Design.GetMirroredParts())
+            foreach (KeyValuePair<GridCell, PartDefinition> placed in design.GetMirroredParts())
             {
                 GameObject visual = visuals.Create(placed.Value.VisualId, battle.transform, Vector3.zero);
                 visual.GetComponent<PartVisual>().ShowAsEnemy();
                 visualsByCell.Add(placed.Key, visual.transform);
-                Cargo cargo = structure.GetPart(placed.Key).Cargo;
+                Cargo cargo = unit.Structure.GetPart(placed.Key).Cargo;
                 if (cargo != Cargo.None)
                 {
                     supplies.AttachCrate(cargo, visual.transform);
                 }
             }
 
-            BattleUnit unit = BattleUnit.Arrive(structure);
             battle.Add(unit, visualsByCell);
-            return unit;
         }
     }
 }

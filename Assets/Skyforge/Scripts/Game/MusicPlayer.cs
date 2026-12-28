@@ -30,6 +30,7 @@ namespace Skyforge.Game
         private float remainingTime;
         private float blend;
         private float level;
+        private bool isFinal;
 
         public int TrackIndex { get; private set; }
 
@@ -46,7 +47,7 @@ namespace Skyforge.Game
         private void Update()
         {
             remainingTime -= Time.unscaledDeltaTime;
-            if (remainingTime <= fadeSeconds)
+            if (remainingTime <= fadeSeconds && !isFinal)
             {
                 // A végén a nyugodt nyitószám kimarad, a feszültebbek ismétlődnek.
                 int next = TrackIndex + 1;
@@ -64,6 +65,13 @@ namespace Skyforge.Game
             {
                 previous.Stop();
             }
+        }
+
+        /// <summary>A lista utolsó, legfeszültebb száma, a pálya végéig ismételve.</summary>
+        public void PlayFinal()
+        {
+            isFinal = true;
+            Play(playlist.Count - 1);
         }
 
         public void Play(int index)

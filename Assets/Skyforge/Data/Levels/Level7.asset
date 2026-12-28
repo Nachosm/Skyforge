@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8fe9137c00ce3704485582a8bda43f72, type: 3}
+  m_Name: Level7
+  m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.LevelDefinition
+  displayName:
+    english: Asteroid Belt
+    hungarian: "Aszteroida\xF6v"
+  description:
+    english: 'New: booster, drone.
+
+      The fastest fleets so far.'
+    hungarian: "\xDAj: gyors\xEDt\xF3rak\xE9ta, dr\xF3n.\nAz eddigi leggyorsabb flott\xE1k."
+  plan: {fileID: 11400000, guid: 31e5b6316a58a9248ae66f2ff609de6b, type: 2}
+  advice:
+    english: Darts and drones at altitude 3 to 6. Bring your own drone and lasers.
+    hungarian: "D\xE1rd\xE1k \xE9s dr\xF3nok a 3\u20136. szinten. Vigy\xE9l dr\xF3nt
+      \xE9s l\xE9zert."
+  parts:
+  - {fileID: 11400000, guid: ad55da737de83984bbb45f1ae7801118, type: 2}
+  - {fileID: 11400000, guid: 5b25c439f2e27e94fb551246e09c8ccf, type: 2}
+  - {fileID: 11400000, guid: 4659be60a62f18c418e9b6e5a81f1ff2, type: 2}
+  - {fileID: 11400000, guid: aaa93bb742eed4240a8ff05eb44c1aa6, type: 2}
+  - {fileID: 11400000, guid: 493ae76c2eef88b43b00513eccde1fb7, type: 2}
+  - {fileID: 11400000, guid: 7b4919b11d8b4b94eabeb5fb487220c1, type: 2}
+  - {fileID: 11400000, guid: ff0cee3eb35a8e140b8ec53b22a19fa8, type: 2}
+  blueprints:
+  - {fileID: 11400000, guid: 6d1647c732ff04e4881425720822f9a2, type: 2}
+  - {fileID: 11400000, guid: 4c1ecef1793bfef45866f03d09166664, type: 2}
+  difficulty: 3
+  startPace: 0.42
+  finalPace: 0.57
+  bossProjectile: {fileID: 0}
+  shotInterval: 7
+  shotRows: 
+  music:
+  - {fileID: 8300000, guid: 7f535cde43b174546883c26fc22dcc25, type: 3}
+  - {fileID: 8300000, guid: ef97d5bf91bb104d5f602ab3d680915c, type: 3}
+  - {fileID: 8300000, guid: 5fc004ff6862bfb41a02f306d4517377, type: 3}
+  skyColor: {r: 0.05, g: 0.04, b: 0.07, a: 1}
+  backgroundTint: {r: 0.85, g: 0.75, b: 0.7, a: 1}

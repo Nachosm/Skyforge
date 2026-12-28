@@ -142,7 +142,7 @@ namespace Skyforge.Core
                     continue;
                 }
 
-                if (unit.IsReinforced)
+                if (unit.IgnoresGroundLoad)
                 {
                     unit.ClearImpact();
                     continue;
@@ -175,11 +175,17 @@ namespace Skyforge.Core
             {
                 for (int j = i + 1; j < units.Count; j++)
                 {
+                    bool areAllies = units[i].Heading == units[j].Heading;
+                    if (areAllies && (units[i].PassesThroughAllies || units[j].PassesThroughAllies))
+                    {
+                        continue;
+                    }
+
                     float speed = Collision.Resolve(units[i], units[j]);
                     if (speed > 0f)
                     {
                         anyCollision = true;
-                        if (units[i].Heading != units[j].Heading)
+                        if (!areAllies)
                         {
                             units[i].HasFought = true;
                             units[j].HasFought = true;

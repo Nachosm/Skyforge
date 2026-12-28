@@ -45,3 +45,31 @@ MonoBehaviour:
     prefab: {fileID: 4373791847187820604, guid: 4e69f0f673761ec46a88a70abce69e66, type: 3}
   - visualId: saucer_heavy
     prefab: {fileID: 4373791847187820604, guid: 53221ced7ccfcbe4dba6a8808e63f354, type: 3}
+  - visualId: walker
+    prefab: {fileID: 4373791847187820604, guid: 2cc805afa07fce8419da7a17da1eaa07, type: 3}
+  - visualId: hover_skid
+    prefab: {fileID: 4373791847187820604, guid: 9c74c6350d523b543848eeeaa35cb97f, type: 3}
+  - visualId: booster
+    prefab: {fileID: 4373791847187820604, guid: 94fe51b025a651442b27faf37b6f576a, type: 3}
+  - visualId: propeller
+    prefab: {fileID: 4373791847187820604, guid: 0dadc66242c67564c9d09da6c07a8790, type: 3}
+  - visualId: laser_lance
+    prefab: {fileID: 4373791847187820604, guid: 00f5ff48e738ff14ab28458169239509, type: 3}
+  - visualId: grinder
+    prefab: {fileID: 4373791847187820604, guid: f42e2f9f448f5334993b3228aff7c01f, type: 3}
+  - visualId: fortress_wall
+    prefab: {fileID: 4373791847187820604, guid: 2c06511c9b5bc2542bc8d121bde83232, type: 3}
+  - visualId: drone
+    prefab: {fileID: 4373791847187820604, guid: 364f3ada15e0a0645b98a3749492788f, type: 3}
+  - visualId: boss_hull
+    prefab: {fileID: 4373791847187820604, guid: 02d9521c2021bf34ab82ff1083cb33d1, type: 3}
+  - visualId: boss_core
+    prefab: {fileID: 4373791847187820604, guid: 8db2b1e584614ca44990a537d9bd839d, type: 3}
+  - visualId: boss_nose
+    prefab: {fileID: 4373791847187820604, guid: 3d686e494e221624bae7679879e5f4e3, type: 3}
+  - visualId: boss_cannon
+    prefab: {fileID: 4373791847187820604, guid: ffeb41735db447a4194a84c87461c6da, type: 3}
+  - visualId: boss_engine
+    prefab: {fileID: 4373791847187820604, guid: a9aec3d002c5dbe4c8f2ee84c83dc81f, type: 3}
+  - visualId: ion_bolt
+    prefab: {fileID: 4373791847187820604, guid: 39bae5c1e8b858a49959398768ff21aa, type: 3}

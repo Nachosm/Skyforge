@@ -25,6 +25,11 @@ namespace Skyforge.Game
         [SerializeField] private LocalizedText displayName;
         [SerializeField] private Entry[] entries;
 
+        [Header("Főellenség")]
+        [Tooltip("Nem halad át a pályán: a jobb oldalon megáll, és a magját kell elpusztítani.")]
+        [SerializeField] private bool isBoss;
+        [SerializeField] private Vector2Int coreCell;
+
         public string DisplayName => displayName.Text;
 
         /// <summary>Új, ép szerkezet a balra néző terv alapján.</summary>
@@ -45,15 +50,31 @@ namespace Skyforge.Game
             return new Structure(parts);
         }
 
+        public bool IsBoss => isBoss;
+
+        /// <summary>A legalsó sor magassága a harctéren.</summary>
+        public float FlightHeight => isBoss ? 0f : Lift.TargetHeight(CreateStructure());
+
+        /// <summary>Érkező egység a terv alapján.</summary>
+        public BattleUnit CreateUnit(Cargo cargo = Cargo.None)
+        {
+            Structure structure = CreateStructure(cargo);
+            if (!isBoss)
+            {
+                return BattleUnit.Arrive(structure);
+            }
+
+            var core = new GridCell(LastColumn - coreCell.x, coreCell.y);
+            float width = structure.RightmostColumn - structure.LeftmostColumn + 1;
+            return BattleUnit.ArriveBoss(structure, structure.GetPart(core), GameRules.BattleColumns - width);
+        }
+
+        private int LastColumn => entries.Max(entry => entry.cell.x);
+
         /// <summary>Az alkatrészek a balra néző, tükrözött helyükön.</summary>
         public Dictionary<GridCell, PartDefinition> GetMirroredParts()
         {
-            int lastColumn = 0;
-            foreach (Entry entry in entries)
-            {
-                lastColumn = Mathf.Max(lastColumn, entry.cell.x);
-            }
-
+            int lastColumn = LastColumn;
             var parts = new Dictionary<GridCell, PartDefinition>();
             foreach (Entry entry in entries)
             {

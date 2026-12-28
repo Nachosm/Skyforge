@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8fe9137c00ce3704485582a8bda43f72, type: 3}
+  m_Name: Level8
+  m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.LevelDefinition
+  displayName:
+    english: The Pursuit
+    hungarian: "Az \xFCld\xF6z\xE9s"
+  description:
+    english: 'Chase the raider flagship. It fires ion bolts on the way
+
+      and
+      turns against you at the end.'
+    hungarian: "\xDCld\xF6zd a kal\xF3z z\xE1szl\xF3haj\xF3t. \xDAtk\xF6zben ion\xE1gy\xFAval
+      l\u0151,\na v\xE9g\xE9n pedig szembefordul veled."
+  plan: {fileID: 11400000, guid: 948c4358deb41be478b05a740f8e8ec9, type: 2}
+  advice:
+    english: 'Every bolt must be blocked in its row. The core sits at altitude 3:
+      take rams and lasers.'
+    hungarian: "Minden l\xF6ved\xE9ket a saj\xE1t sor\xE1ban kell meg\xE1ll\xEDtani.
+      A mag a 3. szinten van: vigy\xE9l kost \xE9s l\xE9zert."
+  parts:
+  - {fileID: 11400000, guid: 315cda90bf87f674ea5b0ecb520337a0, type: 2}
+  - {fileID: 11400000, guid: 5b25c439f2e27e94fb551246e09c8ccf, type: 2}
+  - {fileID: 11400000, guid: a337d6d395d144b478c0d10697f57ae0, type: 2}
+  - {fileID: 11400000, guid: b7b7353b86208554ba3b262046e6f316, type: 2}
+  - {fileID: 11400000, guid: 87cab57a73ed31d45b0a1771e5d06e53, type: 2}
+  - {fileID: 11400000, guid: 493ae76c2eef88b43b00513eccde1fb7, type: 2}
+  - {fileID: 11400000, guid: 5ea8a70d78bcd26419ed9c8170ea0174, type: 2}
+  blueprints:
+  - {fileID: 11400000, guid: b0a192e353af88144b2a70044fd9ab67, type: 2}
+  - {fileID: 11400000, guid: 71ca8eb17c630f042bcc4d22540b4656, type: 2}
+  difficulty: 4
+  startPace: 0.42
+  finalPace: 0.58
+  bossProjectile: {fileID: 11400000, guid: 03286114267326f458275847699ed145, type: 2}
+  shotInterval: 8
+  shotRows: 0000000003000000010000000400000002000000
+  music:
+  - {fileID: 8300000, guid: 5fc004ff6862bfb41a02f306d4517377, type: 3}
+  - {fileID: 8300000, guid: ef97d5bf91bb104d5f602ab3d680915c, type: 3}
+  - {fileID: 8300000, guid: 0f7645eef38d7c0b5e754ed032947761, type: 3}
+  skyColor: {r: 0.08, g: 0.02, b: 0.04, a: 1}
+  backgroundTint: {r: 1, g: 0.5, b: 0.5, a: 1}

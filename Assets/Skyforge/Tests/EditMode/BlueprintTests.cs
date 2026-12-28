@@ -96,7 +96,9 @@ namespace Skyforge.Tests
             foreach (LevelDefinition level in Levels())
             {
                 EnemyDesign[] enemies = level.Plan.Waves.SelectMany(wave => wave.Enemies)
-                    .Select(order => order.Design).Distinct().ToArray();
+                    .Select(order => order.Design)
+                    .Where(design => !design.IsBoss) // a főellenség nem egyetlen jármű ellenfele
+                    .Distinct().ToArray();
                 int stopped = enemies.Count(enemy => level.Blueprints.Any(blueprint => Stops(blueprint, enemy)));
                 Assert.That((float)stopped / enemies.Length, Is.GreaterThanOrEqualTo(0.75f), level.name);
             }

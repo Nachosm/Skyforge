@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8fe9137c00ce3704485582a8bda43f72, type: 3}
+  m_Name: Level6
+  m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.LevelDefinition
+  displayName:
+    english: Toxic Swamp
+    hungarian: "M\xE9rgez\u0151 mocs\xE1r"
+  description:
+    english: 'New: walker, hover skid, propeller, laser lance,
+
+      grinder, fortress
+      wall. Walking fortresses.'
+    hungarian: "\xDAj: l\xE9peget\u0151, l\xE9gp\xE1rna, l\xE9gcsavar, l\xE9zerl\xE1ndzsa,\n\u0151rl\u0151henger,
+      er\u0151dfal. L\xE9pked\u0151 er\u0151d\xF6k."
+  plan: {fileID: 11400000, guid: 865c6211362107c48a61133261d5ef21, type: 2}
+  advice:
+    english: Heavy walkers below, drones above. Walkers with a fortress wall hold
+      the ground.
+    hungarian: "Neh\xE9z l\xE9peget\u0151k lent, dr\xF3nok fent. A l\xE9peget\u0151
+      \xE9s az er\u0151dfal tartja a talajt."
+  parts:
+  - {fileID: 11400000, guid: 315cda90bf87f674ea5b0ecb520337a0, type: 2}
+  - {fileID: 11400000, guid: 2cc2a102aa5d39e45b08cc1801ac7a01, type: 2}
+  - {fileID: 11400000, guid: a337d6d395d144b478c0d10697f57ae0, type: 2}
+  - {fileID: 11400000, guid: 971ddf3987c47ea4ca2b1c1246a71b7a, type: 2}
+  - {fileID: 11400000, guid: 32e08985955a3f44094e9a297cdd4b22, type: 2}
+  - {fileID: 11400000, guid: 493ae76c2eef88b43b00513eccde1fb7, type: 2}
+  - {fileID: 11400000, guid: 5ea8a70d78bcd26419ed9c8170ea0174, type: 2}
+  blueprints:
+  - {fileID: 11400000, guid: bcb1c203480fbfd4d855bfb7d7dd7d59, type: 2}
+  - {fileID: 11400000, guid: 6620dfc70ce75e24a9b5aaf36ea327d6, type: 2}
+  difficulty: 3
+  startPace: 0.41
+  finalPace: 0.56
+  bossProjectile: {fileID: 0}
+  shotInterval: 7
+  shotRows: 
+  music:
+  - {fileID: 8300000, guid: aea0e3215582b861035c3a4f26ab5866, type: 3}
+  - {fileID: 8300000, guid: 833953d233e368f32292822a1c6a1d9e, type: 3}
+  - {fileID: 8300000, guid: b63a5118de0718e42970ae4449e12787, type: 3}
+  skyColor: {r: 0.03, g: 0.08, b: 0.05, a: 1}
+  backgroundTint: {r: 0.6, g: 1, b: 0.55, a: 1}

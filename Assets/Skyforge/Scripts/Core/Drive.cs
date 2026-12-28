@@ -29,6 +29,9 @@ namespace Skyforge.Core
             return activeSpeed / (1f + MassDrag * structure.TotalMass);
         }
 
+        /// <summary>Ennyi út alatt áll meg a hajtás nélkül maradt egység.</summary>
+        public static float StoppingDistance(float speed) => speed * speed / (2f * Acceleration);
+
         /// <summary>A sebesség egy időlépés után: egyenletesen közelít a végsebességhez.</summary>
         public static float Approach(float speed, float targetSpeed, float deltaTime)
         {

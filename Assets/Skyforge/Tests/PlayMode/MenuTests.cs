@@ -91,7 +91,7 @@ namespace Skyforge.Tests
         }
 
         [UnityTest]
-        public IEnumerator EveryLevel_CanBeStarted([Values(0, 1, 2, 3, 4)] int levelIndex)
+        public IEnumerator EveryLevel_CanBeStarted([Values(0, 1, 2, 3, 4, 5, 6, 7)] int levelIndex)
         {
             yield return Press(Key.Enter);
             Assert.That(menu.Title, Is.EqualTo("Levels"));
@@ -112,7 +112,7 @@ namespace Skyforge.Tests
                 Is.EqualTo(Object.FindFirstObjectByType<BattleRunner>().Level.Parts));
             Assert.That(
                 Object.FindFirstObjectByType<EnemySpawner>().Schedule.WaveCount,
-                Is.EqualTo(new[] { 6, 8, 8, 8, 8 }[levelIndex]));
+                Is.EqualTo(new[] { 6, 8, 8, 8, 8, 8, 8, 8 }[levelIndex]));
         }
 
         [UnityTest]
@@ -120,8 +120,12 @@ namespace Skyforge.Tests
         {
             yield return Press(Key.Enter, Key.Enter);
             var page = Object.FindFirstObjectByType<LoadoutPage>();
+            while (!page.Loadout.Parts.Contains(page.HighlightedPart))
+            {
+                yield return Press(Key.RightArrow);
+            }
+
             PartDefinition removed = page.HighlightedPart;
-            Assert.That(page.Loadout.Parts, Has.Member(removed));
             yield return Press(Key.Space);
             Assert.That(page.Loadout.Parts, Has.No.Member(removed));
 
