@@ -683,3 +683,12 @@ Ismert hibák: nincs. Ember még nem játszotta végig így.
 
 - Hiba: az éppen szerkesztett építési hely kis képe üres volt, mert az alkatrészek csak a nagy rácson látszottak. Most a kis képen is ott a másuk, és minden változást követ.
 - Az üldözött hajó eddig az anyahajó átszínezett modellje volt. Saját, vöröses modellt kapott: két előrenyúló kar, köztük az ionágyú, középen az izzó mag.
+
+### Módosítás – tervrajzok az eszközválasztóban
+
+**DONE, 2026-12-28**, a felhasználó kérésére.
+
+- Az eszközválasztóban a pálya mindkét tervrajza látszik, ábrával, szintekkel és bónusszal. Kék négyzet jelöli a rácson, melyik alkatrész kell hozzájuk; a sárga jel továbbra is az ajánlottakat mutatja.
+- Ha a készletből hiányzik egy szükséges típus, a rajz elhalványul, és a felirata is jelzi.
+
+Tesztek (az építési hely javításával együtt): EditMode 225/225, PlayMode 54/54 sikeres. Renderelt kép átnézve.

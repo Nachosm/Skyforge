@@ -164,6 +164,37 @@ namespace Skyforge.Tests
         }
 
         [UnityTest]
+        public IEnumerator Loadout_ShowsWhichBlueprintsCanBeBuilt()
+        {
+            yield return Press(Key.Enter, Key.Enter);
+            var page = Object.FindFirstObjectByType<LoadoutPage>();
+            Assert.That(page.Blueprints.BuildableCount, Is.EqualTo(2));
+
+            // Fúró nélkül az 1. pálya egyik rajza sem építhető meg.
+            for (int i = 0; i < 24; i++)
+            {
+                if (page.HighlightedPart.Type == Skyforge.Core.PartType.Drill && page.Loadout.Parts.Contains(page.HighlightedPart))
+                {
+                    yield return Press(Key.Space);
+                }
+
+                yield return Press(Key.RightArrow);
+            }
+
+            Assert.That(page.Blueprints.BuildableCount, Is.EqualTo(0));
+            yield return Press(Key.R);
+            Assert.That(page.Blueprints.BuildableCount, Is.EqualTo(2));
+
+            // Másik pályát megnyitva annak a rajzai jönnek, a régiek eltűnnek.
+            GameSession.SetCompleted(0, true);
+            yield return Press(Key.Escape, Key.DownArrow, Key.Enter);
+            yield return null;
+            TextMesh[] labels = page.Blueprints.GetComponentsInChildren<TextMesh>();
+            Assert.That(labels.Length, Is.EqualTo(2));
+            Assert.That(labels[0].text, Does.StartWith("Bastion"));
+        }
+
+        [UnityTest]
         public IEnumerator Loadout_CanBeChangedAndIsRemembered()
         {
             yield return Press(Key.Enter, Key.Enter);

@@ -29,6 +29,10 @@ namespace Skyforge.Game
         [SerializeField] private GameObject highlightTemplate;
 
         private readonly List<Item> items = new List<Item>();
+        private readonly List<GameObject> created = new List<GameObject>();
+
+        /// <summary>Hány rajz építhető meg a jelenlegi készletből.</summary>
+        public int BuildableCount => items.Count(item => item.IsBuildable);
 
         public BlueprintDefinition Matched { get; private set; }
 
@@ -41,11 +45,13 @@ namespace Skyforge.Game
             IReadOnlyList<BlueprintDefinition> blueprints, IReadOnlyList<PartDefinition> availableParts,
             PartVisualLibrary visuals)
         {
+            Clear();
             foreach (BlueprintDefinition definition in blueprints)
             {
                 Dictionary<GridCell, PartDefinition> parts = definition.GetParts();
                 var diagram = new GameObject(definition.name).transform;
                 diagram.SetParent(transform, false);
+                created.Add(diagram.gameObject);
                 diagram.localPosition = new Vector3(items.Count * spacing, 0f, 0f);
                 diagram.localScale = Vector3.one * DiagramScale;
                 foreach (KeyValuePair<GridCell, PartDefinition> placed in parts)
@@ -62,17 +68,34 @@ namespace Skyforge.Game
                 TextMesh label = Instantiate(labelTemplate, transform);
                 label.transform.localPosition += new Vector3(items.Count * spacing, 0f, 0f);
                 label.gameObject.SetActive(true);
-                items.Add(new Item
-                {
-                    Definition = definition,
-                    Label = label,
-                    Highlight = highlight,
-                    IsBuildable = definition.CanBeBuiltFrom(availableParts)
-                });
+                created.Add(label.gameObject);
+                items.Add(new Item { Definition = definition, Label = label, Highlight = highlight });
+            }
+
+            SetAvailableParts(availableParts);
+        }
+
+        /// <summary>Frissíti, melyik rajz építhető meg a készletből.</summary>
+        public void SetAvailableParts(IReadOnlyList<PartDefinition> availableParts)
+        {
+            foreach (Item item in items)
+            {
+                item.IsBuildable = item.Definition.CanBeBuiltFrom(availableParts);
             }
 
             RefreshTexts();
             Show(null);
+        }
+
+        private void Clear()
+        {
+            foreach (GameObject element in created)
+            {
+                Destroy(element);
+            }
+
+            created.Clear();
+            items.Clear();
         }
 
         private void OnEnable() => Localization.Changed += RefreshTexts;

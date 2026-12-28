@@ -18,6 +18,7 @@ namespace Skyforge.Game
             public PartDefinition Part;
             public Renderer Frame;
             public GameObject RecommendedMark;
+            public GameObject IngredientMark;
         }
 
         private const int Columns = 8;
@@ -26,6 +27,9 @@ namespace Skyforge.Game
         [SerializeField] private PartCollection collection;
         [SerializeField] private PartVisualLibrary visuals;
         [SerializeField] private SoundPlayer sounds;
+
+        [Tooltip("A pálya tervrajzai; amelyikhez hiányzik egy típus, az halvány.")]
+        [SerializeField] private BlueprintListView blueprintList;
 
         [Tooltip("Ezek a menü elemei, amelyek ilyenkor nem látszanak.")]
         [SerializeField] private GameObject[] hiddenWhileOpen;
@@ -40,6 +44,7 @@ namespace Skyforge.Game
         [Header("Kikapcsolt minták")]
         [SerializeField] private Renderer frameTemplate;
         [SerializeField] private GameObject recommendedTemplate;
+        [SerializeField] private GameObject ingredientTemplate;
         [SerializeField] private Material chosenMaterial;
         [SerializeField] private Material availableMaterial;
 
@@ -54,6 +59,7 @@ namespace Skyforge.Game
         [SerializeField] private Color problemColor = Color.red;
 
         private readonly List<Slot> slots = new List<Slot>();
+        private readonly HashSet<PartDefinition> ingredients = new HashSet<PartDefinition>();
         private LevelDefinition level;
         private Loadout loadout;
         private Action back;
@@ -63,6 +69,7 @@ namespace Skyforge.Game
 
         public bool IsOpen => gameObject.activeSelf;
         public Loadout Loadout => loadout;
+        public BlueprintListView Blueprints => blueprintList;
         public PartDefinition HighlightedPart => slots[SelectedIndex].Part;
         public int SelectedIndex { get; private set; }
 
@@ -80,6 +87,11 @@ namespace Skyforge.Game
             {
                 CreateSlots();
             }
+
+            // A tervrajzokhoz ténylegesen szükséges alkatrészek.
+            ingredients.Clear();
+            ingredients.UnionWith(level.Blueprints.SelectMany(blueprint => blueprint.GetParts().Values));
+            blueprintList.Initialize(level.Blueprints, loadout.Parts, visuals);
 
             SelectedIndex = 0;
             Refresh();
@@ -110,7 +122,15 @@ namespace Skyforge.Game
                 frame.gameObject.SetActive(true);
                 GameObject mark = Instantiate(recommendedTemplate, origin);
                 mark.transform.localPosition = position + recommendedTemplate.transform.localPosition;
-                slots.Add(new Slot { Part = part, Frame = frame, RecommendedMark = mark });
+                GameObject ingredientMark = Instantiate(ingredientTemplate, origin);
+                ingredientMark.transform.localPosition = position + ingredientTemplate.transform.localPosition;
+                slots.Add(new Slot
+                {
+                    Part = part,
+                    Frame = frame,
+                    RecommendedMark = mark,
+                    IngredientMark = ingredientMark
+                });
             }
         }
 
@@ -145,6 +165,7 @@ namespace Skyforge.Game
             if (Pressed("Build/Restart"))
             {
                 loadout.Reset(level.Parts);
+                blueprintList.SetAvailableParts(loadout.Parts);
                 sounds.Play(Sound.PickUp);
             }
 
@@ -159,8 +180,11 @@ namespace Skyforge.Game
             sounds.Play(Sound.Select);
         }
 
-        private void Toggle() =>
+        private void Toggle()
+        {
             sounds.Play(loadout.Toggle(HighlightedPart) ? Sound.Place : Sound.Warning);
+            blueprintList.SetAvailableParts(loadout.Parts);
+        }
 
         private void StartLevel()
         {
@@ -220,6 +244,7 @@ namespace Skyforge.Game
             {
                 slot.Frame.sharedMaterial = loadout.Parts.Contains(slot.Part) ? chosenMaterial : availableMaterial;
                 slot.RecommendedMark.SetActive(level.Parts.Contains(slot.Part));
+                slot.IngredientMark.SetActive(ingredients.Contains(slot.Part));
             }
 
             Vector3 position = slots[SelectedIndex].Frame.transform.position;

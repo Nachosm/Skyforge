@@ -23,7 +23,7 @@ Legfeljebb három profil lehet, mindegyik külön haladással. A főmenü *Profi
 
 ## Eszközválasztás
 
-Minden pálya előtt kiválaszthatod a hét eszközt, amelyet magaddal viszel. A sárga jel a pályára ajánlottakat mutatja, és rövid tanács is olvasható az ellenfelekről. A választásod pályánként megmarad.
+Minden pálya előtt kiválaszthatod a hét eszközt, amelyet magaddal viszel. A sárga jel a pályára ajánlottakat mutatja, a kék négyzet azokat, amelyek a tökéletes építményekhez kellenek. A pálya két tervrajza és egy rövid tanács is látszik. A választásod pályánként megmarad.
 
 | Billentyű | Művelet |
 |---|---|
