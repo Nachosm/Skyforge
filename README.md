@@ -48,7 +48,7 @@ Az ellenfelek ládákat vihetnek. A fölöttük lévő felirat megmondja, mi van
 
 ## Az üldözés (8. pálya)
 
-A kalóz zászlóhajó előttünk menekül, és ionágyúval lő. Lövés előtt kék jel villog abban a sorban, ahová céloz: ha egy járműved ott van, felfogja a lövedéket, különben az anyahajót éri. Az utolsó hullámban a hajó szembefordul. A burkolatán át kell törni, és az izzó magját elpusztítani; a mag tartóssága a hajó fölött olvasható.
+A kalóz zászlóhajó előttünk menekül, és ionágyúval lő. Lövés előtt kék jel villog abban a sorban, ahová céloz: ha egy járműved ott van, felfogja a lövedéket, különben az anyahajót éri. Az utolsó hullámban a hajó szembefordul: erősebb, narancssárga lövedékekkel lő, és kisebb építményeket küld ellened. A burkolatán át kell törni, és az izzó magját elpusztítani; a mag tartóssága a hajó fölött olvasható.
 
 ## Nyelv
 

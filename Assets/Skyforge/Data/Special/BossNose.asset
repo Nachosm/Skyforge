@@ -22,5 +22,5 @@ MonoBehaviour:
   speed: 0
   attack: 12
   loadCapacity: 999
-  durability: 50
+  durability: 34
   cooldown: 1

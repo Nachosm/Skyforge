@@ -110,6 +110,62 @@ namespace Skyforge.Tests
         }
 
         [Test]
+        public void Cannon_AvoidsTheRowsOfItsOwnSide()
+        {
+            var cannon = new IonCannon(new[] { 0, 1, 2 }, 4f);
+            Assert.That(cannon.Tick(4f, row => row == 0), Is.EqualTo(1));
+            Assert.That(cannon.Tick(4f, row => row != 0), Is.EqualTo(0));
+            Assert.That(cannon.Tick(4f, row => true), Is.EqualTo(1), "ha minden sor foglalt, akkor is lő");
+
+            // Amit a töltés közben jelzett, azon már nem változtat.
+            Assert.That(cannon.Tick(3.5f, row => false), Is.Null);
+            int announced = cannon.TargetRow;
+            Assert.That(cannon.Tick(0.5f, row => row == announced), Is.EqualTo(announced));
+        }
+
+        [Test]
+        public void EscortYard_BuildsInTurnUpToTheLimit()
+        {
+            var yard = new EscortYard<string>(new[] { "a", "b" }, 4f, 2);
+            Assert.That(yard.TryBuild(1f, 0, out _), Is.False);
+            Assert.That(yard.TryBuild(1f, 0, out string first), Is.True);
+            Assert.That(first, Is.EqualTo("a"));
+            Assert.That(yard.TryBuild(4f, 2, out _), Is.False, "tele a pálya");
+            Assert.That(yard.TryBuild(0.1f, 1, out string second), Is.True);
+            Assert.That(second, Is.EqualTo("b"));
+        }
+
+        [Test]
+        public void LosingTheBoss_DestroysItsEscortsAndShots()
+        {
+            var battle = new BattleSimulation();
+            BattleUnit boss = Boss();
+            boss.Push(-20f, 0f);
+            boss.Core.TakeDamage(1000f);
+            battle.Add(boss);
+            battle.Add(new BattleUnit(TestParts.Build("S"), Heading.Left, 25f, 5f));
+            battle.Add(BattleUnit.Fire(TestParts.Build("r"), 20f, 6));
+            var own = new BattleUnit(TestParts.Build("W"), Heading.Right, boss.X - 1.5f, 0f);
+            battle.Add(own);
+            Run(battle, 1f);
+            Assert.That(battle.Units.Any(unit => unit.Heading == Heading.Left), Is.False);
+            Assert.That(battle.Mothership.Health, Is.EqualTo(Mothership.MaxHealth));
+        }
+
+        [Test]
+        public void FightingBoss_ShootsHarderAndFaster()
+        {
+            LevelDefinition level = AssetDatabase.LoadAssetAtPath<LevelList>("Assets/Skyforge/Data/LevelList.asset").Levels.Last();
+            PartStats chase = level.BossProjectile.CreateStructure().Parts[0].Stats;
+            PartStats fight = level.FightProjectile.CreateStructure().Parts[0].Stats;
+            Assert.That(fight.Attack, Is.GreaterThan(chase.Attack));
+            Assert.That(fight.Mass, Is.GreaterThan(chase.Mass));
+            Assert.That(fight.Durability, Is.GreaterThan(chase.Durability));
+            Assert.That(level.CreateEscortYard().TryBuild(100f, 0, out EnemyOrder escort));
+            Assert.That(escort.Design.CreateStructure().Parts.Count, Is.LessThanOrEqualTo(3), "kisebb építmények");
+        }
+
+        [Test]
         public void OnlyTheLastLevel_EndsWithTheBoss()
         {
             IReadOnlyList<LevelDefinition> levels =

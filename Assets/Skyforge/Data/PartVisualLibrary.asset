@@ -73,3 +73,5 @@ MonoBehaviour:
     prefab: {fileID: 4373791847187820604, guid: a9aec3d002c5dbe4c8f2ee84c83dc81f, type: 3}
   - visualId: ion_bolt
     prefab: {fileID: 4373791847187820604, guid: 39bae5c1e8b858a49959398768ff21aa, type: 3}
+  - visualId: ion_bolt_heavy
+    prefab: {fileID: 4373791847187820604, guid: a0338816a98174642a8a6d5c00ac1a32, type: 3}

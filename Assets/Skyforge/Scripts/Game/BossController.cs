@@ -6,7 +6,8 @@ namespace Skyforge.Game
 {
     /// <summary>
     /// Az üldözött hajó. A pálya alatt a távolban repül előttünk, és ionágyúval lő felénk; az
-    /// utolsó hullámban maga is a harctérre ér, és onnan tüzel tovább.
+    /// utolsó hullámban maga is a harctérre ér. Onnan erősebb lövedékekkel tüzel, és kisebb
+    /// építményeket küld ellenünk.
     /// </summary>
     public class BossController : MonoBehaviour
     {
@@ -19,6 +20,7 @@ namespace Skyforge.Game
         [SerializeField] private EnemySpawner spawner;
         [SerializeField] private MusicPlayer music;
         [SerializeField] private SoundPlayer sounds;
+        [SerializeField] private BattleEffects effects;
 
         [Tooltip("A távolban menekülő hajó modellje.")]
         [SerializeField] private Transform distantShip;
@@ -27,6 +29,8 @@ namespace Skyforge.Game
         [SerializeField] private GameObject chargeMarker;
 
         private IonCannon cannon;
+        private EnemyDesign projectile;
+        private EscortYard<EnemyOrder> yard;
         private Vector3 shipHome;
         private bool hasArrived;
         private bool wasCharging;
@@ -45,6 +49,7 @@ namespace Skyforge.Game
             }
 
             cannon = battle.Level.CreateCannon();
+            projectile = battle.Level.BossProjectile;
             shipHome = distantShip.position;
         }
 
@@ -54,6 +59,9 @@ namespace Skyforge.Game
             if (boss != null && !hasArrived)
             {
                 hasArrived = true;
+                cannon = battle.Level.CreateFightCannon();
+                projectile = battle.Level.FightProjectile;
+                yard = battle.Level.CreateEscortYard();
                 music.PlayFinal();
             }
 
@@ -69,17 +77,38 @@ namespace Skyforge.Game
                 return;
             }
 
-            int? row = cannon.Tick(Time.deltaTime * battle.Pace);
+            float battleTime = Time.deltaTime * battle.Pace;
+            int? row = cannon.Tick(battleTime, IsRowTaken);
             float muzzle = boss != null
                 ? boss.X + boss.Structure.LeftmostColumn - 1f
                 : ScreenLayout.View.XMax + 0.5f;
             if (row is int target)
             {
-                spawner.Fire(battle.Level.BossProjectile, muzzle, target);
+                spawner.Fire(projectile, muzzle, target);
                 sounds.Play(Sound.Deploy);
             }
 
+            if (boss != null)
+            {
+                BuildEscort(battleTime, muzzle);
+            }
+
             ShowCharge(Mathf.Min(muzzle, ScreenLayout.Battle.XMax + 1f));
+        }
+
+        /// <summary>A saját építményei sorába nem céloz.</summary>
+        private bool IsRowTaken(int row) =>
+            battle.Simulation.Units.Any(unit => unit.IsEscort && unit.Occupies(row));
+
+        private void BuildEscort(float battleTime, float rightEdge)
+        {
+            int escortCount = battle.Simulation.Units.Count(unit => unit.IsEscort);
+            if (yard.TryBuild(battleTime, escortCount, out EnemyOrder order))
+            {
+                BattleUnit escort = spawner.SpawnEscort(order, rightEdge);
+                effects.PartHit(new Vector3(rightEdge, escort.Height, 0f));
+                sounds.Play(Sound.Place);
+            }
         }
 
         private void ShowCharge(float x)

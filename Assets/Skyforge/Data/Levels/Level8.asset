@@ -45,6 +45,18 @@ MonoBehaviour:
   bossProjectile: {fileID: 11400000, guid: 03286114267326f458275847699ed145, type: 2}
   shotInterval: 8
   shotRows: 0000000003000000010000000400000002000000
+  fightProjectile: {fileID: 11400000, guid: 2bce579f8b016944f9537deec040015c, type: 2}
+  fightShotInterval: 7
+  escorts:
+  - {fileID: 11400000, guid: 8e7b69aeb4f4bbf4bbc1c29477177355, type: 2}
+  - {fileID: 11400000, guid: c5107f7df4e5aaa489d2463de409e0aa, type: 2}
+  - {fileID: 11400000, guid: 509e6b61d5f979d4db1997525da44a60, type: 2}
+  - {fileID: 11400000, guid: bb11e04250bef534f97cd127866b8c86, type: 2}
+  - {fileID: 11400000, guid: 8e7b69aeb4f4bbf4bbc1c29477177355, type: 2}
+  - {fileID: 11400000, guid: 9d182111e9fc6cc408b4ad7f93fc38a0, type: 2}
+  escortCargo: 010000000200000000000000010000000300000000000000
+  escortInterval: 14
+  maxEscorts: 2
   music:
   - {fileID: 8300000, guid: 5fc004ff6862bfb41a02f306d4517377, type: 3}
   - {fileID: 8300000, guid: ef97d5bf91bb104d5f602ab3d680915c, type: 3}

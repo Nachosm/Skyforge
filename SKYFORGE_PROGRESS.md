@@ -654,3 +654,25 @@ Ismert hibák: nincs. Ember még nem játszotta végig az új pályákat.
 - A tesztek külön mentést használnak, így az igazi profilokat nem érintik.
 
 Tesztek (a rácszár javításával együtt): EditMode 221/221, PlayMode 53/53 sikeres. Renderelt kép átnézve.
+
+### Módosítás – erősebb főellenség
+
+**DONE, 2026-12-28**, a felhasználó tesztelése alapján.
+
+- A harctéren a zászlóhajó kisebb építményeket is készít (`EscortYard`): vadászdrónt, fúrós kocsit, dárdát, száguldót és szállítót, egyszerre legfeljebb kettőt. Némelyik jutalmat visz.
+- Szembefordulás után nehéz ionlövedékkel lő: 4 helyett 7 életerőt visz el, nagyobbat üt, többet bír, és valamivel sűrűbben jön.
+- A lövedékek eddig is áthaladtak a saját oldaluk egységein. Mostantól az ágyú olyan sorra nem is céloz, amelyben saját építménye van, amíg van másik sor.
+- A mag elvesztésekor a kíséret és a lövedékek is megsemmisülnek, a pálya azonnal teljesül.
+- A burkolat és a mag tartóssága csökkent (mag 70 → 45), hogy a harc a kísérettel együtt se nyúljon el.
+
+Tesztek: EditMode 225/225, PlayMode 53/53 sikeres. Renderelt kép átnézve.
+
+Nehézségpróba a 8. pályán egyszeri szimulált játékossal, amely csak a pálya két tervrajzát építi:
+
+| Építési idő | Anyahajó végső életereje | A főellenség elleni harc | Bónusz nélkül |
+|---|---|---|---|
+| 8 mp | 50 | 73 mp | 38 |
+| 11 mp | 50 | 106 mp | 31 |
+| 14 mp | 50 | 273 mp | vereség |
+
+Ismert hibák: nincs. Ember még nem játszotta végig így.

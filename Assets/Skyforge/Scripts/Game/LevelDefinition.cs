@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using Skyforge.Core;
 using UnityEngine;
 
@@ -46,6 +47,20 @@ namespace Skyforge.Game
         [Tooltip("Ezekre a sorokra lő felváltva; 0 a talaj.")]
         [SerializeField] private int[] shotRows;
 
+        [Header("A főellenség, amikor szembefordul")]
+        [SerializeField] private EnemyDesign fightProjectile;
+        [SerializeField, Min(1.5f)] private float fightShotInterval = 5f;
+
+        [Tooltip("Ezeket a kisebb építményeket készíti, felváltva.")]
+        [SerializeField] private EnemyDesign[] escorts;
+
+        [Tooltip("A kíséret csomagjai, ugyanabban a sorrendben.")]
+        [SerializeField] private Cargo[] escortCargo;
+
+        [Tooltip("Két építmény közötti játékidő.")]
+        [SerializeField, Min(1f)] private float escortInterval = 8f;
+        [SerializeField, Min(1)] private int maxEscorts = 3;
+
         [Header("Hangulat")]
         [Tooltip("A pálya zenéi, a nyugodttól a feszültig.")]
         [SerializeField] private AudioClip[] music;
@@ -64,6 +79,12 @@ namespace Skyforge.Game
         public bool HasBoss => bossProjectile != null;
         public EnemyDesign BossProjectile => bossProjectile;
         public IonCannon CreateCannon() => new IonCannon(shotRows, shotInterval);
+
+        /// <summary>A harctéren erősebb lövedékkel, sűrűbben lő.</summary>
+        public EnemyDesign FightProjectile => fightProjectile;
+        public IonCannon CreateFightCannon() => new IonCannon(shotRows, fightShotInterval);
+        public EscortYard<EnemyOrder> CreateEscortYard() => new EscortYard<EnemyOrder>(
+            escorts.Select((design, i) => new EnemyOrder(design, escortCargo[i])).ToArray(), escortInterval, maxEscorts);
         public IReadOnlyList<AudioClip> Music => music;
         public Color SkyColor => skyColor;
         public Color BackgroundTint => backgroundTint;

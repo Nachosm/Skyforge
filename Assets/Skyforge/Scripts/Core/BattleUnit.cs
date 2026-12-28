@@ -96,6 +96,12 @@ namespace Skyforge.Core
         /// <summary>Nem a talajon támaszkodik, ezért a becsapódás és a túlterhelés nem törheti el.</summary>
         public bool IgnoresGroundLoad => IsReinforced || fixedHeight != null;
 
+        /// <summary>A főellenség kísérete vagy egy közönséges ellenfél: se nem lövedék, se nem ő maga.</summary>
+        public bool IsEscort => Heading == Heading.Left && !IsProjectile && !IsBoss;
+
+        /// <summary>Van-e alkatrésze a harctér megadott sorában.</summary>
+        public bool Occupies(int row) => Structure.Parts.Any(part => Math.Abs(PartY(part) - row) < 0.5f);
+
         /// <summary>
         /// Igaz, ha az ellenfelet egy saját jármű a jobb szélen teljesen kilökte a harctérről.
         /// A még csak érkező, vagy a lökés ellenére is előre haladó ellenfél nem számít ide.

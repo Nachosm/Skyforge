@@ -64,6 +64,15 @@ namespace Skyforge.Game
             return unit;
         }
 
+        /// <summary>A főellenség előtt készült el: a jobb széle a megadott helyre kerül.</summary>
+        public BattleUnit SpawnEscort(EnemyOrder order, float rightEdge)
+        {
+            BattleUnit unit = order.Design.CreateUnit(order.Cargo);
+            unit.Push(rightEdge - (unit.X + unit.Structure.RightmostColumn), 0f);
+            Add(unit, order.Design);
+            return unit;
+        }
+
         /// <summary>Lövedék a megadott helyről, a megadott sorba.</summary>
         public BattleUnit Fire(EnemyDesign projectile, float x, int row)
         {

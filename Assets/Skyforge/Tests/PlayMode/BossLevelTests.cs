@@ -69,6 +69,7 @@ namespace Skyforge.Tests
 
             Time.timeScale = 5f;
             yield return new WaitUntil(() => ship.X + ship.Structure.LeftmostColumn < ScreenLayout.Battle.XMax - 1f);
+            yield return new WaitUntil(() => battle.Simulation.Units.Any(unit => unit.IsEscort));
             ship.Core.TakeDamage(ship.Core.Durability);
 
             // A mag elvesztését a következő ütközés számolja el: egy odaküldött jármű váltja ki.
@@ -76,7 +77,7 @@ namespace Skyforge.Tests
             float limit = Time.time + 90f;
             yield return new WaitUntil(() => battle.IsOver || Time.time > limit);
             Assert.That(battle.IsWon);
-            Assert.That(battle.Simulation.Units.Any(unit => unit.IsBoss), Is.False);
+            Assert.That(battle.Simulation.Units.Any(unit => unit.Heading == Heading.Left), Is.False);
         }
     }
 }

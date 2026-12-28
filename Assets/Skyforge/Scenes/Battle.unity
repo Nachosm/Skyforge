@@ -834,6 +834,7 @@ MonoBehaviour:
   spawner: {fileID: 1700991197}
   music: {fileID: 1675648261}
   sounds: {fileID: 168667830}
+  effects: {fileID: 836989880}
   distantShip: {fileID: 3056271276466887501}
   chargeMarker: {fileID: 139534656}
 --- !u!4 &131069197

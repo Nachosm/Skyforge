@@ -15,7 +15,8 @@ namespace Skyforge.Core
         private readonly IReadOnlyList<int> rows;
         private readonly float interval;
         private float timeUntilShot;
-        private int shotCount;
+        private int rowIndex;
+        private bool hasTarget;
 
         public IonCannon(IReadOnlyList<int> rows, float interval)
         {
@@ -30,22 +31,45 @@ namespace Skyforge.Core
         }
 
         /// <summary>A következő lövés sora.</summary>
-        public int TargetRow => rows[shotCount % rows.Count];
+        public int TargetRow => rows[rowIndex % rows.Count];
         public bool IsCharging => timeUntilShot <= ChargeTime;
 
+        /// <param name="isRowTaken">
+        /// Van-e a sorban saját egység; ilyen sorra nem céloz, amíg van másik.
+        /// </param>
         /// <returns>A sor, ahová most lőtt, vagy null.</returns>
-        public int? Tick(float battleTime)
+        public int? Tick(float battleTime, Func<int, bool> isRowTaken = null)
         {
             timeUntilShot -= battleTime;
+            if (IsCharging && !hasTarget)
+            {
+                hasTarget = true;
+                ChooseTarget(isRowTaken);
+            }
+
             if (timeUntilShot > 0f)
             {
                 return null;
             }
 
             int row = TargetRow;
-            shotCount++;
+            rowIndex++;
+            hasTarget = false;
             timeUntilShot += interval;
             return row;
+        }
+
+        /// <summary>A soron következő első szabad sor; ha mind foglalt, marad az eredeti.</summary>
+        private void ChooseTarget(Func<int, bool> isRowTaken)
+        {
+            for (int i = 0; isRowTaken != null && i < rows.Count; i++)
+            {
+                if (!isRowTaken(rows[(rowIndex + i) % rows.Count]))
+                {
+                    rowIndex += i;
+                    return;
+                }
+            }
         }
     }
 }

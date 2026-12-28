@@ -201,13 +201,22 @@ namespace Skyforge.Core
                 return;
             }
 
+            bool isBossLost = false;
             for (int i = units.Count - 1; i >= 0; i--)
             {
                 List<StructurePart> destroyed = units[i].Structure.Parts.Where(part => part.IsDestroyed).ToList();
                 if (destroyed.Count > 0)
                 {
+                    isBossLost |= units[i].IsBoss && units[i].Core.IsDestroyed;
                     ReplaceWithPieces(i, destroyed, "Ütközés");
                 }
+            }
+
+            if (isBossLost)
+            {
+                // A zászlóhajó irányítása nélkül a kísérete és a lövedékei is megsemmisülnek.
+                units.RemoveAll(unit => unit.Heading == Heading.Left);
+                Log("A főellenség megsemmisült.");
             }
         }
 
