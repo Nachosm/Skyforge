@@ -636,3 +636,10 @@ Nehézségpróba egyszeri szimulált játékossal, amely csak a pálya két terv
 A főellenség elleni harc ebben a próbában 1,5–3 percig tartott.
 
 Ismert hibák: nincs. Ember még nem játszotta végig az új pályákat.
+
+### Javítás – a rácszár után a levegőben maradó építmény
+
+**DONE, 2026-12-28**, a felhasználó hibajelzése alapján.
+
+- Hiba: a zárolt sorok fölött elkezdett építmény a zár lejárta után is fent maradt, és nem lehetett alá építeni.
+- Javítás: amint a zár lejár, az építmény egyben leesik a legalsó szabad sorra, mindhárom építési helyen. Ha még él másik zár, addig csak a fölé. Az egymáshoz kapcsolódó alkatrészek elrendezése nem változik.

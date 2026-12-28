@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using Skyforge.Core;
 using UnityEngine;
 
@@ -39,6 +40,31 @@ namespace Skyforge.Game
             parts.Add(cell, part);
             return true;
         }
+
+        /// <summary>
+        /// Zárolja vagy felszabadítja az alsó sorokat; a felszabadult helyre a szerkezet leesik.
+        /// </summary>
+        /// <returns>Igaz, ha a rács változott.</returns>
+        public bool SetLockedRows(int rows)
+        {
+            if (Grid.LockedRows == rows)
+            {
+                return false;
+            }
+
+            Grid.LockedRows = rows;
+            int drop = Grid.Settle();
+            if (drop > 0)
+            {
+                visuals = MoveDown(visuals, drop);
+                parts = MoveDown(parts, drop);
+            }
+
+            return true;
+        }
+
+        private static Dictionary<GridCell, T> MoveDown<T>(Dictionary<GridCell, T> cells, int rows) =>
+            cells.ToDictionary(entry => entry.Key + new GridCell(0, -rows), entry => entry.Value);
 
         public void MoveFallingParts(float deltaTime)
         {

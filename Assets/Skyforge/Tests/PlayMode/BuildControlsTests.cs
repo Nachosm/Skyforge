@@ -680,6 +680,14 @@ namespace Skyforge.Tests
             Assert.That(TypeAt(3, 0), Is.Null);
             Assert.That(TypeAt(3, Workshop.RowsPerLock), Is.EqualTo(PartType.Wheel));
 
+            // A zár lejártakor az építmény és a látványa is leesik.
+            Time.timeScale = 10f;
+            yield return new WaitUntil(() => controller.Workshop.LockedRows == 0);
+            Time.timeScale = 1f;
+            yield return new WaitForSeconds(0.5f);
+            Assert.That(TypeAt(3, 0), Is.EqualTo(PartType.Wheel));
+            Assert.That(controller.ActiveSlot.Root.GetChild(0).localPosition.y, Is.EqualTo(0f).Within(0.001f));
+
             controller.Apply(Cargo.CooldownJam);
             yield return null;
             Assert.That(view.Effects, Does.Contain("Cooldown jam"));

@@ -145,8 +145,7 @@ namespace Skyforge.Game
             isPreviewOutdated |= wasLandingSafe != IsLandingSafe;
             foreach (BuildSlot slot in slots)
             {
-                isPreviewOutdated |= slot.Grid.LockedRows != Workshop.LockedRows;
-                slot.Grid.LockedRows = Workshop.LockedRows;
+                isPreviewOutdated |= slot.SetLockedRows(Workshop.LockedRows);
             }
         }
 

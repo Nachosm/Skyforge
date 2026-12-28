@@ -152,11 +152,31 @@ namespace Skyforge.Tests
             Assert.That(grid.TryDrop(3, wheel));
             Assert.That(grid.GetPart(new GridCell(3, 2)), Is.Not.Null);
 
-            // A zár lejárta után is ugyanabban a sorban folytatható oldalra.
-            grid.LockedRows = 0;
             Assert.That(grid.TryDrop(4, wheel));
-            Assert.That(grid.GetPart(new GridCell(4, 2)), Is.Not.Null);
-            Assert.That(grid.CreateStructure().Parts.Count, Is.EqualTo(2));
+            Assert.That(grid.TryDrop(4, wheel));
+            Assert.That(grid.GetPart(new GridCell(4, 3)), Is.Not.Null);
+
+            // A zár lejárta után az egész szerkezet leesik, és onnan folytatható.
+            grid.LockedRows = 0;
+            Assert.That(grid.Settle(), Is.EqualTo(2));
+            Assert.That(
+                grid.CreateStructure().Parts.Select(part => part.Cell),
+                Is.EquivalentTo(new[] { new GridCell(3, 0), new GridCell(4, 0), new GridCell(4, 1) }));
+            Assert.That(grid.LandingCell(4), Is.EqualTo(new GridCell(4, 2)));
+            Assert.That(grid.TryDrop(2, wheel));
+            Assert.That(grid.GetPart(new GridCell(2, 0)), Is.Not.Null);
+            Assert.That(grid.Settle(), Is.EqualTo(0));
+        }
+
+        [Test]
+        public void PartlyExpiredLock_LowersTheBuildingOnlyToTheFreeRows()
+        {
+            PartStats wheel = TestParts.Build("w").Parts[0].Stats;
+            var grid = new BuildGrid { LockedRows = 4 };
+            grid.TryDrop(0, wheel);
+            grid.LockedRows = 2;
+            Assert.That(grid.Settle(), Is.EqualTo(2));
+            Assert.That(grid.GetPart(new GridCell(0, 2)), Is.Not.Null);
         }
 
         [Test]
