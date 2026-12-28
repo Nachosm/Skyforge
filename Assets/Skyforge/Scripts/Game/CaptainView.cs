@@ -30,7 +30,11 @@ namespace Skyforge.Game
         GridLocked,
         CooldownJammed,
         BossIntro,
-        BossArrives
+        BossArrives,
+        WormholeIntro,
+        LeviathanIntro,
+        LeviathanArrives,
+        GravityPulse
     }
 
     /// <summary>A kapitány kimondott és kiírt üzenetei a csata állásáról.</summary>
@@ -79,7 +83,7 @@ namespace Skyforge.Game
         public string Message { get; private set; }
         public bool IsSpeaking => voice.isPlaying;
 
-        private void Start() => Say(battle.Level.HasBoss ? CaptainLine.BossIntro : CaptainLine.Intro);
+        private void Start() => Say(battle.Level.IntroLine);
 
         private void Update()
         {
@@ -131,6 +135,8 @@ namespace Skyforge.Game
         public void AnnouncePerfectBuild(string blueprintName) =>
             Say(CaptainLine.PerfectBuild, $"{blueprintName}!");
 
+        public void WarnOfGravity() => Say(CaptainLine.GravityPulse);
+
         public void AnnounceSupply() => Say(CaptainLine.SupplyIncoming);
 
         public void AnnounceCollected(PickupType type) =>
@@ -171,7 +177,7 @@ namespace Skyforge.Game
             bool anyOnGround = enemies.Any(order => !IsFlying(order.Design));
             bool isLast = spawner.Schedule.NextWaveNumber == spawner.Schedule.WaveCount;
 
-            CaptainLine line = enemies.Any(order => order.Design.IsBoss) ? CaptainLine.BossArrives
+            CaptainLine line = enemies.Any(order => order.Design.IsBoss) ? battle.Level.BossLine
                 : isLast ? CaptainLine.LastWave
                 : anyInAir && anyOnGround ? CaptainLine.WarningBoth
                 : anyInAir ? CaptainLine.WarningAir
@@ -219,7 +225,7 @@ namespace Skyforge.Game
             }
         }
 
-        private static bool IsFlying(EnemyDesign design) => design.FlightHeight > 0f;
+        private bool IsFlying(EnemyDesign design) => !battle.Level.HasGround || design.FlightHeight > 0f;
 
         private static string Wrap(string message)
         {

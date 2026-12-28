@@ -129,7 +129,7 @@ namespace Skyforge.Game
 
         private static string NameOf(int profile) => Localization.Text($"Profile {profile + 1}", $"{profile + 1}. profil");
 
-        /// <summary>A profil teljesített pályái név szerint, két sorba tördelve.</summary>
+        /// <summary>A profil teljesített pályái név szerint, több sorba tördelve.</summary>
         private string DescribeProgress(int profile)
         {
             const int NamesPerLine = 4;
@@ -142,11 +142,10 @@ namespace Skyforge.Game
                 return Localization.Text("No finished level yet", "Még nincs teljesített pálya");
             }
 
-            string Line(IEnumerable<string> names) => string.Join(", ", names);
-            string first = Line(finished.Take(NamesPerLine));
-            string names = finished.Length > NamesPerLine
-                ? $"{first},\n{Line(finished.Skip(NamesPerLine))}"
-                : first;
+            string names = string.Join(",\n", finished
+                .Select((name, i) => (name, line: i / NamesPerLine))
+                .GroupBy(entry => entry.line, entry => entry.name)
+                .Select(line => string.Join(", ", line)));
             return Localization.Text($"Finished: {names}", $"Teljesítve: {names}");
         }
 

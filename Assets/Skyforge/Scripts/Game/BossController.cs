@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using Skyforge.Core;
 using UnityEngine;
@@ -5,9 +6,10 @@ using UnityEngine;
 namespace Skyforge.Game
 {
     /// <summary>
-    /// Az üldözött hajó. A pálya alatt a távolban repül előttünk, és ionágyúval lő felénk; az
-    /// utolsó hullámban maga is a harctérre ér. Onnan erősebb lövedékekkel tüzel, és kisebb
-    /// építményeket küld ellenünk.
+    /// A pálya főellensége. A pálya alatt a távolban repül előttünk, és lő felénk; az utolsó
+    /// hullámban maga is a harctérre ér. Onnan erősebb lövedékekkel tüzel, és kisebb
+    /// építményeket küld ellenünk. A pályától függően hasadékokon át lő, és gravitációs
+    /// hullámokkal húzza a mélybe a járműveinket.
     /// </summary>
     public class BossController : MonoBehaviour
     {
@@ -15,39 +17,56 @@ namespace Skyforge.Game
         private const float EscapeSpeed = 6f;
         private const float BobHeight = 0.15f;
         private const float BlinksPerSecond = 6f;
+        private const float RiftDegreesPerSecond = 220f;
 
         [SerializeField] private BattleRunner battle;
         [SerializeField] private EnemySpawner spawner;
         [SerializeField] private MusicPlayer music;
         [SerializeField] private SoundPlayer sounds;
         [SerializeField] private BattleEffects effects;
+        [SerializeField] private CaptainView captain;
 
-        [Tooltip("A távolban menekülő hajó modellje.")]
-        [SerializeField] private Transform distantShip;
+        [Tooltip("A távoli hajó helye.")]
+        [SerializeField] private Transform distantAnchor;
 
         [Tooltip("Az ágyú töltését jelzi abban a sorban, ahová lőni fog.")]
         [SerializeField] private GameObject chargeMarker;
 
+        [Tooltip("A nyíló hasadék, ahonnan a lövés jön.")]
+        [SerializeField] private Transform riftMarker;
+
+        [Tooltip("Gravitációs hullám alatt látszik; előtte villog.")]
+        [SerializeField] private GameObject gravityEffect;
+
         private IonCannon cannon;
         private EnemyDesign projectile;
         private EscortYard<EnemyOrder> yard;
+        private GravityPulse gravity;
+        private Transform distantShip;
         private Vector3 shipHome;
+        private int shotCount;
+        private int altitudeIndex;
         private bool hasArrived;
         private bool wasCharging;
+        private bool wasWarning;
 
-        public bool IsShipVisible => distantShip.gameObject.activeSelf;
-        public bool IsCharging => chargeMarker.activeSelf;
+        public bool IsShipVisible => distantShip != null && distantShip.gameObject.activeSelf;
+        public bool IsCharging => chargeMarker.activeSelf || riftMarker.gameObject.activeSelf;
+
+        private IReadOnlyList<int> RiftColumns => battle.Level.RiftColumns;
+        private bool UsesRifts => RiftColumns.Count > 0;
 
         private void Start()
         {
-            chargeMarker.SetActive(false);
-            distantShip.gameObject.SetActive(battle.Level.HasBoss);
+            HideCharge();
+            gravityEffect.SetActive(false);
             if (!battle.Level.HasBoss)
             {
                 enabled = false;
                 return;
             }
 
+            distantShip = Instantiate(battle.Level.DistantBoss, distantAnchor).transform;
             cannon = battle.Level.CreateCannon();
             projectile = battle.Level.BossProjectile;
             shipHome = distantShip.position;
@@ -58,14 +77,12 @@ namespace Skyforge.Game
             BattleUnit boss = battle.Simulation.Units.FirstOrDefault(unit => unit.IsBoss);
             if (boss != null && !hasArrived)
             {
-                hasArrived = true;
-                cannon = battle.Level.CreateFightCannon();
-                projectile = battle.Level.FightProjectile;
-                yard = battle.Level.CreateEscortYard();
-                music.PlayFinal();
+                Arrive();
             }
 
             MoveDistantShip();
+            float battleTime = Time.deltaTime * battle.Pace;
+            UpdateGravity(battleTime, boss);
 
             // A szünetben és a főellenség halála után nincs lövés.
             WavePhase phase = spawner.Schedule.Phase;
@@ -73,18 +90,19 @@ namespace Skyforge.Game
                 (boss != null || !hasArrived);
             if (!canShoot)
             {
-                chargeMarker.SetActive(false);
+                HideCharge();
                 return;
             }
 
-            float battleTime = Time.deltaTime * battle.Pace;
             int? row = cannon.Tick(battleTime, IsRowTaken);
             float muzzle = boss != null
                 ? boss.X + boss.Structure.LeftmostColumn - 1f
                 : ScreenLayout.View.XMax + 0.5f;
+            float shotOrigin = UsesRifts ? RiftColumns[shotCount % RiftColumns.Count] : muzzle;
             if (row is int target)
             {
-                spawner.Fire(projectile, muzzle, target);
+                shotCount++;
+                spawner.Fire(projectile, shotOrigin, target);
                 sounds.Play(Sound.Deploy);
             }
 
@@ -93,8 +111,48 @@ namespace Skyforge.Game
                 BuildEscort(battleTime, muzzle);
             }
 
-            ShowCharge(Mathf.Min(muzzle, ScreenLayout.Battle.XMax + 1f));
+            ShowCharge(Mathf.Min(shotOrigin, ScreenLayout.Battle.XMax + 1f));
         }
+
+        private void Arrive()
+        {
+            hasArrived = true;
+            cannon = battle.Level.CreateFightCannon();
+            projectile = battle.Level.FightProjectile;
+            yard = battle.Level.CreateEscortYard();
+            gravity = battle.Level.GravityPull > 0 ? battle.Level.CreateGravityPulse() : null;
+            music.PlayFinal();
+        }
+
+        /// <summary>A hullám lehúzza a saját egységeket, a végén pedig a főellenség magasságot vált.</summary>
+        private void UpdateGravity(float battleTime, BattleUnit boss)
+        {
+            if (gravity == null || boss == null || battle.IsOver)
+            {
+                battle.Simulation.GravityPull = 0f;
+                gravityEffect.SetActive(false);
+                return;
+            }
+
+            IReadOnlyList<int> altitudes = battle.Level.BossAltitudes;
+            if (gravity.Tick(battleTime) && altitudes.Count > 0)
+            {
+                altitudeIndex = (altitudeIndex + 1) % altitudes.Count;
+                boss.MoveBossTo(altitudes[altitudeIndex]);
+            }
+
+            if (gravity.IsWarning && !wasWarning)
+            {
+                sounds.Play(Sound.Alarm);
+                captain.WarnOfGravity();
+            }
+
+            wasWarning = gravity.IsWarning;
+            battle.Simulation.GravityPull = gravity.IsActive ? battle.Level.GravityPull : 0f;
+            gravityEffect.SetActive(gravity.IsActive || (gravity.IsWarning && IsBlinkOn));
+        }
+
+        private static bool IsBlinkOn => Mathf.Repeat(Time.time * BlinksPerSecond, 1f) < 0.65f;
 
         /// <summary>A saját építményei sorába nem céloz.</summary>
         private bool IsRowTaken(int row) =>
@@ -119,8 +177,21 @@ namespace Skyforge.Game
             }
 
             wasCharging = cannon.IsCharging;
-            chargeMarker.SetActive(cannon.IsCharging && Mathf.Repeat(Time.time * BlinksPerSecond, 1f) < 0.65f);
-            chargeMarker.transform.position = new Vector3(x, cannon.TargetRow, chargeMarker.transform.position.z);
+            Transform marker = UsesRifts ? riftMarker : chargeMarker.transform;
+            marker.gameObject.SetActive(cannon.IsCharging && (UsesRifts || IsBlinkOn));
+            marker.position = new Vector3(x, cannon.TargetRow, marker.position.z);
+            if (UsesRifts)
+            {
+                // A hasadék a lövésig egyre nagyobbra nyílik.
+                marker.localScale = Vector3.one * Mathf.Lerp(0.2f, 1f, cannon.ChargeProgress);
+                marker.Rotate(0f, 0f, RiftDegreesPerSecond * Time.deltaTime);
+            }
+        }
+
+        private void HideCharge()
+        {
+            chargeMarker.SetActive(false);
+            riftMarker.gameObject.SetActive(false);
         }
 
         private void MoveDistantShip()

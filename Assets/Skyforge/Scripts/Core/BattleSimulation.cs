@@ -11,13 +11,26 @@ namespace Skyforge.Core
         /// <summary>Ennyi életerőt ad egy javítókészlet. Hangolandó.</summary>
         public const float RepairAmount = 25f;
 
+        // Talaj nélkül a kiszabadult jutalom legalább ezen a szinten lebeg, hogy elérhető maradjon. Hangolandó.
+        private const float LowestAbyssReward = 2f;
+
         private readonly List<BattleUnit> units = new List<BattleUnit>();
         private readonly List<Pickup> pickups = new List<Pickup>();
         private readonly Action<string> log;
         private int stepCount;
 
         /// <param name="log">Az események naplózója; elhagyható, például az előnézetnél.</param>
-        public BattleSimulation(Action<string> log = null) => this.log = log;
+        /// <param name="hasGround">Van-e talaj; nélküle a túl nehéz egységek a mélybe zuhannak.</param>
+        public BattleSimulation(Action<string> log = null, bool hasGround = true)
+        {
+            this.log = log;
+            HasGround = hasGround;
+        }
+
+        public bool HasGround { get; }
+
+        /// <summary>Most ennyi szinttel húzza lejjebb a gravitáció a saját egységeket.</summary>
+        public float GravityPull { get; set; }
 
         public IReadOnlyList<BattleUnit> Units => units;
         public IReadOnlyList<Pickup> Pickups => pickups;
@@ -35,7 +48,11 @@ namespace Skyforge.Core
         /// <summary>A szimuláció kezdete óta eltelt idő másodpercben.</summary>
         public float Time => stepCount * GameRules.FixedTimeStep;
 
-        public void Add(BattleUnit unit) => units.Add(unit);
+        public void Add(BattleUnit unit)
+        {
+            unit.HasGround = HasGround;
+            units.Add(unit);
+        }
 
         /// <summary>Jutalom indul a képernyő jobb szélén kívülről.</summary>
         public Pickup SendPickup(PickupType type, int row) =>
@@ -57,7 +74,8 @@ namespace Skyforge.Core
                 if (part.Cargo.IsReward())
                 {
                     float x = Math.Min(unit.PartX(part), ScreenLayout.Battle.XMax);
-                    AddPickup((PickupType)part.Cargo, x, unit.PartY(part));
+                    float height = HasGround ? unit.PartY(part) : Math.Max(LowestAbyssReward, unit.PartY(part));
+                    AddPickup((PickupType)part.Cargo, x, height);
                     Log($"Kiszabadult jutalom: {part.Cargo}.");
                 }
             }
@@ -68,7 +86,7 @@ namespace Skyforge.Core
         /// </summary>
         public BattleSimulation Clone()
         {
-            var clone = new BattleSimulation { stepCount = stepCount };
+            var clone = new BattleSimulation(null, HasGround) { stepCount = stepCount, GravityPull = GravityPull };
             foreach (BattleUnit unit in units)
             {
                 clone.Add(unit.Clone());
@@ -99,12 +117,13 @@ namespace Skyforge.Core
             {
                 if (unit.IsDropping)
                 {
-                    unit.Step(GameRules.FixedTimeStep);
+                    StepUnit(unit);
                 }
             }
 
             ResolveGroundContact();
             ResolveCollisions();
+            RemoveFallenUnits();
         }
 
         /// <summary>Egy időlépés a harctér többi egységének.</summary>
@@ -115,17 +134,21 @@ namespace Skyforge.Core
             {
                 if (!unit.IsDropping)
                 {
-                    unit.Step(GameRules.FixedTimeStep);
+                    StepUnit(unit);
                 }
             }
 
             ResolveGroundContact();
             ResolveCollisions();
             RemoveStrandedUnits();
+            RemoveFallenUnits();
             RemoveKnockedOutEnemies();
             RemoveUnitsThatLeft();
             StepPickups();
         }
+
+        private void StepUnit(BattleUnit unit) =>
+            unit.Step(GameRules.FixedTimeStep, unit.Heading == Heading.Right ? GravityPull : 0f);
 
         /// <summary>
         /// A becsapódás és a túlterhelés törései. Időlépésenként egy töréshullám van: a leváló
@@ -240,6 +263,20 @@ namespace Skyforge.Core
                 }
 
                 return unit.IsStranded;
+            });
+        }
+
+        private void RemoveFallenUnits()
+        {
+            units.RemoveAll(unit =>
+            {
+                if (unit.HasFallen)
+                {
+                    ReleaseRewards(unit, unit.Structure.Parts);
+                    Log($"Egy {unit.Structure.Parts.Count} alkatrészes egység a mélybe zuhant.");
+                }
+
+                return unit.HasFallen;
             });
         }
 

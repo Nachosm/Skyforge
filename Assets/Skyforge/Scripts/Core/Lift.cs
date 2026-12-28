@@ -19,19 +19,28 @@ namespace Skyforge.Core
         /// levegőben tartsa. Mindig egész szint, így a szerkezet sorai pontosan egy magasságban
         /// vannak az ellenfelekéivel. A szerkezet teteje nem kerülhet a harctér legfelső sora fölé.
         /// </summary>
-        public static float TargetHeight(Structure structure)
+        public static float TargetHeight(Structure structure) => Math.Max(0f, HoverLevel(structure) ?? 0f);
+
+        /// <summary>
+        /// Ugyanaz, mint a <see cref="TargetHeight"/>, de a túl nehéz szerkezetnél negatív; null,
+        /// ha semmi sem emel. Talaj nélkül az ilyen szerkezet lezuhan.
+        /// </summary>
+        public static float? HoverLevel(Structure structure)
         {
             float? height = UnlimitedHeight(structure);
             if (height == null)
             {
-                return 0f;
+                return null;
             }
 
             int rows = structure.HighestRow - structure.LowestRow + 1;
             float highestAllowed = GameRules.BattleRows - rows;
             float level = (float)Math.Floor(height.Value + 0.5f);
-            return Math.Max(0f, Math.Min(level, highestAllowed));
+            return Math.Min(level, highestAllowed);
         }
+
+        /// <summary>Talaj nélkül is a levegőben marad-e.</summary>
+        public static bool CanHover(Structure structure) => HoverLevel(structure) >= 0f;
 
         /// <summary>
         /// A zuhanás sebességének szorzója. Emelőerő nélkül 1; a felszálláshoz gyenge

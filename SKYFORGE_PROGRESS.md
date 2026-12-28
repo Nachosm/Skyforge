@@ -692,3 +692,25 @@ Ismert hibák: nincs. Ember még nem játszotta végig így.
 - Ha a készletből hiányzik egy szükséges típus, a rajz elhalványul, és a felirata is jelzi.
 
 Tesztek (az építési hely javításával együtt): EditMode 225/225, PlayMode 54/54 sikeres. Renderelt kép átnézve.
+
+### Módosítás – két féreglyuk-pálya talaj nélkül, a Leviatánnal
+
+**DONE, 2026-12-28**, a felhasználó kérésére.
+
+- Talaj nélküli pálya (`LevelDefinition.HasGround`, `BattleSimulation.HasGround`): ami nem tud lebegni, a mélybe zuhan, a saját jármű és az ellenfél is. A lezuhanó ellenfél nem sebez, a jutalma elérhető magasságban marad. Az előnézet kiírja, ha a szerkezet túl nehéz.
+- Ezeken a pályákon semmilyen kerék típusú eszköz nem választható (kerekek, lánctalp, lépegető, légpárna); az eszközválasztóban meg sem jelennek.
+- 9. pálya: A féreglyuk. 10. pálya: Eseményhorizont, a végén a Leviatánnal. Három új ellenfél (ürrája, ürlándzsa, hasadékerőd), négy új tervrajz, két zene, négy új kapitánymondat két nyelven, saját háttér.
+- A Leviatán képességei: hasadékokon át lő; gravitációs hulláma (`GravityPulse`) két szinttel húzza lejjebb a saját járműveket; minden hullám után magasságot vált.
+- Javítás: a csata pályája az induláskor rögzül (`BattleRunner.Level`). Eddig pályaváltáskor a régi jelenet egy képkockára már az új pálya adatait olvashatta.
+
+Tesztek: EditMode 239/239, PlayMode 61/61 sikeres. Renderelt képek átnézve.
+
+Nehézségpróba egyszeri szimulált játékossal, amely csak a pálya két tervrajzát építi (az anyahajó végső életereje az 50-ből):
+
+| Építési idő | 9. pálya | 9., bónusz nélkül | 10. pálya | 10., bónusz nélkül | Harc a Leviatánnal |
+|---|---|---|---|---|---|
+| 8 mp | 50 | 50 | 50 | 40 | 21 mp |
+| 11 mp | 50 | 50 | 50 | 38 | 33 mp |
+| 14 mp | 50 | 22 | 25 | 19 | 59 mp |
+
+Ismert hibák: nincs. Ember még nem játszotta végig az új pályákat; a hangokat és a zenét füllel senki sem ellenőrizte.

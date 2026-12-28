@@ -40,11 +40,14 @@ MonoBehaviour:
   - {fileID: 11400000, guid: b0a192e353af88144b2a70044fd9ab67, type: 2}
   - {fileID: 11400000, guid: 71ca8eb17c630f042bcc4d22540b4656, type: 2}
   difficulty: 4
+  hasGround: 1
   startPace: 0.42
   finalPace: 0.58
   bossProjectile: {fileID: 11400000, guid: 03286114267326f458275847699ed145, type: 2}
   shotInterval: 8
   shotRows: 0000000003000000010000000400000002000000
+  distantBoss: {fileID: 1003801383328974249, guid: 6102633dc74b4d74eb9df6e180b64ecb, type: 3}
+  riftColumns: 
   fightProjectile: {fileID: 11400000, guid: 2bce579f8b016944f9537deec040015c, type: 2}
   fightShotInterval: 7
   escorts:
@@ -57,6 +60,12 @@ MonoBehaviour:
   escortCargo: 010000000200000000000000010000000300000000000000
   escortInterval: 14
   maxEscorts: 2
+  gravityPull: 0
+  gravityInterval: 14
+  gravityDuration: 3
+  bossAltitudes: 
+  introLine: 19
+  bossLine: 20
   music:
   - {fileID: 8300000, guid: 5fc004ff6862bfb41a02f306d4517377, type: 3}
   - {fileID: 8300000, guid: ef97d5bf91bb104d5f602ab3d680915c, type: 3}

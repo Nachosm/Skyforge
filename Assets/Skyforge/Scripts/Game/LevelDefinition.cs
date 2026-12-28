@@ -33,6 +33,9 @@ namespace Skyforge.Game
 
         [SerializeField] private Difficulty difficulty;
 
+        [Tooltip("Talaj nélkül a túl nehéz egységek a mélybe zuhannak, és kereket sem lehet vinni.")]
+        [SerializeField] private bool hasGround = true;
+
         [Header("A csata tempója az első és az utolsó szakaszban; minden szünet után nő")]
         [SerializeField, Range(0.1f, 2f)] private float startPace = 0.4f;
         [SerializeField, Range(0.1f, 2f)] private float finalPace = 1f;
@@ -46,6 +49,12 @@ namespace Skyforge.Game
 
         [Tooltip("Ezekre a sorokra lő felváltva; 0 a talaj.")]
         [SerializeField] private int[] shotRows;
+
+        [Tooltip("A távolban repülő főellenség modellje.")]
+        [SerializeField] private GameObject distantBoss;
+
+        [Tooltip("Ha nem üres, a lövések ezekben az oszlopokban nyíló hasadékokból jönnek, felváltva.")]
+        [SerializeField] private int[] riftColumns;
 
         [Header("A főellenség, amikor szembefordul")]
         [SerializeField] private EnemyDesign fightProjectile;
@@ -61,6 +70,21 @@ namespace Skyforge.Game
         [SerializeField, Min(1f)] private float escortInterval = 8f;
         [SerializeField, Min(1)] private int maxEscorts = 3;
 
+        [Header("Gravitációs hullám; 0 szintnél nincs")]
+        [Tooltip("Ennyi szinttel húzza lejjebb a játékos egységeit.")]
+        [SerializeField, Min(0)] private int gravityPull;
+
+        [Tooltip("Két hullám kezdete közötti játékidő.")]
+        [SerializeField, Min(5f)] private float gravityInterval = 14f;
+        [SerializeField, Min(0.5f)] private float gravityDuration = 3f;
+
+        [Tooltip("Minden hullám után a következő magasságba megy át; 0 a legalsó szint.")]
+        [SerializeField] private int[] bossAltitudes;
+
+        [Header("A kapitány mondatai")]
+        [SerializeField] private CaptainLine introLine = CaptainLine.Intro;
+        [SerializeField] private CaptainLine bossLine = CaptainLine.BossArrives;
+
         [Header("Hangulat")]
         [Tooltip("A pálya zenéi, a nyugodttól a feszültig.")]
         [SerializeField] private AudioClip[] music;
@@ -74,6 +98,10 @@ namespace Skyforge.Game
         public IReadOnlyList<PartDefinition> Parts => parts;
         public IReadOnlyList<BlueprintDefinition> Blueprints => blueprints;
         public Difficulty Difficulty => difficulty;
+        public bool HasGround => hasGround;
+
+        /// <summary>Vihető-e a pályára; talaj nélkül semmi sem, ami a talajon hajt.</summary>
+        public bool Allows(PartDefinition part) => hasGround || part.Type != PartType.Wheel;
         public float StartPace => startPace;
         public float FinalPace => finalPace;
         public bool HasBoss => bossProjectile != null;
@@ -85,6 +113,15 @@ namespace Skyforge.Game
         public IonCannon CreateFightCannon() => new IonCannon(shotRows, fightShotInterval);
         public EscortYard<EnemyOrder> CreateEscortYard() => new EscortYard<EnemyOrder>(
             escorts.Select((design, i) => new EnemyOrder(design, escortCargo[i])).ToArray(), escortInterval, maxEscorts);
+        public GameObject DistantBoss => distantBoss;
+        public IReadOnlyList<int> RiftColumns => riftColumns;
+
+        public int GravityPull => gravityPull;
+        public GravityPulse CreateGravityPulse() => new GravityPulse(gravityInterval, gravityDuration);
+        public IReadOnlyList<int> BossAltitudes => bossAltitudes;
+
+        public CaptainLine IntroLine => introLine;
+        public CaptainLine BossLine => bossLine;
         public IReadOnlyList<AudioClip> Music => music;
         public Color SkyColor => skyColor;
         public Color BackgroundTint => backgroundTint;

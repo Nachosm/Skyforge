@@ -17,7 +17,7 @@ namespace Skyforge.Game
         {
             List<PartDefinition> chosen = GameSession.GetLoadout(levelIndex)
                 .Select(id => parts.FirstOrDefault(part => part.VisualId == id))
-                .Where(part => part != null)
+                .Where(part => part != null && level.Allows(part))
                 .Distinct()
                 .ToList();
             return Loadout.IsUsable(chosen) ? chosen : level.Parts;

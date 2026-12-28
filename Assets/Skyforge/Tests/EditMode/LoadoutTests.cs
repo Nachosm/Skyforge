@@ -38,6 +38,25 @@ namespace Skyforge.Tests
         }
 
         [Test]
+        public void SavedWheels_AreIgnoredWithoutGround()
+        {
+            LevelDefinition level = AssetDatabase
+                .LoadAssetAtPath<LevelList>("Assets/Skyforge/Data/LevelList.asset").Levels.First(candidate => !candidate.HasGround);
+            string[] original = GameSession.GetLoadout(8);
+            try
+            {
+                PartDefinition wheel = Collection().Parts.First(part => part.Type == PartType.Wheel);
+                Assert.That(level.Allows(wheel), Is.False);
+                GameSession.SetLoadout(8, level.Parts.Skip(1).Append(wheel).Select(part => part.VisualId));
+                Assert.That(Collection().GetLoadout(8, level), Is.EqualTo(level.Parts));
+            }
+            finally
+            {
+                GameSession.SetLoadout(8, original);
+            }
+        }
+
+        [Test]
         public void LoadoutWithoutEngines_IsNotUsable()
         {
             PartDefinition[] passive = Collection().Parts

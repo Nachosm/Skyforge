@@ -22,7 +22,7 @@ namespace Skyforge.Tests
         [Test]
         public void AllLevels_HaveTheirWavesNamesAndDescriptions()
         {
-            Assert.That(Levels().Select(level => level.Plan.Waves.Count), Is.EqualTo(new[] { 6, 8, 8, 8, 8, 8, 8, 8 }));
+            Assert.That(Levels().Select(level => level.Plan.Waves.Count), Is.EqualTo(new[] { 6, 8, 8, 8, 8, 8, 8, 8, 8, 8 }));
             Assert.That(Levels().Select(level => level.DisplayName), Is.Unique.And.All.Not.Empty);
             Assert.That(Levels().Select(level => level.Description), Is.All.Not.Empty);
             Assert.That(Levels().Select(level => level.Advice), Is.All.Not.Empty);
@@ -47,7 +47,8 @@ namespace Skyforge.Tests
                 Assert.That(level.Parts, Is.Unique.And.All.Not.Null, level.name);
                 Assert.That(level.Parts.Count, Is.EqualTo(GameRules.BuildColumns), level.name);
                 PartType[] types = level.Parts.Select(part => part.Type).ToArray();
-                Assert.That(types, Is.SupersetOf(new[] { PartType.Wheel, PartType.Rocket, PartType.Drill }), level.name);
+                Assert.That(types, Is.SupersetOf(new[] { PartType.Rocket, PartType.Drill }), level.name);
+                Assert.That(types.Contains(PartType.Wheel), Is.EqualTo(level.HasGround), level.name);
             }
 
             string[] sets = Levels()

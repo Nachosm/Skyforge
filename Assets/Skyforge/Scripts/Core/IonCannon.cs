@@ -34,6 +34,9 @@ namespace Skyforge.Core
         public int TargetRow => rows[rowIndex % rows.Count];
         public bool IsCharging => timeUntilShot <= ChargeTime;
 
+        /// <summary>A töltés állása 0 és 1 között; a lövéskor 1.</summary>
+        public float ChargeProgress => Math.Max(0f, Math.Min(1f - timeUntilShot / ChargeTime, 1f));
+
         /// <param name="isRowTaken">
         /// Van-e a sorban saját egység; ilyen sorra nem céloz, amíg van másik.
         /// </param>

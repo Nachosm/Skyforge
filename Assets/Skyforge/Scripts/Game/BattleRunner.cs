@@ -33,9 +33,15 @@ namespace Skyforge.Game
         private float unsimulatedBattleTime;
         private float unsimulatedDropTime;
 
-        public BattleSimulation Simulation { get; } = new BattleSimulation(message => Debug.Log(message));
+        private BattleSimulation simulation;
+        private LevelDefinition level;
 
-        public LevelDefinition Level => levels.Levels[GameSession.LevelIndex];
+        public BattleSimulation Simulation =>
+            simulation ??= new BattleSimulation(message => Debug.Log(message), Level.HasGround);
+
+        /// <summary>A csata pályája; akkor sem változik, ha közben már egy másik pálya indul.</summary>
+        public LevelDefinition Level => level != null ? level : level = levels.Levels[GameSession.LevelIndex];
+
         /// <summary>A játékos által erre a pályára választott alkatrészek.</summary>
         public IReadOnlyList<PartDefinition> Parts => partCollection.GetLoadout(GameSession.LevelIndex, Level);
         public bool HasNextLevel => GameSession.LevelIndex + 1 < levels.Levels.Count;

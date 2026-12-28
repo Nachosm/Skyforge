@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1082050af9606e442bceadf3b833e4ff, type: 3}
+  m_Name: VoidBreaker
+  m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.BlueprintDefinition
+  displayName:
+    english: Void Breaker
+    hungarian: "\xDCrt\xF6r\u0151"
+  entries:
+  - part: {fileID: 11400000, guid: 5b25c439f2e27e94fb551246e09c8ccf, type: 2}
+    cell: {x: 0, y: 0}
+  - part: {fileID: 11400000, guid: b7b7353b86208554ba3b262046e6f316, type: 2}
+    cell: {x: 1, y: 0}
+  - part: {fileID: 11400000, guid: 87cab57a73ed31d45b0a1771e5d06e53, type: 2}
+    cell: {x: 2, y: 0}
+  - part: {fileID: 11400000, guid: b9e6d19f609aa784aa6b41b0b0bb3b23, type: 2}
+    cell: {x: 0, y: 1}
+  - part: {fileID: 11400000, guid: 5ea8a70d78bcd26419ed9c8170ea0174, type: 2}
+    cell: {x: 1, y: 1}
+  - part: {fileID: 11400000, guid: 493ae76c2eef88b43b00513eccde1fb7, type: 2}
+    cell: {x: 2, y: 1}
+  speed: 1.2
+  attack: 1.6
+  durability: 1.5

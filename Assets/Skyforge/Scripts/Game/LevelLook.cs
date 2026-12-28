@@ -10,9 +10,21 @@ namespace Skyforge.Game
         [SerializeField] private BattleRunner battle;
         [SerializeField] private Renderer[] tintedLayers;
 
+        [Tooltip("A talaj és a táj; talaj nélküli pályán nem látszik.")]
+        [SerializeField] private GameObject[] landscape;
+
+        [Tooltip("Talaj nélküli pályán ez a háttér.")]
+        [SerializeField] private GameObject wormhole;
+
         private void Start()
         {
             LevelDefinition level = battle.Level;
+            wormhole.SetActive(!level.HasGround);
+            foreach (GameObject element in landscape)
+            {
+                element.SetActive(level.HasGround);
+            }
+
             Camera.main.backgroundColor = level.SkyColor;
             foreach (Renderer layer in tintedLayers)
             {

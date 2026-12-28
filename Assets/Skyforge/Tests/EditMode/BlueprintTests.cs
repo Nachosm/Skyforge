@@ -62,14 +62,14 @@ namespace Skyforge.Tests
             AssetDatabase.LoadAssetAtPath<LevelList>("Assets/Skyforge/Data/LevelList.asset").Levels.ToArray();
 
         [Test]
-        public void EveryLevel_HasItsOwnGroundAndAirBlueprint()
+        public void EveryLevel_HasItsOwnGroundAndAirBlueprint_WithoutGroundBothFly()
         {
             foreach (LevelDefinition level in Levels())
             {
                 Assert.That(level.Blueprints.Count, Is.EqualTo(2), level.name);
                 bool[] flying = level.Blueprints
                     .Select(blueprint => Lift.TargetHeight(blueprint.CreateStructure()) > 0f).ToArray();
-                Assert.That(flying, Is.EqualTo(new[] { false, true }), level.name);
+                Assert.That(flying, Is.EqualTo(new[] { !level.HasGround, true }), level.name);
             }
 
             BlueprintDefinition[] all = Levels().SelectMany(level => level.Blueprints).ToArray();
@@ -99,15 +99,15 @@ namespace Skyforge.Tests
                     .Select(order => order.Design)
                     .Where(design => !design.IsBoss) // a főellenség nem egyetlen jármű ellenfele
                     .Distinct().ToArray();
-                int stopped = enemies.Count(enemy => level.Blueprints.Any(blueprint => Stops(blueprint, enemy)));
+                int stopped = enemies.Count(enemy => level.Blueprints.Any(blueprint => Stops(blueprint, enemy, level.HasGround)));
                 Assert.That((float)stopped / enemies.Length, Is.GreaterThanOrEqualTo(0.75f), level.name);
             }
         }
 
         /// <summary>Párbaj: igaz, ha az ellenfél tömegének legfeljebb a negyede jut át.</summary>
-        private static bool Stops(BlueprintDefinition blueprint, EnemyDesign enemy)
+        private static bool Stops(BlueprintDefinition blueprint, EnemyDesign enemy, bool hasGround)
         {
-            var battle = new BattleSimulation();
+            var battle = new BattleSimulation(null, hasGround);
             battle.Add(BattleUnit.Drop(blueprint.Blueprint.Upgrade(blueprint.CreateStructure())));
             battle.Add(BattleUnit.Arrive(enemy.CreateStructure()));
             for (int i = 0; i < 2500 && battle.Units.Any(unit => unit.Heading == Heading.Left); i++)
@@ -136,7 +136,7 @@ namespace Skyforge.Tests
             Structure structure = grid.CreateStructure();
             Assert.That(level.Blueprints.Single(other => other.Blueprint.Matches(structure)), Is.EqualTo(definition));
 
-            var battle = new BattleSimulation();
+            var battle = new BattleSimulation(null, level.HasGround);
             BattleUnit unit = BattleUnit.Drop(definition.Blueprint.Upgrade(structure));
             battle.Add(unit);
             for (int i = 0; i < 150; i++)

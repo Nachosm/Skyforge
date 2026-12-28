@@ -11,7 +11,8 @@ namespace Skyforge.Tests
 {
     public class BossLevelTests : KeyboardTestBase
     {
-        private const int BossLevel = 7;
+        private const int RaiderLevel = 7;
+        private const int LeviathanLevel = 9;
 
         private BattleRunner battle;
         private EnemySpawner spawner;
@@ -30,27 +31,51 @@ namespace Skyforge.Tests
         }
 
         [UnityTest]
-        public IEnumerator FleeingShip_IsVisibleAndShootsWithAWarning()
+        public IEnumerator FleeingShip_IsVisibleAndShootsWithAWarning([Values(RaiderLevel, LeviathanLevel)] int level)
         {
-            yield return Open(BossLevel);
+            yield return Open(level);
             Assert.That(boss.IsShipVisible);
             Time.timeScale = 5f;
             yield return new WaitUntil(() => boss.IsCharging);
             Assert.That(battle.Simulation.Units.Any(unit => unit.IsProjectile), Is.False);
             yield return new WaitUntil(() => battle.Simulation.Units.Any(unit => unit.IsProjectile));
+            float x = battle.Simulation.Units.First(unit => unit.IsProjectile).X;
+            Assert.That(x < ScreenLayout.Battle.XMax, Is.EqualTo(level == LeviathanLevel), "a hasadék a harctéren nyílik");
         }
 
         [UnityTest]
-        public IEnumerator OtherLevels_HaveNoFleeingShip()
+        public IEnumerator Leviathan_PullsOwnUnitsDownThenChangesAltitude()
         {
-            yield return Open(0);
-            Assert.That(boss.IsShipVisible, Is.False);
+            yield return Open(LeviathanLevel);
+            BattleUnit leviathan = SpawnBoss();
+            Time.timeScale = 5f;
+            yield return new WaitUntil(() => battle.Simulation.GravityPull > 0f);
+            Assert.That(battle.Simulation.GravityPull, Is.EqualTo(battle.Level.GravityPull));
+            yield return new WaitUntil(() => battle.Simulation.GravityPull <= 0f);
+            yield return new WaitUntil(() => leviathan.Height > 1.5f);
         }
 
         [UnityTest]
-        public IEnumerator DestroyingTheCore_WinsTheLastLevel()
+        public IEnumerator Wormhole_HidesTheLandscapeAndSwallowsHeavyBuilds()
         {
-            yield return Open(BossLevel);
+            yield return Open(8);
+            Assert.That(GameObject.Find("Ground"), Is.Null);
+            Assert.That(GameObject.Find("Wormhole"), Is.Not.Null);
+
+            // A 4. alkatrész fúró: magában nem repül.
+            yield return Press(Key.RightArrow, Key.RightArrow, Key.RightArrow, Key.Space, Key.Space);
+            yield return null;
+            Assert.That(Object.FindFirstObjectByType<LandingPreviewView>().Summary, Does.Contain("abyss"));
+            yield return Press(Key.Enter);
+            Assert.That(battle.Simulation.Units.Count, Is.EqualTo(1));
+            float limit = Time.time + 5f;
+            yield return new WaitUntil(() => battle.Simulation.Units.Count == 0 || Time.time > limit);
+            Assert.That(battle.Simulation.Units, Is.Empty);
+        }
+
+        /// <summary>Hullámok nélkül, rögtön a főellenség érkezik.</summary>
+        private BattleUnit SpawnBoss()
+        {
             while (!spawner.Schedule.HasEveryoneArrived)
             {
                 foreach (EnemyOrder order in spawner.Schedule.Tick(0.5f, 0.5f, false))
@@ -62,7 +87,23 @@ namespace Skyforge.Tests
                 }
             }
 
-            BattleUnit ship = battle.Simulation.Units.Single(unit => unit.IsBoss);
+            return battle.Simulation.Units.Single(unit => unit.IsBoss);
+        }
+
+        [UnityTest]
+        public IEnumerator OtherLevels_HaveNoFleeingShip()
+        {
+            yield return Open(0);
+            Assert.That(boss.IsShipVisible, Is.False);
+            Assert.That(GameObject.Find("Ground"), Is.Not.Null);
+            Assert.That(GameObject.Find("Wormhole"), Is.Null);
+        }
+
+        [UnityTest]
+        public IEnumerator DestroyingTheCore_WinsTheLevel([Values(RaiderLevel, LeviathanLevel)] int level)
+        {
+            yield return Open(level);
+            BattleUnit ship = SpawnBoss();
             yield return null;
             Assert.That(Object.FindFirstObjectByType<EnemyLabels>().Texts.Any(text => text.StartsWith("Core")));
             Assert.That(battle.IsWon, Is.False);

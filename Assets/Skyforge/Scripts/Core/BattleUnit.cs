@@ -23,6 +23,9 @@ namespace Skyforge.Core
         // Ennyire kell megközelíteni a célmagasságot, hogy az ereszkedés véget érjen.
         private const float ArrivalTolerance = 0.1f;
 
+        // A mélybe eső egységet az emelőereje sem fékezi. Hangolandó.
+        private const float AbyssFallSpeed = 9f;
+
         // Ennyi játékidő után semmisül meg a talajon rekedt, hajtás nélküli egység. Hangolandó.
         private const float StrandedLifetime = 0.5f;
 
@@ -53,6 +56,20 @@ namespace Skyforge.Core
         /// <summary>A haladási irányba eső sebesség.</summary>
         public float Speed { get; private set; }
         public bool IsOnGround => vertical.IsOnGround;
+
+        /// <summary>
+        /// Van-e a harctérnek talaja; a <see cref="BattleSimulation"/> állítja be. Talaj nélkül
+        /// a túl nehéz egység a mélybe zuhan.
+        /// </summary>
+        public bool HasGround
+        {
+            get => vertical.HasGround;
+            set => vertical.HasGround = value;
+        }
+
+        /// <summary>Teljes egészében eltűnt a mélyben.</summary>
+        public bool HasFallen => !HasGround &&
+            Height + Structure.HighestRow - Structure.LowestRow + 0.5f <= ScreenLayout.View.YMin;
 
         /// <summary>
         /// Az előjeles vízszintes sebesség; ütközés után a haladási iránnyal ellentétes is
@@ -199,6 +216,12 @@ namespace Skyforge.Core
         }
 
         /// <summary>
+        /// A főellenség másik magasságba megy át. A megadott érték a teljes hajó alja, a már
+        /// letört sorok nem számítanak.
+        /// </summary>
+        public void MoveBossTo(float altitude) => fixedHeight = altitude + Structure.LowestRow;
+
+        /// <summary>
         /// Igaz, ha a szerkezet a haladási irányában teljes egészében elhagyta a harcteret.
         /// A másik oldalon kívül lévő, még csak érkező egység nem számít kilépettnek.
         /// </summary>
@@ -206,17 +229,20 @@ namespace Skyforge.Core
             ? X + Structure.LeftmostColumn - 0.5f >= ScreenLayout.Battle.XMax
             : X + Structure.RightmostColumn + 0.5f <= ScreenLayout.Battle.XMin;
 
-        public void Step(float deltaTime)
+        /// <param name="gravityPull">Ennyi szinttel húzza lejjebb a gravitáció a szokásos magasságánál.</param>
+        public void Step(float deltaTime, float gravityPull = 0f)
         {
-            float targetHeight = fixedHeight ?? Lift.TargetHeight(Structure);
+            float targetHeight = fixedHeight ?? HoverHeight(gravityPull);
             float fallFactor = Lift.FallFactor(Structure);
             float arrivalSpeed = DropArrivalSpeed * fallFactor;
+            float fallSpeed = HasGround ? VerticalMotion.MaxSpeed * fallFactor : AbyssFallSpeed;
             ImpactSpeed = IsDropping
                 ? vertical.Descend(targetHeight, arrivalSpeed, deltaTime)
-                : vertical.Step(targetHeight, deltaTime, VerticalMotion.MaxSpeed * fallFactor);
+                : vertical.Step(targetHeight, deltaTime, fallSpeed);
 
             // A ledobott szerkezet függőlegesen érkezik, a hajtása csak utána indul el.
-            bool hasArrived = targetHeight > 0f ? Height <= targetHeight + ArrivalTolerance : IsOnGround;
+            bool hasArrived = IsOnGround ||
+                (vertical.IsHoverable(targetHeight) && Height <= targetHeight + ArrivalTolerance);
             if (IsDropping && !hasArrived)
             {
                 return;
@@ -238,6 +264,12 @@ namespace Skyforge.Core
             X += (int)Heading * Speed * deltaTime;
         }
 
+        private float HoverHeight(float gravityPull)
+        {
+            float level = Lift.HoverLevel(Structure) - gravityPull ?? VerticalMotion.Falling;
+            return HasGround ? Math.Max(0f, level) : level >= 0f ? level : VerticalMotion.Falling;
+        }
+
         /// <summary>A becsapódás elszámolása után hívandó, hogy ne sebezzen kétszer.</summary>
         public void ClearImpact() => ImpactSpeed = 0f;
 
@@ -245,7 +277,8 @@ namespace Skyforge.Core
         public BattleUnit Clone()
         {
             Structure structure = Structure.Clone();
-            return new BattleUnit(structure, Heading, X, new VerticalMotion(Height, VelocityY), Speed)
+            var motion = new VerticalMotion(Height, VelocityY) { HasGround = HasGround };
+            return new BattleUnit(structure, Heading, X, motion, Speed)
             {
                 Core = IsBoss ? structure.GetPart(Core.Cell) : null,
                 IsProjectile = IsProjectile,
@@ -282,7 +315,7 @@ namespace Skyforge.Core
 
                 float rise = component.LowestRow - previousLowestRow;
                 float height = Height + rise;
-                var motion = new VerticalMotion(height, vertical.Velocity);
+                var motion = new VerticalMotion(height, vertical.Velocity) { HasGround = HasGround };
                 pieces.Add(new BattleUnit(component, Heading, X, motion, Speed)
                 {
                     HasFought = HasFought,

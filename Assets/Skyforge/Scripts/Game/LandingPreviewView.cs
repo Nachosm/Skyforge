@@ -113,6 +113,17 @@ namespace Skyforge.Game
 
         private void ShowSummary()
         {
+            string weight = Localization.Text("Weight", "Súly") +
+                $": {structure.Parts.Sum(part => part.Stats.Weight):0}";
+            if (!battle.Level.HasGround && !Lift.CanHover(structure))
+            {
+                summaryLabel.color = destroyedColor;
+                summaryLabel.text = Localization.Text(
+                    $"No lift     {weight}\nToo heavy: falls into the abyss!",
+                    $"Nem lebeg     {weight}\nTúl nehéz: a mélybe zuhan!");
+                return;
+            }
+
             int destroyed = current.Parts.Count(part => part.Outcome == PartOutcome.Destroyed);
             int damaged = current.Parts.Count(part => part.Outcome == PartOutcome.Damaged);
             summaryLabel.color = destroyed > 0 ? destroyedColor : damaged > 0 ? damagedColor : intactColor;
@@ -124,9 +135,7 @@ namespace Skyforge.Game
                     damaged == 1 ? "1 part will be damaged" : $"{damaged} parts will be damaged",
                     $"{damaged} alkatrész megsérül")
                 : Localization.Text("Arrives undamaged", "Épen érkezik");
-            string weight = Localization.Text("Weight", "Súly");
-            summaryLabel.text = $"{DescribeLevels(structure)}     {weight}: " +
-                $"{structure.Parts.Sum(part => part.Stats.Weight):0}\n{outcome}";
+            summaryLabel.text = $"{DescribeLevels(structure)}     {weight}\n{outcome}";
         }
 
         /// <summary>

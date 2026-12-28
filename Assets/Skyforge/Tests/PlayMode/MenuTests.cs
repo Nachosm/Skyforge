@@ -91,7 +91,7 @@ namespace Skyforge.Tests
         }
 
         [UnityTest]
-        public IEnumerator EveryLevel_CanBeStarted([Values(0, 1, 2, 3, 4, 5, 6, 7)] int levelIndex)
+        public IEnumerator EveryLevel_CanBeStarted([Values(0, 1, 2, 3, 4, 5, 6, 7, 8, 9)] int levelIndex)
         {
             for (int i = 0; i < levelIndex; i++)
             {
@@ -115,7 +115,7 @@ namespace Skyforge.Tests
                 Is.EqualTo(Object.FindFirstObjectByType<BattleRunner>().Level.Parts));
             Assert.That(
                 Object.FindFirstObjectByType<EnemySpawner>().Schedule.WaveCount,
-                Is.EqualTo(new[] { 6, 8, 8, 8, 8, 8, 8, 8 }[levelIndex]));
+                Is.EqualTo(new[] { 6, 8, 8, 8, 8, 8, 8, 8, 8, 8 }[levelIndex]));
         }
 
         [UnityTest]
@@ -139,7 +139,7 @@ namespace Skyforge.Tests
             // Új profil a második helyen: az első pályától indul.
             yield return Press(Key.DownArrow, Key.Enter);
             Assert.That(menu.Title, Is.EqualTo("Profiles"));
-            Assert.That(menu.SelectedLabel, Does.Contain("Profile 1").And.Contain("1 / 8"));
+            Assert.That(menu.SelectedLabel, Does.Contain("Profile 1").And.Contain("1 / 10"));
             yield return Press(Key.DownArrow);
             Assert.That(menu.SelectedLabel, Is.EqualTo("New profile"));
             yield return Press(Key.Enter);
@@ -192,6 +192,32 @@ namespace Skyforge.Tests
             TextMesh[] labels = page.Blueprints.GetComponentsInChildren<TextMesh>();
             Assert.That(labels.Length, Is.EqualTo(2));
             Assert.That(labels[0].text, Does.StartWith("Bastion"));
+        }
+
+        [UnityTest]
+        public IEnumerator Loadout_WithoutGround_OffersNoWheels()
+        {
+            for (int i = 0; i < 9; i++)
+            {
+                GameSession.SetCompleted(i, i < 8);
+            }
+
+            yield return Press(Key.Enter, Key.Enter);
+            var page = Object.FindFirstObjectByType<LoadoutPage>();
+            var offered = new System.Collections.Generic.HashSet<PartDefinition>();
+            while (offered.Add(page.HighlightedPart))
+            {
+                Assert.That(page.HighlightedPart.Type, Is.Not.EqualTo(Skyforge.Core.PartType.Wheel));
+                yield return Press(Key.RightArrow);
+            }
+
+            Assert.That(offered.Count, Is.EqualTo(18));
+
+            // Az utolsó sor rövidebb: a 3. oszlopból fölfelé a második sorba lép.
+            yield return Press(Key.RightArrow, Key.RightArrow, Key.UpArrow);
+            Assert.That(page.SelectedIndex, Is.EqualTo(10));
+            yield return Press(Key.DownArrow);
+            Assert.That(page.SelectedIndex, Is.EqualTo(2));
         }
 
         [UnityTest]

@@ -152,10 +152,12 @@ namespace Skyforge.Tests
             Assert.That(battle.Mothership.Health, Is.EqualTo(Mothership.MaxHealth));
         }
 
-        [Test]
-        public void FightingBoss_ShootsHarderAndFaster()
+        [TestCase(7)]
+        [TestCase(9)]
+        public void FightingBoss_ShootsHarderAndFaster(int levelIndex)
         {
-            LevelDefinition level = AssetDatabase.LoadAssetAtPath<LevelList>("Assets/Skyforge/Data/LevelList.asset").Levels.Last();
+            LevelDefinition level =
+                AssetDatabase.LoadAssetAtPath<LevelList>("Assets/Skyforge/Data/LevelList.asset").Levels[levelIndex];
             PartStats chase = level.BossProjectile.CreateStructure().Parts[0].Stats;
             PartStats fight = level.FightProjectile.CreateStructure().Parts[0].Stats;
             Assert.That(fight.Attack, Is.GreaterThan(chase.Attack));
@@ -166,23 +168,29 @@ namespace Skyforge.Tests
         }
 
         [Test]
-        public void OnlyTheLastLevel_EndsWithTheBoss()
+        public void TheEighthAndTheLastLevel_EndWithTheirBoss()
         {
             IReadOnlyList<LevelDefinition> levels =
                 AssetDatabase.LoadAssetAtPath<LevelList>("Assets/Skyforge/Data/LevelList.asset").Levels;
+            LevelDefinition[] bossLevels = { levels[7], levels[levels.Count - 1] };
             foreach (LevelDefinition level in levels)
             {
-                bool isLast = level == levels[levels.Count - 1];
-                Assert.That(level.HasBoss, Is.EqualTo(isLast), level.name);
+                bool endsWithBoss = bossLevels.Contains(level);
+                Assert.That(level.HasBoss, Is.EqualTo(endsWithBoss), level.name);
+                Assert.That(level.DistantBoss != null, Is.EqualTo(endsWithBoss), level.name);
                 int[] wavesWithBoss = Enumerable.Range(0, level.Plan.Waves.Count)
                     .Where(i => level.Plan.Waves[i].Enemies.Any(order => order.Design.IsBoss)).ToArray();
-                Assert.That(wavesWithBoss, Is.EqualTo(isLast ? new[] { level.Plan.Waves.Count - 1 } : new int[0]), level.name);
+                Assert.That(wavesWithBoss, Is.EqualTo(endsWithBoss ? new[] { level.Plan.Waves.Count - 1 } : new int[0]), level.name);
             }
 
-            BattleUnit boss = levels[levels.Count - 1].Plan.Waves.Last().Enemies
-                .Single(order => order.Design.IsBoss).Design.CreateUnit();
-            Assert.That(boss.Structure.FindComponents().Count, Is.EqualTo(1));
-            Assert.That(boss.Structure.LeftmostColumn, Is.LessThan(boss.Core.Cell.X), "a magot burkolat védi");
+            EnemyDesign[] designs = bossLevels
+                .Select(level => level.Plan.Waves.Last().Enemies.Single(order => order.Design.IsBoss).Design).ToArray();
+            Assert.That(designs, Is.Unique);
+            foreach (BattleUnit boss in designs.Select(design => design.CreateUnit()))
+            {
+                Assert.That(boss.Structure.FindComponents().Count, Is.EqualTo(1));
+                Assert.That(boss.Structure.LeftmostColumn, Is.LessThan(boss.Core.Cell.X), "a magot burkolat védi");
+            }
         }
     }
 }

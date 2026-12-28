@@ -16,6 +16,7 @@ namespace Skyforge.Game
         private class Slot
         {
             public PartDefinition Part;
+            public GameObject Visual;
             public Renderer Frame;
             public GameObject RecommendedMark;
             public GameObject IngredientMark;
@@ -83,10 +84,7 @@ namespace Skyforge.Game
             back = onBack;
             loadout = new Loadout(collection.GetLoadout(index, level));
             openedFrame = Time.frameCount;
-            if (slots.Count == 0)
-            {
-                CreateSlots();
-            }
+            CreateSlots();
 
             // A tervrajzokhoz ténylegesen szükséges alkatrészek.
             ingredients.Clear();
@@ -108,11 +106,22 @@ namespace Skyforge.Game
             }
         }
 
+        /// <summary>Csak azok az alkatrészek jelennek meg, amelyek a pályára vihetők.</summary>
         private void CreateSlots()
         {
-            for (int i = 0; i < collection.Parts.Count; i++)
+            foreach (Slot slot in slots)
             {
-                PartDefinition part = collection.Parts[i];
+                Destroy(slot.Visual);
+                Destroy(slot.Frame.gameObject);
+                Destroy(slot.RecommendedMark);
+                Destroy(slot.IngredientMark);
+            }
+
+            slots.Clear();
+            PartDefinition[] parts = collection.Parts.Where(level.Allows).ToArray();
+            for (int i = 0; i < parts.Length; i++)
+            {
+                PartDefinition part = parts[i];
                 var position = new Vector3(i % Columns * spacing, -(i / Columns) * spacing, 0f);
                 GameObject visual = visuals.Create(part.VisualId, origin, position);
                 visual.transform.localScale *= partSize;
@@ -127,6 +136,7 @@ namespace Skyforge.Game
                 slots.Add(new Slot
                 {
                     Part = part,
+                    Visual = visual,
                     Frame = frame,
                     RecommendedMark = mark,
                     IngredientMark = ingredientMark
@@ -144,8 +154,8 @@ namespace Skyforge.Game
 
             if (Pressed("Menu/Left")) MoveCursor(-1);
             if (Pressed("Menu/Right")) MoveCursor(1);
-            if (Pressed("Menu/Up")) MoveCursor(-Columns);
-            if (Pressed("Menu/Down")) MoveCursor(Columns);
+            if (Pressed("Menu/Up")) MoveCursorVertically(-1);
+            if (Pressed("Menu/Down")) MoveCursorVertically(1);
             HandlePointer();
 
             if (Pressed("Menu/Back"))
@@ -177,6 +187,19 @@ namespace Skyforge.Game
         private void MoveCursor(int step)
         {
             SelectedIndex = (SelectedIndex + step + slots.Count) % slots.Count;
+            sounds.Play(Sound.Select);
+        }
+
+        /// <summary>Az oszlopban marad; a nem teljes utolsó sor hiányzó helyeit átugorja.</summary>
+        private void MoveCursorVertically(int direction)
+        {
+            int cells = (slots.Count + Columns - 1) / Columns * Columns;
+            do
+            {
+                SelectedIndex = (SelectedIndex + direction * Columns + cells) % cells;
+            }
+            while (SelectedIndex >= slots.Count);
+
             sounds.Play(Sound.Select);
         }
 

@@ -75,3 +75,17 @@ MonoBehaviour:
     prefab: {fileID: 4373791847187820604, guid: 39bae5c1e8b858a49959398768ff21aa, type: 3}
   - visualId: ion_bolt_heavy
     prefab: {fileID: 4373791847187820604, guid: a0338816a98174642a8a6d5c00ac1a32, type: 3}
+  - visualId: void_hull
+    prefab: {fileID: 4373791847187820604, guid: b7b9611e214226a4394d7b242c5e389c, type: 3}
+  - visualId: void_eye
+    prefab: {fileID: 4373791847187820604, guid: 5e07e723cb7531743bc8fc25d0bd6e18, type: 3}
+  - visualId: void_maw
+    prefab: {fileID: 4373791847187820604, guid: e70bd36e96349594c96e26bd4f5595aa, type: 3}
+  - visualId: void_horn
+    prefab: {fileID: 4373791847187820604, guid: 4c391e6ba64b2344da7e236b5faec166, type: 3}
+  - visualId: void_tail
+    prefab: {fileID: 4373791847187820604, guid: 5b02ef0987a51c6459bba5fb9690272c, type: 3}
+  - visualId: rift_bolt
+    prefab: {fileID: 4373791847187820604, guid: 914373cc55e58284e92142af86a03aab, type: 3}
+  - visualId: rift_bolt_heavy
+    prefab: {fileID: 4373791847187820604, guid: 9221316e782137043bf00db7762eb588, type: 3}

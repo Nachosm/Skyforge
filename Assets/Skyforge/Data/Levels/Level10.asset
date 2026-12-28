@@ -1,0 +1,72 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8fe9137c00ce3704485582a8bda43f72, type: 3}
+  m_Name: Level10
+  m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.LevelDefinition
+  displayName:
+    english: Event Horizon
+    hungarian: "Esem\xE9nyhorizont"
+  description:
+    english: 'The Leviathan of the wormhole shoots through rifts,
+
+      and its
+      gravity drags you into the abyss.'
+    hungarian: "A f\xE9reglyuk Leviat\xE1nja hasad\xE9kokon \xE1t l\u0151,\na gravit\xE1ci\xF3ja
+      pedig a m\xE9lybe h\xFAz."
+  plan: {fileID: 11400000, guid: d716408049acd164dbb42553d2b772d1, type: 2}
+  advice:
+    english: 'Its gravity wave pulls you two levels down: fly at altitude 3 or higher.
+      After each wave it moves, so follow its eye.'
+    hungarian: "A gravit\xE1ci\xF3s hull\xE1ma k\xE9t szinttel h\xFAz lejjebb: rep\xFClj
+      legal\xE1bb a 3. szinten. Ut\xE1na helyet v\xE1lt, k\xF6vesd a szem\xE9t."
+  parts:
+  - {fileID: 11400000, guid: 5b25c439f2e27e94fb551246e09c8ccf, type: 2}
+  - {fileID: 11400000, guid: b7b7353b86208554ba3b262046e6f316, type: 2}
+  - {fileID: 11400000, guid: b9e6d19f609aa784aa6b41b0b0bb3b23, type: 2}
+  - {fileID: 11400000, guid: 87cab57a73ed31d45b0a1771e5d06e53, type: 2}
+  - {fileID: 11400000, guid: 493ae76c2eef88b43b00513eccde1fb7, type: 2}
+  - {fileID: 11400000, guid: 5ea8a70d78bcd26419ed9c8170ea0174, type: 2}
+  - {fileID: 11400000, guid: ff0cee3eb35a8e140b8ec53b22a19fa8, type: 2}
+  blueprints:
+  - {fileID: 11400000, guid: 7ac8feaf6fdc1504cb7d18271c6a63e6, type: 2}
+  - {fileID: 11400000, guid: c4fa8865d40d58c469f7f9431f4166f9, type: 2}
+  difficulty: 4
+  hasGround: 0
+  startPace: 0.43
+  finalPace: 0.6
+  bossProjectile: {fileID: 11400000, guid: 55c74336e93daac418234652d94f58ef, type: 2}
+  shotInterval: 9
+  shotRows: 0200000004000000010000000500000003000000
+  distantBoss: {fileID: 2157320239206168620, guid: bdf05e5089f136e42967374ca3556275, type: 3}
+  riftColumns: 180000001200000015000000
+  fightProjectile: {fileID: 11400000, guid: d2ef8f688f57d5d4c999625ded73e7fa, type: 2}
+  fightShotInterval: 7.5
+  escorts:
+  - {fileID: 11400000, guid: 8e7b69aeb4f4bbf4bbc1c29477177355, type: 2}
+  - {fileID: 11400000, guid: a663e03f4766b4d48b82bf8a8205d6d0, type: 2}
+  - {fileID: 11400000, guid: d5ab8f32f0248204fb8ee22019889f50, type: 2}
+  - {fileID: 11400000, guid: 6f08967a027b1de4cbd29c41961c5c8a, type: 2}
+  escortCargo: 01000000000000000200000000000000
+  escortInterval: 15
+  maxEscorts: 2
+  gravityPull: 2
+  gravityInterval: 10
+  gravityDuration: 3
+  bossAltitudes: 00000000020000000100000003000000
+  introLine: 22
+  bossLine: 23
+  music:
+  - {fileID: 8300000, guid: fc582deac2dedf0076d2f92e15c310ca, type: 3}
+  - {fileID: 8300000, guid: fd41207b2967dfa2f5a5aca7f606474c, type: 3}
+  - {fileID: 8300000, guid: 0f7645eef38d7c0b5e754ed032947761, type: 3}
+  skyColor: {r: 0.03, g: 0.01, b: 0.1, a: 1}
+  backgroundTint: {r: 1, g: 0.75, b: 0.95, a: 1}

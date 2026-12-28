@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1082050af9606e442bceadf3b833e4ff, type: 3}
+  m_Name: NightComet
+  m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.BlueprintDefinition
+  displayName:
+    english: Night Comet
+    hungarian: "\xC9ji \xFCst\xF6k\xF6s"
+  entries:
+  - part: {fileID: 11400000, guid: 4659be60a62f18c418e9b6e5a81f1ff2, type: 2}
+    cell: {x: 0, y: 0}
+  - part: {fileID: 11400000, guid: aaa93bb742eed4240a8ff05eb44c1aa6, type: 2}
+    cell: {x: 1, y: 0}
+  - part: {fileID: 11400000, guid: 32e08985955a3f44094e9a297cdd4b22, type: 2}
+    cell: {x: 2, y: 0}
+  - part: {fileID: 11400000, guid: 971ddf3987c47ea4ca2b1c1246a71b7a, type: 2}
+    cell: {x: 0, y: 1}
+  - part: {fileID: 11400000, guid: 8c520246115588c489e307adb0836e20, type: 2}
+    cell: {x: 1, y: 1}
+  - part: {fileID: 11400000, guid: 493ae76c2eef88b43b00513eccde1fb7, type: 2}
+    cell: {x: 2, y: 1}
+  speed: 1.2
+  attack: 1.8
+  durability: 1.6
