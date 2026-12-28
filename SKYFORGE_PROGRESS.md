@@ -643,3 +643,14 @@ Ismert hibák: nincs. Ember még nem játszotta végig az új pályákat.
 
 - Hiba: a zárolt sorok fölött elkezdett építmény a zár lejárta után is fent maradt, és nem lehetett alá építeni.
 - Javítás: amint a zár lejár, az építmény egyben leesik a legalsó szabad sorra, mindhárom építési helyen. Ha még él másik zár, addig csak a fölé. Az egymáshoz kapcsolódó alkatrészek elrendezése nem változik.
+
+### Módosítás – profilok, sorban feloldódó pályák
+
+**DONE, 2026-12-28**, a felhasználó kérésére.
+
+- Legfeljebb három profil (`Profiles`), saját haladással és eszközkészletekkel; a hangerő és a nyelv közös. A profiloknál látszik, hány és melyik pálya van teljesítve. Profil csak megerősítés után törölhető.
+- Egy pálya csak az előző teljesítése után indítható; a zárolt pálya halvány, és a leírása megmondja, mi kell hozzá. A már teljesített pályák bármikor újrajátszhatók.
+- A korábbi haladás az 1. profilba került.
+- A tesztek külön mentést használnak, így az igazi profilokat nem érintik.
+
+Tesztek (a rácszár javításával együtt): EditMode 221/221, PlayMode 53/53 sikeres. Renderelt kép átnézve.

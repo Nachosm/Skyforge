@@ -12,20 +12,16 @@ using NUnit.Framework;
 namespace Skyforge.Tests
 {
     /// <summary>
-    /// Jelenet szimulált billentyűzettel. A játékos mentett beállításait a teszt után visszaállítja.
+    /// Jelenet szimulált billentyűzettel. A játékos mentett beállításait a teszt után visszaállítja, a profiljait nem érinti.
     /// </summary>
     public abstract class KeyboardTestBase
     {
-        private const int LevelCount = 8;
-
         private static readonly AudioChannel[] Channels = (AudioChannel[])Enum.GetValues(typeof(AudioChannel));
 
         private Keyboard keyboard;
         private InputSettings.BackgroundBehavior originalBackgroundBehavior;
         private InputSettings.EditorInputBehaviorInPlayMode originalEditorBehavior;
         private float[] originalLevels;
-        private bool[] originalProgress;
-        private string[][] originalLoadouts;
         private Language originalLanguage;
 
         protected abstract string SceneName { get; }
@@ -46,12 +42,8 @@ namespace Skyforge.Tests
                 InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;
 
             originalLevels = Channels.Select(AudioLevels.Get).ToArray();
-            originalProgress = Enumerable.Range(0, LevelCount).Select(GameSession.IsCompleted).ToArray();
-            originalLoadouts = Enumerable.Range(0, LevelCount).Select(GameSession.GetLoadout).ToArray();
-            for (int i = 0; i < LevelCount; i++)
-            {
-                GameSession.SetLoadout(i, Array.Empty<string>());
-            }
+            UseTestProfiles();
+            Profiles.Select(0);
 
             originalLanguage = Localization.Current;
             Localization.Current = Language.English;
@@ -76,10 +68,17 @@ namespace Skyforge.Tests
                 AudioLevels.Set(Channels[i], originalLevels[i]);
             }
 
-            for (int i = 0; i < LevelCount; i++)
+            UseTestProfiles();
+            Profiles.Root = Profiles.DefaultRoot;
+        }
+
+        /// <summary>Üres, a játékosétól független mentés, hogy az igazi profilok érintetlenek maradjanak.</summary>
+        private static void UseTestProfiles()
+        {
+            Profiles.Root = "SkyforgeTest";
+            for (int i = 0; i < Profiles.MaxCount; i++)
             {
-                GameSession.SetCompleted(i, originalProgress[i]);
-                GameSession.SetLoadout(i, originalLoadouts[i]);
+                Profiles.Delete(i);
             }
         }
 

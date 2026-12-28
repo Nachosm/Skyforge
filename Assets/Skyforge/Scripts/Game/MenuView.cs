@@ -17,6 +17,9 @@ namespace Skyforge.Game
         public Func<string> Detail;
         public Action Select;
 
+        /// <summary>Hamis esetén a menüpont halvány, és nem választható; elhagyható.</summary>
+        public Func<bool> IsAvailable;
+
         /// <summary>Állítható menüpontnál a bal (−1) és jobb (+1) nyíl.</summary>
         public Action<int> Adjust;
     }
@@ -37,6 +40,8 @@ namespace Skyforge.Game
         [SerializeField, Min(0.1f)] private float lineHeight = 1.25f;
         [SerializeField] private Color normalColor = Color.white;
         [SerializeField] private Color selectedColor = Color.green;
+        [SerializeField] private Color unavailableColor = Color.gray;
+        [SerializeField] private Color selectedUnavailableColor = Color.red;
 
         // Ennyi sor fér ki teljes méretben; több sornál a betűk és a sorközök arányosan kisebbek.
         private const float FullSizeLines = 5.5f;
@@ -54,6 +59,7 @@ namespace Skyforge.Game
         public bool IsOpen => gameObject.activeSelf;
         public string Title => titleLabel.text;
         public int SelectedIndex { get; private set; }
+        public string SelectedLabel => items[SelectedIndex].Label();
         public string SelectedValue => items[SelectedIndex].Value();
 
         /// <summary>Az érték helye a képernyő síkjában; a bal fele csökkent, a jobb növel.</summary>
@@ -198,11 +204,25 @@ namespace Skyforge.Game
 
         private void Activate(MenuItem item)
         {
-            if (item.Select != null)
+            if (!IsAvailable(item))
+            {
+                sounds.Play(Sound.Warning);
+            }
+            else if (item.Select != null)
             {
                 sounds.Play(Sound.Place);
                 item.Select();
             }
+        }
+
+        private static bool IsAvailable(MenuItem item) => item.IsAvailable?.Invoke() ?? true;
+
+        private Color ColorOf(int index)
+        {
+            bool isSelected = index == SelectedIndex;
+            return IsAvailable(items[index])
+                ? isSelected ? selectedColor : normalColor
+                : isSelected ? selectedUnavailableColor : unavailableColor;
         }
 
         private void Refresh()
@@ -211,7 +231,7 @@ namespace Skyforge.Game
             {
                 labels[i].text = items[i].Label();
                 values[i].text = items[i].Value?.Invoke() ?? string.Empty;
-                labels[i].color = values[i].color = i == SelectedIndex ? selectedColor : normalColor;
+                labels[i].color = values[i].color = ColorOf(i);
             }
 
             titleLabel.text = describeTitle();

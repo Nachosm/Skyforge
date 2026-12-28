@@ -22,7 +22,7 @@ namespace Skyforge.Tests
         {
             AudioLevels.Set(AudioChannel.Music, 0.5f);
             AudioLevels.Set(AudioChannel.Master, 1f);
-            yield return Press(Key.DownArrow, Key.Enter);
+            yield return Press(Key.DownArrow, Key.DownArrow, Key.Enter);
             Assert.That(menu.Title, Is.EqualTo(SettingsPage.Title));
 
             yield return Press(Key.LeftArrow, Key.LeftArrow);
@@ -39,7 +39,7 @@ namespace Skyforge.Tests
         [UnityTest]
         public IEnumerator Settings_SwitchTheLanguageAtOnce()
         {
-            yield return Press(Key.DownArrow, Key.Enter, Key.UpArrow, Key.UpArrow);
+            yield return Press(Key.DownArrow, Key.DownArrow, Key.Enter, Key.UpArrow, Key.UpArrow);
             Assert.That(menu.SelectedValue, Does.Contain("English"));
             yield return Press(Key.RightArrow);
             Assert.That(Localization.Current, Is.EqualTo(Language.Hungarian));
@@ -55,7 +55,7 @@ namespace Skyforge.Tests
             Mouse mouse = InputSystem.AddDevice<Mouse>();
             try
             {
-                yield return Press(Key.DownArrow, Key.Enter);
+                yield return Press(Key.DownArrow, Key.DownArrow, Key.Enter);
                 var channels = (AudioChannel[])System.Enum.GetValues(typeof(AudioChannel));
                 foreach (AudioChannel channel in channels)
                 {
@@ -93,12 +93,15 @@ namespace Skyforge.Tests
         [UnityTest]
         public IEnumerator EveryLevel_CanBeStarted([Values(0, 1, 2, 3, 4, 5, 6, 7)] int levelIndex)
         {
-            yield return Press(Key.Enter);
-            Assert.That(menu.Title, Is.EqualTo("Levels"));
             for (int i = 0; i < levelIndex; i++)
             {
-                yield return Press(Key.DownArrow);
+                GameSession.SetCompleted(i, true);
             }
+
+            // A menü az első befejezetlen pályát ajánlja fel.
+            yield return Press(Key.Enter);
+            Assert.That(menu.Title, Does.StartWith("Levels"));
+            Assert.That(menu.SelectedIndex, Is.EqualTo(levelIndex));
 
             // Előbb az eszközválasztó nyílik meg, az ajánlott készlettel.
             yield return Press(Key.Enter);
@@ -113,6 +116,51 @@ namespace Skyforge.Tests
             Assert.That(
                 Object.FindFirstObjectByType<EnemySpawner>().Schedule.WaveCount,
                 Is.EqualTo(new[] { 6, 8, 8, 8, 8, 8, 8, 8 }[levelIndex]));
+        }
+
+        [UnityTest]
+        public IEnumerator LockedLevel_CannotBeStarted()
+        {
+            yield return Press(Key.Enter, Key.DownArrow, Key.Enter);
+            Assert.That(menu.IsOpen);
+            Assert.That(menu.Title, Does.StartWith("Levels"));
+            Assert.That(menu.SelectedLabel, Does.Contain("locked"));
+
+            GameSession.SetCompleted(0, true);
+            yield return Press(Key.Enter);
+            Assert.That(Object.FindFirstObjectByType<LoadoutPage>().IsOpen);
+        }
+
+        [UnityTest]
+        public IEnumerator Profiles_KeepTheirOwnProgressAndCanBeDeleted()
+        {
+            GameSession.SetCompleted(0, true);
+
+            // Új profil a második helyen: az első pályától indul.
+            yield return Press(Key.DownArrow, Key.Enter);
+            Assert.That(menu.Title, Is.EqualTo("Profiles"));
+            Assert.That(menu.SelectedLabel, Does.Contain("Profile 1").And.Contain("1 / 8"));
+            yield return Press(Key.DownArrow);
+            Assert.That(menu.SelectedLabel, Is.EqualTo("New profile"));
+            yield return Press(Key.Enter);
+            Assert.That(Profiles.Current, Is.EqualTo(1));
+            Assert.That(menu.SelectedIndex, Is.EqualTo(0));
+            Assert.That(GameSession.IsCompleted(0), Is.False);
+            Assert.That(GameSession.IsUnlocked(1), Is.False);
+
+            // Törlés csak megerősítés után; a megtartás az alapértelmezett.
+            yield return Press(Key.Escape, Key.DownArrow, Key.Enter, Key.DownArrow, Key.DownArrow, Key.Enter);
+            Assert.That(menu.Title, Does.StartWith("Delete"));
+            yield return Press(Key.Enter);
+            Assert.That(Profiles.Exists(1));
+            yield return Press(Key.DownArrow, Key.DownArrow, Key.Enter, Key.DownArrow, Key.Enter);
+            Assert.That(Profiles.Exists(1), Is.False);
+            Assert.That(Profiles.Exists(0));
+            Assert.That(GameSession.IsCompleted(0, 0), "a másik profil megmarad");
+
+            // Kiválasztott profil nélkül a játék is a profilokhoz vezet.
+            yield return Press(Key.Escape, Key.Enter);
+            Assert.That(menu.Title, Is.EqualTo("Profiles"));
         }
 
         [UnityTest]
@@ -155,13 +203,13 @@ namespace Skyforge.Tests
 
             yield return Press(Key.Escape);
             Assert.That(page.IsOpen, Is.False);
-            Assert.That(Object.FindFirstObjectByType<MenuView>().Title, Is.EqualTo("Levels"));
+            Assert.That(Object.FindFirstObjectByType<MenuView>().Title, Does.StartWith("Levels"));
         }
 
         [UnityTest]
         public IEnumerator Victory_LeadsToTheNextLevelAndIsRemembered()
         {
-            GameSession.SetCompleted(0, false);
+            Assert.That(GameSession.IsUnlocked(1), Is.False);
             GameSession.StartLevel(0);
             yield return null;
             yield return null;
@@ -169,6 +217,8 @@ namespace Skyforge.Tests
             yield return null;
             yield return null;
             Assert.That(GameSession.IsCompleted(0));
+            Assert.That(GameSession.IsUnlocked(1));
+            Assert.That(GameSession.IsUnlocked(2), Is.False);
 
             // A következő pálya előtt is lehet eszközt választani.
             yield return Press(Key.Enter);

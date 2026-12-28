@@ -157,6 +157,8 @@ MonoBehaviour:
   lineHeight: 1.45
   normalColor: {r: 0.8, g: 0.86, b: 0.92, a: 1}
   selectedColor: {r: 0.45, g: 1, b: 0.75, a: 1}
+  unavailableColor: {r: 0.42, g: 0.44, b: 0.52, a: 1}
+  selectedUnavailableColor: {r: 1, g: 0.6, b: 0.45, a: 1}
 --- !u!4 &1095803
 Transform:
   m_ObjectHideFlags: 0

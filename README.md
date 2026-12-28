@@ -17,6 +17,10 @@ A projekt az Universal Render Pipeline-t (URP) és az új Input Systemet haszná
 
 Bírd ki egy pálya összes hullámát úgy, hogy az anyahajó életereje ne fogyjon el. Nyolc pálya van, egyre nehezebbek, mindegyik más alkatrészkészlettel. Néhány hullámonként rövid szünet jön; utána gyorsabb a csata. A hullámokkal érkező ládákat egy járművel szedheted fel: a zöld javítja az anyahajót, a sárga egy ideig gyorsítja a cooldownokat.
 
+## Profilok
+
+Legfeljebb három profil lehet, mindegyik külön haladással. A főmenü *Profile* pontjában látszik, melyik pályák vannak teljesítve, és ott lehet váltani vagy törölni. Egy pálya akkor nyílik meg, ha az előzőt már teljesítetted.
+
 ## Eszközválasztás
 
 Minden pálya előtt kiválaszthatod a hét eszközt, amelyet magaddal viszel. A sárga jel a pályára ajánlottakat mutatja, és rövid tanács is olvasható az ellenfelekről. A választásod pályánként megmarad.

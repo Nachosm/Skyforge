@@ -31,12 +31,32 @@ namespace Skyforge.Game
             return result;
         }
 
-        public static bool IsCompleted(int levelIndex) => PlayerPrefs.GetInt(CompletedKey(levelIndex), 0) == 1;
+        /// <summary>Ennyi pálya haladása menthető.</summary>
+        public static int MaxLevels => SavedIndices.Length;
+
+        public static bool IsCompleted(int levelIndex) => IsCompleted(levelIndex, Profiles.Current);
+
+        public static bool IsCompleted(int levelIndex, int profile) =>
+            PlayerPrefs.GetInt(CompletedKey(levelIndex, profile), 0) == 1;
+
+        /// <summary>Az első pálya mindig játszható, a többi az előző teljesítése után.</summary>
+        public static bool IsUnlocked(int levelIndex) =>
+            levelIndex == 0 || IsCompleted(levelIndex - 1) || IsCompleted(levelIndex);
 
         public static void SetCompleted(int levelIndex, bool completed)
         {
-            PlayerPrefs.SetInt(CompletedKey(levelIndex), completed ? 1 : 0);
+            PlayerPrefs.SetInt(CompletedKey(levelIndex, Profiles.Current), completed ? 1 : 0);
             PlayerPrefs.Save();
+        }
+
+        /// <summary>Törli a profil teljesített pályáit és mentett készleteit.</summary>
+        public static void DeleteProgress(int profile)
+        {
+            for (int level = 0; level < MaxLevels; level++)
+            {
+                PlayerPrefs.DeleteKey(CompletedKey(level, profile));
+                PlayerPrefs.DeleteKey(LoadoutKey(level, profile));
+            }
         }
 
         public static void StartLevel(int levelIndex)
@@ -47,12 +67,14 @@ namespace Skyforge.Game
         }
 
         /// <summary>A pályára mentett alkatrészek azonosítói; üres, ha nincs mentés.</summary>
-        public static string[] GetLoadout(int levelIndex) => PlayerPrefs.GetString(LoadoutKey(levelIndex), string.Empty)
+        public static string[] GetLoadout(int levelIndex) => PlayerPrefs
+            .GetString(LoadoutKey(levelIndex, Profiles.Current), string.Empty)
             .Split(new[] { LoadoutSeparator }, StringSplitOptions.RemoveEmptyEntries);
 
         public static void SetLoadout(int levelIndex, IEnumerable<string> partIds)
         {
-            PlayerPrefs.SetString(LoadoutKey(levelIndex), string.Join(LoadoutSeparator.ToString(), partIds));
+            PlayerPrefs.SetString(
+                LoadoutKey(levelIndex, Profiles.Current), string.Join(LoadoutSeparator.ToString(), partIds));
             PlayerPrefs.Save();
         }
 
@@ -76,8 +98,10 @@ namespace Skyforge.Game
             SceneManager.LoadScene(scene);
         }
 
-        private static string LoadoutKey(int levelIndex) => $"Skyforge.Level{SavedIndices[levelIndex]}.Loadout";
+        private static string LoadoutKey(int levelIndex, int profile) =>
+            $"{Profiles.Prefix(profile)}.Level{SavedIndices[levelIndex]}.Loadout";
 
-        private static string CompletedKey(int levelIndex) => $"Skyforge.Level{SavedIndices[levelIndex]}.Completed";
+        private static string CompletedKey(int levelIndex, int profile) =>
+            $"{Profiles.Prefix(profile)}.Level{SavedIndices[levelIndex]}.Completed";
     }
 }
