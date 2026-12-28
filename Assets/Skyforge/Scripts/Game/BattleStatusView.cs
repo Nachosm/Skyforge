@@ -50,7 +50,7 @@ namespace Skyforge.Game
             }
             else if (battle.IsWon && battle.HasNextLevel && next.WasPressedThisFrame())
             {
-                GameSession.StartLevel(GameSession.LevelIndex + 1);
+                GameSession.OpenLoadout(GameSession.LevelIndex + 1);
             }
         }
 

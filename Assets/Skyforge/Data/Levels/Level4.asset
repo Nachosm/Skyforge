@@ -18,6 +18,9 @@ MonoBehaviour:
   description:
     english: "New: turbo wheel, ion engine, circular saw,\nenergy shield. Fast enemies."
     hungarian: "\u00daj: turb\u00f3ker\u00e9k, ionhajt\u00f3m\u0171, k\u00f6rf\u0171r\u00e9sz,\nenergiapajzs. Gyors ellenfelek."
+  advice:
+    english: "Fast enemies. Quick wheels, ion engines and cheap saws keep up with them."
+    hungarian: "Gyors ellenfelek. Turb\u00f3ker\u00e9k, ionhajt\u00f3m\u0171 \u00e9s olcs\u00f3 f\u0171r\u00e9sz tart vel\u00fck l\u00e9p\u00e9st."
   plan: {fileID: 11400000, guid: 2d9b1b2dc9a3cc8479e1288812105fe3, type: 2}
   parts:
   - {fileID: 11400000, guid: 5d1ef6081e7af614b921b26266f8d04e, type: 2}

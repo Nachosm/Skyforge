@@ -19,7 +19,10 @@ namespace Skyforge.Game
         [SerializeField] private LocalizedText description;
         [SerializeField] private WavePlan plan;
 
-        [Tooltip("A pályán használható alkatrészek, építőoszloponként egy.")]
+        [Tooltip("Rövid tanács az eszközválasztóba: mire érdemes készülni.")]
+        [SerializeField] private LocalizedText advice;
+
+        [Tooltip("A pályára ajánlott alkatrészek, építőoszloponként egy; a játékos eltérhet tőle.")]
         [SerializeField] private PartDefinition[] parts;
 
         [Tooltip("A pálya ellenfelei ellen különösen jó tervrajzok; kettő fér ki.")]
@@ -39,6 +42,7 @@ namespace Skyforge.Game
 
         public string DisplayName => displayName.Text;
         public string Description => description.Text;
+        public string Advice => advice.Text;
         public WavePlan Plan => plan;
         public IReadOnlyList<PartDefinition> Parts => parts;
         public IReadOnlyList<BlueprintDefinition> Blueprints => blueprints;

@@ -2924,6 +2924,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.BattleRunner
   levels: {fileID: 11400000, guid: 79b53a5878f4f9f4dac72edb3ed19360, type: 2}
+  partCollection: {fileID: 11400000, guid: ce51ee2bf9ba7ed4e981328ff0a5dbec, type: 2}
   effects: {fileID: 836989880}
 --- !u!4 &688543275
 Transform:
@@ -8026,6 +8027,7 @@ MonoBehaviour:
   spacing: 6.3
   normalColor: {r: 0.72, g: 0.8, b: 0.88, a: 1}
   matchedColor: {r: 0.45, g: 1, b: 0.75, a: 1}
+  unavailableColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
   labelTemplate: {fileID: 1224415837}
   highlightTemplate: {fileID: 1616332832}
 --- !u!4 &2129654499

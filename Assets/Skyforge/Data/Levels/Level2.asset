@@ -18,6 +18,9 @@ MonoBehaviour:
   description:
     english: "New: track, balloon, armor plate.\nPanzers and towers."
     hungarian: "\u00daj: l\u00e1nctalp, ballon, p\u00e1nc\u00e9llemez.\nP\u00e1nc\u00e9losok \u00e9s tornyok."
+  advice:
+    english: "Slow, armored ground vehicles. Bring tracks, armor and a large drill."
+    hungarian: "Lass\u00fa, p\u00e1nc\u00e9lozott j\u00e1rm\u0171vek a talajon. Vigy\u00e9l l\u00e1nctalpat, p\u00e1nc\u00e9lt \u00e9s nagy f\u00far\u00f3t."
   plan: {fileID: 11400000, guid: 7718a93c86259fa4ba258ce67d67add5, type: 2}
   parts:
   - {fileID: 11400000, guid: cba36c1e078fa184a9d53ac1fba51abc, type: 2}

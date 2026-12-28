@@ -38,6 +38,9 @@ namespace Skyforge.Game
         [SerializeField] private Color normalColor = Color.white;
         [SerializeField] private Color selectedColor = Color.green;
 
+        // Ennyi sor fér ki teljes méretben; több sornál a betűk és a sorközök arányosan kisebbek.
+        private const float FullSizeLines = 6f;
+
         private readonly List<TextMesh> labels = new List<TextMesh>();
         private readonly List<TextMesh> values = new List<TextMesh>();
         private IReadOnlyList<MenuItem> items = Array.Empty<MenuItem>();
@@ -45,6 +48,7 @@ namespace Skyforge.Game
         private Action back;
         private Func<string> describeTitle;
         private int openedFrame;
+        private float compactness = 1f;
         private Vector2 lastPointer;
 
         public bool IsOpen => gameObject.activeSelf;
@@ -63,6 +67,7 @@ namespace Skyforge.Game
             actions.Enable();
             describeTitle = title;
             items = menuItems;
+            compactness = Mathf.Min(1f, FullSizeLines / items.Count);
             back = onBack;
             SelectedIndex = selectedIndex;
 
@@ -85,7 +90,8 @@ namespace Skyforge.Game
             for (int i = 0; i < items.Count; i++)
             {
                 TextMesh line = Instantiate(template, template.transform.parent);
-                line.transform.localPosition += Vector3.down * (i * lineHeight);
+                line.transform.localPosition += Vector3.down * (i * lineHeight * compactness);
+                line.transform.localScale *= Mathf.Lerp(0.6f, 1f, compactness);
                 line.gameObject.SetActive(true);
                 lines.Add(line);
             }
@@ -170,7 +176,7 @@ namespace Skyforge.Game
         }
 
         private bool IsOver(Bounds bounds, Vector2 position) =>
-            Mathf.Abs(position.y - bounds.center.y) <= lineHeight / 2f &&
+            Mathf.Abs(position.y - bounds.center.y) <= lineHeight * compactness / 2f &&
             position.x >= bounds.min.x && position.x <= bounds.max.x;
 
         private bool Pressed(string actionName) => actions[actionName].WasPressedThisFrame();

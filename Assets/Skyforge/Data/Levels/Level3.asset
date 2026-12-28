@@ -18,6 +18,9 @@ MonoBehaviour:
   description:
     english: "New: battle saucer, battering ram.\nHuge structures and a sky fort."
     hungarian: "\u00daj: csatakorong, falt\u00f6r\u0151 kos.\nHatalmas \u00e9p\u00edtm\u00e9nyek \u00e9s egy l\u00e9gi er\u0151d."
+  advice:
+    english: "Tall towers and sky forts. The battering ram breaks them, the battle saucer lifts it."
+    hungarian: "Magas tornyok \u00e9s l\u00e9gi er\u0151d\u00f6k. A falt\u00f6r\u0151 kos \u00e1tt\u00f6ri \u0151ket, a csatakorong fel is emeli."
   plan: {fileID: 11400000, guid: 19fbaeb91f745fc4983f997c0dd2ef89, type: 2}
   parts:
   - {fileID: 11400000, guid: cac33479eae0dab4284939e3b8dbfba9, type: 2}

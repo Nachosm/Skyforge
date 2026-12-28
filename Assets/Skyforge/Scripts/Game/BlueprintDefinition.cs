@@ -38,6 +38,10 @@ namespace Skyforge.Game
         public Dictionary<GridCell, PartDefinition> GetParts() =>
             entries.ToDictionary(entry => new GridCell(entry.cell.x, entry.cell.y), entry => entry.part);
 
+        /// <summary>Van-e minden szükséges típusból alkatrész.</summary>
+        public bool CanBeBuiltFrom(IReadOnlyList<PartDefinition> parts) =>
+            entries.All(entry => parts.Any(part => part.Type == entry.part.Type));
+
         /// <summary>Az ajánlott alkatrészekből épített szerkezet, bónusz nélkül.</summary>
         public Structure CreateStructure() =>
             new Structure(GetParts().Select(placed => new StructurePart(placed.Key, placed.Value.Stats)));

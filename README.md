@@ -17,6 +17,18 @@ A projekt az Universal Render Pipeline-t (URP) és az új Input Systemet haszná
 
 Bírd ki egy pálya összes hullámát úgy, hogy az anyahajó életereje ne fogyjon el. Öt pálya van, egyre nehezebbek, mindegyik más alkatrészkészlettel. Néhány hullámonként rövid szünet jön; utána gyorsabb a csata. A hullámokkal érkező ládákat egy járművel szedheted fel: a zöld javítja az anyahajót, a sárga egy ideig gyorsítja a cooldownokat.
 
+## Eszközválasztás
+
+Minden pálya előtt kiválaszthatod a hét eszközt, amelyet magaddal viszel. A sárga jel a pályára ajánlottakat mutatja, és rövid tanács is olvasható az ellenfelekről. A választásod pályánként megmarad.
+
+| Billentyű | Művelet |
+|---|---|
+| Nyilak | Mozgás az eszközök között |
+| Space vagy kattintás | Eszköz betétele, kivétele |
+| R | Az ajánlott készlet visszaállítása |
+| Enter | A pálya indítása |
+| Esc | Vissza a pályákhoz |
+
 ## Építési tudnivalók
 
 - Kerékre érkezve a jármű sértetlen marad. A kerekek teherbírása véges, a túlterhelt alkatrész eltörik.

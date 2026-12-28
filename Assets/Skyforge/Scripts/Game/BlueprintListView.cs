@@ -13,6 +13,7 @@ namespace Skyforge.Game
             public BlueprintDefinition Definition;
             public TextMesh Label;
             public GameObject Highlight;
+            public bool IsBuildable;
         }
 
         private const float DiagramScale = 0.9f;
@@ -21,6 +22,7 @@ namespace Skyforge.Game
         [SerializeField] private float spacing = 6.3f;
         [SerializeField] private Color normalColor = Color.white;
         [SerializeField] private Color matchedColor = Color.green;
+        [SerializeField] private Color unavailableColor = Color.gray;
 
         [Header("Kikapcsolt minták")]
         [SerializeField] private TextMesh labelTemplate;
@@ -34,7 +36,10 @@ namespace Skyforge.Game
         public BlueprintDefinition FindMatch(Structure structure) =>
             items.Select(item => item.Definition).FirstOrDefault(definition => definition.Blueprint.Matches(structure));
 
-        public void Initialize(IReadOnlyList<BlueprintDefinition> blueprints, PartVisualLibrary visuals)
+        /// <param name="availableParts">A pályára vitt alkatrészek; amelyik rajzhoz hiányzik típus, az halvány.</param>
+        public void Initialize(
+            IReadOnlyList<BlueprintDefinition> blueprints, IReadOnlyList<PartDefinition> availableParts,
+            PartVisualLibrary visuals)
         {
             foreach (BlueprintDefinition definition in blueprints)
             {
@@ -57,7 +62,13 @@ namespace Skyforge.Game
                 TextMesh label = Instantiate(labelTemplate, transform);
                 label.transform.localPosition += new Vector3(items.Count * spacing, 0f, 0f);
                 label.gameObject.SetActive(true);
-                items.Add(new Item { Definition = definition, Label = label, Highlight = highlight });
+                items.Add(new Item
+                {
+                    Definition = definition,
+                    Label = label,
+                    Highlight = highlight,
+                    IsBuildable = definition.CanBeBuiltFrom(availableParts)
+                });
             }
 
             RefreshTexts();
@@ -73,7 +84,9 @@ namespace Skyforge.Game
             {
                 item.Label.text = $"{item.Definition.DisplayName}\n" +
                     $"{LandingPreviewView.DescribeLevels(item.Definition.CreateStructure())}\n" +
-                    item.Definition.DescribeBonus();
+                    (item.IsBuildable
+                        ? item.Definition.DescribeBonus()
+                        : Localization.Text("Missing part type", "Hiányzó típus"));
             }
         }
 
@@ -83,7 +96,7 @@ namespace Skyforge.Game
             foreach (Item item in items)
             {
                 bool isMatched = item.Definition == matched;
-                item.Label.color = isMatched ? matchedColor : normalColor;
+                item.Label.color = isMatched ? matchedColor : item.IsBuildable ? normalColor : unavailableColor;
                 item.Highlight.SetActive(isMatched);
             }
         }

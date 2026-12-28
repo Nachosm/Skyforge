@@ -56,10 +56,10 @@ namespace Skyforge.Game
         private void Awake()
         {
             actions = controls.FindActionMap(ActionMapName, throwIfNotFound: true);
-            IReadOnlyList<PartDefinition> parts = battle.Level.Parts;
+            IReadOnlyList<PartDefinition> parts = battle.Parts;
             selector = new PartSelector(parts);
             palette.Initialize(parts, visuals);
-            blueprintList.Initialize(battle.Level.Blueprints, visuals);
+            blueprintList.Initialize(battle.Level.Blueprints, parts, visuals);
             foreach (PartDefinition part in parts)
             {
                 cooldowns.Add(part, new Cooldown());

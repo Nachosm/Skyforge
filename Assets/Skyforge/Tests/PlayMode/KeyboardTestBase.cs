@@ -25,6 +25,7 @@ namespace Skyforge.Tests
         private InputSettings.EditorInputBehaviorInPlayMode originalEditorBehavior;
         private float[] originalLevels;
         private bool[] originalProgress;
+        private string[][] originalLoadouts;
         private Language originalLanguage;
 
         protected abstract string SceneName { get; }
@@ -46,6 +47,12 @@ namespace Skyforge.Tests
 
             originalLevels = Channels.Select(AudioLevels.Get).ToArray();
             originalProgress = Enumerable.Range(0, LevelCount).Select(GameSession.IsCompleted).ToArray();
+            originalLoadouts = Enumerable.Range(0, LevelCount).Select(GameSession.GetLoadout).ToArray();
+            for (int i = 0; i < LevelCount; i++)
+            {
+                GameSession.SetLoadout(i, Array.Empty<string>());
+            }
+
             originalLanguage = Localization.Current;
             Localization.Current = Language.English;
             GameSession.LevelIndex = 0;
@@ -72,6 +79,7 @@ namespace Skyforge.Tests
             for (int i = 0; i < LevelCount; i++)
             {
                 GameSession.SetCompleted(i, originalProgress[i]);
+                GameSession.SetLoadout(i, originalLoadouts[i]);
             }
         }
 

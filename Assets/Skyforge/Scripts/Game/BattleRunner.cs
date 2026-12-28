@@ -24,6 +24,7 @@ namespace Skyforge.Game
         private const float GroundSpeed = 5f;
 
         [SerializeField] private LevelList levels;
+        [SerializeField] private PartCollection partCollection;
         [SerializeField] private BattleEffects effects;
 
         private readonly Dictionary<StructurePart, PartView> partViews = new Dictionary<StructurePart, PartView>();
@@ -35,6 +36,8 @@ namespace Skyforge.Game
         public BattleSimulation Simulation { get; } = new BattleSimulation(message => Debug.Log(message));
 
         public LevelDefinition Level => levels.Levels[GameSession.LevelIndex];
+        /// <summary>A játékos által erre a pályára választott alkatrészek.</summary>
+        public IReadOnlyList<PartDefinition> Parts => partCollection.GetLoadout(GameSession.LevelIndex, Level);
         public bool HasNextLevel => GameSession.LevelIndex + 1 < levels.Levels.Count;
 
         /// <summary>A csata jelenlegi tempója a valós időhöz képest.</summary>

@@ -18,6 +18,9 @@ MonoBehaviour:
   description:
     english: "Starter kit.\nA battle tower waits at the end."
     hungarian: "Alapk\u00e9szlet.\nA v\u00e9g\u00e9n egy harci torony v\u00e1r."
+  advice:
+    english: "Ground carts and low flyers. Wheels with a drill stop most of them."
+    hungarian: "F\u00f6ldi kocsik \u00e9s alacsonyan sz\u00e1ll\u00f3 t\u00e1mad\u00f3k. Ker\u00e9k \u00e9s f\u00far\u00f3 a legt\u00f6bbet meg\u00e1ll\u00edtja."
   plan: {fileID: 11400000, guid: 36c304249b902504bb8774285dd27d01, type: 2}
   parts:
   - {fileID: 11400000, guid: cba36c1e078fa184a9d53ac1fba51abc, type: 2}

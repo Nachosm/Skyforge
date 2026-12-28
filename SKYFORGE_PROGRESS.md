@@ -591,3 +591,13 @@ Ismert hibák: nincs.
 - Hat új, saját szintetizált szám, így összesen tíz van. Minden pálya saját nyitószámmal indul (`LevelDefinition.Music`), a menüben két szám váltakozik.
 
 Tesztek: EditMode 209/209, PlayMode 44/44 sikeres. Renderelt kép átnézve. A zenét Claude nem tudta meghallgatni.
+
+### Módosítás – eszközválasztó a pálya előtt
+
+**DONE, 2026-12-28**, a felhasználó kérésére.
+
+- A pálya kiválasztása után hét eszköz állítható össze a játék összes alkatrészéből (`LoadoutPage`, `Loadout`, `Data/AllParts`). Alapból a pályára ajánlott készlet van kiválasztva, jelöléssel és rövid tanáccsal.
+- A pálya csak teli készlettel indul, amelyben van legalább egy hajtó alkatrész. A választás pályánként megmarad. A győzelem után a következő pálya eszközválasztója nyílik meg.
+- Amelyik tervrajzhoz hiányzik egy típus a készletből, az a csatában halványan látszik.
+
+Tesztek: EditMode 213/213, PlayMode 45/45 sikeres. Renderelt kép átnézve.

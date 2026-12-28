@@ -1,0 +1,246 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Skyforge.Core;
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+namespace Skyforge.Game
+{
+    /// <summary>
+    /// Eszközválasztó a pálya előtt. A nyilak mozognak, a Space vagy a kattintás betesz és
+    /// kivesz, az Enter indít, az R visszaállítja a pályára ajánlott készletet.
+    /// </summary>
+    public class LoadoutPage : MonoBehaviour
+    {
+        private class Slot
+        {
+            public PartDefinition Part;
+            public Renderer Frame;
+            public GameObject RecommendedMark;
+        }
+
+        private const int Columns = 8;
+
+        [SerializeField] private InputActionAsset controls;
+        [SerializeField] private PartCollection collection;
+        [SerializeField] private PartVisualLibrary visuals;
+        [SerializeField] private SoundPlayer sounds;
+
+        [Tooltip("Ezek a menü elemei, amelyek ilyenkor nem látszanak.")]
+        [SerializeField] private GameObject[] hiddenWhileOpen;
+
+        [Header("Rács")]
+        [Tooltip("Az első alkatrész helye; a többi jobbra és lefelé következik.")]
+        [SerializeField] private Transform origin;
+        [SerializeField] private float spacing = 1.9f;
+        [SerializeField] private float partSize = 1.4f;
+        [SerializeField] private Transform cursor;
+
+        [Header("Kikapcsolt minták")]
+        [SerializeField] private Renderer frameTemplate;
+        [SerializeField] private GameObject recommendedTemplate;
+        [SerializeField] private Material chosenMaterial;
+        [SerializeField] private Material availableMaterial;
+
+        [Header("Feliratok")]
+        [SerializeField] private TextMesh titleLabel;
+        [SerializeField] private TextMesh adviceLabel;
+        [SerializeField] private TextMesh partLabel;
+        [SerializeField] private TextMesh statsLabel;
+        [SerializeField] private TextMesh countLabel;
+        [SerializeField] private TextMesh startLabel;
+        [SerializeField] private Color readyColor = Color.green;
+        [SerializeField] private Color problemColor = Color.red;
+
+        private readonly List<Slot> slots = new List<Slot>();
+        private LevelDefinition level;
+        private Loadout loadout;
+        private Action back;
+        private int levelIndex;
+        private int openedFrame;
+        private Vector2 lastPointer;
+
+        public bool IsOpen => gameObject.activeSelf;
+        public Loadout Loadout => loadout;
+        public PartDefinition HighlightedPart => slots[SelectedIndex].Part;
+        public int SelectedIndex { get; private set; }
+
+        public void Open(int index, LevelDefinition shownLevel, Action onBack)
+        {
+            SetVisible(true);
+            controls.FindActionMap("Menu", throwIfNotFound: true).Enable();
+            controls.FindActionMap("Build", throwIfNotFound: true).Enable();
+            levelIndex = index;
+            level = shownLevel;
+            back = onBack;
+            loadout = new Loadout(collection.GetLoadout(index, level));
+            openedFrame = Time.frameCount;
+            if (slots.Count == 0)
+            {
+                CreateSlots();
+            }
+
+            SelectedIndex = 0;
+            Refresh();
+        }
+
+        public void Close() => SetVisible(false);
+
+        private void SetVisible(bool isVisible)
+        {
+            gameObject.SetActive(isVisible);
+            foreach (GameObject hidden in hiddenWhileOpen)
+            {
+                hidden.SetActive(!isVisible);
+            }
+        }
+
+        private void CreateSlots()
+        {
+            for (int i = 0; i < collection.Parts.Count; i++)
+            {
+                PartDefinition part = collection.Parts[i];
+                var position = new Vector3(i % Columns * spacing, -(i / Columns) * spacing, 0f);
+                GameObject visual = visuals.Create(part.VisualId, origin, position);
+                visual.transform.localScale *= partSize;
+
+                Renderer frame = Instantiate(frameTemplate, origin);
+                frame.transform.localPosition = position + frameTemplate.transform.localPosition;
+                frame.gameObject.SetActive(true);
+                GameObject mark = Instantiate(recommendedTemplate, origin);
+                mark.transform.localPosition = position + recommendedTemplate.transform.localPosition;
+                slots.Add(new Slot { Part = part, Frame = frame, RecommendedMark = mark });
+            }
+        }
+
+        private void Update()
+        {
+            // Az a billentyű, amely megnyitotta, itt már ne számítson.
+            if (Time.frameCount <= openedFrame)
+            {
+                return;
+            }
+
+            if (Pressed("Menu/Left")) MoveCursor(-1);
+            if (Pressed("Menu/Right")) MoveCursor(1);
+            if (Pressed("Menu/Up")) MoveCursor(-Columns);
+            if (Pressed("Menu/Down")) MoveCursor(Columns);
+            HandlePointer();
+
+            if (Pressed("Menu/Back"))
+            {
+                Close();
+                back();
+                return;
+            }
+
+            if (Pressed("Build/Deploy"))
+            {
+                StartLevel();
+                return;
+            }
+
+            if (Pressed("Build/Place")) Toggle();
+            if (Pressed("Build/Restart"))
+            {
+                loadout.Reset(level.Parts);
+                sounds.Play(Sound.PickUp);
+            }
+
+            Refresh();
+        }
+
+        private bool Pressed(string action) => controls.FindAction(action, throwIfNotFound: true).WasPressedThisFrame();
+
+        private void MoveCursor(int step)
+        {
+            SelectedIndex = (SelectedIndex + step + slots.Count) % slots.Count;
+            sounds.Play(Sound.Select);
+        }
+
+        private void Toggle() =>
+            sounds.Play(loadout.Toggle(HighlightedPart) ? Sound.Place : Sound.Warning);
+
+        private void StartLevel()
+        {
+            if (loadout.Problem != LoadoutProblem.None)
+            {
+                sounds.Play(Sound.Warning);
+                return;
+            }
+
+            GameSession.SetLoadout(levelIndex, loadout.Parts.Select(part => part.VisualId));
+            GameSession.StartLevel(levelIndex);
+        }
+
+        private void HandlePointer()
+        {
+            Mouse mouse = Mouse.current;
+            if (mouse == null)
+            {
+                return;
+            }
+
+            Vector2 pointer = mouse.position.ReadValue();
+            bool hasMoved = pointer != lastPointer;
+            lastPointer = pointer;
+            bool isClicked = mouse.leftButton.wasPressedThisFrame;
+            if (!hasMoved && !isClicked)
+            {
+                return;
+            }
+
+            Vector2 position = Camera.main.ScreenToWorldPoint(pointer);
+            Bounds start = startLabel.GetComponent<Renderer>().bounds;
+            if (isClicked && position.x >= start.min.x && position.x <= start.max.x &&
+                position.y >= start.min.y && position.y <= start.max.y)
+            {
+                StartLevel();
+                return;
+            }
+
+            for (int i = 0; i < slots.Count; i++)
+            {
+                Vector2 distance = position - (Vector2)slots[i].Frame.transform.position;
+                if (Mathf.Abs(distance.x) <= spacing / 2f && Mathf.Abs(distance.y) <= spacing / 2f)
+                {
+                    SelectedIndex = i;
+                    if (isClicked)
+                    {
+                        Toggle();
+                    }
+                }
+            }
+        }
+
+        private void Refresh()
+        {
+            foreach (Slot slot in slots)
+            {
+                slot.Frame.sharedMaterial = loadout.Parts.Contains(slot.Part) ? chosenMaterial : availableMaterial;
+                slot.RecommendedMark.SetActive(level.Parts.Contains(slot.Part));
+            }
+
+            Vector3 position = slots[SelectedIndex].Frame.transform.position;
+            cursor.position = new Vector3(position.x, position.y, cursor.position.z);
+
+            titleLabel.text = $"{levelIndex + 1}. {level.DisplayName}";
+            adviceLabel.text = level.Advice;
+            partLabel.text = HighlightedPart.DisplayName;
+            statsLabel.text = PartPalette.DescribeStats(HighlightedPart.Stats);
+            countLabel.text = Localization.Text(
+                $"Chosen: {loadout.Parts.Count} / {Loadout.Size}", $"Kiválasztva: {loadout.Parts.Count} / {Loadout.Size}");
+            bool isReady = loadout.Problem == LoadoutProblem.None;
+            countLabel.color = startLabel.color = isReady ? readyColor : problemColor;
+            startLabel.text = loadout.Problem switch
+            {
+                LoadoutProblem.TooFew => Localization.Text(
+                    $"Choose {Loadout.Size - loadout.Parts.Count} more", $"Válassz még {Loadout.Size - loadout.Parts.Count} eszközt"),
+                LoadoutProblem.NothingMoves => Localization.Text(
+                    "Take something that moves!", "Vigyél valamit, ami mozog!"),
+                _ => Localization.Text("Enter: start", "Enter: indulás")
+            };
+        }
+    }
+}

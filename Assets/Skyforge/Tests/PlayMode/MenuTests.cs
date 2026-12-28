@@ -100,6 +100,9 @@ namespace Skyforge.Tests
                 yield return Press(Key.DownArrow);
             }
 
+            // Előbb az eszközválasztó nyílik meg, az ajánlott készlettel.
+            yield return Press(Key.Enter);
+            Assert.That(Object.FindFirstObjectByType<LoadoutPage>().IsOpen);
             yield return Press(Key.Enter);
             yield return null;
             Assert.That(SceneManager.GetActiveScene().name, Is.EqualTo(GameSession.BattleScene));
@@ -110,6 +113,45 @@ namespace Skyforge.Tests
             Assert.That(
                 Object.FindFirstObjectByType<EnemySpawner>().Schedule.WaveCount,
                 Is.EqualTo(new[] { 6, 8, 8, 8, 8 }[levelIndex]));
+        }
+
+        [UnityTest]
+        public IEnumerator Loadout_CanBeChangedAndIsRemembered()
+        {
+            yield return Press(Key.Enter, Key.Enter);
+            var page = Object.FindFirstObjectByType<LoadoutPage>();
+            PartDefinition removed = page.HighlightedPart;
+            Assert.That(page.Loadout.Parts, Has.Member(removed));
+            yield return Press(Key.Space);
+            Assert.That(page.Loadout.Parts, Has.No.Member(removed));
+
+            // Hiányos készlettel nem indul a pálya.
+            yield return Press(Key.Enter);
+            Assert.That(page.IsOpen);
+
+            while (page.Loadout.Parts.Contains(page.HighlightedPart) || page.HighlightedPart == removed)
+            {
+                yield return Press(Key.RightArrow);
+            }
+
+            PartDefinition added = page.HighlightedPart;
+            yield return Press(Key.Space, Key.Enter);
+            yield return null;
+            PartDefinition[] taken = Object.FindFirstObjectByType<PartPalette>().Slots.Select(slot => slot.Part).ToArray();
+            Assert.That(taken, Has.Member(added).And.No.Member(removed));
+
+            // Legközelebb ugyanez a készlet jön, az R az ajánlottat adja vissza.
+            GameSession.OpenLoadout(0);
+            yield return null;
+            yield return null;
+            page = Object.FindFirstObjectByType<LoadoutPage>();
+            Assert.That(page.Loadout.Parts, Is.EqualTo(taken));
+            yield return Press(Key.R);
+            Assert.That(page.Loadout.Parts, Has.Member(removed).And.No.Member(added));
+
+            yield return Press(Key.Escape);
+            Assert.That(page.IsOpen, Is.False);
+            Assert.That(Object.FindFirstObjectByType<MenuView>().Title, Is.EqualTo("Levels"));
         }
 
         [UnityTest]
@@ -124,6 +166,10 @@ namespace Skyforge.Tests
             yield return null;
             Assert.That(GameSession.IsCompleted(0));
 
+            // A következő pálya előtt is lehet eszközt választani.
+            yield return Press(Key.Enter);
+            yield return null;
+            Assert.That(Object.FindFirstObjectByType<LoadoutPage>().IsOpen);
             yield return Press(Key.Enter);
             yield return null;
             Assert.That(GameSession.LevelIndex, Is.EqualTo(1));
