@@ -10,18 +10,18 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1082050af9606e442bceadf3b833e4ff, type: 3}
-  m_Name: ArmoredCart
+  m_Name: WallBreaker
   m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.BlueprintDefinition
-  displayName: "P\xE1nc\xE9lkocsi"
+  displayName: "Falbont\xF3"
   entries:
-  - type: 0
+  - part: {fileID: 11400000, guid: cac33479eae0dab4284939e3b8dbfba9, type: 2}
     cell: {x: 0, y: 0}
-  - type: 0
+  - part: {fileID: 11400000, guid: cac33479eae0dab4284939e3b8dbfba9, type: 2}
     cell: {x: 1, y: 0}
-  - type: 2
-    cell: {x: 0, y: 1}
-  - type: 2
+  - part: {fileID: 11400000, guid: 87cab57a73ed31d45b0a1771e5d06e53, type: 2}
+    cell: {x: 2, y: 0}
+  - part: {fileID: 11400000, guid: 8c520246115588c489e307adb0836e20, type: 2}
     cell: {x: 1, y: 1}
-  speed: 1
-  attack: 1
-  durability: 1.6
+  speed: 1.2
+  attack: 1.6
+  durability: 1.3

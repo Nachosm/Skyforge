@@ -14,12 +14,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.BlueprintDefinition
   displayName: "\xDCst\xF6k\xF6s"
   entries:
-  - type: 1
+  - part: {fileID: 11400000, guid: b9e6d19f609aa784aa6b41b0b0bb3b23, type: 2}
     cell: {x: 0, y: 0}
-  - type: 3
+  - part: {fileID: 11400000, guid: 4659be60a62f18c418e9b6e5a81f1ff2, type: 2}
     cell: {x: 1, y: 0}
-  - type: 2
+  - part: {fileID: 11400000, guid: 7b4919b11d8b4b94eabeb5fb487220c1, type: 2}
     cell: {x: 2, y: 0}
-  speed: 1.25
-  attack: 1.25
-  durability: 1
+  - part: {fileID: 11400000, guid: ff0cee3eb35a8e140b8ec53b22a19fa8, type: 2}
+    cell: {x: 1, y: 1}
+  - part: {fileID: 11400000, guid: 7b4919b11d8b4b94eabeb5fb487220c1, type: 2}
+    cell: {x: 2, y: 1}
+  - part: {fileID: 11400000, guid: ff0cee3eb35a8e140b8ec53b22a19fa8, type: 2}
+    cell: {x: 2, y: 2}
+  speed: 1.2
+  attack: 1.8
+  durability: 1.5

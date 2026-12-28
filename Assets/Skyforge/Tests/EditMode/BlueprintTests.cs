@@ -58,50 +58,80 @@ namespace Skyforge.Tests
             }
         }
 
-        private static BlueprintDefinition[] Definitions() =>
-            AssetDatabase.LoadAssetAtPath<BlueprintBook>("Assets/Skyforge/Data/BlueprintBook.asset").Blueprints.ToArray();
+        private static LevelDefinition[] Levels() =>
+            AssetDatabase.LoadAssetAtPath<LevelList>("Assets/Skyforge/Data/LevelList.asset").Levels.ToArray();
 
         [Test]
-        public void Book_HasDistinctBlueprintsWithVisibleBonus()
+        public void EveryLevel_HasItsOwnGroundAndAirBlueprint()
         {
-            BlueprintDefinition[] definitions = Definitions();
-            Assert.That(definitions, Is.Not.Empty.And.All.Not.Null);
-            Assert.That(definitions.Select(definition => definition.DisplayName), Is.Unique.And.All.Not.Empty);
-            Assert.That(definitions.Select(definition => definition.DescribeBonus()), Is.All.Not.Empty);
+            foreach (LevelDefinition level in Levels())
+            {
+                Assert.That(level.Blueprints.Count, Is.EqualTo(2), level.name);
+                bool[] flying = level.Blueprints
+                    .Select(blueprint => Lift.TargetHeight(blueprint.CreateStructure()) > 0f).ToArray();
+                Assert.That(flying, Is.EqualTo(new[] { false, true }), level.name);
+            }
+
+            BlueprintDefinition[] all = Levels().SelectMany(level => level.Blueprints).ToArray();
+            Assert.That(all, Is.Unique.And.All.Not.Null);
+            Assert.That(all.Select(definition => definition.DisplayName), Is.Unique.And.All.Not.Empty);
+            Assert.That(all.Select(definition => definition.DescribeBonus()), Is.All.Not.Empty);
         }
 
         [Test]
-        public void OfferedBlueprints_CanBeBuiltOnTheirLevelAndWork()
+        public void Blueprints_CanBeBuiltOnTheirLevelAndArriveUndamaged()
         {
-            var book = AssetDatabase.LoadAssetAtPath<BlueprintBook>("Assets/Skyforge/Data/BlueprintBook.asset");
-            var levels = AssetDatabase.LoadAssetAtPath<LevelList>("Assets/Skyforge/Data/LevelList.asset");
-            foreach (LevelDefinition level in levels.Levels)
+            foreach (LevelDefinition level in Levels())
             {
-                IReadOnlyList<BlueprintDefinition> offered = book.BuildableFrom(level.Parts);
-                Assert.That(offered.Count, Is.EqualTo(4), level.name);
-                foreach (BlueprintDefinition definition in offered)
+                foreach (BlueprintDefinition definition in level.Blueprints)
                 {
                     AssertWorks(definition, level);
                 }
             }
         }
 
+        [Test]
+        public void Blueprints_StopMostEnemiesOfTheirLevel()
+        {
+            foreach (LevelDefinition level in Levels())
+            {
+                EnemyDesign[] enemies = level.Plan.Waves.SelectMany(wave => wave.Enemies).Distinct().ToArray();
+                int stopped = enemies.Count(enemy => level.Blueprints.Any(blueprint => Stops(blueprint, enemy)));
+                Assert.That((float)stopped / enemies.Length, Is.GreaterThanOrEqualTo(0.75f), level.name);
+            }
+        }
+
+        /// <summary>Párbaj: igaz, ha az ellenfél tömegének legfeljebb a negyede jut át.</summary>
+        private static bool Stops(BlueprintDefinition blueprint, EnemyDesign enemy)
+        {
+            var battle = new BattleSimulation();
+            battle.Add(BattleUnit.Drop(blueprint.Blueprint.Upgrade(blueprint.CreateStructure())));
+            battle.Add(BattleUnit.Arrive(enemy.CreateStructure()));
+            for (int i = 0; i < 2500 && battle.Units.Any(unit => unit.Heading == Heading.Left); i++)
+            {
+                battle.Step();
+            }
+
+            float damage = Mothership.MaxHealth - battle.Mothership.Health;
+            return damage <= enemy.CreateStructure().TotalMass / 4f;
+        }
+
         private static void AssertWorks(BlueprintDefinition definition, LevelDefinition level)
         {
             string label = $"{level.name}, {definition.name}";
 
-            // Az építőrács szabályai szerint, alulról fölfelé, a pálya első megfelelő alkatrészeiből.
+            // Az építőrács szabályai szerint, alulról fölfelé, a pálya alkatrészeiből.
             var grid = new BuildGrid();
-            foreach (KeyValuePair<GridCell, PartType> placed in
-                definition.GetPattern().OrderBy(entry => entry.Key.Y).ThenBy(entry => entry.Key.X))
+            foreach (KeyValuePair<GridCell, PartDefinition> placed in
+                definition.GetParts().OrderBy(entry => entry.Key.Y).ThenBy(entry => entry.Key.X))
             {
+                Assert.That(level.Parts, Does.Contain(placed.Value), label);
                 Assert.That(grid.LandingCell(placed.Key.X), Is.EqualTo(placed.Key), label);
-                PartStats stats = level.Parts.First(part => part.Type == placed.Value).Stats;
-                Assert.That(grid.TryDrop(placed.Key.X, stats), label);
+                Assert.That(grid.TryDrop(placed.Key.X, placed.Value.Stats), label);
             }
 
             Structure structure = grid.CreateStructure();
-            Assert.That(Definitions().Single(other => other.Blueprint.Matches(structure)), Is.EqualTo(definition));
+            Assert.That(level.Blueprints.Single(other => other.Blueprint.Matches(structure)), Is.EqualTo(definition));
 
             var battle = new BattleSimulation();
             BattleUnit unit = BattleUnit.Drop(definition.Blueprint.Upgrade(structure));
@@ -112,6 +142,7 @@ namespace Skyforge.Tests
             }
 
             Assert.That(battle.Units.Single(), Is.SameAs(unit), $"{label}: épen landol");
+            Assert.That(unit.Structure.Parts.All(part => part.Durability == part.Stats.Durability), label);
             Assert.That(unit.Speed, Is.GreaterThan(0f), label);
         }
     }

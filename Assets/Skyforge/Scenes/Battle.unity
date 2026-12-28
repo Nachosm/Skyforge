@@ -2674,7 +2674,6 @@ MonoBehaviour:
   battle: {fileID: 688543274}
   preview: {fileID: 810466716}
   slotsView: {fileID: 1638959303}
-  blueprints: {fileID: 11400000, guid: 654c7227d01080d4eb7efca9cd899591, type: 2}
   blueprintList: {fileID: 2129654498}
   captain: {fileID: 950681030}
   sounds: {fileID: 168667830}
@@ -4621,7 +4620,7 @@ Transform:
   m_GameObject: {fileID: 1224415836}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.25, y: -0.4, z: 0}
+  m_LocalPosition: {x: 2.5, y: 2.25, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -7220,7 +7219,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c6a68cdf030509e45b26a0f8f651c7fd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.BlueprintListView
-  spacing: 3.3
+  spacing: 6.3
   normalColor: {r: 0.72, g: 0.8, b: 0.88, a: 1}
   matchedColor: {r: 0.45, g: 1, b: 0.75, a: 1}
   labelTemplate: {fileID: 1224415837}
@@ -7234,7 +7233,7 @@ Transform:
   m_GameObject: {fileID: 2129654497}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 12.9, y: 17.45, z: 0}
+  m_LocalPosition: {x: 13.2, y: 16.3, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:

@@ -114,14 +114,20 @@ namespace Skyforge.Game
             int damaged = current.Parts.Count(part => part.Outcome == PartOutcome.Damaged);
             summaryLabel.color = destroyed > 0 ? destroyedColor : damaged > 0 ? damagedColor : intactColor;
 
-            // A szinteket a harctér szélén lévő számok jelölik, alulról 1-től.
-            int lowest = Mathf.RoundToInt(Lift.TargetHeight(structure)) + 1;
-            int highest = lowest + structure.HighestRow - structure.LowestRow;
-            string levels = lowest == highest ? $"{lowest}." : $"{lowest}–{highest}.";
             string outcome = destroyed > 0 ? $"{destroyed} alkatrész elpusztul"
                 : damaged > 0 ? $"{damaged} alkatrész megsérül"
                 : "Épen érkezik";
-            summaryLabel.text = $"{levels} szint     Súly: {structure.Parts.Sum(part => part.Stats.Weight):0}\n{outcome}";
+            summaryLabel.text = $"{DescribeLevels(structure)}     Súly: {structure.Parts.Sum(part => part.Stats.Weight):0}\n{outcome}";
+        }
+
+        /// <summary>
+        /// A szintek, ahol a szerkezet haladni fog. A harctér szélén számok jelölik őket, alulról 1-től.
+        /// </summary>
+        public static string DescribeLevels(Structure structure)
+        {
+            int lowest = Mathf.RoundToInt(Lift.TargetHeight(structure)) + 1;
+            int highest = lowest + structure.HighestRow - structure.LowestRow;
+            return lowest == highest ? $"{lowest}. szint" : $"{lowest}–{highest}. szint";
         }
 
         private void MoveGhosts()

@@ -23,6 +23,9 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 2a4716e478a48884db060a45de109d55, type: 2}
   - {fileID: 11400000, guid: b18dc160af59d684bb39d9afba5458f2, type: 2}
   - {fileID: 11400000, guid: 4779ce75f8218664dbd7489e6e78d213, type: 2}
+  blueprints:
+  - {fileID: 11400000, guid: 924c4757d7241b94faafe78126ae94c7, type: 2}
+  - {fileID: 11400000, guid: 1545067c62de6aa4fb4aeb24f0d9f937, type: 2}
   difficulty: 0
   startPace: 0.3
   finalPace: 0.42

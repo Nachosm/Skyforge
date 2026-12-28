@@ -14,12 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.BlueprintDefinition
   displayName: Kosfej
   entries:
-  - type: 0
+  - part: {fileID: 11400000, guid: 5d1ef6081e7af614b921b26266f8d04e, type: 2}
     cell: {x: 0, y: 0}
-  - type: 0
+  - part: {fileID: 11400000, guid: 5d1ef6081e7af614b921b26266f8d04e, type: 2}
     cell: {x: 1, y: 0}
-  - type: 2
+  - part: {fileID: 11400000, guid: b18dc160af59d684bb39d9afba5458f2, type: 2}
     cell: {x: 2, y: 0}
   speed: 1
-  attack: 1.5
-  durability: 1
+  attack: 1.6
+  durability: 1.3

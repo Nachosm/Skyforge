@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace Skyforge.Game
 {
-    /// <summary>A tervrajzok sora: kis ábra, név és bónusz. A teljesített rajz kiemelve.</summary>
+    /// <summary>A pálya tervrajzai: ábra, mellette név, szintek és bónusz. A teljesített rajz kiemelve.</summary>
     public class BlueprintListView : MonoBehaviour
     {
         private class Item
@@ -15,10 +15,10 @@ namespace Skyforge.Game
             public GameObject Highlight;
         }
 
-        private const float DiagramScale = 0.5f;
+        private const float DiagramScale = 0.9f;
         private const float HighlightMargin = 0.4f;
 
-        [SerializeField] private float spacing = 3.3f;
+        [SerializeField] private float spacing = 6.3f;
         [SerializeField] private Color normalColor = Color.white;
         [SerializeField] private Color matchedColor = Color.green;
 
@@ -34,32 +34,30 @@ namespace Skyforge.Game
         public BlueprintDefinition FindMatch(Structure structure) =>
             items.Select(item => item.Definition).FirstOrDefault(definition => definition.Blueprint.Matches(structure));
 
-        public void Initialize(
-            IReadOnlyList<BlueprintDefinition> blueprints, IReadOnlyList<PartDefinition> parts, PartVisualLibrary visuals)
+        public void Initialize(IReadOnlyList<BlueprintDefinition> blueprints, PartVisualLibrary visuals)
         {
             foreach (BlueprintDefinition definition in blueprints)
             {
-                Dictionary<GridCell, PartType> pattern = definition.GetPattern();
+                Dictionary<GridCell, PartDefinition> parts = definition.GetParts();
                 var diagram = new GameObject(definition.DisplayName).transform;
                 diagram.SetParent(transform, false);
                 diagram.localPosition = new Vector3(items.Count * spacing, 0f, 0f);
                 diagram.localScale = Vector3.one * DiagramScale;
-                foreach (KeyValuePair<GridCell, PartType> placed in pattern)
+                foreach (KeyValuePair<GridCell, PartDefinition> placed in parts)
                 {
-                    // A rajz csak a típust köti meg; a pálya első ilyen alkatrésze jelzi.
-                    PartDefinition part = parts.First(candidate => candidate.Type == placed.Value);
-                    visuals.Create(part.VisualId, diagram, new Vector3(placed.Key.X, placed.Key.Y, 0f));
+                    visuals.Create(placed.Value.VisualId, diagram, new Vector3(placed.Key.X, placed.Key.Y, 0f));
                 }
 
-                int columns = pattern.Keys.Max(cell => cell.X) + 1;
-                int rows = pattern.Keys.Max(cell => cell.Y) + 1;
+                int columns = parts.Keys.Max(cell => cell.X) + 1;
+                int rows = parts.Keys.Max(cell => cell.Y) + 1;
                 GameObject highlight = Instantiate(highlightTemplate, diagram);
                 highlight.transform.localPosition = new Vector3((columns - 1) / 2f, (rows - 1) / 2f, 1f);
                 highlight.transform.localScale = new Vector3(columns + HighlightMargin, rows + HighlightMargin, 1f);
 
                 TextMesh label = Instantiate(labelTemplate, transform);
                 label.transform.localPosition += new Vector3(items.Count * spacing, 0f, 0f);
-                label.text = $"{definition.DisplayName}\n{definition.DescribeBonus()}";
+                label.text = $"{definition.DisplayName}\n" +
+                    $"{LandingPreviewView.DescribeLevels(definition.CreateStructure())}\n{definition.DescribeBonus()}";
                 label.gameObject.SetActive(true);
                 items.Add(new Item { Definition = definition, Label = label, Highlight = highlight });
             }

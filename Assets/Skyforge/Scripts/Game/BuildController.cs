@@ -25,7 +25,6 @@ namespace Skyforge.Game
         [SerializeField] private BattleRunner battle;
         [SerializeField] private LandingPreviewView preview;
         [SerializeField] private BuildSlotsView slotsView;
-        [SerializeField] private BlueprintBook blueprints;
         [SerializeField] private BlueprintListView blueprintList;
         [SerializeField] private CaptainView captain;
         [SerializeField] private SoundPlayer sounds;
@@ -61,7 +60,7 @@ namespace Skyforge.Game
             IReadOnlyList<PartDefinition> parts = battle.Level.Parts;
             selector = new PartSelector(parts);
             palette.Initialize(parts, visuals);
-            blueprintList.Initialize(blueprints.BuildableFrom(parts), parts, visuals);
+            blueprintList.Initialize(battle.Level.Blueprints, visuals);
             foreach (PartDefinition part in parts)
             {
                 cooldowns.Add(part, new Cooldown());

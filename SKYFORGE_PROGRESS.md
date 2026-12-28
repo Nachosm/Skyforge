@@ -496,3 +496,23 @@ Tesztek: EditMode 184/184, PlayMode 36/36 sikeres. Renderelt kép átnézve.
 - A menü a pálya nehézségét is kiírja. A teljesített pályák jelölése az új sorrendben is megmarad.
 
 Tesztek: EditMode 186/186, PlayMode 37/37 sikeres. Renderelt kép átnézve.
+
+### Módosítás – nagyobb tervrajzok, pályánként kettő
+
+**DONE, 2026-12-28**, a felhasználó tesztelése alapján.
+
+- Minden pályának két saját tervrajza van: egy földi és egy légi, a pálya ellenfelei ellen hangolva.
+
+| Pálya | Földi | Légi |
+|---|---|---|
+| 1. Peremváros | Kosfej | Légi lándzsa |
+| 2. Vörös sivatag | Bástya | Sivatagi sólyom |
+| 3. Acélbolygó | Falbontó | Égi pöröly |
+| 4. Jéghold | Jégtörő | Üstökös |
+| 5. Viharöv | Viharszekér | Viharkorona |
+
+- Az ábrák közel kétszer akkorák, és az ajánlott alkatrészeket mutatják. Mellettük a név, a várható szintek és a bónusz olvasható. Az ajánlott helyett bármelyik azonos típusú alkatrész megfelel.
+- A bónuszok nagyobbak (20–80%, az 1. pályán a légi lándzsa támadása +100%).
+- `LevelDefinition.Blueprints` váltja a `BlueprintBook`-ot. A Páncélkocsi és a Rohampajzs kikerült, a többi régi rajz átalakult.
+
+Tesztek: EditMode 187/187, PlayMode 37/37 sikeres. Párbajteszt: a két rajz valamelyike a pálya ellenfeltípusainak legalább háromnegyedét feltartóztatja; feltartóztatott az, akinek a tömegéből legfeljebb a negyede jut át. Renderelt kép átnézve.

@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: Level5
   m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.LevelDefinition
   displayName: "Vihar\xF6v"
-  description: "L\u00e9gi flott\u00e1k, a v\u00e9g\u00e9n a Kolosszus.\nMindenre sz\u00fcks\u00e9ged lesz, amit tanult\u00e1l."
+  description: "L\xE9gi flott\xE1k, a v\xE9g\xE9n a Kolosszus.\nMindenre sz\xFCks\xE9ged
+    lesz, amit tanult\xE1l."
   plan: {fileID: 11400000, guid: 8dd3518de4c7f3046842274cc827b508, type: 2}
   parts:
   - {fileID: 11400000, guid: 5d1ef6081e7af614b921b26266f8d04e, type: 2}
@@ -23,6 +24,9 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 7b4919b11d8b4b94eabeb5fb487220c1, type: 2}
   - {fileID: 11400000, guid: b7b7353b86208554ba3b262046e6f316, type: 2}
   - {fileID: 11400000, guid: 8c520246115588c489e307adb0836e20, type: 2}
+  blueprints:
+  - {fileID: 11400000, guid: 724b91359de0b4e4091f6fd4ef6b20b6, type: 2}
+  - {fileID: 11400000, guid: e6c3aa902678ed74290c5bb53dbf2e1b, type: 2}
   difficulty: 3
   startPace: 0.36
   finalPace: 0.55

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Skyforge.Core;
 using UnityEngine;
 
@@ -12,7 +13,8 @@ namespace Skyforge.Game
         [Serializable]
         private struct Entry
         {
-            public PartType type;
+            [Tooltip("Az ajánlott alkatrész; bármelyik azonos típusú is megfelel helyette.")]
+            public PartDefinition part;
 
             [Tooltip("Oszlop és sor; (0, 0) a bal alsó mező. Az oszlopokban ne legyen lyuk.")]
             public Vector2Int cell;
@@ -29,18 +31,16 @@ namespace Skyforge.Game
         private Blueprint blueprint;
 
         public string DisplayName => displayName;
-        public Blueprint Blueprint => blueprint ??= new Blueprint(GetPattern(), speed, attack, durability);
+        public Blueprint Blueprint => blueprint ??= new Blueprint(
+            GetParts().ToDictionary(placed => placed.Key, placed => placed.Value.Type), speed, attack, durability);
 
-        public Dictionary<GridCell, PartType> GetPattern()
-        {
-            var pattern = new Dictionary<GridCell, PartType>();
-            foreach (Entry entry in entries)
-            {
-                pattern.Add(new GridCell(entry.cell.x, entry.cell.y), entry.type);
-            }
+        /// <summary>Az ajánlott alkatrészek mezőnként.</summary>
+        public Dictionary<GridCell, PartDefinition> GetParts() =>
+            entries.ToDictionary(entry => new GridCell(entry.cell.x, entry.cell.y), entry => entry.part);
 
-            return pattern;
-        }
+        /// <summary>Az ajánlott alkatrészekből épített szerkezet, bónusz nélkül.</summary>
+        public Structure CreateStructure() =>
+            new Structure(GetParts().Select(placed => new StructurePart(placed.Key, placed.Value.Stats)));
 
         /// <summary>A bónuszok soronként, például „+50% támadás”.</summary>
         public string DescribeBonus()

@@ -22,6 +22,9 @@ namespace Skyforge.Game
         [Tooltip("A pályán használható alkatrészek, építőoszloponként egy.")]
         [SerializeField] private PartDefinition[] parts;
 
+        [Tooltip("A pálya ellenfelei ellen különösen jó tervrajzok; kettő fér ki.")]
+        [SerializeField] private BlueprintDefinition[] blueprints;
+
         [SerializeField] private Difficulty difficulty;
 
         [Header("A csata tempója az első és az utolsó szakaszban; minden szünet után nő")]
@@ -36,6 +39,7 @@ namespace Skyforge.Game
         public string Description => description;
         public WavePlan Plan => plan;
         public IReadOnlyList<PartDefinition> Parts => parts;
+        public IReadOnlyList<BlueprintDefinition> Blueprints => blueprints;
         public Difficulty Difficulty => difficulty;
         public float StartPace => startPace;
         public float FinalPace => finalPace;

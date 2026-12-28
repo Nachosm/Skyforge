@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: Level4
   m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.LevelDefinition
   displayName: "J\xE9ghold"
-  description: "\u00daj: turb\u00f3ker\u00e9k, ionhajt\u00f3m\u0171, k\u00f6rf\u0171r\u00e9sz,\nenergiapajzs. Gyors ellenfelek."
+  description: "\xDAj: turb\xF3ker\xE9k, ionhajt\xF3m\u0171, k\xF6rf\u0171r\xE9sz,\nenergiapajzs.
+    Gyors ellenfelek."
   plan: {fileID: 11400000, guid: 2d9b1b2dc9a3cc8479e1288812105fe3, type: 2}
   parts:
   - {fileID: 11400000, guid: 5d1ef6081e7af614b921b26266f8d04e, type: 2}
@@ -23,6 +24,9 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 7b4919b11d8b4b94eabeb5fb487220c1, type: 2}
   - {fileID: 11400000, guid: b18dc160af59d684bb39d9afba5458f2, type: 2}
   - {fileID: 11400000, guid: ff0cee3eb35a8e140b8ec53b22a19fa8, type: 2}
+  blueprints:
+  - {fileID: 11400000, guid: 862bb382dfdd68843a5aec3c1d326772, type: 2}
+  - {fileID: 11400000, guid: 26c52ea5d3b6e8b4c9450d4c3f078a31, type: 2}
   difficulty: 2
   startPace: 0.35
   finalPace: 0.52
