@@ -676,3 +676,10 @@ Nehézségpróba a 8. pályán egyszeri szimulált játékossal, amely csak a p�
 | 14 mp | 50 | 273 mp | vereség |
 
 Ismert hibák: nincs. Ember még nem játszotta végig így.
+
+### Javítás – az építési hely képe; új modell a kalóz zászlóhajónak
+
+**DONE, 2026-12-28**, a felhasználó tesztelése alapján.
+
+- Hiba: az éppen szerkesztett építési hely kis képe üres volt, mert az alkatrészek csak a nagy rácson látszottak. Most a kis képen is ott a másuk, és minden változást követ.
+- Az üldözött hajó eddig az anyahajó átszínezett modellje volt. Saját, vöröses modellt kapott: két előrenyúló kar, köztük az ionágyú, középen az izzó mag.

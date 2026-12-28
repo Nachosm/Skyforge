@@ -247,6 +247,7 @@ namespace Skyforge.Game
             }
 
             isPreviewOutdated = false;
+            slotsView.ShowMiniature(ActiveSlotIndex, ActiveSlot.Parts);
             var parts = new Dictionary<GridCell, PartDefinition>(ActiveSlot.Parts);
             Structure structure = Grid.CreateStructure();
             if (IsCarrying && Grid.CanDrop(CarriedColumn))

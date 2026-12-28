@@ -227,11 +227,14 @@ namespace Skyforge.Tests
         public IEnumerator TwoStructures_AreBuiltAndDeployedIndependently()
         {
             var battle = Object.FindFirstObjectByType<BattleRunner>();
+            var slotsView = Object.FindFirstObjectByType<BuildSlotsView>();
             BuildSlot first = controller.ActiveSlot;
 
             // Az elsőbe kis kerék, a másodikba nagy kerék és kis rakéta.
             yield return DropInto(0);
+            Assert.That(slotsView.MiniaturePartCount, Is.EqualTo(1), "a szerkesztett hely kis képén is látszik");
             yield return Press(Key.Tab, Key.RightArrow);
+            Assert.That(slotsView.MiniaturePartCount, Is.EqualTo(0));
             BuildSlot second = controller.ActiveSlot;
             Assert.That(second, Is.Not.SameAs(first));
             Assert.That(second.Grid.PartCount, Is.EqualTo(0));
@@ -241,10 +244,12 @@ namespace Skyforge.Tests
             yield return DropInto(5);
             Assert.That(first.Grid.PartCount, Is.EqualTo(1));
             Assert.That(second.Grid.PartCount, Is.EqualTo(2));
+            Assert.That(slotsView.MiniaturePartCount, Is.EqualTo(2));
 
             // A második bevetése az elsőt nem érinti.
             yield return Press(Key.Enter);
             Assert.That(second.Grid.PartCount, Is.EqualTo(0));
+            Assert.That(slotsView.MiniaturePartCount, Is.EqualTo(0));
             Assert.That(first.Grid.PartCount, Is.EqualTo(1));
             Assert.That(battle.Simulation.Units.Single().Structure.Parts.Count, Is.EqualTo(2));
 
