@@ -3,15 +3,16 @@ using System;
 namespace Skyforge.Core
 {
     /// <summary>
-    /// A csata tempója: a játékidő és a valós idő aránya. Lassan indul, hogy legyen idő
-    /// reagálni, és a pálya során egyenletesen gyorsul. Az építés, a cooldownok és a
-    /// ledobás mindig valós időben futnak.
+    /// A csata tempója: a játékidő és a valós idő aránya. Két szünet között állandó, és
+    /// minden szünet után egyforma lépéssel nő. Az építés, a cooldownok és a ledobás mindig
+    /// valós időben futnak.
     /// </summary>
     public static class GamePace
     {
-        public static float At(float elapsedSeconds, float start, float final, float secondsUntilFinal)
+        /// <param name="stage">A szakasz sorszáma, 0-tól; szünet választja el a következőtől.</param>
+        public static float At(int stage, int stageCount, float start, float final)
         {
-            float progress = Math.Max(0f, Math.Min(elapsedSeconds / secondsUntilFinal, 1f));
+            float progress = stageCount > 1 ? Math.Min((float)stage / (stageCount - 1), 1f) : 0f;
             return start + (final - start) * progress;
         }
     }

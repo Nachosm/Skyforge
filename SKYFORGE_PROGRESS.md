@@ -476,3 +476,23 @@ Tesztek: EditMode 177/177, PlayMode 35/35 sikeres; a hibát előidéző teszt a 
 - Az ellenfelekre ugyanezek a szabályok érvényesek, ezért a légi ellenfelek alacsonyabban jönnek.
 
 Tesztek: EditMode 184/184, PlayMode 36/36 sikeres. Renderelt kép átnézve.
+
+### Módosítás – lassabb csata, szünetenként gyorsuló tempó, nehézségi sorrend
+
+**DONE, 2026-12-28**, a felhasználó tesztelése alapján.
+
+- A tempó két szünet között állandó, és csak a szünet után nő. Ekkor nagy felirat és hang jelzi; a jelenlegi fokozat a hullámszámláló alatt olvasható.
+- A csata minden pályán lassabb:
+
+| Pálya | Nehézség | Tempó eddig (folyamatosan nőtt) | Tempó most (három fokozat) |
+|---|---|---|---|
+| 1. Peremváros | könnyű | 0,40 → 0,65 | 0,30 / 0,36 / 0,42 |
+| 2. Vörös sivatag | közepes | 0,43 → 0,75 | 0,32 / 0,39 / 0,46 |
+| 3. Acélbolygó (eddig 5.) | közepes | 0,48 → 0,90 | 0,33 / 0,41 / 0,48 |
+| 4. Jéghold (eddig 3.) | nehéz | 0,45 → 0,80 | 0,35 / 0,44 / 0,52 |
+| 5. Viharöv (eddig 4.) | nagyon nehéz | 0,46 → 0,85 | 0,36 / 0,46 / 0,55 |
+
+- A Kolosszus az új utolsó pálya, a Viharöv végén jön; az Acélbolygót ostromtorony zárja.
+- A menü a pálya nehézségét is kiírja. A teljesített pályák jelölése az új sorrendben is megmarad.
+
+Tesztek: EditMode 186/186, PlayMode 37/37 sikeres. Renderelt kép átnézve.

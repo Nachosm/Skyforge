@@ -32,8 +32,7 @@ namespace Skyforge.Tests
             float[] averageMass = Levels().Select(level => StructuresOf(level).Average(s => s.TotalMass)).ToArray();
             int[] tallest = Levels().Select(level => StructuresOf(level).Max(RowsOf)).ToArray();
             Assert.That(averageMass.First(), Is.EqualTo(averageMass.Min()));
-            Assert.That(averageMass.Last(), Is.EqualTo(averageMass.Max()));
-            Assert.That(tallest.Last(), Is.EqualTo(tallest.Max()));
+            Assert.That(averageMass.Skip(1), Is.All.GreaterThan(averageMass.First()));
             Assert.That(tallest.First(), Is.GreaterThanOrEqualTo(3), "már az első pályán is van többszintes ellenfél");
             Assert.That(tallest.Last(), Is.GreaterThan(tallest.First()));
         }
@@ -88,15 +87,24 @@ namespace Skyforge.Tests
         }
 
         [Test]
-        public void Pace_StartsTwoAndAHalfTimesSlowerAndSpeedsUp()
+        public void Pace_GrowsInEqualStepsFromStageToStage()
         {
-            LevelDefinition first = Levels().First();
-            Assert.That(first.StartPace, Is.EqualTo(1f / 2.5f).Within(0.0001f));
-            Assert.That(Levels().All(level => level.FinalPace > level.StartPace));
+            Assert.That(GamePace.At(0, 3, 0.4f, 1f), Is.EqualTo(0.4f).Within(0.0001f));
+            Assert.That(GamePace.At(1, 3, 0.4f, 1f), Is.EqualTo(0.7f).Within(0.0001f));
+            Assert.That(GamePace.At(2, 3, 0.4f, 1f), Is.EqualTo(1f).Within(0.0001f));
+            Assert.That(GamePace.At(0, 1, 0.4f, 1f), Is.EqualTo(0.4f), "szünet nélkül nincs gyorsulás");
+        }
 
-            Assert.That(GamePace.At(0f, 0.4f, 1f, 200f), Is.EqualTo(0.4f).Within(0.0001f));
-            Assert.That(GamePace.At(100f, 0.4f, 1f, 200f), Is.EqualTo(0.7f).Within(0.0001f));
-            Assert.That(GamePace.At(999f, 0.4f, 1f, 200f), Is.EqualTo(1f).Within(0.0001f));
+        [Test]
+        public void LaterLevels_AreHarderAndFaster()
+        {
+            LevelDefinition[] levels = Levels();
+            Assert.That(levels.All(level => level.FinalPace > level.StartPace));
+            Assert.That(levels.Select(level => level.StartPace), Is.Ordered.Ascending);
+            Assert.That(levels.Select(level => level.FinalPace), Is.Ordered.Ascending);
+            Assert.That(levels.Select(level => level.Difficulty), Is.Ordered.Ascending);
+            Assert.That(levels.Skip(3).All(level => level.Difficulty >= Difficulty.Hard));
+            Assert.That(levels.Take(3).All(level => level.Difficulty < Difficulty.Hard));
         }
     }
 }

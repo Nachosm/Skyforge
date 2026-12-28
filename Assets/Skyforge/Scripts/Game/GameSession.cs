@@ -9,6 +9,9 @@ namespace Skyforge.Game
         public const string MenuScene = "Menu";
         public const string BattleScene = "Battle";
 
+        // A pályák sorrendje megváltozott; a mentett haladás az eredeti sorszámukhoz tartozik.
+        private static readonly int[] SavedIndices = { 0, 1, 4, 2, 3 };
+
         /// <summary>A kiválasztott pálya sorszáma, 0-tól.</summary>
         public static int LevelIndex { get; set; }
 
@@ -35,6 +38,6 @@ namespace Skyforge.Game
             SceneManager.LoadScene(scene);
         }
 
-        private static string CompletedKey(int levelIndex) => $"Skyforge.Level{levelIndex}.Completed";
+        private static string CompletedKey(int levelIndex) => $"Skyforge.Level{SavedIndices[levelIndex]}.Completed";
     }
 }

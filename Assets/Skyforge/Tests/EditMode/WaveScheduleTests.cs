@@ -54,6 +54,27 @@ namespace Skyforge.Tests
         }
 
         [Test]
+        public void Stage_GrowsOnlyWhenTheBreakEnds()
+        {
+            WaveSchedule<string> schedule = Schedule();
+            Assert.That(schedule.StageCount, Is.EqualTo(2));
+            Run(schedule, 17f);
+            Assert.That(schedule.LaunchedWaves, Is.EqualTo(2));
+            Assert.That(schedule.Stage, Is.EqualTo(0));
+
+            Run(schedule, 7.5f);
+            Assert.That(schedule.Phase, Is.EqualTo(WavePhase.Break));
+            Assert.That(schedule.Stage, Is.EqualTo(0), "a szünetben még nem gyorsul");
+
+            Run(schedule, 2f);
+            Assert.That(schedule.LaunchedWaves, Is.EqualTo(3));
+            Assert.That(schedule.Stage, Is.EqualTo(1));
+            Run(schedule, 5f);
+            Assert.That(schedule.Phase, Is.EqualTo(WavePhase.Finished));
+            Assert.That(schedule.Stage, Is.EqualTo(1));
+        }
+
+        [Test]
         public void Break_StartsWhenTheFieldIsClearAndRunsInRealTime()
         {
             WaveSchedule<string> schedule = Schedule();

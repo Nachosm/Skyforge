@@ -461,7 +461,7 @@ namespace Skyforge.Tests
             float untouched = ownWheel.Durability;
 
             Time.timeScale = 8f;
-            yield return new WaitForSeconds(24f);
+            yield return new WaitForSeconds(32f);
             Assert.That(enemyParts.Any(part => part.Durability < part.Stats.Durability), "az ellenfél sérült");
             Assert.That(ownWheel.Durability, Is.LessThan(untouched));
         }
@@ -512,7 +512,33 @@ namespace Skyforge.Tests
             Assert.That(battle.Pace, Is.EqualTo(battle.Level.StartPace).Within(0.01f));
             float start = Time.time;
             yield return new WaitForSeconds(1f);
-            Assert.That(battle.Simulation.Time / (Time.time - start), Is.InRange(0.35f, 0.5f));
+            Assert.That(battle.Simulation.Time / (Time.time - start), Is.InRange(0.25f, 0.35f));
+        }
+
+        [UnityTest]
+        public IEnumerator Pace_JumpsAfterTheBreakAndIsAnnounced()
+        {
+            var battle = Object.FindFirstObjectByType<BattleRunner>();
+            var pace = Object.FindFirstObjectByType<PaceView>();
+            spawner.enabled = true;
+            yield return null;
+            float start = battle.Pace;
+            while (spawner.Schedule.Phase != WavePhase.Break)
+            {
+                spawner.Schedule.Tick(0.5f, 0f, false);
+            }
+
+            yield return null;
+            Assert.That(battle.Pace, Is.EqualTo(start), "a szünetben még a régi tempó van");
+            Assert.That(pace.IsBannerVisible, Is.False);
+
+            Time.timeScale = 10f;
+            yield return new WaitUntil(() => battle.Pace > start);
+            Time.timeScale = 1f;
+            yield return null;
+            Assert.That(pace.IsBannerVisible);
+            Assert.That(battle.Stage, Is.EqualTo(1));
+            Assert.That(battle.StageCount, Is.EqualTo(3));
         }
 
         [UnityTest]

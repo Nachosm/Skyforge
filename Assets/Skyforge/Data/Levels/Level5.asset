@@ -12,20 +12,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8fe9137c00ce3704485582a8bda43f72, type: 3}
   m_Name: Level5
   m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.LevelDefinition
-  displayName: "Ac\xE9lbolyg\xF3"
-  description: "\xDAj: falt\xF6r\u0151 kos. Hatalmas \xE9p\xEDtm\xE9nyek, a v\xE9g\xE9n
-    a Kolosszus."
-  plan: {fileID: 11400000, guid: 19fbaeb91f745fc4983f997c0dd2ef89, type: 2}
+  displayName: "Vihar\xF6v"
+  description: "L\u00e9gi flott\u00e1k, a v\u00e9g\u00e9n a Kolosszus.\nMindenre sz\u00fcks\u00e9ged lesz, amit tanult\u00e1l."
+  plan: {fileID: 11400000, guid: 8dd3518de4c7f3046842274cc827b508, type: 2}
   parts:
-  - {fileID: 11400000, guid: cac33479eae0dab4284939e3b8dbfba9, type: 2}
   - {fileID: 11400000, guid: 5d1ef6081e7af614b921b26266f8d04e, type: 2}
+  - {fileID: 11400000, guid: 971ddf3987c47ea4ca2b1c1246a71b7a, type: 2}
   - {fileID: 11400000, guid: b9e6d19f609aa784aa6b41b0b0bb3b23, type: 2}
+  - {fileID: 11400000, guid: 4659be60a62f18c418e9b6e5a81f1ff2, type: 2}
+  - {fileID: 11400000, guid: 7b4919b11d8b4b94eabeb5fb487220c1, type: 2}
   - {fileID: 11400000, guid: b7b7353b86208554ba3b262046e6f316, type: 2}
-  - {fileID: 11400000, guid: 2a4716e478a48884db060a45de109d55, type: 2}
-  - {fileID: 11400000, guid: 87cab57a73ed31d45b0a1771e5d06e53, type: 2}
   - {fileID: 11400000, guid: 8c520246115588c489e307adb0836e20, type: 2}
-  startPace: 0.48
-  finalPace: 0.9
-  secondsUntilFinalPace: 300
-  skyColor: {r: 0.02, g: 0.06, b: 0.09, a: 1}
-  backgroundTint: {r: 0.55, g: 0.9, b: 1, a: 1}
+  difficulty: 3
+  startPace: 0.36
+  finalPace: 0.55
+  skyColor: {r: 0.06, g: 0.05, b: 0.09, a: 1}
+  backgroundTint: {r: 0.72, g: 0.66, b: 0.95, a: 1}

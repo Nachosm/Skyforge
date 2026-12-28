@@ -12,20 +12,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8fe9137c00ce3704485582a8bda43f72, type: 3}
   m_Name: Level3
   m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.LevelDefinition
-  displayName: "J\xE9ghold"
-  description: "\xDAj: turb\xF3ker\xE9k, ionhajt\xF3m\u0171, k\xF6rf\u0171r\xE9sz,
-    energiapajzs. Gyors ellenfelek."
-  plan: {fileID: 11400000, guid: 2d9b1b2dc9a3cc8479e1288812105fe3, type: 2}
+  displayName: "Ac\xE9lbolyg\xF3"
+  description: "\u00daj: csatakorong, falt\u00f6r\u0151 kos.\nHatalmas \u00e9p\u00edtm\u00e9nyek \u00e9s egy l\u00e9gi er\u0151d."
+  plan: {fileID: 11400000, guid: 19fbaeb91f745fc4983f997c0dd2ef89, type: 2}
   parts:
+  - {fileID: 11400000, guid: cac33479eae0dab4284939e3b8dbfba9, type: 2}
   - {fileID: 11400000, guid: 5d1ef6081e7af614b921b26266f8d04e, type: 2}
-  - {fileID: 11400000, guid: ad55da737de83984bbb45f1ae7801118, type: 2}
   - {fileID: 11400000, guid: b9e6d19f609aa784aa6b41b0b0bb3b23, type: 2}
-  - {fileID: 11400000, guid: 4659be60a62f18c418e9b6e5a81f1ff2, type: 2}
-  - {fileID: 11400000, guid: 7b4919b11d8b4b94eabeb5fb487220c1, type: 2}
-  - {fileID: 11400000, guid: b18dc160af59d684bb39d9afba5458f2, type: 2}
-  - {fileID: 11400000, guid: ff0cee3eb35a8e140b8ec53b22a19fa8, type: 2}
-  startPace: 0.45
-  finalPace: 0.8
-  secondsUntilFinalPace: 290
-  skyColor: {r: 0.03, g: 0.06, b: 0.11, a: 1}
-  backgroundTint: {r: 0.72, g: 0.92, b: 1, a: 1}
+  - {fileID: 11400000, guid: b7b7353b86208554ba3b262046e6f316, type: 2}
+  - {fileID: 11400000, guid: 2a4716e478a48884db060a45de109d55, type: 2}
+  - {fileID: 11400000, guid: 87cab57a73ed31d45b0a1771e5d06e53, type: 2}
+  - {fileID: 11400000, guid: 8c520246115588c489e307adb0836e20, type: 2}
+  difficulty: 1
+  startPace: 0.33
+  finalPace: 0.48
+  skyColor: {r: 0.02, g: 0.06, b: 0.09, a: 1}
+  backgroundTint: {r: 0.55, g: 0.9, b: 1, a: 1}

@@ -20,7 +20,11 @@ namespace Skyforge.Game
         /// <summary>A következő hullámig hátralévő valós idő a jelenlegi tempónál.</summary>
         public float SecondsUntilNextWave => Schedule.SecondsUntilNextWave(battle.Pace);
 
-        private void Awake() => Schedule = battle.Level.Plan.CreateSchedule();
+        private void Awake()
+        {
+            Schedule = battle.Level.Plan.CreateSchedule();
+            battle.EnterStage(Schedule.Stage, Schedule.StageCount);
+        }
 
         private void Update()
         {
@@ -44,6 +48,7 @@ namespace Skyforge.Game
 
             if (Schedule.LaunchedWaves > launchedBefore)
             {
+                battle.EnterStage(Schedule.Stage, Schedule.StageCount);
                 (PickupType type, int row) = battle.Level.Plan.GetSupply(launchedBefore);
                 if (type != PickupType.None)
                 {

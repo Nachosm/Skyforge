@@ -69,6 +69,14 @@ namespace Skyforge.Core
         /// <summary>A következő hullám sorszáma, 1-től.</summary>
         public int NextWaveNumber => LaunchedWaves + 1;
 
+        /// <summary>A szünetekkel elválasztott szakaszok száma.</summary>
+        public int StageCount => (waves.Count - 1) / wavesPerBreak + 1;
+
+        /// <summary>
+        /// A jelenlegi szakasz, 0-tól. A szünet végén, a következő hullám indulásakor nő.
+        /// </summary>
+        public int Stage => Math.Max(0, LaunchedWaves - 1) / wavesPerBreak;
+
         /// <summary>Ennyi szünet kezdődött el vagy következik most.</summary>
         public int BreakNumber => LaunchedWaves / wavesPerBreak;
 

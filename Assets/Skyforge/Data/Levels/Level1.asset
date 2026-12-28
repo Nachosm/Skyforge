@@ -23,8 +23,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 2a4716e478a48884db060a45de109d55, type: 2}
   - {fileID: 11400000, guid: b18dc160af59d684bb39d9afba5458f2, type: 2}
   - {fileID: 11400000, guid: 4779ce75f8218664dbd7489e6e78d213, type: 2}
-  startPace: 0.4
-  finalPace: 0.65
-  secondsUntilFinalPace: 240
+  difficulty: 0
+  startPace: 0.3
+  finalPace: 0.42
   skyColor: {r: 0.045, g: 0.04, b: 0.1, a: 1}
   backgroundTint: {r: 1, g: 1, b: 1, a: 1}

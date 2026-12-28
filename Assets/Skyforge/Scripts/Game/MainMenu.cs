@@ -30,7 +30,7 @@ namespace Skyforge.Game
                 items.Add(new MenuItem
                 {
                     Label = () => $"{index + 1}. {level.DisplayName}{mark}",
-                    Detail = () => $"{level.Plan.Waves.Count} hullám. {level.Description}",
+                    Detail = () => $"Nehézség: {Describe(level.Difficulty)}. {level.Plan.Waves.Count} hullám.\n{level.Description}",
                     Select = () => GameSession.StartLevel(index)
                 });
             }
@@ -38,5 +38,13 @@ namespace Skyforge.Game
             items.Add(new MenuItem { Label = () => "Vissza", Select = ShowMain });
             menu.Open("Pályák", items, ShowMain);
         }
+
+        private static string Describe(Difficulty difficulty) => difficulty switch
+        {
+            Difficulty.Easy => "könnyű",
+            Difficulty.Medium => "közepes",
+            Difficulty.Hard => "nehéz",
+            _ => "nagyon nehéz"
+        };
     }
 }

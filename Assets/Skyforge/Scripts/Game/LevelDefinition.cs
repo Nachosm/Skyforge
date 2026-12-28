@@ -3,6 +3,14 @@ using UnityEngine;
 
 namespace Skyforge.Game
 {
+    public enum Difficulty
+    {
+        Easy,
+        Medium,
+        Hard,
+        VeryHard
+    }
+
     /// <summary>Egy pálya: hullámok, tempó és hangulat.</summary>
     [CreateAssetMenu(menuName = "Skyforge/Level", fileName = "NewLevel")]
     public class LevelDefinition : ScriptableObject
@@ -14,10 +22,11 @@ namespace Skyforge.Game
         [Tooltip("A pályán használható alkatrészek, építőoszloponként egy.")]
         [SerializeField] private PartDefinition[] parts;
 
-        [Header("A csata tempója: a játékidő és a valós idő aránya")]
+        [SerializeField] private Difficulty difficulty;
+
+        [Header("A csata tempója az első és az utolsó szakaszban; minden szünet után nő")]
         [SerializeField, Range(0.1f, 2f)] private float startPace = 0.4f;
         [SerializeField, Range(0.1f, 2f)] private float finalPace = 1f;
-        [SerializeField, Min(1f)] private float secondsUntilFinalPace = 240f;
 
         [Header("Hangulat")]
         [SerializeField] private Color skyColor = Color.black;
@@ -27,9 +36,9 @@ namespace Skyforge.Game
         public string Description => description;
         public WavePlan Plan => plan;
         public IReadOnlyList<PartDefinition> Parts => parts;
+        public Difficulty Difficulty => difficulty;
         public float StartPace => startPace;
         public float FinalPace => finalPace;
-        public float SecondsUntilFinalPace => secondsUntilFinalPace;
         public Color SkyColor => skyColor;
         public Color BackgroundTint => backgroundTint;
     }

@@ -29,7 +29,6 @@ namespace Skyforge.Game
         private readonly Dictionary<StructurePart, PartView> partViews = new Dictionary<StructurePart, PartView>();
         private readonly HashSet<StructurePart> aliveParts = new HashSet<StructurePart>();
         private readonly List<StructurePart> removedParts = new List<StructurePart>();
-        private float elapsedTime;
         private float unsimulatedBattleTime;
         private float unsimulatedDropTime;
 
@@ -39,7 +38,11 @@ namespace Skyforge.Game
         public bool HasNextLevel => GameSession.LevelIndex + 1 < levels.Levels.Count;
 
         /// <summary>A csata jelenlegi tempója a valós időhöz képest.</summary>
-        public float Pace => GamePace.At(elapsedTime, Level.StartPace, Level.FinalPace, Level.SecondsUntilFinalPace);
+        public float Pace => GamePace.At(Stage, StageCount, Level.StartPace, Level.FinalPace);
+
+        /// <summary>A szünetekkel elválasztott szakasz, 0-tól; szakaszonként gyorsul a csata.</summary>
+        public int Stage { get; private set; }
+        public int StageCount { get; private set; } = 1;
 
         /// <summary>A legutóbbi időlépés óta eltelt, még nem szimulált játékidő.</summary>
         public float UnsimulatedBattleTime => unsimulatedBattleTime;
@@ -54,6 +57,12 @@ namespace Skyforge.Game
         public float TravelledDistance { get; private set; }
 
         public void DeclareVictory() => IsWon = true;
+
+        public void EnterStage(int stage, int stageCount)
+        {
+            Stage = stage;
+            StageCount = stageCount;
+        }
 
         /// <summary>Egységet ad a harctérhez; a látványelemek innentől ehhez az objektumhoz tartoznak.</summary>
         public void Add(BattleUnit unit, IReadOnlyDictionary<GridCell, Transform> visualsByCell)
@@ -84,7 +93,6 @@ namespace Skyforge.Game
                 return;
             }
 
-            elapsedTime += Time.deltaTime;
             TravelledDistance += GroundSpeed * Pace * Time.deltaTime;
             unsimulatedDropTime += Time.deltaTime;
             while (unsimulatedDropTime >= GameRules.FixedTimeStep)
