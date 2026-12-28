@@ -33,7 +33,20 @@ namespace Skyforge.Tests
             Assert.That(menu.SelectedValue, Does.Contain("60%"));
 
             yield return Press(Key.Escape);
-            Assert.That(menu.Title, Is.EqualTo("Főmenü"));
+            Assert.That(menu.Title, Is.EqualTo("Main menu"));
+        }
+
+        [UnityTest]
+        public IEnumerator Settings_SwitchTheLanguageAtOnce()
+        {
+            yield return Press(Key.DownArrow, Key.Enter, Key.UpArrow, Key.UpArrow);
+            Assert.That(menu.SelectedValue, Does.Contain("English"));
+            yield return Press(Key.RightArrow);
+            Assert.That(Localization.Current, Is.EqualTo(Language.Hungarian));
+            Assert.That(menu.SelectedValue, Does.Contain("Magyar"));
+            Assert.That(menu.Title, Is.EqualTo("Beállítások"));
+            yield return Press(Key.LeftArrow);
+            Assert.That(menu.Title, Is.EqualTo("Settings"));
         }
 
         [UnityTest]
@@ -81,7 +94,7 @@ namespace Skyforge.Tests
         public IEnumerator EveryLevel_CanBeStarted([Values(0, 1, 2, 3, 4)] int levelIndex)
         {
             yield return Press(Key.Enter);
-            Assert.That(menu.Title, Is.EqualTo("Pályák"));
+            Assert.That(menu.Title, Is.EqualTo("Levels"));
             for (int i = 0; i < levelIndex; i++)
             {
                 yield return Press(Key.DownArrow);

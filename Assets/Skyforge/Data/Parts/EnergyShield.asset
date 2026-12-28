@@ -12,7 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1572b0488289c574597d75ca578cfd45, type: 3}
   m_Name: EnergyShield
   m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.PartDefinition
-  displayName: Energiapajzs
+  displayName:
+    english: "Energy shield"
+    hungarian: Energiapajzs
   type: 4
   visualId: energy_shield
   weight: 1

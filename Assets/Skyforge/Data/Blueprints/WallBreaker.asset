@@ -12,7 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1082050af9606e442bceadf3b833e4ff, type: 3}
   m_Name: WallBreaker
   m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.BlueprintDefinition
-  displayName: "Falbont\xF3"
+  displayName:
+    english: "Wall Breaker"
+    hungarian: "Falbont\xF3"
   entries:
   - part: {fileID: 11400000, guid: cac33479eae0dab4284939e3b8dbfba9, type: 2}
     cell: {x: 0, y: 0}

@@ -28,14 +28,16 @@ namespace Skyforge.Game
         {
             string steps = $"{battle.Stage + 1} / {battle.StageCount}";
             label.text = spawner.Schedule.Phase == WavePhase.Break
-                ? $"A szünet után gyorsabb: {battle.Stage + 2} / {battle.StageCount}"
-                : $"Tempó: {steps}";
+                ? Localization.Text("Faster after the break", "A szünet után gyorsabb") +
+                    $": {battle.Stage + 2} / {battle.StageCount}"
+                : Localization.Text($"Speed: {steps}", $"Tempó: {steps}");
 
             if (battle.Stage > shownStage)
             {
                 shownStage = battle.Stage;
                 bannerTime = BannerSeconds;
-                banner.text = $"Gyorsul a csata!\nTempó: {steps}";
+                banner.text = Localization.Text(
+                    $"Faster now!\nSpeed: {steps}", $"Gyorsul a csata!\nTempó: {steps}");
                 sounds.Play(Sound.PerfectBuild);
             }
 

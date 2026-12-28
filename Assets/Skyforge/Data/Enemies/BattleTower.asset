@@ -12,7 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: af0a87b1ce5baad44bed863024efe401, type: 3}
   m_Name: BattleTower
   m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.EnemyDesign
-  displayName: Harci torony
+  displayName:
+    english: "Battle tower"
+    hungarian: Harci torony
   entries:
   - part: {fileID: 11400000, guid: 2a4716e478a48884db060a45de109d55, type: 2}
     cell: {x: 1, y: 2}

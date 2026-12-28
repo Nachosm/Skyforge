@@ -540,7 +540,8 @@ MonoBehaviour:
     clip: {fileID: 8300000, guid: aa6d4542b3b1a7542b8b57eded95378c, type: 3}
     volume: 0.6
   controls: {fileID: -944628639613478452, guid: 81f1cbaaf3e201d4aa06f7433c2ba639, type: 3}
-  voiceSample: {fileID: 8300000, guid: 8897483a84480dd42b23df9e7bc76575, type: 3}
+  englishVoiceSample: {fileID: 8300000, guid: ba94cae2d3c4d27458e282cfc110a60a, type: 3}
+  hungarianVoiceSample: {fileID: 8300000, guid: 9ed62022919750a4082bcaa8ef761de6, type: 3}
 --- !u!82 &168667831
 AudioSource:
   m_ObjectHideFlags: 0

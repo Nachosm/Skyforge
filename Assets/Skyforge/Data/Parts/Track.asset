@@ -12,7 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1572b0488289c574597d75ca578cfd45, type: 3}
   m_Name: Track
   m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.PartDefinition
-  displayName: "L\xE1nctalp"
+  displayName:
+    english: "Track"
+    hungarian: "L\xE1nctalp"
   type: 0
   visualId: track
   weight: 5

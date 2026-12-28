@@ -28,7 +28,8 @@ namespace Skyforge.Game
         private void Update()
         {
             float health = battle.Simulation.Mothership.Health;
-            healthLabel.text = $"Anyahajó: {Mathf.CeilToInt(health)} / {Mothership.MaxHealth:0}";
+            healthLabel.text = Localization.Text("Hull", "Anyahajó") +
+                $": {Mathf.CeilToInt(health)} / {Mothership.MaxHealth:0}";
             endMessage.gameObject.SetActive(battle.IsOver);
             endMessage.color = battle.IsWon ? victoryColor : defeatColor;
             endMessage.text = DescribeEnd();
@@ -57,12 +58,18 @@ namespace Skyforge.Game
         {
             if (!battle.IsWon)
             {
-                return "Az anyahajó elpusztult!\nR: újra     Esc: menü";
+                return Localization.Text(
+                    "The mothership is lost!\nR: retry     Esc: menu",
+                    "Az anyahajó elpusztult!\nR: újra     Esc: menü");
             }
 
             return battle.HasNextLevel
-                ? "Pálya teljesítve!\nEnter: következő pálya\nR: újra     Esc: menü"
-                : "Győzelem!\nMinden pályát kibírtál.\nR: újra     Esc: menü";
+                ? Localization.Text(
+                    "Level complete!\nEnter: next level\nR: replay     Esc: menu",
+                    "Pálya teljesítve!\nEnter: következő pálya\nR: újra     Esc: menü")
+                : Localization.Text(
+                    "Victory!\nYou survived every level.\nR: replay     Esc: menu",
+                    "Győzelem!\nMinden pályát kibírtál.\nR: újra     Esc: menü");
         }
     }
 }

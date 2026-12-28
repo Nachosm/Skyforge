@@ -879,7 +879,8 @@ MonoBehaviour:
     clip: {fileID: 8300000, guid: aa6d4542b3b1a7542b8b57eded95378c, type: 3}
     volume: 0.6
   controls: {fileID: -944628639613478452, guid: 81f1cbaaf3e201d4aa06f7433c2ba639, type: 3}
-  voiceSample: {fileID: 8300000, guid: 8897483a84480dd42b23df9e7bc76575, type: 3}
+  englishVoiceSample: {fileID: 8300000, guid: ba94cae2d3c4d27458e282cfc110a60a, type: 3}
+  hungarianVoiceSample: {fileID: 8300000, guid: 9ed62022919750a4082bcaa8ef761de6, type: 3}
 --- !u!82 &168667831
 AudioSource:
   m_ObjectHideFlags: 0
@@ -1717,6 +1718,7 @@ GameObject:
   - component: {fileID: 420703514}
   - component: {fileID: 420703513}
   - component: {fileID: 420703512}
+  - component: {fileID: 420703515}
   m_Layer: 0
   m_Name: ControlsHelp
   m_TagString: Untagged
@@ -1732,9 +1734,10 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 420703511}
-  m_Text: "Bal / jobb ny\xEDl: v\xE1laszt\xE1s, mozgat\xE1s     Space: leereszt\xE9s,
-    ledob\xE1s     Fel ny\xEDl: vissza\nTab / le ny\xEDl: m\xE1sik \xE9p\xEDtm\xE9ny    
-    Enter: bevet\xE9s     M: n\xE9m\xEDt\xE1s     Esc: men\xFC"
+  m_Text: 'Left / right: select, move     Space: pick up, drop     Up: put back
+
+    Tab
+    / down: next build     Enter: deploy     M: mute     Esc: menu'
   m_OffsetZ: 0
   m_CharacterSize: 0.060937498
   m_LineSpacing: 1
@@ -1812,6 +1815,26 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &420703515
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 420703511}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 61fc2aa843a09a14fb7d32269f07f45f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.LocalizedLabel
+  text:
+    english: 'Left / right: select, move     Space: pick up, drop     Up: put back
+
+      Tab
+      / down: next build     Enter: deploy     M: mute     Esc: menu'
+    hungarian: "Bal / jobb ny\xEDl: v\xE1laszt\xE1s, mozgat\xE1s     Space: leereszt\xE9s,
+      ledob\xE1s     Fel ny\xEDl: vissza\nTab / le ny\xEDl: m\xE1sik \xE9p\xEDtm\xE9ny    
+      Enter: bevet\xE9s     M: n\xE9m\xEDt\xE1s     Esc: men\xFC"
 --- !u!1 &436484644
 GameObject:
   m_ObjectHideFlags: 0
@@ -2032,6 +2055,7 @@ GameObject:
   - component: {fileID: 515199715}
   - component: {fileID: 515199717}
   - component: {fileID: 515199716}
+  - component: {fileID: 515199718}
   m_Layer: 0
   m_Name: SlotHeading
   m_TagString: Untagged
@@ -2062,7 +2086,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 515199714}
-  m_Text: "\xC9p\xEDtm\xE9nyek"
+  m_Text: Builds
   m_OffsetZ: 0
   m_CharacterSize: 0.060937498
   m_LineSpacing: 1
@@ -2125,6 +2149,21 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &515199718
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 515199714}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 61fc2aa843a09a14fb7d32269f07f45f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.LocalizedLabel
+  text:
+    english: Builds
+    hungarian: "\xC9p\xEDtm\xE9nyek"
 --- !u!1 &557166629
 GameObject:
   m_ObjectHideFlags: 0
@@ -2987,6 +3026,7 @@ GameObject:
   - component: {fileID: 924586192}
   - component: {fileID: 924586194}
   - component: {fileID: 924586193}
+  - component: {fileID: 924586195}
   m_Layer: 0
   m_Name: ShipName
   m_TagString: Untagged
@@ -3017,7 +3057,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 924586191}
-  m_Text: "Anyahaj\xF3"
+  m_Text: Mothership
   m_OffsetZ: 0
   m_CharacterSize: 0.060937498
   m_LineSpacing: 1
@@ -3080,6 +3120,21 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &924586195
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 924586191}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 61fc2aa843a09a14fb7d32269f07f45f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.LocalizedLabel
+  text:
+    english: Mothership
+    hungarian: "Anyahaj\xF3"
 --- !u!1 &938620738
 GameObject:
   m_ObjectHideFlags: 0
@@ -3327,57 +3382,141 @@ MonoBehaviour:
   voice: {fileID: 950681032}
   entries:
   - line: 0
-    text: "Itt a kapit\xE1ny. \xC9p\xEDts j\xE1rm\u0171veket, \xE9s v\xE9dd meg az
-      anyahaj\xF3t!"
-    clip: {fileID: 8300000, guid: 2e7a54acbc73a624e8d95fcc30764622, type: 3}
+    text:
+      english: Good, you're awake. I fly the ship, you build the wheels. Let's not
+        swap.
+      hungarian: "J\xF3, hogy \xE9bren vagy. \xC9n vezetem a haj\xF3t, te \xE9p\xEDtesz.
+        Ne cser\xE9lj\xFCnk."
+    englishClip: {fileID: 8300000, guid: 9dd37a93bb1c5fe4b8fa89815e0a8079, type: 3}
+    hungarianClip: {fileID: 8300000, guid: 4e83ff954379267469335133450a4380, type: 3}
   - line: 1
-    text: "Figyelem! Ellens\xE9g k\xF6zeledik a talajon!"
-    clip: {fileID: 8300000, guid: 4227ac28936612648bfe07678c8d6da8, type: 3}
+    text:
+      english: Dust on the horizon. Something with wheels wants a word.
+      hungarian: "Porfelh\u0151 a l\xE1that\xE1ron. Valaki gurulva j\xF6n l\xE1togat\xF3ba."
+    englishClip: {fileID: 8300000, guid: 797a9fbb1cda0994887aefbc4ade0e55, type: 3}
+    hungarianClip: {fileID: 8300000, guid: 8bbaa5a0c67c5ef44b3ddcae2b5ab67c, type: 3}
+  - line: 1
+    text:
+      english: I can hear engines below. Ours are quieter.
+      hungarian: "Motorz\xFAg\xE1s odalentr\u0151l. A mieink halkabbak."
+    englishClip: {fileID: 8300000, guid: a8178a93ecf1c3d439da3a1381e681a3, type: 3}
+    hungarianClip: {fileID: 8300000, guid: b965cc48171dd2148b587191d4910dbf, type: 3}
   - line: 2
-    text: "Figyelem! Ellens\xE9g k\xF6zeledik a leveg\u0151ben!"
-    clip: {fileID: 8300000, guid: 91707f8bcb3c02644ae7f9dbb97bd166, type: 3}
+    text:
+      english: Shadows above the clouds. And I ordered clear skies.
+      hungarian: "\xC1rny\xE9kok a felh\u0151k f\xF6l\xF6tt. Pedig der\xFClt eget
+        rendeltem."
+    englishClip: {fileID: 8300000, guid: 6c0455ba55adcdb4581d646ae27cc145, type: 3}
+    hungarianClip: {fileID: 8300000, guid: a474319fdc2649044bde443affb0f277, type: 3}
+  - line: 2
+    text:
+      english: Look up. Those are not stars.
+      hungarian: "N\xE9zz fel. Azok nem csillagok."
+    englishClip: {fileID: 8300000, guid: 94de43862d1e7bd4886d382458f6ded9, type: 3}
+    hungarianClip: {fileID: 8300000, guid: 840a69587cf6eb14690e6197daf8a35a, type: 3}
   - line: 3
-    text: "Figyelem! Ellens\xE9g k\xF6zeledik a talajon \xE9s a leveg\u0151ben!"
-    clip: {fileID: 8300000, guid: 441406695edc9fe43b8548f5f455ba65, type: 3}
+    text:
+      english: High road and low road. They took both.
+      hungarian: "Fels\u0151 \xFAt, als\xF3 \xFAt. Mindkett\u0151t v\xE1lasztott\xE1k."
+    englishClip: {fileID: 8300000, guid: 3a2be950eea0b0b4e90915de3b022364, type: 3}
+    hungarianClip: {fileID: 8300000, guid: f9640894934ba3547982f3f4ff3bc3e6, type: 3}
+  - line: 3
+    text:
+      english: Wheels below, wings above. How thorough.
+      hungarian: "Kerekek lent, sz\xE1rnyak fent. Milyen alaposak."
+    englishClip: {fileID: 8300000, guid: bfd92268fba5d344fa73832b583745d7, type: 3}
+    hungarianClip: {fileID: 8300000, guid: 1d89993490ddf864caa59d06f5544004, type: 3}
   - line: 4
-    text: "\xC1tt\xF6rtek! Megs\xE9r\xFClt az anyahaj\xF3!"
-    clip: {fileID: 8300000, guid: f5ac7206815bb1e48881001aa2d73635, type: 3}
+    text:
+      english: That was my favourite hull plate.
+      hungarian: "Az volt a kedvenc burkol\xF3lemezem."
+    englishClip: {fileID: 8300000, guid: 4f83d7afd81a48242afe78084fe59c89, type: 3}
+    hungarianClip: {fileID: 8300000, guid: 1eaf4da2cafb33a4ba182ba14964b21a, type: 3}
+  - line: 4
+    text:
+      english: Ouch. We felt that one on the bridge.
+      hungarian: "Ezt a h\xEDdon is \xE9rezt\xFCk."
+    englishClip: {fileID: 8300000, guid: caabf66730a1afe47991c850c55c7030, type: 3}
+    hungarianClip: {fileID: 8300000, guid: d7e87940fc3bc19479845764333a52a7, type: 3}
   - line: 5
-    text: "\xC1tt\xF6rtek! Az anyahaj\xF3 kritikus \xE1llapotban!"
-    clip: {fileID: 8300000, guid: 1ef4f0b5ee1d0b84d9bfbf08812730b7, type: 3}
+    text:
+      english: The ship is held together by paint and optimism. Nothing else gets
+        through.
+      hungarian: "A haj\xF3t m\xE1r csak a fest\xE9k \xE9s a j\xF3kedvem tartja \xF6ssze.
+        T\xF6bb nem juthat \xE1t."
+    englishClip: {fileID: 8300000, guid: 145cd92708f829f4db45e84c7f680c13, type: 3}
+    hungarianClip: {fileID: 8300000, guid: b7941f15c2894fb4d8f331308eb31b3b, type: 3}
   - line: 6
-    text: "T\xF6k\xE9letes \xE9p\xEDt\xE9s!"
-    clip: {fileID: 8300000, guid: 8897483a84480dd42b23df9e7bc76575, type: 3}
+    text:
+      english: Straight from the blueprint. I may frame it.
+      hungarian: "Mintha a tervrajzb\xF3l l\xE9pett volna el\u0151. Bekereteztetem."
+    englishClip: {fileID: 8300000, guid: cd71d0332574f7840b67d85b7c4b718c, type: 3}
+    hungarianClip: {fileID: 8300000, guid: 5d5c7aab02ca6ba41bdd9f846c418017, type: 3}
+  - line: 6
+    text:
+      english: Now that is engineering.
+      hungarian: "Na, ezt h\xEDvom \xE9n m\xE9rn\xF6ki munk\xE1nak."
+    englishClip: {fileID: 8300000, guid: ba94cae2d3c4d27458e282cfc110a60a, type: 3}
+    hungarianClip: {fileID: 8300000, guid: 9ed62022919750a4082bcaa8ef761de6, type: 3}
   - line: 7
-    text: "Sz\xE9p munka! Most van egy kis sz\xFCnet. \xC9p\xEDtkezz, a k\xF6vetkez\u0151
-      hull\xE1m nemsok\xE1ra indul."
-    clip: {fileID: 8300000, guid: 61edfdc740f59e24fb9ed61e4ab89aaa, type: 3}
+    text:
+      english: Quiet at last. Tea for me, wrenches for you. When we move on, we move
+        faster.
+      hungarian: "V\xE9gre csend. Nekem tea, neked csavarkulcs. Ut\xE1na gyorsabban
+        megy\xFCnk tov\xE1bb."
+    englishClip: {fileID: 8300000, guid: 37a307087a419c44e815d39e4b004bca, type: 3}
+    hungarianClip: {fileID: 8300000, guid: afc48d590290585448695d438a8f09f5, type: 3}
   - line: 8
-    text: "J\xF3l haladunk. Pihenj egy kicsit, \xE9s k\xE9sz\xFClj, mert er\u0151sebb
-      ellenfelek j\xF6nnek."
-    clip: {fileID: 8300000, guid: 981322770861f094b8972474daa05549, type: 3}
+    text:
+      english: Catch your breath. I am opening the throttle after this one.
+      hungarian: "F\xFAjd ki magad. A sz\xFCnet ut\xE1n nagyobb g\xE1zt adok."
+    englishClip: {fileID: 8300000, guid: d7a1417db2666ec4091ab4ac38b69e83, type: 3}
+    hungarianClip: {fileID: 8300000, guid: ebb239181fa81294cb130e35fad4859e, type: 3}
   - line: 9
-    text: "T\xFAl vagyunk a fel\xE9n. Haszn\xE1ld ki a sz\xFCnetet, a k\xF6vetkez\u0151
-      hull\xE1m nemsok\xE1ra indul."
-    clip: {fileID: 8300000, guid: 03341288e315d4440ad337a2cf063e5c, type: 3}
+    text:
+      english: Last pit stop. After this, full speed.
+      hungarian: "Utols\xF3 meg\xE1ll\xF3. Innen m\xE1r teljes g\u0151zzel megy\xFCnk."
+    englishClip: {fileID: 8300000, guid: 8291c120e1fb2a24ea29818d7de114b1, type: 3}
+    hungarianClip: {fileID: 8300000, guid: 5044c6c83c098c44fa743144988e2e48, type: 3}
   - line: 10
-    text: "Ez az utols\xF3 hull\xE1m. Tarts ki!"
-    clip: {fileID: 8300000, guid: ef6e93bfb08952a4186791cbfabeb3ab, type: 3}
+    text:
+      english: These are the last of them. Let's make it a short goodbye.
+      hungarian: "\u0150k az utols\xF3k. Legyen r\xF6vid a b\xFAcs\xFA."
+    englishClip: {fileID: 8300000, guid: 0e5ec519b121b394b8e973f029bde31a, type: 3}
+    hungarianClip: {fileID: 8300000, guid: 18d5476780a28d9469c6ca04785d4d76, type: 3}
   - line: 11
-    text: "Gy\u0151zt\xFCnk! Minden hull\xE1mot kib\xEDrtunk. K\xF6sz\xF6n\xF6m!"
-    clip: {fileID: 8300000, guid: 6d2eef42569a6a74aafc954f28913fbc, type: 3}
+    text:
+      english: Listen. Nothing. My favourite sound. Well built, engineer.
+      hungarian: "Hallod? Semmi. A kedvenc hangom. Sz\xE9p munka volt, m\xE9rn\xF6k."
+    englishClip: {fileID: 8300000, guid: b364e47f3856096499af91a1bf6c8f57, type: 3}
+    hungarianClip: {fileID: 8300000, guid: 20d2eafc755644e469f502b1a5945975, type: 3}
   - line: 12
-    text: "Elvesztett\xFCk az anyahaj\xF3t."
-    clip: {fileID: 8300000, guid: dd3ea40a353df534f8d5085e80cd6291, type: 3}
+    text:
+      english: She was a good ship. Next time, we build her a better escort.
+      hungarian: "J\xF3 haj\xF3 volt. Legk\xF6zelebb jobb k\xEDs\xE9retet \xE9p\xEDt\xFCnk
+        neki."
+    englishClip: {fileID: 8300000, guid: 96b8612e9537173479ca9bb6d9c6cce1, type: 3}
+    hungarianClip: {fileID: 8300000, guid: 58c27529ffd5251438fcd12fe99e0ca5, type: 3}
   - line: 13
-    text: "Ut\xE1np\xF3tl\xE1s \xE9rkezik! Szedd fel egy j\xE1rm\u0171vel!"
-    clip: {fileID: 8300000, guid: 3b9098fdebbeab64795635b159262b73, type: 3}
+    text:
+      english: A crate adrift. Drive through it before somebody else does.
+      hungarian: "Egy gazd\xE1tlan l\xE1da sodr\xF3dik erre. Hajts \xE1t rajta, miel\u0151tt
+        m\xE1s teszi."
+    englishClip: {fileID: 8300000, guid: 3f16deb7f78e55f46804cf2056968cda, type: 3}
+    hungarianClip: {fileID: 8300000, guid: ce87a57f6493f7f48ab740b412fed350, type: 3}
   - line: 14
-    text: "Jav\xEDt\xF3k\xE9szlet a fed\xE9lzeten!"
-    clip: {fileID: 8300000, guid: 0f2ba8c85acc9ff4b9120702aa787bd3, type: 3}
+    text:
+      english: Fresh plating. She almost looks new.
+      hungarian: "Friss burkolat. Szinte \xFAjnak l\xE1tszik a haj\xF3."
+    englishClip: {fileID: 8300000, guid: f5c3b646dffbeb048b26632ef4b8064a, type: 3}
+    hungarianClip: {fileID: 8300000, guid: 00a71af85ada1524e8248cd96e430981, type: 3}
   - line: 15
-    text: "Gyors\xEDtott gy\xE1rt\xE1s bekapcsolva!"
-    clip: {fileID: 8300000, guid: bbd867f0463ccdd4ca49cf9127099808, type: 3}
+    text:
+      english: The workshop found the good coffee. Build while it lasts.
+      hungarian: "A m\u0171hely megtal\xE1lta a j\xF3 k\xE1v\xE9t. \xC9p\xEDts, am\xEDg
+        tart."
+    englishClip: {fileID: 8300000, guid: 73cc38ae90288fa46ae8326e0d85823e, type: 3}
+    hungarianClip: {fileID: 8300000, guid: 302cfe5f1d5f66347ab3238bdc8d490c, type: 3}
 --- !u!4 &950681031
 Transform:
   m_ObjectHideFlags: 0
@@ -6321,6 +6460,7 @@ GameObject:
   - component: {fileID: 1791465008}
   - component: {fileID: 1791465010}
   - component: {fileID: 1791465009}
+  - component: {fileID: 1791465011}
   m_Layer: 0
   m_Name: CaptainName
   m_TagString: Untagged
@@ -6351,7 +6491,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1791465007}
-  m_Text: "Kapit\xE1ny"
+  m_Text: Captain
   m_OffsetZ: 0
   m_CharacterSize: 0.060937498
   m_LineSpacing: 1
@@ -6414,6 +6554,21 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &1791465011
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1791465007}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 61fc2aa843a09a14fb7d32269f07f45f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.LocalizedLabel
+  text:
+    english: Captain
+    hungarian: "Kapit\xE1ny"
 --- !u!1 &1836720404
 GameObject:
   m_ObjectHideFlags: 0

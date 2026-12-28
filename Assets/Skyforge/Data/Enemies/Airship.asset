@@ -12,7 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: af0a87b1ce5baad44bed863024efe401, type: 3}
   m_Name: Airship
   m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.EnemyDesign
-  displayName: "L\xE9ghaj\xF3"
+  displayName:
+    english: "Airship"
+    hungarian: "L\xE9ghaj\xF3"
   entries:
   - part: {fileID: 11400000, guid: 971ddf3987c47ea4ca2b1c1246a71b7a, type: 2}
     cell: {x: 0, y: 1}

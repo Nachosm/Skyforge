@@ -42,12 +42,20 @@ namespace Skyforge.Game
             ShowMain();
         }
 
-        private void ShowMain() => menu.Open("Szünet", new List<MenuItem>
+        private void ShowMain() => menu.Open(() => Localization.Text("Paused", "Szünet"), new List<MenuItem>
         {
-            new MenuItem { Label = () => "Folytatás", Select = Resume },
+            new MenuItem { Label = () => Localization.Text("Resume", "Folytatás"), Select = Resume },
             new MenuItem { Label = () => SettingsPage.Title, Select = () => SettingsPage.Open(menu, sounds, ShowMain) },
-            new MenuItem { Label = () => "Pálya újrakezdése", Select = () => GameSession.StartLevel(GameSession.LevelIndex) },
-            new MenuItem { Label = () => "Kilépés a főmenübe", Select = GameSession.OpenMenu }
+            new MenuItem
+            {
+                Label = () => Localization.Text("Restart level", "Pálya újrakezdése"),
+                Select = () => GameSession.StartLevel(GameSession.LevelIndex)
+            },
+            new MenuItem
+            {
+                Label = () => Localization.Text("Quit to main menu", "Kilépés a főmenübe"),
+                Select = GameSession.OpenMenu
+            }
         }, Resume);
 
         private void Resume()

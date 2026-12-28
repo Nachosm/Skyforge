@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using Skyforge.Core;
@@ -6,7 +7,7 @@ using UnityEngine;
 
 namespace Skyforge.Game
 {
-    // A hangfájlok neve megegyezik az értékek nevével.
+    // A hangfájlok neve az értékek nevével kezdődik; több változatnál sorszám követi.
     public enum CaptainLine
     {
         Intro,
@@ -34,8 +35,11 @@ namespace Skyforge.Game
         private struct Entry
         {
             public CaptainLine line;
-            [TextArea] public string text;
-            public AudioClip clip;
+            public LocalizedText text;
+            public AudioClip englishClip;
+            public AudioClip hungarianClip;
+
+            public AudioClip Clip => Localization.Current == Language.Hungarian ? hungarianClip : englishClip;
         }
 
         // Hangolandó értékek.
@@ -54,8 +58,11 @@ namespace Skyforge.Game
         [SerializeField] private TextMesh messageLabel;
         [SerializeField] private SoundPlayer sounds;
         [SerializeField] private AudioSource voice;
+
+        [Tooltip("Egy helyzethez több mondat is tartozhat; ezek váltakoznak.")]
         [SerializeField] private Entry[] entries;
 
+        private readonly Dictionary<CaptainLine, int> lastVariants = new Dictionary<CaptainLine, int>();
         private float messageTime;
         private float alarmTime;
         private float lastHealth = Mothership.MaxHealth;
@@ -66,8 +73,7 @@ namespace Skyforge.Game
         public string Message { get; private set; }
         public bool IsSpeaking => voice.isPlaying;
 
-        private void Start() => Say(
-            CaptainLine.Intro, $"{GameSession.LevelIndex + 1}. pálya: {battle.Level.DisplayName}. Védd meg az anyahajót!");
+        private void Start() => Say(CaptainLine.Intro);
 
         private void Update()
         {
@@ -112,7 +118,7 @@ namespace Skyforge.Game
         }
 
         public void AnnouncePerfectBuild(string blueprintName) =>
-            Say(CaptainLine.PerfectBuild, $"Tökéletes építés! {blueprintName}.");
+            Say(CaptainLine.PerfectBuild, $"{blueprintName}!");
 
         public void AnnounceSupply() => Say(CaptainLine.SupplyIncoming);
 
@@ -139,9 +145,6 @@ namespace Skyforge.Game
             bool anyOnGround = enemies.Any(design => !IsFlying(design));
             bool isLast = spawner.Schedule.NextWaveNumber == spawner.Schedule.WaveCount;
 
-            string where = anyInAir && anyOnGround ? "a talajon és a levegőben"
-                : anyInAir ? "a levegőben"
-                : "a talajon";
             CaptainLine line = isLast ? CaptainLine.LastWave
                 : anyInAir && anyOnGround ? CaptainLine.WarningBoth
                 : anyInAir ? CaptainLine.WarningAir
@@ -150,21 +153,34 @@ namespace Skyforge.Game
             var names = enemies
                 .GroupBy(design => design.DisplayName)
                 .Select(group => group.Count() > 1 ? $"{group.Key} ×{group.Count()}" : group.Key);
-            string opening = isLast ? "Utolsó hullám!" : "Figyelem!";
-            Say(line, $"{opening} Jobbról, {where}: {string.Join(", ", names)}.");
+            Say(line, string.Join(", ", names));
             messageTime = spawner.SecondsUntilNextWave;
         }
 
-        /// <param name="text">A kiírt szöveg, ha részletesebb a kimondottnál.</param>
-        private void Say(CaptainLine line, string text = null)
+        /// <param name="details">Külön sorban kiírt részlet, amelyet a kapitány nem mond ki.</param>
+        private void Say(CaptainLine line, string details = null)
         {
-            Entry entry = entries.First(candidate => candidate.line == line);
-            ShowText(text ?? entry.text);
-            messageTime = SpeechDelay + entry.clip.length + ReadingSeconds;
+            Entry entry = ChooseVariant(line);
+            ShowText(details == null ? entry.text.Text : $"{entry.text.Text}\n{details}");
+            messageTime = SpeechDelay + entry.Clip.length + ReadingSeconds;
 
             voice.Stop();
-            voice.clip = entry.clip;
+            voice.clip = entry.Clip;
             voice.PlayDelayed(SpeechDelay);
+        }
+
+        /// <summary>Véletlen mondat a helyzethez, de kétszer egymás után nem ugyanaz.</summary>
+        private Entry ChooseVariant(CaptainLine line)
+        {
+            Entry[] variants = entries.Where(candidate => candidate.line == line).ToArray();
+            int index = UnityEngine.Random.Range(0, variants.Length);
+            if (lastVariants.TryGetValue(line, out int last) && index == last)
+            {
+                index = (index + 1) % variants.Length;
+            }
+
+            lastVariants[line] = index;
+            return variants[index];
         }
 
         private void ShowText(string text)
@@ -172,7 +188,7 @@ namespace Skyforge.Game
             if (Message != text)
             {
                 Message = text;
-                messageLabel.text = Wrap(text);
+                messageLabel.text = string.Join("\n", text.Split('\n').Select(Wrap));
             }
         }
 

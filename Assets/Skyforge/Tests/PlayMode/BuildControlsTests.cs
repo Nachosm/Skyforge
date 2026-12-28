@@ -262,12 +262,12 @@ namespace Skyforge.Tests
             yield return Press(Key.RightArrow, Key.RightArrow, Key.RightArrow);
             float normalAttack = controller.SelectedPart.Stats.Attack;
             yield return DropInto(3);
-            Assert.That(list.Matched?.DisplayName, Is.EqualTo("Kosfej"));
+            Assert.That(list.Matched?.DisplayName, Is.EqualTo("Ram Head"));
 
             yield return Press(Key.Enter);
             StructurePart drill = battle.Simulation.Units.Single().Structure.GetPart(new GridCell(3, 0));
             Assert.That(drill.Stats.Attack, Is.GreaterThan(normalAttack * 1.1f));
-            Assert.That(Object.FindFirstObjectByType<CaptainView>().Message, Does.Contain("Kosfej"));
+            Assert.That(Object.FindFirstObjectByType<CaptainView>().Message, Does.Contain("Ram Head"));
             Assert.That(list.Matched, Is.Null);
         }
 
@@ -326,7 +326,7 @@ namespace Skyforge.Tests
             yield return null;
             GameObject message = status.transform.Find("GameOver").gameObject;
             Assert.That(message.activeSelf);
-            Assert.That(message.GetComponent<TextMesh>().text, Does.StartWith("Pálya teljesítve"));
+            Assert.That(message.GetComponent<TextMesh>().text, Does.StartWith("Level complete"));
             Assert.That(battle.IsOver);
         }
 
@@ -498,11 +498,30 @@ namespace Skyforge.Tests
             Assert.That(preview.Summary, Is.Empty);
 
             yield return Press(Key.Space);
-            Assert.That(preview.Summary, Does.Contain("1. szint").And.Contain("Súly: 2").And.Contain("Épen érkezik"));
+            Assert.That(preview.Summary, Does.Contain("Altitude 1").And.Contain("Weight: 2").And.Contain("undamaged"));
             yield return Press(Key.UpArrow, Key.RightArrow, Key.RightArrow, Key.Space);
-            Assert.That(preview.Summary, Does.Contain("4. szint").And.Contain("Súly: -4"));
+            Assert.That(preview.Summary, Does.Contain("Altitude 4").And.Contain("Weight: -4"));
             yield return Press(Key.UpArrow, Key.RightArrow, Key.RightArrow, Key.Space);
-            Assert.That(preview.Summary, Does.Contain("1 alkatrész elpusztul"));
+            Assert.That(preview.Summary, Does.Contain("1 part will break"));
+        }
+
+        [UnityTest]
+        public IEnumerator Language_ChangesEveryLabelOfTheBattle()
+        {
+            string TextOf(string name) => GameObject.Find(name).GetComponent<TextMesh>().text;
+            string Blueprint() => Object.FindFirstObjectByType<BlueprintListView>()
+                .GetComponentsInChildren<TextMesh>()[0].text;
+            yield return null;
+            Assert.That(TextOf("SlotHeading"), Is.EqualTo("Builds"));
+            Assert.That(Blueprint(), Does.StartWith("Ram Head"));
+
+            Localization.Current = Language.Hungarian;
+            yield return null;
+            Assert.That(TextOf("SlotHeading"), Is.EqualTo("Építmények"));
+            Assert.That(TextOf("WaveLabel"), Does.Contain("hullám"));
+            Assert.That(TextOf("Health"), Does.StartWith("Anyahajó"));
+            Assert.That(TextOf("PaceLabel"), Does.StartWith("Tempó"));
+            Assert.That(Blueprint(), Does.StartWith("Kosfej"));
         }
 
         [UnityTest]
@@ -551,13 +570,13 @@ namespace Skyforge.Tests
             yield return null;
             Assert.That(forecast.IsWarning, Is.False);
             string label = GameObject.Find("WaveLabel").GetComponent<TextMesh>().text;
-            Assert.That(label, Does.StartWith("1 / 6. hullám").And.EndsWith("mp"));
+            Assert.That(label, Does.StartWith("Wave 1 / 6").And.EndsWith(" s"));
 
             Time.timeScale = 5f;
             yield return new WaitUntil(() => forecast.IsWarning);
             yield return null;
             Assert.That(battle.Simulation.Units, Is.Empty);
-            Assert.That(captain.Message, Does.Contain("Jobbról").And.Contain("talajon"));
+            Assert.That(captain.Message, Does.Contain("Drill cart"));
             Assert.That(forecast.Markers.Count, Is.EqualTo(1));
             Vector3 marker = forecast.Markers[0].transform.position;
             Assert.That(marker.x, Is.GreaterThan(ScreenLayout.Battle.XMax));
@@ -591,9 +610,18 @@ namespace Skyforge.Tests
             var battle = Object.FindFirstObjectByType<BattleRunner>();
             var captain = Object.FindFirstObjectByType<CaptainView>();
             yield return null;
+            string before = captain.Message;
             battle.Simulation.Mothership.TakeDamage(5f);
             yield return null;
-            Assert.That(captain.Message, Does.Contain("Áttörtek"));
+            yield return null;
+            Assert.That(captain.Message, Is.Not.EqualTo(before).And.Not.Empty);
+            string first = captain.Message;
+
+            // A következő áttörésnél más mondat jön.
+            battle.Simulation.Mothership.TakeDamage(5f);
+            yield return null;
+            yield return null;
+            Assert.That(captain.Message, Is.Not.EqualTo(first).And.Not.Empty);
         }
 
         [UnityTest]

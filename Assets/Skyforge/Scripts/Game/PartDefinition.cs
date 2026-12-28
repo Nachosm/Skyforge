@@ -12,7 +12,7 @@ namespace Skyforge.Game
     {
         private const float SmallestPositive = 0.01f;
 
-        [SerializeField] private string displayName;
+        [SerializeField] private LocalizedText displayName;
         [SerializeField] private PartType type;
 
         [Tooltip("Az alkatrész megjelenését azonosítja; minden alkatrésznél egyedi.")]
@@ -40,7 +40,7 @@ namespace Skyforge.Game
         [Tooltip("Visszatöltési idő másodpercben; a beépítéskor indul.")]
         [SerializeField, Min(0f)] private float cooldown;
 
-        public string DisplayName => displayName;
+        public string DisplayName => displayName.Text;
         public PartType Type => type;
         public string VisualId => visualId;
 

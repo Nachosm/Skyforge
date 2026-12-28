@@ -52,15 +52,17 @@ namespace Skyforge.Game
             switch (schedule.Phase)
             {
                 case WavePhase.Finished:
-                    return "Utolsó hullám!";
+                    return Localization.Text("Last wave!", "Utolsó hullám!");
                 case WavePhase.ClearingBeforeBreak:
-                    return "Szünet következik";
+                    return Localization.Text("Break ahead", "Szünet következik");
             }
 
             int seconds = Mathf.CeilToInt(spawner.SecondsUntilNextWave);
             return schedule.Phase == WavePhase.Break && !IsWarning
-                ? $"Szünet: {seconds} mp"
-                : $"{schedule.NextWaveNumber} / {schedule.WaveCount}. hullám: {seconds} mp";
+                ? Localization.Text($"Break: {seconds} s", $"Szünet: {seconds} mp")
+                : Localization.Text(
+                    $"Wave {schedule.NextWaveNumber} / {schedule.WaveCount}: {seconds} s",
+                    $"{schedule.NextWaveNumber} / {schedule.WaveCount}. hullám: {seconds} mp");
         }
 
         private static IEnumerable<float> OccupiedHeights(Structure structure)

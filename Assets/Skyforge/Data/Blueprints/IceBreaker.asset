@@ -12,7 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1082050af9606e442bceadf3b833e4ff, type: 3}
   m_Name: IceBreaker
   m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.BlueprintDefinition
-  displayName: "J\xE9gt\xF6r\u0151"
+  displayName:
+    english: "Ice Breaker"
+    hungarian: "J\xE9gt\xF6r\u0151"
   entries:
   - part: {fileID: 11400000, guid: 5d1ef6081e7af614b921b26266f8d04e, type: 2}
     cell: {x: 0, y: 0}

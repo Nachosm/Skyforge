@@ -12,7 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1572b0488289c574597d75ca578cfd45, type: 3}
   m_Name: IonEngine
   m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.PartDefinition
-  displayName: "Ionhajt\xF3m\u0171"
+  displayName:
+    english: "Ion engine"
+    hungarian: "Ionhajt\xF3m\u0171"
   type: 1
   visualId: ion_engine
   weight: -3

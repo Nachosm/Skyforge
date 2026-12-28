@@ -12,9 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8fe9137c00ce3704485582a8bda43f72, type: 3}
   m_Name: Level4
   m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.LevelDefinition
-  displayName: "J\xE9ghold"
-  description: "\xDAj: turb\xF3ker\xE9k, ionhajt\xF3m\u0171, k\xF6rf\u0171r\xE9sz,\nenergiapajzs.
-    Gyors ellenfelek."
+  displayName:
+    english: "Ice Moon"
+    hungarian: "J\xE9ghold"
+  description:
+    english: "New: turbo wheel, ion engine, circular saw,\nenergy shield. Fast enemies."
+    hungarian: "\u00daj: turb\u00f3ker\u00e9k, ionhajt\u00f3m\u0171, k\u00f6rf\u0171r\u00e9sz,\nenergiapajzs. Gyors ellenfelek."
   plan: {fileID: 11400000, guid: 2d9b1b2dc9a3cc8479e1288812105fe3, type: 2}
   parts:
   - {fileID: 11400000, guid: 5d1ef6081e7af614b921b26266f8d04e, type: 2}

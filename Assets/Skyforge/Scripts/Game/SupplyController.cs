@@ -59,7 +59,9 @@ namespace Skyforge.Game
             }
 
             fastBuildLabel.text = builder.FastBuildSeconds > 0f
-                ? $"Gyors gyártás: {Mathf.CeilToInt(builder.FastBuildSeconds)} mp"
+                ? Localization.Text(
+                    $"Fast build: {Mathf.CeilToInt(builder.FastBuildSeconds)} s",
+                    $"Gyors gyártás: {Mathf.CeilToInt(builder.FastBuildSeconds)} mp")
                 : string.Empty;
         }
 

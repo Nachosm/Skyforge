@@ -20,7 +20,7 @@ namespace Skyforge.Game
             public Vector2Int cell;
         }
 
-        [SerializeField] private string displayName;
+        [SerializeField] private LocalizedText displayName;
         [SerializeField] private Entry[] entries;
 
         [Header("Hangolandó szorzók; 1 = nincs bónusz")]
@@ -30,7 +30,7 @@ namespace Skyforge.Game
 
         private Blueprint blueprint;
 
-        public string DisplayName => displayName;
+        public string DisplayName => displayName.Text;
         public Blueprint Blueprint => blueprint ??= new Blueprint(
             GetParts().ToDictionary(placed => placed.Key, placed => placed.Value.Type), speed, attack, durability);
 
@@ -46,9 +46,9 @@ namespace Skyforge.Game
         public string DescribeBonus()
         {
             var lines = new List<string>();
-            AddLine(lines, speed, "sebesség");
-            AddLine(lines, attack, "támadás");
-            AddLine(lines, durability, "tartósság");
+            AddLine(lines, speed, Localization.Text("speed", "sebesség"));
+            AddLine(lines, attack, Localization.Text("attack", "támadás"));
+            AddLine(lines, durability, Localization.Text("durability", "tartósság"));
             return string.Join("\n", lines);
         }
 

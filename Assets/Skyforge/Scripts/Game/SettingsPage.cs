@@ -4,30 +4,44 @@ using UnityEngine;
 
 namespace Skyforge.Game
 {
-    /// <summary>A hangerők menüoldala; a főmenü és a szünet is ezt használja.</summary>
+    /// <summary>A hangerők és a nyelv menüoldala; a főmenü és a szünet is ezt használja.</summary>
     public static class SettingsPage
     {
-        public const string Title = "Beállítások";
+        public static string Title => Localization.Text("Settings", "Beállítások");
 
         private const int StepsToFull = 10;
 
         public static void Open(MenuView menu, SoundPlayer sounds, Action onBack) => menu.Open(
-            Title,
+            () => Title,
             new List<MenuItem>
             {
-                Volume("Fő hangerő", AudioChannel.Master, sounds),
-                Volume("Zene", AudioChannel.Music, sounds),
-                Volume("Effektek", AudioChannel.Effects, sounds),
-                Volume("Kapitány", AudioChannel.Voice, sounds),
-                new MenuItem { Label = () => "Vissza", Select = onBack }
+                Volume("Master", "Fő hangerő", AudioChannel.Master, sounds),
+                Volume("Music", "Zene", AudioChannel.Music, sounds),
+                Volume("Effects", "Effektek", AudioChannel.Effects, sounds),
+                Volume("Captain", "Kapitány", AudioChannel.Voice, sounds),
+                LanguageChoice(),
+                new MenuItem { Label = () => Localization.Text("Back", "Vissza"), Select = onBack }
             },
             onBack);
 
-        private static MenuItem Volume(string name, AudioChannel channel, SoundPlayer sounds) => new MenuItem
+        private static MenuItem LanguageChoice() => new MenuItem
         {
-            Label = () => name,
+            Label = () => Localization.Text("Language", "Nyelv"),
+            Value = () => Localization.Text("<  English  >", "<  Magyar  >"),
+            Detail = () => Localization.Text(
+                "Left / right arrow or click to change", "Bal / jobb nyíl vagy kattintás a váltáshoz"),
+
+            // Két nyelv van, ezért mindkét irány a másikra vált.
+            Adjust = _ => Localization.Current =
+                Localization.Current == Language.English ? Language.Hungarian : Language.English
+        };
+
+        private static MenuItem Volume(string english, string hungarian, AudioChannel channel, SoundPlayer sounds) => new MenuItem
+        {
+            Label = () => Localization.Text(english, hungarian),
             Value = () => $"-  {Mathf.RoundToInt(AudioLevels.Get(channel) * 100f)}%  +",
-            Detail = () => "Bal / jobb nyíl vagy kattintás a - és + jelre",
+            Detail = () => Localization.Text(
+                "Left / right arrow, or click - and +", "Bal / jobb nyíl vagy kattintás a - és + jelre"),
             Adjust = direction =>
             {
                 int step = Mathf.RoundToInt(AudioLevels.Get(channel) * StepsToFull) + direction;

@@ -12,9 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8fe9137c00ce3704485582a8bda43f72, type: 3}
   m_Name: Level2
   m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.LevelDefinition
-  displayName: "V\xF6r\xF6s sivatag"
-  description: "\xDAj: l\xE1nctalp, ballon, p\xE1nc\xE9llemez. P\xE1nc\xE9losok \xE9s
-    tornyok."
+  displayName:
+    english: "Red Desert"
+    hungarian: "V\xF6r\xF6s sivatag"
+  description:
+    english: "New: track, balloon, armor plate.\nPanzers and towers."
+    hungarian: "\u00daj: l\u00e1nctalp, ballon, p\u00e1nc\u00e9llemez.\nP\u00e1nc\u00e9losok \u00e9s tornyok."
   plan: {fileID: 11400000, guid: 7718a93c86259fa4ba258ce67d67add5, type: 2}
   parts:
   - {fileID: 11400000, guid: cba36c1e078fa184a9d53ac1fba51abc, type: 2}

@@ -12,11 +12,11 @@ namespace Skyforge.Game
 
         private void Start() => ShowMain();
 
-        private void ShowMain() => menu.Open("Főmenü", new List<MenuItem>
+        private void ShowMain() => menu.Open(() => Localization.Text("Main menu", "Főmenü"), new List<MenuItem>
         {
-            new MenuItem { Label = () => "Játék", Select = ShowLevels },
+            new MenuItem { Label = () => Localization.Text("Play", "Játék"), Select = ShowLevels },
             new MenuItem { Label = () => SettingsPage.Title, Select = () => SettingsPage.Open(menu, sounds, ShowMain) },
-            new MenuItem { Label = () => "Kilépés", Select = Application.Quit }
+            new MenuItem { Label = () => Localization.Text("Quit", "Kilépés"), Select = Application.Quit }
         });
 
         private void ShowLevels()
@@ -26,25 +26,28 @@ namespace Skyforge.Game
             {
                 int index = i;
                 LevelDefinition level = levels.Levels[i];
-                string mark = GameSession.IsCompleted(i) ? "  (kész)" : string.Empty;
+                bool isCompleted = GameSession.IsCompleted(i);
                 items.Add(new MenuItem
                 {
-                    Label = () => $"{index + 1}. {level.DisplayName}{mark}",
-                    Detail = () => $"Nehézség: {Describe(level.Difficulty)}. {level.Plan.Waves.Count} hullám.\n{level.Description}",
+                    Label = () => $"{index + 1}. {level.DisplayName}" +
+                        (isCompleted ? Localization.Text("  (done)", "  (kész)") : string.Empty),
+                    Detail = () => Localization.Text(
+                        $"Difficulty: {Describe(level.Difficulty)}. {level.Plan.Waves.Count} waves.\n",
+                        $"Nehézség: {Describe(level.Difficulty)}. {level.Plan.Waves.Count} hullám.\n") + level.Description,
                     Select = () => GameSession.StartLevel(index)
                 });
             }
 
-            items.Add(new MenuItem { Label = () => "Vissza", Select = ShowMain });
-            menu.Open("Pályák", items, ShowMain);
+            items.Add(new MenuItem { Label = () => Localization.Text("Back", "Vissza"), Select = ShowMain });
+            menu.Open(() => Localization.Text("Levels", "Pályák"), items, ShowMain);
         }
 
         private static string Describe(Difficulty difficulty) => difficulty switch
         {
-            Difficulty.Easy => "könnyű",
-            Difficulty.Medium => "közepes",
-            Difficulty.Hard => "nehéz",
-            _ => "nagyon nehéz"
+            Difficulty.Easy => Localization.Text("easy", "könnyű"),
+            Difficulty.Medium => Localization.Text("medium", "közepes"),
+            Difficulty.Hard => Localization.Text("hard", "nehéz"),
+            _ => Localization.Text("very hard", "nagyon nehéz")
         };
     }
 }

@@ -15,8 +15,8 @@ namespace Skyforge.Game
     [CreateAssetMenu(menuName = "Skyforge/Level", fileName = "NewLevel")]
     public class LevelDefinition : ScriptableObject
     {
-        [SerializeField] private string displayName;
-        [SerializeField, TextArea] private string description;
+        [SerializeField] private LocalizedText displayName;
+        [SerializeField] private LocalizedText description;
         [SerializeField] private WavePlan plan;
 
         [Tooltip("A pályán használható alkatrészek, építőoszloponként egy.")]
@@ -35,8 +35,8 @@ namespace Skyforge.Game
         [SerializeField] private Color skyColor = Color.black;
         [SerializeField] private Color backgroundTint = Color.white;
 
-        public string DisplayName => displayName;
-        public string Description => description;
+        public string DisplayName => displayName.Text;
+        public string Description => description.Text;
         public WavePlan Plan => plan;
         public IReadOnlyList<PartDefinition> Parts => parts;
         public IReadOnlyList<BlueprintDefinition> Blueprints => blueprints;

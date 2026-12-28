@@ -12,7 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1572b0488289c574597d75ca578cfd45, type: 3}
   m_Name: BatteringRam
   m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.PartDefinition
-  displayName: "Falt\xF6r\u0151 kos"
+  displayName:
+    english: "Battering ram"
+    hungarian: "Falt\xF6r\u0151 kos"
   type: 2
   visualId: battering_ram
   weight: 8

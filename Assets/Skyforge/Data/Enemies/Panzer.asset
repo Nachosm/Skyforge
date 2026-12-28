@@ -12,7 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: af0a87b1ce5baad44bed863024efe401, type: 3}
   m_Name: Panzer
   m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.EnemyDesign
-  displayName: "P\xE1nc\xE9los"
+  displayName:
+    english: "Panzer"
+    hungarian: "P\xE1nc\xE9los"
   entries:
   - part: {fileID: 11400000, guid: 8c520246115588c489e307adb0836e20, type: 2}
     cell: {x: 0, y: 1}

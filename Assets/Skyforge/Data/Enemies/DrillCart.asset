@@ -12,7 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: af0a87b1ce5baad44bed863024efe401, type: 3}
   m_Name: DrillCart
   m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.EnemyDesign
-  displayName: "F\xFAr\xF3s kocsi"
+  displayName:
+    english: "Drill cart"
+    hungarian: "F\xFAr\xF3s kocsi"
   entries:
   - part: {fileID: 11400000, guid: cba36c1e078fa184a9d53ac1fba51abc, type: 2}
     cell: {x: 0, y: 0}

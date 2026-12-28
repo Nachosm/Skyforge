@@ -114,10 +114,16 @@ namespace Skyforge.Game
             int damaged = current.Parts.Count(part => part.Outcome == PartOutcome.Damaged);
             summaryLabel.color = destroyed > 0 ? destroyedColor : damaged > 0 ? damagedColor : intactColor;
 
-            string outcome = destroyed > 0 ? $"{destroyed} alkatrész elpusztul"
-                : damaged > 0 ? $"{damaged} alkatrész megsérül"
-                : "Épen érkezik";
-            summaryLabel.text = $"{DescribeLevels(structure)}     Súly: {structure.Parts.Sum(part => part.Stats.Weight):0}\n{outcome}";
+            string outcome = destroyed > 0 ? Localization.Text(
+                    destroyed == 1 ? "1 part will break" : $"{destroyed} parts will break",
+                    $"{destroyed} alkatrész elpusztul")
+                : damaged > 0 ? Localization.Text(
+                    damaged == 1 ? "1 part will be damaged" : $"{damaged} parts will be damaged",
+                    $"{damaged} alkatrész megsérül")
+                : Localization.Text("Arrives undamaged", "Épen érkezik");
+            string weight = Localization.Text("Weight", "Súly");
+            summaryLabel.text = $"{DescribeLevels(structure)}     {weight}: " +
+                $"{structure.Parts.Sum(part => part.Stats.Weight):0}\n{outcome}";
         }
 
         /// <summary>
@@ -127,7 +133,8 @@ namespace Skyforge.Game
         {
             int lowest = Mathf.RoundToInt(Lift.TargetHeight(structure)) + 1;
             int highest = lowest + structure.HighestRow - structure.LowestRow;
-            return lowest == highest ? $"{lowest}. szint" : $"{lowest}–{highest}. szint";
+            string levels = lowest == highest ? $"{lowest}" : $"{lowest}–{highest}";
+            return Localization.Text($"Altitude {levels}", $"{levels}. szint");
         }
 
         private void MoveGhosts()

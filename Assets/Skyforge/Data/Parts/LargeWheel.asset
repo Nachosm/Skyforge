@@ -12,7 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1572b0488289c574597d75ca578cfd45, type: 3}
   m_Name: LargeWheel
   m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.PartDefinition
-  displayName: "Nagy ker\xE9k"
+  displayName:
+    english: "Large wheel"
+    hungarian: "Nagy ker\xE9k"
   type: 0
   visualId: wheel_large
   weight: 4

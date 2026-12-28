@@ -12,7 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: af0a87b1ce5baad44bed863024efe401, type: 3}
   m_Name: Bomber
   m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.EnemyDesign
-  displayName: "Bomb\xE1z\xF3"
+  displayName:
+    english: "Bomber"
+    hungarian: "Bomb\xE1z\xF3"
   entries:
   - part: {fileID: 11400000, guid: 7c83e046df19fb04bbf6afbdc7383bc3, type: 2}
     cell: {x: 1, y: 1}

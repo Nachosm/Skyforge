@@ -21,10 +21,10 @@ namespace Skyforge.Game
             public Vector2Int cell;
         }
 
-        [SerializeField] private string displayName;
+        [SerializeField] private LocalizedText displayName;
         [SerializeField] private Entry[] entries;
 
-        public string DisplayName => displayName;
+        public string DisplayName => displayName.Text;
 
         /// <summary>Új, ép szerkezet a balra néző terv alapján.</summary>
         public Structure CreateStructure()

@@ -12,7 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1572b0488289c574597d75ca578cfd45, type: 3}
   m_Name: LargeRocket
   m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.PartDefinition
-  displayName: "Nagy rak\xE9ta"
+  displayName:
+    english: "Large rocket"
+    hungarian: "Nagy rak\xE9ta"
   type: 1
   visualId: rocket_large
   weight: -8

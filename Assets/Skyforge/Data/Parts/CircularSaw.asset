@@ -12,7 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1572b0488289c574597d75ca578cfd45, type: 3}
   m_Name: CircularSaw
   m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.PartDefinition
-  displayName: "K\xF6rf\u0171r\xE9sz"
+  displayName:
+    english: "Circular saw"
+    hungarian: "K\xF6rf\u0171r\xE9sz"
   type: 2
   visualId: circular_saw
   weight: 3

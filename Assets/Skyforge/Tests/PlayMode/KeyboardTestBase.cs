@@ -25,6 +25,7 @@ namespace Skyforge.Tests
         private InputSettings.EditorInputBehaviorInPlayMode originalEditorBehavior;
         private float[] originalLevels;
         private bool[] originalProgress;
+        private Language originalLanguage;
 
         protected abstract string SceneName { get; }
 
@@ -45,6 +46,8 @@ namespace Skyforge.Tests
 
             originalLevels = Channels.Select(AudioLevels.Get).ToArray();
             originalProgress = Enumerable.Range(0, LevelCount).Select(GameSession.IsCompleted).ToArray();
+            originalLanguage = Localization.Current;
+            Localization.Current = Language.English;
             GameSession.LevelIndex = 0;
             keyboard = InputSystem.AddDevice<Keyboard>();
             yield return SceneManager.LoadSceneAsync(SceneName);
@@ -59,6 +62,7 @@ namespace Skyforge.Tests
             InputSystem.settings.backgroundBehavior = originalBackgroundBehavior;
             InputSystem.settings.editorInputBehaviorInPlayMode = originalEditorBehavior;
 
+            Localization.Current = originalLanguage;
             AudioLevels.IsMuted = false;
             for (int i = 0; i < Channels.Length; i++)
             {

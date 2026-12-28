@@ -39,7 +39,7 @@ namespace Skyforge.Game
             foreach (BlueprintDefinition definition in blueprints)
             {
                 Dictionary<GridCell, PartDefinition> parts = definition.GetParts();
-                var diagram = new GameObject(definition.DisplayName).transform;
+                var diagram = new GameObject(definition.name).transform;
                 diagram.SetParent(transform, false);
                 diagram.localPosition = new Vector3(items.Count * spacing, 0f, 0f);
                 diagram.localScale = Vector3.one * DiagramScale;
@@ -56,13 +56,25 @@ namespace Skyforge.Game
 
                 TextMesh label = Instantiate(labelTemplate, transform);
                 label.transform.localPosition += new Vector3(items.Count * spacing, 0f, 0f);
-                label.text = $"{definition.DisplayName}\n" +
-                    $"{LandingPreviewView.DescribeLevels(definition.CreateStructure())}\n{definition.DescribeBonus()}";
                 label.gameObject.SetActive(true);
                 items.Add(new Item { Definition = definition, Label = label, Highlight = highlight });
             }
 
+            RefreshTexts();
             Show(null);
+        }
+
+        private void OnEnable() => Localization.Changed += RefreshTexts;
+        private void OnDisable() => Localization.Changed -= RefreshTexts;
+
+        private void RefreshTexts()
+        {
+            foreach (Item item in items)
+            {
+                item.Label.text = $"{item.Definition.DisplayName}\n" +
+                    $"{LandingPreviewView.DescribeLevels(item.Definition.CreateStructure())}\n" +
+                    item.Definition.DescribeBonus();
+            }
         }
 
         public void Show(BlueprintDefinition matched)

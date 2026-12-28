@@ -15,7 +15,17 @@ A projekt az Universal Render Pipeline-t (URP) és az új Input Systemet haszná
 
 ## A játék célja
 
-Bírd ki egy pálya összes hullámát úgy, hogy az anyahajó életereje ne fogyjon el. Öt pálya van, mindegyik más alkatrészkészlettel, közben rövid szünetekkel. A hullámokkal érkező ládákat egy járművel szedheted fel: a zöld javítja az anyahajót, a sárga egy ideig gyorsítja a cooldownokat.
+Bírd ki egy pálya összes hullámát úgy, hogy az anyahajó életereje ne fogyjon el. Öt pálya van, egyre nehezebbek, mindegyik más alkatrészkészlettel. Néhány hullámonként rövid szünet jön; utána gyorsabb a csata. A hullámokkal érkező ládákat egy járművel szedheted fel: a zöld javítja az anyahajót, a sárga egy ideig gyorsítja a cooldownokat.
+
+## Építési tudnivalók
+
+- Kerékre érkezve a jármű sértetlen marad. A kerekek teherbírása véges, a túlterhelt alkatrész eltörik.
+- A rakéta és a ballon súlya negatív: két egységnyi súly egy szintet jelent. Az építőrács mellett olvasható, melyik szinten fog repülni a jármű, és épen érkezik-e.
+- Pályánként két tervrajz van felül, egy földi és egy légi. Aki pontosan megépíti, bónuszt kap; az azonos típusú alkatrészek felcserélhetők.
+
+## Nyelv
+
+A játék angolul indul. A *Settings → Language* sorban magyarra váltható, a kapitány hangja is.
 
 ## Irányítás
 

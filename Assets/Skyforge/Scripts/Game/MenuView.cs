@@ -43,6 +43,7 @@ namespace Skyforge.Game
         private IReadOnlyList<MenuItem> items = Array.Empty<MenuItem>();
         private InputActionMap actions;
         private Action back;
+        private Func<string> describeTitle;
         private int openedFrame;
         private Vector2 lastPointer;
 
@@ -55,12 +56,12 @@ namespace Skyforge.Game
         public Bounds GetValueBounds(int index) => values[index].GetComponent<Renderer>().bounds;
 
         /// <param name="onBack">Escape hatására fut; elhagyható.</param>
-        public void Open(string title, IReadOnlyList<MenuItem> menuItems, Action onBack = null, int selectedIndex = 0)
+        public void Open(Func<string> title, IReadOnlyList<MenuItem> menuItems, Action onBack = null, int selectedIndex = 0)
         {
             gameObject.SetActive(true);
             actions ??= controls.FindActionMap("Menu", throwIfNotFound: true);
             actions.Enable();
-            titleLabel.text = title;
+            describeTitle = title;
             items = menuItems;
             back = onBack;
             SelectedIndex = selectedIndex;
@@ -207,6 +208,7 @@ namespace Skyforge.Game
                 labels[i].color = values[i].color = i == SelectedIndex ? selectedColor : normalColor;
             }
 
+            titleLabel.text = describeTitle();
             detailLabel.text = items[SelectedIndex].Detail?.Invoke() ?? string.Empty;
         }
     }

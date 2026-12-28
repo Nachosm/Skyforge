@@ -12,7 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1082050af9606e442bceadf3b833e4ff, type: 3}
   m_Name: SkyHammer
   m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.BlueprintDefinition
-  displayName: "\xC9gi p\xF6r\xF6ly"
+  displayName:
+    english: "Sky Hammer"
+    hungarian: "\xC9gi p\xF6r\xF6ly"
   entries:
   - part: {fileID: 11400000, guid: b9e6d19f609aa784aa6b41b0b0bb3b23, type: 2}
     cell: {x: 0, y: 0}

@@ -12,7 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1082050af9606e442bceadf3b833e4ff, type: 3}
   m_Name: StormCrown
   m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.BlueprintDefinition
-  displayName: Viharkorona
+  displayName:
+    english: "Storm Crown"
+    hungarian: Viharkorona
   entries:
   - part: {fileID: 11400000, guid: 4659be60a62f18c418e9b6e5a81f1ff2, type: 2}
     cell: {x: 0, y: 0}

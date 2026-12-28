@@ -39,8 +39,9 @@ namespace Skyforge.Game
         [SerializeField] private Entry[] entries;
         [SerializeField] private InputActionAsset controls;
 
-        [Tooltip("Egy kapitánymondat, amellyel a beszéd hangereje kipróbálható.")]
-        [SerializeField] private AudioClip voiceSample;
+        [Header("Egy kapitánymondat, amellyel a beszéd hangereje kipróbálható")]
+        [SerializeField] private AudioClip englishVoiceSample;
+        [SerializeField] private AudioClip hungarianVoiceSample;
 
         private readonly Dictionary<Sound, float> lastPlayed = new Dictionary<Sound, float>();
         private AudioSource source;
@@ -69,9 +70,9 @@ namespace Skyforge.Game
             if (sampleSource == null)
             {
                 sampleSource = gameObject.AddComponent<AudioSource>();
-                sampleSource.clip = voiceSample;
             }
 
+            sampleSource.clip = Localization.Current == Language.Hungarian ? hungarianVoiceSample : englishVoiceSample;
             sampleSource.volume = AudioLevels.Get(AudioChannel.Voice);
             sampleSource.Play();
         }

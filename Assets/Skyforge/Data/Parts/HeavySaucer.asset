@@ -12,7 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1572b0488289c574597d75ca578cfd45, type: 3}
   m_Name: HeavySaucer
   m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.PartDefinition
-  displayName: Csatakorong
+  displayName:
+    english: "Battle saucer"
+    hungarian: Csatakorong
   type: 3
   visualId: saucer_heavy
   weight: 5

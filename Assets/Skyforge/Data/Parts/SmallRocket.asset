@@ -12,7 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1572b0488289c574597d75ca578cfd45, type: 3}
   m_Name: SmallRocket
   m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.PartDefinition
-  displayName: "Kis rak\xE9ta"
+  displayName:
+    english: "Small rocket"
+    hungarian: "Kis rak\xE9ta"
   type: 1
   visualId: rocket_small
   weight: -4

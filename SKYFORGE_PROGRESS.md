@@ -516,3 +516,24 @@ Tesztek: EditMode 186/186, PlayMode 37/37 sikeres. Renderelt kép átnézve.
 - `LevelDefinition.Blueprints` váltja a `BlueprintBook`-ot. A Páncélkocsi és a Rohampajzs kikerült, a többi régi rajz átalakult.
 
 Tesztek: EditMode 187/187, PlayMode 37/37 sikeres. Párbajteszt: a két rajz valamelyike a pálya ellenfeltípusainak legalább háromnegyedét feltartóztatja; feltartóztatott az, akinek a tömegéből legfeljebb a negyede jut át. Renderelt kép átnézve.
+
+### Módosítás – angol nyelv, új kapitányszövegek
+
+**DONE, 2026-12-28**, a felhasználó tesztelése alapján.
+
+- A játék angolul indul; a beállításokban magyarra váltható, és a választás megmarad. Minden felirat, név és leírás kétnyelvű (`Localization`, `LocalizedText`, `LocalizedLabel`).
+- A kapitány mind a 21 mondata új, könnyedebb hangvételű. A gyakori helyzetekhez két mondat tartozik, ezek váltakoznak. Az érkező ellenfelek neve külön sorban olvasható.
+- A kapitány angolul és magyarul is beszél, mindkét nyelven női hanggal és robotikus effekttel. Forrás: `CREDITS.md`.
+
+Tesztek: EditMode 191/191, PlayMode 39/39 sikeres. Renderelt kép mindkét nyelven átnézve. A beszédet Claude nem tudta meghallgatni.
+
+Nehézségpróba a 2026-12-28-i módosítások után, egyszeri szimulált játékossal, amely a tervrajzokat építi (az anyahajó végső életereje; „bónusz nélkül”: ugyanazok a járművek a tervrajz bónusza nélkül):
+
+| Építési idő | 1. | 2. | 3. | 4. | 5. |
+|---|---|---|---|---|---|
+| 8 mp | 50 | 50 | 50 | 50 | 50 |
+| 11 mp | 50 | 50 | 50 | 26 | 50 |
+| 14 mp | 50 | 50 | 50 | 37 | 37 |
+| 14 mp, bónusz nélkül | 50 | 29 | 37 | 21 | 42 |
+
+Ismert hibák: nincs. Ember még nem játszotta végig az új beállításokkal.

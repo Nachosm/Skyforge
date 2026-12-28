@@ -12,8 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8fe9137c00ce3704485582a8bda43f72, type: 3}
   m_Name: Level1
   m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.LevelDefinition
-  displayName: "Peremv\xE1ros"
-  description: "Alapk\xE9szlet. A v\xE9g\xE9n egy harci torony v\xE1r."
+  displayName:
+    english: "Border City"
+    hungarian: "Peremv\xE1ros"
+  description:
+    english: "Starter kit.\nA battle tower waits at the end."
+    hungarian: "Alapk\u00e9szlet.\nA v\u00e9g\u00e9n egy harci torony v\u00e1r."
   plan: {fileID: 11400000, guid: 36c304249b902504bb8774285dd27d01, type: 2}
   parts:
   - {fileID: 11400000, guid: cba36c1e078fa184a9d53ac1fba51abc, type: 2}

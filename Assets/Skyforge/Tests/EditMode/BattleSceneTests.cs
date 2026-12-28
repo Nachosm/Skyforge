@@ -58,8 +58,10 @@ namespace Skyforge.Tests
             {
                 UnityEditor.SerializedProperty entry = entries.GetArrayElementAtIndex(i);
                 lines.Add(entry.FindPropertyRelative("line").intValue);
-                Assert.That(entry.FindPropertyRelative("text").stringValue, Is.Not.Empty);
-                Assert.That(entry.FindPropertyRelative("clip").objectReferenceValue, Is.Not.Null);
+                Assert.That(entry.FindPropertyRelative("text.english").stringValue, Is.Not.Empty);
+                Assert.That(entry.FindPropertyRelative("text.hungarian").stringValue, Is.Not.Empty);
+                Assert.That(entry.FindPropertyRelative("englishClip").objectReferenceValue, Is.Not.Null);
+                Assert.That(entry.FindPropertyRelative("hungarianClip").objectReferenceValue, Is.Not.Null);
             }
 
             Assert.That(lines.Count, Is.EqualTo(System.Enum.GetValues(typeof(CaptainLine)).Length));
