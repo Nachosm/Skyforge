@@ -37,7 +37,7 @@ MonoBehaviour:
     supplyRow: 2
   - enemies:
     - {fileID: 11400000, guid: 129260363692fac4b8cbf510c9478f61, type: 2}
-    - {fileID: 11400000, guid: a663e03f4766b4d48b82bf8a8205d6d0, type: 2}
+    - {fileID: 11400000, guid: 4c7fe15435a4cbd4f95da0852a63b049, type: 2}
     cargo: 0200000000000000
     delay: 19
     supply: 0

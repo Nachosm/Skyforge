@@ -18,6 +18,9 @@ namespace Skyforge.Tests
     {
         private static readonly AudioChannel[] Channels = (AudioChannel[])Enum.GetValues(typeof(AudioChannel));
 
+        // A mentés gépszintű, ezért az egyszerre futó tesztek külön helyre írnak.
+        private static readonly string TestRoot = $"SkyforgeTest{System.Diagnostics.Process.GetCurrentProcess().Id}";
+
         private Keyboard keyboard;
         private InputSettings.BackgroundBehavior originalBackgroundBehavior;
         private InputSettings.EditorInputBehaviorInPlayMode originalEditorBehavior;
@@ -69,13 +72,14 @@ namespace Skyforge.Tests
             }
 
             UseTestProfiles();
+            PlayerPrefs.DeleteKey($"{TestRoot}.CurrentProfile");
             Profiles.Root = Profiles.DefaultRoot;
         }
 
         /// <summary>Üres, a játékosétól független mentés, hogy az igazi profilok érintetlenek maradjanak.</summary>
         private static void UseTestProfiles()
         {
-            Profiles.Root = "SkyforgeTest";
+            Profiles.Root = TestRoot;
             for (int i = 0; i < Profiles.MaxCount; i++)
             {
                 Profiles.Delete(i);

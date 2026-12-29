@@ -725,14 +725,14 @@ Ismert hibák: nincs. Ember még nem játszotta végig az új pályákat; a hang
 - Hat új eszköz (`PartDefinition.RequiredChapters`), amely az első fejezet után választható. Tizenkét új tervrajz készült velük, és a 16. pálya két tervrajza is ezeket használja.
 - Hét új ellenfél, négy zene, kilenc kapitánymondat két nyelven. A Leviatán szívósabb lett az új eszközök miatt.
 
-Tesztek: EditMode 245/245, PlayMode 71/71 sikeres. Renderelt képek átnézve.
+Tesztek: EditMode 245/245, PlayMode 72/72 sikeres. Renderelt képek átnézve.
 
 Nehézségpróba egyszeri szimulált játékossal, amely csak a pálya két tervrajzát építi (az anyahajó végső életereje az 50-ből):
 
 | Építési idő | 10. | 11. | 12. | 13. | 14. | 15. | 16. |
 |---|---|---|---|---|---|---|---|
-| 8 mp | 50 | 46 | 50 | 25 | 50 | 38 | 50 |
-| 11 mp | 50 | 46 | 37 | 25 | 50 | 34 | 50 |
+| 8 mp | 50 | 46 | 50 | 25 | 50 | 28 | 50 |
+| 11 mp | 50 | 46 | 37 | 25 | 50 | 46 | 50 |
 | 14 mp | 36 | 50 | 33 | 36 | 32 | 32 | 29 |
 
 Ismert hibák: nincs. Ember még nem játszotta végig az új pályákat; a hangokat és a zenét füllel senki sem ellenőrizte.

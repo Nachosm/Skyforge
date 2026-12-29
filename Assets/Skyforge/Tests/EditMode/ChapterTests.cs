@@ -41,7 +41,7 @@ namespace Skyforge.Tests
         public void FinishingTheLastLevelOfAChapter_CountsAsFinished()
         {
             string root = Profiles.Root;
-            Profiles.Root = "SkyforgeTest";
+            Profiles.Root = "SkyforgeChapterTest";
             try
             {
                 Profiles.Delete(Profiles.Current);
