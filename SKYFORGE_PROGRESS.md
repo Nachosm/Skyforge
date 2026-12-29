@@ -749,3 +749,28 @@ Ismert hibák: nincs. Ember még nem játszotta végig az új pályákat; a hang
 Tesztek: EditMode 246/246, PlayMode 74/74 sikeres. Renderelt képek átnézve.
 
 Ismert hibák: nincs.
+
+### Módosítás – űrállomásos fejezet
+
+**DONE, 2026-12-29**, a felhasználó kérésére.
+
+- Új második fejezet, „A blokád” (9–16. pálya); a féreglyuk a harmadik lett (17–24.). A mentett haladás a pályákkal együtt költözik.
+- Pályák: Külső dokk, Hangársor, Két állomás között, Mágneses burkolat, Lézerfolyosó, Napelemmező, Reaktorfedélzet, A Kapuőr. A 11. és a 14. pályának nincs talaja.
+- Új szabályok: lézerkapu (`LaserGate`), mágneses padló (a gravitációs hullám talajjal), pajzsgenerátor, valamint az alkatrészek képessége (`PartTrait`): tükör és stabilizátor.
+- Hét új állomási eszköz az 1. fejezet után; a hat hasadékeszköz mostantól a 2. fejezet után nyílik meg. Tizenhat új tervrajz, nyolc új ellenfél.
+- A Kapuőr magja addig sebezhetetlen, amíg van generátora.
+- Saját látványvilág (`Scenery`): fedélzet, felépítmények, óriáshajók és a távoli féreglyuk. Négy új zene, tizenegy új kapitánymondat két nyelven, nyolc új pályakép.
+
+Tesztek: EditMode 255/255, PlayMode 88/88 sikeres. Renderelt képek átnézve.
+
+Nehézségpróba egyszeri szimulált játékossal, amely csak a pálya két tervrajzát építi (az anyahajó végső életereje az 50-ből):
+
+| Építési idő | 9. | 10. | 11. | 12. | 13. | 14. | 15. | 16. |
+|---|---|---|---|---|---|---|---|---|
+| 8 mp | 25 | 29 | 32 | 50 | 45 | 50 | 32 | 50 |
+| 11 mp | 50 | 21 | 20 | 50 | 45 | 50 | 46 | 50 |
+| 14 mp | 50 | 21 | 20 | 50 | 45 | 50 | 46 | 43 |
+
+A harc a Kapuőrrel ebben a próbában 25–38 másodpercig tartott, tervrajzbónusz nélkül közel öt percig.
+
+Ismert hibák: nincs. Ember még nem játszotta végig az új pályákat; a hangokat és a zenét füllel senki sem ellenőrizte.

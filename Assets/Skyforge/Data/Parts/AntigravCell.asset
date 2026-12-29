@@ -17,7 +17,8 @@ MonoBehaviour:
     hungarian: "Antigravit\xE1ci\xF3s cella"
   type: 1
   visualId: antigrav_cell
-  requiredChapters: 1
+  requiredChapters: 2
+  trait: 0
   weight: -10
   mass: 2
   speed: 2

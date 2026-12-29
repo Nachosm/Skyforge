@@ -101,3 +101,27 @@ MonoBehaviour:
     prefab: {fileID: 4373791847187820604, guid: 638f54dd97f123e40af250d97c576618, type: 3}
   - visualId: star_disc
     prefab: {fileID: 4373791847187820604, guid: 4d4c9feb564036140844f2e05b340681, type: 3}
+  - visualId: mag_track
+    prefab: {fileID: 4373791847187820604, guid: ff1d2b3d9a7857e4e9457707f8d88709, type: 3}
+  - visualId: maglev_skate
+    prefab: {fileID: 4373791847187820604, guid: 2a16df45e5bc4da41aca8e016995cebb, type: 3}
+  - visualId: plasma_thruster
+    prefab: {fileID: 4373791847187820604, guid: 9947d7d650e5a69439d31b05ba811fcc, type: 3}
+  - visualId: rail_lance
+    prefab: {fileID: 4373791847187820604, guid: 4a308a046ee70e445bdad91de80f913c, type: 3}
+  - visualId: docking_claw
+    prefab: {fileID: 4373791847187820604, guid: b93bbeff86c579c4d93ba3f1665a92de, type: 3}
+  - visualId: mirror_plating
+    prefab: {fileID: 4373791847187820604, guid: 20fb18bac6e83834a80e571a6adb63e4, type: 3}
+  - visualId: gyro_disc
+    prefab: {fileID: 4373791847187820604, guid: 7ff8d8b322d490f468f9f4857af16a2a, type: 3}
+  - visualId: station_hull
+    prefab: {fileID: 4373791847187820604, guid: 9de07089a98f51e4dac6f6f80be55f7a, type: 3}
+  - visualId: station_core
+    prefab: {fileID: 4373791847187820604, guid: 4ada009367cb4d14893f7437ed11ea70, type: 3}
+  - visualId: shield_generator
+    prefab: {fileID: 4373791847187820604, guid: 92c70a0d53a95a9419c521de79653131, type: 3}
+  - visualId: station_cannon
+    prefab: {fileID: 4373791847187820604, guid: 5fcdddf771a80744f8e7e63159da3089, type: 3}
+  - visualId: station_engine
+    prefab: {fileID: 4373791847187820604, guid: d55a46b2129e38c4c8daa03e1d4fc7bb, type: 3}

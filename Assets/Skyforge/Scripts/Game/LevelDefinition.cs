@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Skyforge.Core;
@@ -12,6 +13,15 @@ namespace Skyforge.Game
         Hard,
         VeryHard,
         Extreme
+    }
+
+    // Az assetek a számértéket tárolják, ezért a meglévő értékek nem változhatnak.
+    /// <summary>A pálya látványvilága.</summary>
+    public enum Scenery
+    {
+        Planet = 0,
+        Wormhole = 1,
+        Station = 2
     }
 
     /// <summary>Egy pálya: hullámok, tempó és hangulat.</summary>
@@ -54,7 +64,7 @@ namespace Skyforge.Game
         [SerializeField] private GameObject distantBoss;
 
         [Tooltip("Ha nem üres, a lövések ezekben az oszlopokban nyíló hasadékokból jönnek, felváltva.")]
-        [SerializeField] private int[] riftColumns;
+        [SerializeField] private int[] riftColumns = Array.Empty<int>();
 
         [Header("A főellenség, amikor szembefordul")]
         [SerializeField] private EnemyDesign fightProjectile;
@@ -79,7 +89,17 @@ namespace Skyforge.Game
         [SerializeField, Min(0.5f)] private float gravityDuration = 3f;
 
         [Tooltip("Minden hullám után a következő magasságba megy át; 0 a legalsó szint.")]
-        [SerializeField] private int[] bossAltitudes;
+        [SerializeField] private int[] bossAltitudes = Array.Empty<int>();
+
+        [Header("Lézerkapu; oszlop nélkül nincs")]
+        [Tooltip("Ezekben az oszlopokban zár el, felváltva.")]
+        [SerializeField] private int[] gateColumns = Array.Empty<int>();
+
+        [Tooltip("A sugár legalsó sora, felváltva; 0 a talaj.")]
+        [SerializeField] private int[] gateRows = Array.Empty<int>();
+        [SerializeField, Range(1, 7)] private int gateHeight = 2;
+        [SerializeField, Min(5f)] private float gateInterval = 11f;
+        [SerializeField, Min(0.5f)] private float gateDuration = 4f;
 
         [Header("A kapitány mondatai")]
         [SerializeField] private CaptainLine introLine = CaptainLine.Intro;
@@ -93,6 +113,8 @@ namespace Skyforge.Game
         [SerializeField] private Material mapIcon;
 
         [Header("Hangulat")]
+        [SerializeField] private Scenery scenery;
+
         [Tooltip("A pálya zenéi, a nyugodttól a feszültig.")]
         [SerializeField] private AudioClip[] music;
         [SerializeField] private Color skyColor = Color.black;
@@ -129,11 +151,16 @@ namespace Skyforge.Game
         public GravityPulse CreateGravityPulse() => new GravityPulse(gravityInterval, gravityDuration);
         public IReadOnlyList<int> BossAltitudes => bossAltitudes;
 
+        public bool HasLaserGates => gateColumns.Length > 0;
+        public LaserGate CreateLaserGate() =>
+            new LaserGate(gateColumns, gateRows, gateHeight, gateInterval, gateDuration);
+
         public CaptainLine IntroLine => introLine;
         public CaptainLine BossLine => bossLine;
         public IReadOnlyList<AudioClip> Music => music;
         public Texture2D Picture => picture;
         public Material MapIcon => mapIcon;
+        public Scenery Scenery => scenery;
         public Color SkyColor => skyColor;
         public Color BackgroundTint => backgroundTint;
     }

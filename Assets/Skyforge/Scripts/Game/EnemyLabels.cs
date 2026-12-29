@@ -73,6 +73,13 @@ namespace Skyforge.Game
             if (unit.IsBoss)
             {
                 string core = Localization.Text("Core", "Mag");
+                if (unit.IsShielded)
+                {
+                    int generators = unit.Structure.Parts.Count(part => part.Stats.Trait == PartTrait.ShieldGenerator);
+                    return Localization.Text(
+                        $"{core} shielded: {generators} generators", $"{core} pajzs alatt: {generators} generátor");
+                }
+
                 return $"{core}: {Mathf.CeilToInt(unit.Core.Durability)} / {unit.Core.Stats.Durability:0}";
             }
 

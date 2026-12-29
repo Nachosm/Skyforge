@@ -1,0 +1,66 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af0a87b1ce5baad44bed863024efe401, type: 3}
+  m_Name: Gatekeeper
+  m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.EnemyDesign
+  displayName:
+    english: Gatekeeper
+    hungarian: "Kapu\u0151r"
+  entries:
+  - part: {fileID: 11400000, guid: 00417a69449e55a4c8d4356398f12eb2, type: 2}
+    cell: {x: 2, y: 0}
+  - part: {fileID: 11400000, guid: 00417a69449e55a4c8d4356398f12eb2, type: 2}
+    cell: {x: 3, y: 0}
+  - part: {fileID: 11400000, guid: 3580b60f3533de24fab504f6dad43b23, type: 2}
+    cell: {x: 4, y: 0}
+  - part: {fileID: 11400000, guid: 8ed6755183a592c4da0febf81d27524e, type: 2}
+    cell: {x: 0, y: 1}
+  - part: {fileID: 11400000, guid: 00417a69449e55a4c8d4356398f12eb2, type: 2}
+    cell: {x: 1, y: 1}
+  - part: {fileID: 11400000, guid: 00417a69449e55a4c8d4356398f12eb2, type: 2}
+    cell: {x: 2, y: 1}
+  - part: {fileID: 11400000, guid: 00417a69449e55a4c8d4356398f12eb2, type: 2}
+    cell: {x: 3, y: 1}
+  - part: {fileID: 11400000, guid: 00417a69449e55a4c8d4356398f12eb2, type: 2}
+    cell: {x: 4, y: 1}
+  - part: {fileID: 11400000, guid: 20de3cdf316e51349b0111f643324c50, type: 2}
+    cell: {x: 5, y: 1}
+  - part: {fileID: 11400000, guid: 8ed6755183a592c4da0febf81d27524e, type: 2}
+    cell: {x: 0, y: 2}
+  - part: {fileID: 11400000, guid: 00417a69449e55a4c8d4356398f12eb2, type: 2}
+    cell: {x: 1, y: 2}
+  - part: {fileID: 11400000, guid: 0237fcd9ca314cb47b1b33eb837669a7, type: 2}
+    cell: {x: 2, y: 2}
+  - part: {fileID: 11400000, guid: 00417a69449e55a4c8d4356398f12eb2, type: 2}
+    cell: {x: 3, y: 2}
+  - part: {fileID: 11400000, guid: 00417a69449e55a4c8d4356398f12eb2, type: 2}
+    cell: {x: 4, y: 2}
+  - part: {fileID: 11400000, guid: 8ed6755183a592c4da0febf81d27524e, type: 2}
+    cell: {x: 0, y: 3}
+  - part: {fileID: 11400000, guid: 00417a69449e55a4c8d4356398f12eb2, type: 2}
+    cell: {x: 1, y: 3}
+  - part: {fileID: 11400000, guid: 00417a69449e55a4c8d4356398f12eb2, type: 2}
+    cell: {x: 2, y: 3}
+  - part: {fileID: 11400000, guid: 00417a69449e55a4c8d4356398f12eb2, type: 2}
+    cell: {x: 3, y: 3}
+  - part: {fileID: 11400000, guid: 00417a69449e55a4c8d4356398f12eb2, type: 2}
+    cell: {x: 4, y: 3}
+  - part: {fileID: 11400000, guid: 20de3cdf316e51349b0111f643324c50, type: 2}
+    cell: {x: 5, y: 3}
+  - part: {fileID: 11400000, guid: 00417a69449e55a4c8d4356398f12eb2, type: 2}
+    cell: {x: 2, y: 4}
+  - part: {fileID: 11400000, guid: 00417a69449e55a4c8d4356398f12eb2, type: 2}
+    cell: {x: 3, y: 4}
+  - part: {fileID: 11400000, guid: 3580b60f3533de24fab504f6dad43b23, type: 2}
+    cell: {x: 4, y: 4}
+  isBoss: 1
+  coreCell: {x: 2, y: 2}

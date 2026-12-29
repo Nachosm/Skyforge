@@ -15,12 +15,16 @@ namespace Skyforge.Tests
             .Where(part => part.RequiredChapters > 0).ToArray();
 
         [Test]
-        public void FirstChapterHasGround_SecondIsTheWormhole()
+        public void Chapters_GoFromTheGroundThroughTheStationsToTheWormhole()
         {
             LevelList list = Levels();
-            Assert.That(list.Chapters.Select(chapter => chapter.Levels.Count), Is.EqualTo(new[] { 8, 8 }));
+            Assert.That(list.Chapters.Select(chapter => chapter.Levels.Count), Is.EqualTo(new[] { 8, 8, 8 }));
             Assert.That(list.Chapters[0].Levels.All(level => level.HasGround));
-            Assert.That(list.Chapters[1].Levels.Any(level => level.HasGround), Is.False);
+            Assert.That(list.Chapters[1].Levels.Select(level => level.HasGround), Has.Member(true).And.Member(false));
+            Assert.That(list.Chapters[2].Levels.Any(level => level.HasGround), Is.False);
+            Assert.That(
+                list.Chapters.Select(chapter => chapter.Levels.Select(level => level.Scenery).Distinct().Single()),
+                Is.EqualTo(new[] { Scenery.Planet, Scenery.Station, Scenery.Wormhole }));
             Assert.That(list.Levels, Is.Unique);
             Assert.That(list.Levels.Count, Is.EqualTo(GameSession.MaxLevels), "minden pálya haladása menthető");
             Assert.That(list.Chapters.Select(chapter => chapter.DisplayName), Is.Unique.And.All.Not.Empty);
@@ -42,8 +46,8 @@ namespace Skyforge.Tests
             LevelList list = Levels();
             Assert.That(list.FirstLevelOf(0), Is.EqualTo(0));
             Assert.That(list.FirstLevelOf(1), Is.EqualTo(8));
-            Assert.That(new[] { 0, 7, 8, 15 }.Select(list.ChapterOf), Is.EqualTo(new[] { 0, 0, 1, 1 }));
-            Assert.That(Enumerable.Range(0, 16).Where(list.IsLastOfChapter), Is.EqualTo(new[] { 7, 15 }));
+            Assert.That(new[] { 0, 7, 8, 15, 16, 23 }.Select(list.ChapterOf), Is.EqualTo(new[] { 0, 0, 1, 1, 2, 2 }));
+            Assert.That(Enumerable.Range(0, 24).Where(list.IsLastOfChapter), Is.EqualTo(new[] { 7, 15, 23 }));
         }
 
         [Test]
@@ -70,22 +74,35 @@ namespace Skyforge.Tests
         }
 
         [Test]
-        public void UnlockedParts_BelongToTheSecondChapterAndHaveBlueprints()
+        public void UnlockedParts_BelongToTheirChapterAndHaveBlueprints()
         {
-            PartDefinition[] unlocked = UnlockedParts();
-            Assert.That(unlocked.Length, Is.EqualTo(6));
-            Assert.That(unlocked.Select(part => part.RequiredChapters), Is.All.EqualTo(1));
-
             LevelList list = Levels();
-            Assert.That(list.Chapters[0].Levels.SelectMany(level => level.Parts).Intersect(unlocked), Is.Empty);
-            HashSet<PartDefinition> inBlueprints = list.Chapters[1].Levels
-                .SelectMany(level => level.Blueprints).SelectMany(blueprint => blueprint.GetParts().Values).ToHashSet();
-            Assert.That(unlocked.All(inBlueprints.Contains), "minden új eszközhöz van tervrajz");
-            foreach (LevelDefinition level in list.Chapters[1].Levels.Skip(1))
+            for (int chapter = 1; chapter < list.Chapters.Count; chapter++)
             {
+                PartDefinition[] unlocked = UnlockedParts().Where(part => part.RequiredChapters == chapter).ToArray();
+                Assert.That(unlocked, Is.Not.Empty);
                 Assert.That(
-                    level.Blueprints.All(blueprint => blueprint.GetParts().Values.Intersect(unlocked).Any()), level.name);
+                    list.Chapters.Take(chapter).SelectMany(earlier => earlier.Levels).SelectMany(level => level.Parts).Intersect(unlocked),
+                    Is.Empty, "korábbi fejezet nem ajánlhatja");
+                HashSet<PartDefinition> inBlueprints = list.Chapters[chapter].Levels
+                    .SelectMany(level => level.Blueprints).SelectMany(blueprint => blueprint.GetParts().Values).ToHashSet();
+                Assert.That(unlocked.All(inBlueprints.Contains), "minden új eszközhöz van tervrajz");
+                foreach (LevelDefinition level in list.Chapters[chapter].Levels.Skip(1))
+                {
+                    Assert.That(
+                        level.Blueprints.All(blueprint => blueprint.GetParts().Values.Intersect(unlocked).Any()), level.name);
+                }
             }
+        }
+
+        [Test]
+        public void PartsOfAChapter_StayAvailableLater()
+        {
+            LevelList list = Levels();
+            PartDefinition[] station = UnlockedParts().Where(part => part.RequiredChapters == 1).ToArray();
+            LevelDefinition wormhole = list.Chapters[2].Levels[1];
+            Assert.That(station.Count(wormhole.Allows), Is.EqualTo(station.Count(part => part.Type != Core.PartType.Wheel)));
+            Assert.That(station.Any(part => part.Stats.Trait == Core.PartTrait.Stabilizer && wormhole.Allows(part)));
         }
     }
 }

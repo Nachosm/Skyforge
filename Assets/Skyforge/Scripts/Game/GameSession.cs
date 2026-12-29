@@ -14,7 +14,12 @@ namespace Skyforge.Game
         private const char LoadoutSeparator = ',';
 
         // A pályák sorrendje megváltozott; a mentett haladás az eredeti sorszámukhoz tartozik.
-        private static readonly int[] SavedIndices = { 0, 1, 4, 2, 3, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15, 9 };
+        private static readonly int[] SavedIndices = 
+        {
+            0, 1, 4, 2, 3, 5, 6, 7,
+            16, 17, 18, 19, 20, 21, 22, 23,
+            8, 10, 11, 12, 13, 14, 15, 9
+        };
 
         /// <summary>A kiválasztott pálya sorszáma, 0-tól.</summary>
         public static int LevelIndex { get; set; }

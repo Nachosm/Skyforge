@@ -1,0 +1,76 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8fe9137c00ce3704485582a8bda43f72, type: 3}
+  m_Name: Level18
+  m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.LevelDefinition
+  displayName:
+    english: Gravity Tides
+    hungarian: "Gravit\xE1ci\xF3s dag\xE1ly"
+  description:
+    english: 'Gravity comes in waves, and each one pulls
+
+      your vehicles two
+      levels down.'
+    hungarian: "Hull\xE1mokban j\xF6n a gravit\xE1ci\xF3, \xE9s mindegyik\nk\xE9t
+      szinttel h\xFAzza lejjebb a j\xE1rm\u0171veidet."
+  plan: {fileID: 11400000, guid: 0fda483b7728f3b42899c25a7642bd15, type: 2}
+  advice:
+    english: Whatever flies below altitude 3 is lost in the waves, unless it carries
+      a gyro disc from the stations.
+    hungarian: "Ami a 3. szint alatt rep\xFCl, a hull\xE1mokban elv\xE9sz, kiv\xE9ve,
+      ha \xE1llom\xE1sbeli giroszk\xF3pkorong van rajta."
+  parts:
+  - {fileID: 11400000, guid: 4659be60a62f18c418e9b6e5a81f1ff2, type: 2}
+  - {fileID: 11400000, guid: 1a93cd97354f2974cb4ca188fa81dd8c, type: 2}
+  - {fileID: 11400000, guid: a5b62f8cf914f02449f4a2294afc4455, type: 2}
+  - {fileID: 11400000, guid: 574d600f83d6ecb408ef26fdb1c43051, type: 2}
+  - {fileID: 11400000, guid: 971ddf3987c47ea4ca2b1c1246a71b7a, type: 2}
+  - {fileID: 11400000, guid: 9fbec6e194430ea4cae74c66eaa0f349, type: 2}
+  - {fileID: 11400000, guid: 493ae76c2eef88b43b00513eccde1fb7, type: 2}
+  blueprints:
+  - {fileID: 11400000, guid: f08c1c9787fe67b4eb0f4f76ff1cab33, type: 2}
+  - {fileID: 11400000, guid: 6db97295ed10ca94ba2b3552ab420cc0, type: 2}
+  difficulty: 4
+  hasGround: 0
+  startPace: 0.42
+  finalPace: 0.59
+  bossProjectile: {fileID: 0}
+  shotInterval: 7
+  shotRows: 
+  distantBoss: {fileID: 0}
+  riftColumns: 
+  fightProjectile: {fileID: 0}
+  fightShotInterval: 5
+  escorts: []
+  escortCargo: 
+  escortInterval: 8
+  maxEscorts: 3
+  gravityPull: 2
+  gravityInterval: 16
+  gravityDuration: 3
+  bossAltitudes: 
+  gateColumns: 
+  gateRows: 
+  gateHeight: 2
+  gateInterval: 11
+  gateDuration: 4
+  introLine: 26
+  bossLine: 20
+  picture: {fileID: 2800000, guid: 165f2f109fa0764468a2d8aa60f67c68, type: 3}
+  mapIcon: {fileID: 2100000, guid: 66427fe51b19d4a40b7d386bf632b39c, type: 2}
+  scenery: 1
+  music:
+  - {fileID: 8300000, guid: 4df2dad1d8363b6fe233daab4b99e982, type: 3}
+  - {fileID: 8300000, guid: aea0e3215582b861035c3a4f26ab5866, type: 3}
+  - {fileID: 8300000, guid: fc582deac2dedf0076d2f92e15c310ca, type: 3}
+  skyColor: {r: 0.03, g: 0.01, b: 0.1, a: 1}
+  backgroundTint: {r: 0.75, g: 0.8, b: 1.25, a: 1}

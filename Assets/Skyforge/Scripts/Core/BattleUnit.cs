@@ -104,6 +104,12 @@ namespace Skyforge.Core
         public StructurePart Core { get; private set; }
         public bool IsBoss => Core != null;
 
+        /// <summary>A főellenség magját pajzs védi, amíg van generátora.</summary>
+        public bool IsShielded => IsBoss && Structure.Has(PartTrait.ShieldGenerator);
+
+        /// <summary>Sebezhető-e most az alkatrész.</summary>
+        public bool CanBeDamaged(StructurePart part) => part != Core || !IsShielded;
+
         /// <summary>Kilőtt lövedék, amely a megadott sorban egyenesen repül.</summary>
         public bool IsProjectile { get; private set; }
 

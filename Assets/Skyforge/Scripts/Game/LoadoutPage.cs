@@ -24,7 +24,9 @@ namespace Skyforge.Game
         }
 
         private const int DefaultColumns = 8;
-        private const int Rows = 3;
+
+        // Teljes méretű mezőkkel ennyi sor fér ki.
+        private const float FullSizeRows = 3.3f;
 
         [SerializeField] private InputActionAsset controls;
         [SerializeField] private PartCollection collection;
@@ -131,7 +133,12 @@ namespace Skyforge.Game
             PartDefinition[] parts = collection.Parts.Where(level.Allows).ToArray();
 
             // Több eszköznél több oszlop van, arányosan kisebb mezőkkel, így a rács mérete nem nő.
-            columns = Mathf.Max(DefaultColumns, Mathf.CeilToInt((float)parts.Length / Rows));
+            columns = DefaultColumns;
+            while (Mathf.CeilToInt((float)parts.Length / columns) * Scale > FullSizeRows)
+            {
+                columns++;
+            }
+
             origin.localScale = Vector3.one * Scale;
             for (int i = 0; i < parts.Length; i++)
             {

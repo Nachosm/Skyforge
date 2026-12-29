@@ -56,6 +56,13 @@ namespace Skyforge.Core
             }
         }
 
+        public bool Has(PartTrait trait) => parts.Exists(part => part.Stats.Trait == trait);
+
+        /// <summary>Tükör véd-e a lézer ellen: ő maga az, vagy érintkezik eggyel.</summary>
+        public bool IsMirrored(StructurePart part) =>
+            part.Stats.Trait == PartTrait.Mirror ||
+            GetNeighbours(part).Any(neighbour => neighbour.Stats.Trait == PartTrait.Mirror);
+
         /// <summary>A mezőn lévő alkatrész, vagy null, ha a mező üres.</summary>
         public StructurePart GetPart(GridCell cell) =>
             partsByCell.TryGetValue(cell, out StructurePart part) ? part : null;

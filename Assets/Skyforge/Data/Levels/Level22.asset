@@ -1,0 +1,75 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8fe9137c00ce3704485582a8bda43f72, type: 3}
+  m_Name: Level22
+  m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.LevelDefinition
+  displayName:
+    english: The Maelstrom
+    hungarian: "A nagy \xF6rv\xE9ny"
+  description:
+    english: 'Gravity waves and rifts together.
+
+      Nobody has crossed it yet.'
+    hungarian: "Gravit\xE1ci\xF3s hull\xE1mok \xE9s hasad\xE9kok egyszerre.\nM\xE9g
+      senki sem jutott \xE1t rajta."
+  plan: {fileID: 11400000, guid: 76b38b72c92f11248bc9b31ed7c14ee4, type: 2}
+  advice:
+    english: Stay at altitude 3 or higher, and always keep a vehicle on the way for
+      the bolts.
+    hungarian: "Rep\xFClj legal\xE1bb a 3. szinten, \xE9s mindig legyen \xFAton egy
+      j\xE1rm\u0171 a l\xF6ved\xE9kek ellen."
+  parts:
+  - {fileID: 11400000, guid: bdc9b2ac6a007634884bf5ccb37e1ff3, type: 2}
+  - {fileID: 11400000, guid: 1a93cd97354f2974cb4ca188fa81dd8c, type: 2}
+  - {fileID: 11400000, guid: a5b62f8cf914f02449f4a2294afc4455, type: 2}
+  - {fileID: 11400000, guid: aaa93bb742eed4240a8ff05eb44c1aa6, type: 2}
+  - {fileID: 11400000, guid: 574d600f83d6ecb408ef26fdb1c43051, type: 2}
+  - {fileID: 11400000, guid: a6a47e4035596a946a2596814da8d88b, type: 2}
+  - {fileID: 11400000, guid: 9fbec6e194430ea4cae74c66eaa0f349, type: 2}
+  blueprints:
+  - {fileID: 11400000, guid: de7b90acb85ed204cbca84a161f024e6, type: 2}
+  - {fileID: 11400000, guid: 13b2afadf83fa12438362a1947030bb4, type: 2}
+  difficulty: 4
+  hasGround: 0
+  startPace: 0.44
+  finalPace: 0.62
+  bossProjectile: {fileID: 11400000, guid: 55c74336e93daac418234652d94f58ef, type: 2}
+  shotInterval: 10
+  shotRows: 03000000050000000200000004000000
+  distantBoss: {fileID: 0}
+  riftColumns: 140000001900000010000000
+  fightProjectile: {fileID: 0}
+  fightShotInterval: 5
+  escorts: []
+  escortCargo: 
+  escortInterval: 8
+  maxEscorts: 3
+  gravityPull: 2
+  gravityInterval: 18
+  gravityDuration: 3
+  bossAltitudes: 
+  gateColumns: 
+  gateRows: 
+  gateHeight: 2
+  gateInterval: 11
+  gateDuration: 4
+  introLine: 30
+  bossLine: 20
+  picture: {fileID: 2800000, guid: 143583a0c58717948abf92c2041bf9a7, type: 3}
+  mapIcon: {fileID: 2100000, guid: 1307a2beccb90e44bb5984dbf36654d4, type: 2}
+  scenery: 1
+  music:
+  - {fileID: 8300000, guid: 0f7645eef38d7c0b5e754ed032947761, type: 3}
+  - {fileID: 8300000, guid: d61cab9dd58a350e0ec5159875080c0f, type: 3}
+  - {fileID: 8300000, guid: fc582deac2dedf0076d2f92e15c310ca, type: 3}
+  skyColor: {r: 0.03, g: 0.01, b: 0.1, a: 1}
+  backgroundTint: {r: 1.2, g: 0.75, b: 0.75, a: 1}

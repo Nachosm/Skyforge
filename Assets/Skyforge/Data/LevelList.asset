@@ -20,9 +20,9 @@ MonoBehaviour:
       english: 'Eight worlds with ground under the wheels.
 
         Finishing it
-        unlocks six new parts.'
-      hungarian: "Nyolc vil\xE1g, talajjal a kerekek alatt.\nA v\xE9g\xE9n hat \xFAj
-        eszk\xF6z ny\xEDlik meg."
+        unlocks seven station parts.'
+      hungarian: "Nyolc vil\xE1g, talajjal a kerekek alatt.\nA v\xE9g\xE9n h\xE9t
+        \xE1llom\xE1si eszk\xF6z ny\xEDlik meg."
     mapIcon: {fileID: 2100000, guid: 6ba58f3fe8d1832428a33a5d8f07bad2, type: 2}
     levels:
     - {fileID: 11400000, guid: dd97a7ba15e1644419f332dfea6669dc, type: 2}
@@ -33,6 +33,26 @@ MonoBehaviour:
     - {fileID: 11400000, guid: ce30016df76b5f948b251f87c5dd8817, type: 2}
     - {fileID: 11400000, guid: 4872ce1acf6fbef47992a465e1333f81, type: 2}
     - {fileID: 11400000, guid: d31623a89848b0042b0f3d91c84eb0c5, type: 2}
+  - displayName:
+      english: The Blockade
+      hungarian: "A blok\xE1d"
+    description:
+      english: 'Giant stations guard the wormhole.
+
+        Finishing it unlocks
+        six rift parts.'
+      hungarian: "\xD3ri\xE1si \xE1llom\xE1sok v\xE9dik a f\xE9reglyukat.\nA v\xE9g\xE9n
+        hat hasad\xE9keszk\xF6z ny\xEDlik meg."
+    mapIcon: {fileID: 2100000, guid: 352b68f41817be94db88d8af18425fbe, type: 2}
+    levels:
+    - {fileID: 11400000, guid: 8d717b3d5cd7fa445b096b7047fe4444, type: 2}
+    - {fileID: 11400000, guid: 18dd43c2bc37487439fa04a634908565, type: 2}
+    - {fileID: 11400000, guid: 991861d03603a714ab02170c19a5ae94, type: 2}
+    - {fileID: 11400000, guid: 9cccd5cc2e7582642a7986486a18f678, type: 2}
+    - {fileID: 11400000, guid: cc2e39663da7d074b9cda55a5023a400, type: 2}
+    - {fileID: 11400000, guid: ab48d16f27d121f4c9525ff2236a864d, type: 2}
+    - {fileID: 11400000, guid: 76259c3864ee42b45b1ec4fd0738c93d, type: 2}
+    - {fileID: 11400000, guid: 5c44bd5f6e33681458878834056e1e2c, type: 2}
   - displayName:
       english: Into the Wormhole
       hungarian: "A f\xE9reglyukban"

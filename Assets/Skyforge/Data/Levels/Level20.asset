@@ -1,0 +1,76 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8fe9137c00ce3704485582a8bda43f72, type: 3}
+  m_Name: Level20
+  m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.LevelDefinition
+  displayName:
+    english: The Lost Fleet
+    hungarian: Az elveszett flotta
+  description:
+    english: 'Big, heavy wrecks drift in the wormhole.
+
+      They are slow, but
+      tough.'
+    hungarian: "Nagy, neh\xE9z roncsok sodr\xF3dnak a f\xE9reglyukban.\nLass\xFAak,
+      de sz\xEDv\xF3sak."
+  plan: {fileID: 11400000, guid: 339ff3046ae0b5f4d8c6589a8cb636cf, type: 2}
+  advice:
+    english: Heavy drills and plating pay off here. Destroy the lift of a wreck and
+      all of it falls.
+    hungarian: "Itt meg\xE9ri a neh\xE9z f\xFAr\xF3 \xE9s a p\xE1nc\xE9l. Ha egy
+      roncs emel\u0151j\xE9t sz\xE9tl\xF6v\xF6d, az eg\xE9sz lezuhan."
+  parts:
+  - {fileID: 11400000, guid: bdc9b2ac6a007634884bf5ccb37e1ff3, type: 2}
+  - {fileID: 11400000, guid: 1a93cd97354f2974cb4ca188fa81dd8c, type: 2}
+  - {fileID: 11400000, guid: a5b62f8cf914f02449f4a2294afc4455, type: 2}
+  - {fileID: 11400000, guid: 574d600f83d6ecb408ef26fdb1c43051, type: 2}
+  - {fileID: 11400000, guid: a6a47e4035596a946a2596814da8d88b, type: 2}
+  - {fileID: 11400000, guid: 4659be60a62f18c418e9b6e5a81f1ff2, type: 2}
+  - {fileID: 11400000, guid: 9fbec6e194430ea4cae74c66eaa0f349, type: 2}
+  blueprints:
+  - {fileID: 11400000, guid: 019996795ed4a554d83acdc247bcf8be, type: 2}
+  - {fileID: 11400000, guid: cea5edfaef7138647b6e02479026c919, type: 2}
+  difficulty: 4
+  hasGround: 0
+  startPace: 0.43
+  finalPace: 0.6
+  bossProjectile: {fileID: 0}
+  shotInterval: 7
+  shotRows: 
+  distantBoss: {fileID: 0}
+  riftColumns: 
+  fightProjectile: {fileID: 0}
+  fightShotInterval: 5
+  escorts: []
+  escortCargo: 
+  escortInterval: 8
+  maxEscorts: 3
+  gravityPull: 0
+  gravityInterval: 14
+  gravityDuration: 3
+  bossAltitudes: 
+  gateColumns: 
+  gateRows: 
+  gateHeight: 2
+  gateInterval: 11
+  gateDuration: 4
+  introLine: 28
+  bossLine: 20
+  picture: {fileID: 2800000, guid: 1ac0cbcf9c5007b40818d3c031c75f8c, type: 3}
+  mapIcon: {fileID: 2100000, guid: 7e032cc2af4e70d4c9c93dc580edaeb3, type: 2}
+  scenery: 1
+  music:
+  - {fileID: 8300000, guid: b63a5118de0718e42970ae4449e12787, type: 3}
+  - {fileID: 8300000, guid: 4df2dad1d8363b6fe233daab4b99e982, type: 3}
+  - {fileID: 8300000, guid: fc582deac2dedf0076d2f92e15c310ca, type: 3}
+  skyColor: {r: 0.03, g: 0.01, b: 0.1, a: 1}
+  backgroundTint: {r: 0.8, g: 1, b: 0.75, a: 1}

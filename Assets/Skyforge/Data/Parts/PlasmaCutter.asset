@@ -17,7 +17,8 @@ MonoBehaviour:
     hungarian: "Plazmav\xE1g\xF3"
   type: 2
   visualId: plasma_cutter
-  requiredChapters: 1
+  requiredChapters: 2
+  trait: 0
   weight: 3
   mass: 4
   speed: 0

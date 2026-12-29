@@ -1,0 +1,77 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8fe9137c00ce3704485582a8bda43f72, type: 3}
+  m_Name: Level17
+  m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.LevelDefinition
+  displayName:
+    english: The Wormhole
+    hungarian: "A f\xE9reglyuk"
+  description:
+    english: 'No ground below: anything too heavy falls into the abyss.
+
+      Wheels
+      are useless here.'
+    hungarian: "Nincs alattunk talaj: ami t\xFAl neh\xE9z, a m\xE9lybe zuhan.\nItt
+      nem haszn\xE1lhatsz kereket."
+  plan: {fileID: 11400000, guid: 6a16324cfd525e349b3b8f2115f5c410, type: 2}
+  advice:
+    english: Every vehicle needs a rocket or a saucer, and must stay light. Break
+      the lift of the enemies and they fall too.
+    hungarian: "Minden j\xE1rm\u0171be kell rak\xE9ta vagy cs\xE9szealj, \xE9s maradjon
+      k\xF6nny\u0171. Ha let\xF6r\xF6d az ellenf\xE9l emel\u0151j\xE9t, \u0151 is
+      lezuhan."
+  parts:
+  - {fileID: 11400000, guid: a337d6d395d144b478c0d10697f57ae0, type: 2}
+  - {fileID: 11400000, guid: 4659be60a62f18c418e9b6e5a81f1ff2, type: 2}
+  - {fileID: 11400000, guid: aaa93bb742eed4240a8ff05eb44c1aa6, type: 2}
+  - {fileID: 11400000, guid: 493ae76c2eef88b43b00513eccde1fb7, type: 2}
+  - {fileID: 11400000, guid: 32e08985955a3f44094e9a297cdd4b22, type: 2}
+  - {fileID: 11400000, guid: 8c520246115588c489e307adb0836e20, type: 2}
+  - {fileID: 11400000, guid: 971ddf3987c47ea4ca2b1c1246a71b7a, type: 2}
+  blueprints:
+  - {fileID: 11400000, guid: 08649dcdfddfc5646b4c1bd1aac3497a, type: 2}
+  - {fileID: 11400000, guid: ce0e3254b85f0734a820576e03159401, type: 2}
+  difficulty: 4
+  hasGround: 0
+  startPace: 0.42
+  finalPace: 0.59
+  bossProjectile: {fileID: 0}
+  shotInterval: 7
+  shotRows: 
+  distantBoss: {fileID: 0}
+  riftColumns: 
+  fightProjectile: {fileID: 0}
+  fightShotInterval: 5
+  escorts: []
+  escortCargo: 
+  escortInterval: 8
+  maxEscorts: 3
+  gravityPull: 0
+  gravityInterval: 14
+  gravityDuration: 3
+  bossAltitudes: 
+  gateColumns: 
+  gateRows: 
+  gateHeight: 2
+  gateInterval: 11
+  gateDuration: 4
+  introLine: 21
+  bossLine: 23
+  picture: {fileID: 2800000, guid: 0799d93e072b92a4ebf432f48bcadc70, type: 3}
+  mapIcon: {fileID: 2100000, guid: 68b7aaec0d2b8aa4baa58498040c18e8, type: 2}
+  scenery: 1
+  music:
+  - {fileID: 8300000, guid: fd41207b2967dfa2f5a5aca7f606474c, type: 3}
+  - {fileID: 8300000, guid: aea0e3215582b861035c3a4f26ab5866, type: 3}
+  - {fileID: 8300000, guid: fc582deac2dedf0076d2f92e15c310ca, type: 3}
+  skyColor: {r: 0.03, g: 0.01, b: 0.1, a: 1}
+  backgroundTint: {r: 1, g: 1, b: 1, a: 1}

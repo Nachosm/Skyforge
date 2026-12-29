@@ -15,7 +15,7 @@ A projekt az Universal Render Pipeline-t (URP) és az új Input Systemet haszná
 
 ## A játék célja
 
-Bírd ki egy pálya összes hullámát úgy, hogy az anyahajó életereje ne fogyjon el. Tizenhat pálya van két fejezetben, egyre nehezebbek, mindegyik más alkatrészkészlettel. Néhány hullámonként rövid szünet jön; utána gyorsabb a csata. A hullámokkal érkező ládákat egy járművel szedheted fel: a zöld javítja az anyahajót, a sárga egy ideig gyorsítja a cooldownokat.
+Bírd ki egy pálya összes hullámát úgy, hogy az anyahajó életereje ne fogyjon el. Huszonnégy pálya van három fejezetben, egyre nehezebbek, mindegyik más alkatrészkészlettel. Néhány hullámonként rövid szünet jön; utána gyorsabb a csata. A hullámokkal érkező ládákat egy járművel szedheted fel: a zöld javítja az anyahajót, a sárga egy ideig gyorsítja a cooldownokat.
 
 ## Profilok
 
@@ -24,13 +24,21 @@ Legfeljebb három profil lehet, mindegyik külön haladással. A főmenü *Profi
 ## Fejezetek
 
 1. **Szilárd talajon:** az első nyolc pálya, talajjal.
-2. **A féreglyukban:** nyolc pálya talaj nélkül, a végén a Leviatánnal. Az első fejezet végigvitele után nyílik meg.
+2. **A blokád:** nyolc pálya a féreglyukat védő óriási űrállomások és hajók fölött, a végén a Kapuőrrel. Van, ahol a fedélzet a talaj, és van, ahol nincs alattunk semmi.
+3. **A féreglyukban:** nyolc pálya talaj nélkül, a végén a Leviatánnal.
 
-Az első fejezet végén hat új eszköz is választható lesz, bármelyik pályán: térhajtómű, antigravitációs cella, plazmavágó, szingularitásfúró, ürpáncél és csillagkorong. Addig sötéten látszanak az eszközválasztóban. A 10. pályától minden tervrajz használ belőlük.
+Egy fejezet az előző végigvitele után nyílik meg.
+
+A fejezetek végén új eszközök nyílnak meg. Bármelyik pályára vihetők, a későbbi fejezetekbe is; addig sötéten látszanak az eszközválasztóban.
+
+- **Az 1. fejezet után, állomási eszközök:** mágneslánctalp, mágnespárna, plazmahajtómű, sínlándzsa, dokkolókarom, tükörpáncél, giroszkópkorong.
+- **A 2. fejezet után, hasadékeszközök:** térhajtómű, antigravitációs cella, plazmavágó, szingularitásfúró, ürpáncél, csillagkorong.
+
+Kettőnek különleges képessége van. A tükörpáncélt és a vele érintkező alkatrészeket nem sebzi a lézerkapu. A giroszkópkorongos járművet nem mozdítja el a mágneses és a gravitációs hullám.
 
 ## Fejezet- és pályaválasztás
 
-A *Play* után egy bolygó és egy féreglyuk közül választhatsz: ezek a fejezetek. A fejezeten belül a pályák egy útvonalon sorakoznak. Mindegyiknél látszik egy kép az ellenfeleivel, a nehézsége, a leírása és a veszélyei.
+A *Play* után egy bolygó, egy űrállomás és egy féreglyuk közül választhatsz: ezek a fejezetek. A fejezeten belül a pályák egy útvonalon sorakoznak. Mindegyiknél látszik egy kép az ellenfeleivel, a nehézsége, a leírása és a veszélyei.
 
 A bal és jobb nyíl lépeget, az Enter vagy a Space belép, az Esc visszalép. Egérrel a bolygókra és a képekre lehet kattintani; a pályáknál az első kattintás kiválaszt, a második belép.
 
@@ -65,13 +73,22 @@ Az ellenfelek ládákat vihetnek. A fölöttük lévő felirat megmondja, mi van
 
 A kalóz zászlóhajó előttünk menekül, és ionágyúval lő. Lövés előtt kék jel villog abban a sorban, ahová céloz: ha egy járműved ott van, felfogja a lövedéket, különben az anyahajót éri. Az utolsó hullámban a hajó szembefordul: erősebb, narancssárga lövedékekkel lő, és kisebb építményeket küld ellened. A burkolatán át kell törni, és az izzó magját elpusztítani; a mag tartóssága a hajó fölött olvasható.
 
-## A féreglyuk (9–16. pálya)
+## Az űrállomások (9–16. pálya)
+
+- **Lövegtornyok** (10., 15., 16.): a lövéseiket csak az útjukba kerülő jármű állítja meg.
+- **Nincs talaj** (11., 14.): ami túl nehéz, a mélybe zuhan, és kereket sem lehet vinni.
+- **Mágneses padló** (12., 15.): időnként lehúzza a repülő járműveket.
+- **Lézerkapuk** (13., 14., 16.): piros jelzés után egy oszlop két sorát zárják el, és a járműveidet égetik. Menj át más magasságban, vagy vigyél tükröt.
+
+A Kapuőr magját pajzs védi, amíg az 1. és az 5. szinten lévő generátora közül legalább az egyik működik. Előbb ezeket kell elpusztítani, utána a magot a 3. szinten.
+
+## A féreglyuk (17–24. pálya)
 
 Itt nincs talaj. Ami túl nehéz ahhoz, hogy lebegjen, a mélybe zuhan és elvész; az előnézet előre szól. Kereket és más, talajon hajtó eszközt nem lehet vinni. Az ellenfelekre is ugyanez igaz: ha letöröd az emelőjüket, lezuhannak, és nem sebzik az anyahajót.
 
-Pályánként más veszélyre kell számítani: gravitációs hullám húz lejjebb (10., 14.), feláramlás emel feljebb (13.), vagy hasadékokból jönnek lövedékek (11., 14., 15.). A lila nyilak a húzás irányát mutatják.
+Pályánként más veszélyre kell számítani: gravitációs hullám húz lejjebb (18., 22.), feláramlás emel feljebb (21.), vagy hasadékokból jönnek lövedékek (19., 22., 23.). A lila nyilak a húzás irányát mutatják.
 
-A 16. pálya végén a Leviatán vár:
+A 24. pálya végén a Leviatán vár:
 
 - **Hasadékok:** a lövedékei a harctér közepén nyíló, rózsaszín örvényekből jönnek.
 - **Gravitációs hullám:** figyelmeztetés után néhány másodpercig két szinttel lejjebb húzza a járműveidet. Aki a 3. szint alatt repül, lezuhan.

@@ -17,7 +17,8 @@ MonoBehaviour:
     hungarian: "T\xE9rhajt\xF3m\u0171"
   type: 1
   visualId: warp_drive
-  requiredChapters: 1
+  requiredChapters: 2
+  trait: 0
   weight: -9
   mass: 4
   speed: 14

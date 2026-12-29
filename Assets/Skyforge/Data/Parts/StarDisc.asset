@@ -17,7 +17,8 @@ MonoBehaviour:
     hungarian: Csillagkorong
   type: 3
   visualId: star_disc
-  requiredChapters: 1
+  requiredChapters: 2
+  trait: 0
   weight: 5
   mass: 6
   speed: 11

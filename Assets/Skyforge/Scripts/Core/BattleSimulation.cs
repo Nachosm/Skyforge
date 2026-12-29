@@ -14,6 +14,9 @@ namespace Skyforge.Core
         // Talaj nélkül a kiszabadult jutalom legalább ezen a szinten lebeg, hogy elérhető maradjon. Hangolandó.
         private const float LowestAbyssReward = 2f;
 
+        // A lézerkapu sebzése játékidő-másodpercenként. Hangolandó.
+        private const float LaserDamage = 45f;
+
         private readonly List<BattleUnit> units = new List<BattleUnit>();
         private readonly List<Pickup> pickups = new List<Pickup>();
         private readonly Action<string> log;
@@ -31,6 +34,9 @@ namespace Skyforge.Core
 
         /// <summary>Most ennyi szinttel húzza lejjebb a gravitáció a saját egységeket; a negatív érték emeli.</summary>
         public float GravityPull { get; set; }
+
+        /// <summary>A most bekapcsolt lézerkapu; null, ha nincs.</summary>
+        public LaserBeam? Laser { get; set; }
 
         public IReadOnlyList<BattleUnit> Units => units;
         public IReadOnlyList<Pickup> Pickups => pickups;
@@ -86,7 +92,7 @@ namespace Skyforge.Core
         /// </summary>
         public BattleSimulation Clone()
         {
-            var clone = new BattleSimulation(null, HasGround) { stepCount = stepCount, GravityPull = GravityPull };
+            var clone = new BattleSimulation(null, HasGround) { stepCount = stepCount, GravityPull = GravityPull, Laser = Laser };
             foreach (BattleUnit unit in units)
             {
                 clone.Add(unit.Clone());
@@ -140,6 +146,7 @@ namespace Skyforge.Core
 
             ResolveGroundContact();
             ResolveCollisions();
+            ApplyLaser();
             RemoveStrandedUnits();
             RemoveFallenUnits();
             RemoveKnockedOutEnemies();
@@ -148,7 +155,46 @@ namespace Skyforge.Core
         }
 
         private void StepUnit(BattleUnit unit) =>
-            unit.Step(GameRules.FixedTimeStep, unit.Heading == Heading.Right ? GravityPull : 0f);
+            unit.Step(GameRules.FixedTimeStep, IsPulled(unit) ? GravityPull : 0f);
+
+        private static bool IsPulled(BattleUnit unit) =>
+            unit.Heading == Heading.Right && !unit.Structure.Has(PartTrait.Stabilizer);
+
+        /// <summary>A lézerkapu a sugárban lévő saját alkatrészeket sebzi; a tükör és a szomszédai épek maradnak.</summary>
+        private void ApplyLaser()
+        {
+            if (!(Laser is LaserBeam beam))
+            {
+                return;
+            }
+
+            for (int i = units.Count - 1; i >= 0; i--)
+            {
+                BattleUnit unit = units[i];
+                if (unit.Heading != Heading.Right || unit.IsDropping)
+                {
+                    continue;
+                }
+
+                var destroyed = new List<StructurePart>();
+                foreach (StructurePart part in unit.Structure.Parts)
+                {
+                    if (beam.Touches(unit.PartX(part), unit.PartY(part)) && !unit.Structure.IsMirrored(part))
+                    {
+                        part.TakeDamage(LaserDamage * GameRules.FixedTimeStep);
+                        if (part.IsDestroyed)
+                        {
+                            destroyed.Add(part);
+                        }
+                    }
+                }
+
+                if (destroyed.Count > 0)
+                {
+                    ReplaceWithPieces(i, destroyed, "Lézer");
+                }
+            }
+        }
 
         /// <summary>
         /// A becsapódás és a túlterhelés törései. Időlépésenként egy töréshullám van: a leváló

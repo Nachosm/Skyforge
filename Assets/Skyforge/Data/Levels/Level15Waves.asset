@@ -14,65 +14,64 @@ MonoBehaviour:
   m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.WavePlan
   waves:
   - enemies:
-    - {fileID: 11400000, guid: d9d26362a4a174749b59069566810e1f, type: 2}
-    - {fileID: 11400000, guid: d9d26362a4a174749b59069566810e1f, type: 2}
-    cargo: 0000000002000000
+    - {fileID: 11400000, guid: 1b453c4bc001d4b48959ece55ebf5cf8, type: 2}
+    - {fileID: 11400000, guid: e4a2abce570f61f48a51faa147f544ea, type: 2}
+    cargo: 0200000000000000
     delay: 8
     supply: 0
-    supplyRow: 2
+    supplyRow: 0
   - enemies:
-    - {fileID: 11400000, guid: 129260363692fac4b8cbf510c9478f61, type: 2}
-    - {fileID: 11400000, guid: 8e7b69aeb4f4bbf4bbc1c29477177355, type: 2}
-    cargo: 0400000000000000
+    - {fileID: 11400000, guid: 41f54971e19ee0642924966856f19132, type: 2}
+    - {fileID: 11400000, guid: 2c216ee8c69c693468dfdd938cdbcf60, type: 2}
+    cargo: 0400000001000000
     delay: 13
     supply: 2
-    supplyRow: 3
+    supplyRow: 0
   - enemies:
-    - {fileID: 11400000, guid: d9d26362a4a174749b59069566810e1f, type: 2}
-    - {fileID: 11400000, guid: 4c7fe15435a4cbd4f95da0852a63b049, type: 2}
-    - {fileID: 11400000, guid: ac85fdc72d3ca2d42933af911fc65102, type: 2}
-    cargo: 010000000000000006000000
+    - {fileID: 11400000, guid: 3da1c53f31e67634bafaaaa2c14ddb8a, type: 2}
+    - {fileID: 11400000, guid: efc3f03c52404ba49afd20db102060b6, type: 2}
+    cargo: 0000000002000000
     delay: 14
     supply: 1
     supplyRow: 2
   - enemies:
-    - {fileID: 11400000, guid: 129260363692fac4b8cbf510c9478f61, type: 2}
-    - {fileID: 11400000, guid: 4c7fe15435a4cbd4f95da0852a63b049, type: 2}
-    cargo: 0200000000000000
-    delay: 19
+    - {fileID: 11400000, guid: 1b453c4bc001d4b48959ece55ebf5cf8, type: 2}
+    - {fileID: 11400000, guid: 3aa34ceb16267874393d9f2523563dcd, type: 2}
+    cargo: 0600000001000000
+    delay: 17
     supply: 0
-    supplyRow: 3
+    supplyRow: 0
   - enemies:
-    - {fileID: 11400000, guid: 8a5dc4382a4098f4d92dc2c3cee46509, type: 2}
-    - {fileID: 11400000, guid: d9d26362a4a174749b59069566810e1f, type: 2}
-    - {fileID: 11400000, guid: d9d26362a4a174749b59069566810e1f, type: 2}
-    cargo: 040000000100000000000000
-    delay: 20
+    - {fileID: 11400000, guid: e4a2abce570f61f48a51faa147f544ea, type: 2}
+    - {fileID: 11400000, guid: ac85fdc72d3ca2d42933af911fc65102, type: 2}
+    cargo: 0200000000000000
+    delay: 18
     supply: 2
+    supplyRow: 0
+  - enemies:
+    - {fileID: 11400000, guid: 41f54971e19ee0642924966856f19132, type: 2}
+    - {fileID: 11400000, guid: fde61825c01b8694dab3c73f96919c42, type: 2}
+    - {fileID: 11400000, guid: ac85fdc72d3ca2d42933af911fc65102, type: 2}
+    cargo: 050000000100000000000000
+    delay: 19
+    supply: 1
     supplyRow: 2
   - enemies:
-    - {fileID: 11400000, guid: 912ab2c6087547c4e85f2fd5bf6ba6a2, type: 2}
-    - {fileID: 11400000, guid: 129260363692fac4b8cbf510c9478f61, type: 2}
-    - {fileID: 11400000, guid: 8e7b69aeb4f4bbf4bbc1c29477177355, type: 2}
-    cargo: 000000000500000002000000
-    delay: 20
-    supply: 1
-    supplyRow: 3
-  - enemies:
-    - {fileID: 11400000, guid: d9d26362a4a174749b59069566810e1f, type: 2}
-    - {fileID: 11400000, guid: d9d26362a4a174749b59069566810e1f, type: 2}
-    - {fileID: 11400000, guid: 20fd126e0efbb8e4a928c62760e4f7a4, type: 2}
-    cargo: 010000000400000002000000
-    delay: 21
+    - {fileID: 11400000, guid: e4a2abce570f61f48a51faa147f544ea, type: 2}
+    - {fileID: 11400000, guid: 3da1c53f31e67634bafaaaa2c14ddb8a, type: 2}
+    - {fileID: 11400000, guid: efc3f03c52404ba49afd20db102060b6, type: 2}
+    cargo: 040000000000000002000000
+    delay: 22
     supply: 2
-    supplyRow: 2
+    supplyRow: 0
   - enemies:
-    - {fileID: 11400000, guid: 129260363692fac4b8cbf510c9478f61, type: 2}
-    - {fileID: 11400000, guid: 8a5dc4382a4098f4d92dc2c3cee46509, type: 2}
-    cargo: 0400000001000000
-    delay: 23
+    - {fileID: 11400000, guid: 41f54971e19ee0642924966856f19132, type: 2}
+    - {fileID: 11400000, guid: e4a2abce570f61f48a51faa147f544ea, type: 2}
+    - {fileID: 11400000, guid: fde61825c01b8694dab3c73f96919c42, type: 2}
+    cargo: 010000000600000004000000
+    delay: 25
     supply: 1
-    supplyRow: 3
+    supplyRow: 0
   spacing: 3
   wavesPerBreak: 3
   breakSeconds: 15

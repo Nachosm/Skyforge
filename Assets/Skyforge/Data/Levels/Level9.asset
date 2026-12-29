@@ -13,37 +13,36 @@ MonoBehaviour:
   m_Name: Level9
   m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.LevelDefinition
   displayName:
-    english: The Wormhole
-    hungarian: "A f\xE9reglyuk"
+    english: Outer Dock
+    hungarian: "K\xFCls\u0151 dokk"
   description:
-    english: 'No ground below: anything too heavy falls into the abyss.
+    english: 'The first station of the blockade.
 
-      Wheels
-      are useless here.'
-    hungarian: "Nincs alattunk talaj: ami t\xFAl neh\xE9z, a m\xE9lybe zuhan.\nItt
-      nem haszn\xE1lhatsz kereket."
-  plan: {fileID: 11400000, guid: 6a16324cfd525e349b3b8f2115f5c410, type: 2}
+      Its deck is wide, and its
+      patrols are fast.'
+    hungarian: "A blok\xE1d els\u0151 \xE1llom\xE1sa.\nA fed\xE9lzete sz\xE9les,
+      a j\xE1r\u0151rei gyorsak."
+  plan: {fileID: 11400000, guid: 77c366d618fabed4c8269141765b333c, type: 2}
   advice:
-    english: Every vehicle needs a rocket or a saucer, and must stay light. Break
-      the lift of the enemies and they fall too.
-    hungarian: "Minden j\xE1rm\u0171be kell rak\xE9ta vagy cs\xE9szealj, \xE9s maradjon
-      k\xF6nny\u0171. Ha let\xF6r\xF6d az ellenf\xE9l emel\u0151j\xE9t, \u0151 is
-      lezuhan."
+    english: The new magnetic tracks carry a lot. Mirror plating is a strong armor
+      even without lasers.
+    hungarian: "Az \xFAj m\xE1gnesl\xE1nctalp sokat elb\xEDr. A t\xFCk\xF6rp\xE1nc\xE9l
+      l\xE9zer n\xE9lk\xFCl is er\u0151s v\xE9delem."
   parts:
-  - {fileID: 11400000, guid: a337d6d395d144b478c0d10697f57ae0, type: 2}
+  - {fileID: 11400000, guid: da4df8b97ddbbfb48ad445b5474ecd5f, type: 2}
+  - {fileID: 11400000, guid: d889bfd41eeeb1f418b34a4e53e8b098, type: 2}
+  - {fileID: 11400000, guid: 12fddbae4b4f1774e8d9b1a7b437ad71, type: 2}
+  - {fileID: 11400000, guid: dd5412544f7bb3c44b7c47b2a01957fe, type: 2}
+  - {fileID: 11400000, guid: d33f5c0dacc68bd42a7a12dc02850d32, type: 2}
+  - {fileID: 11400000, guid: bdc964a5b20fb9c4b9c5f2d2e21ebf06, type: 2}
   - {fileID: 11400000, guid: 4659be60a62f18c418e9b6e5a81f1ff2, type: 2}
-  - {fileID: 11400000, guid: aaa93bb742eed4240a8ff05eb44c1aa6, type: 2}
-  - {fileID: 11400000, guid: 493ae76c2eef88b43b00513eccde1fb7, type: 2}
-  - {fileID: 11400000, guid: 32e08985955a3f44094e9a297cdd4b22, type: 2}
-  - {fileID: 11400000, guid: 8c520246115588c489e307adb0836e20, type: 2}
-  - {fileID: 11400000, guid: 971ddf3987c47ea4ca2b1c1246a71b7a, type: 2}
   blueprints:
-  - {fileID: 11400000, guid: 08649dcdfddfc5646b4c1bd1aac3497a, type: 2}
-  - {fileID: 11400000, guid: ce0e3254b85f0734a820576e03159401, type: 2}
+  - {fileID: 11400000, guid: 964ee1a2e84dfa34097b4f794cf3c8fb, type: 2}
+  - {fileID: 11400000, guid: 53a03be9c15b9ae40873c3768cf20795, type: 2}
   difficulty: 4
-  hasGround: 0
+  hasGround: 1
   startPace: 0.42
-  finalPace: 0.59
+  finalPace: 0.58
   bossProjectile: {fileID: 0}
   shotInterval: 7
   shotRows: 
@@ -59,13 +58,19 @@ MonoBehaviour:
   gravityInterval: 14
   gravityDuration: 3
   bossAltitudes: 
-  introLine: 21
-  bossLine: 23
-  picture: {fileID: 2800000, guid: 0799d93e072b92a4ebf432f48bcadc70, type: 3}
-  mapIcon: {fileID: 2100000, guid: 68b7aaec0d2b8aa4baa58498040c18e8, type: 2}
+  gateColumns: 
+  gateRows: 
+  gateHeight: 2
+  gateInterval: 11
+  gateDuration: 4
+  introLine: 33
+  bossLine: 41
+  picture: {fileID: 2800000, guid: a71e0b573583a2640aab70fe0d3a1aa2, type: 3}
+  mapIcon: {fileID: 2100000, guid: 814d018caad43184fbb47cf71f8ec94b, type: 2}
+  scenery: 2
   music:
-  - {fileID: 8300000, guid: fd41207b2967dfa2f5a5aca7f606474c, type: 3}
-  - {fileID: 8300000, guid: aea0e3215582b861035c3a4f26ab5866, type: 3}
-  - {fileID: 8300000, guid: fc582deac2dedf0076d2f92e15c310ca, type: 3}
-  skyColor: {r: 0.03, g: 0.01, b: 0.1, a: 1}
+  - {fileID: 8300000, guid: c642109d30f6d3ca526ae3e022300bd4, type: 3}
+  - {fileID: 8300000, guid: 833953d233e368f32292822a1c6a1d9e, type: 3}
+  - {fileID: 8300000, guid: ef97d5bf91bb104d5f602ab3d680915c, type: 3}
+  skyColor: {r: 0.025, g: 0.035, b: 0.08, a: 1}
   backgroundTint: {r: 1, g: 1, b: 1, a: 1}

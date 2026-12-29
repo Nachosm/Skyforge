@@ -12,9 +12,13 @@ namespace Skyforge.Tests
     public class BossLevelTests : KeyboardTestBase
     {
         private const int RaiderLevel = 7;
-        private const int LeviathanLevel = 15;
-        private const int RiftStormLevel = 10;
-        private const int UpdraftLevel = 12;
+        private const int LeviathanLevel = 23;
+        private const int GatekeeperLevel = 15;
+        private const int LaserLevel = 12;
+        private const int MagnetLevel = 11;
+        private const int WormholeLevel = 16;
+        private const int RiftStormLevel = 18;
+        private const int UpdraftLevel = 20;
 
         private BattleRunner battle;
         private EnemySpawner spawner;
@@ -33,7 +37,7 @@ namespace Skyforge.Tests
         }
 
         [UnityTest]
-        public IEnumerator FleeingShip_IsVisibleAndShootsWithAWarning([Values(RaiderLevel, LeviathanLevel)] int level)
+        public IEnumerator FleeingShip_IsVisibleAndShootsWithAWarning([Values(RaiderLevel, GatekeeperLevel, LeviathanLevel)] int level)
         {
             yield return Open(level);
             Assert.That(boss.IsShipVisible);
@@ -55,6 +59,60 @@ namespace Skyforge.Tests
             Assert.That(battle.Simulation.GravityPull, Is.EqualTo(battle.Level.GravityPull));
             yield return new WaitUntil(() => battle.Simulation.GravityPull <= 0f);
             yield return new WaitUntil(() => leviathan.Height > 1.5f);
+        }
+
+        [UnityTest]
+        public IEnumerator Station_HasItsDeckAndLaserGates()
+        {
+            yield return Open(LaserLevel);
+            Assert.That(GameObject.Find("StationDeck"), Is.Not.Null);
+            Assert.That(GameObject.Find("City"), Is.Null);
+            Assert.That(GameObject.Find("Wormhole"), Is.Null);
+            var gates = Object.FindFirstObjectByType<LaserGateView>();
+            Assert.That(gates.IsActive, Is.False);
+            Time.timeScale = 5f;
+            yield return new WaitUntil(() => gates.IsWarning);
+            yield return new WaitUntil(() => gates.IsActive);
+            Assert.That(battle.Simulation.Laser, Is.Not.Null);
+        }
+
+        [UnityTest]
+        public IEnumerator BetweenStations_ThereIsNoDeck()
+        {
+            yield return Open(10);
+            Assert.That(GameObject.Find("StationDeck"), Is.Null);
+            Assert.That(GameObject.Find("Ground"), Is.Null);
+            Assert.That(GameObject.Find("StationShips"), Is.Not.Null);
+        }
+
+        [UnityTest]
+        public IEnumerator MagneticHull_PullsWithoutABoss()
+        {
+            yield return Open(MagnetLevel);
+            Time.timeScale = 5f;
+            yield return new WaitUntil(() => battle.Simulation.GravityPull > 0f);
+        }
+
+        [UnityTest]
+        public IEnumerator Gatekeeper_LosesItsShieldWithItsGenerators()
+        {
+            yield return Open(GatekeeperLevel);
+            BattleUnit gatekeeper = SpawnBoss();
+            yield return null;
+            Assert.That(boss.IsShieldVisible);
+            Assert.That(Object.FindFirstObjectByType<EnemyLabels>().Texts.Any(text => text.Contains("shielded: 2")));
+            foreach (StructurePart part in gatekeeper.Structure.Parts.ToList())
+            {
+                if (part.Stats.Trait == PartTrait.ShieldGenerator)
+                {
+                    gatekeeper.Structure.Remove(part);
+                }
+            }
+
+            yield return null;
+            yield return null;
+            Assert.That(boss.IsShieldVisible, Is.False);
+            Assert.That(Object.FindFirstObjectByType<CaptainView>().Message, Does.Contain("shield is down"));
         }
 
         [UnityTest]
@@ -90,7 +148,7 @@ namespace Skyforge.Tests
         [UnityTest]
         public IEnumerator Wormhole_HidesTheLandscapeAndSwallowsHeavyBuilds()
         {
-            yield return Open(8);
+            yield return Open(WormholeLevel);
             Assert.That(GameObject.Find("Ground"), Is.Null);
             Assert.That(GameObject.Find("Wormhole"), Is.Not.Null);
 
@@ -132,7 +190,7 @@ namespace Skyforge.Tests
         }
 
         [UnityTest]
-        public IEnumerator DestroyingTheCore_WinsTheLevel([Values(RaiderLevel, LeviathanLevel)] int level)
+        public IEnumerator DestroyingTheCore_WinsTheLevel([Values(RaiderLevel, GatekeeperLevel, LeviathanLevel)] int level)
         {
             yield return Open(level);
             BattleUnit ship = SpawnBoss();

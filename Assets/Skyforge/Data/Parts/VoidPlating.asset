@@ -17,7 +17,8 @@ MonoBehaviour:
     hungarian: "\xDCrp\xE1nc\xE9l"
   type: 4
   visualId: void_plating
-  requiredChapters: 1
+  requiredChapters: 2
+  trait: 0
   weight: 3
   mass: 6
   speed: 0

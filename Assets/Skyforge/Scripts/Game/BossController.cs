@@ -38,6 +38,9 @@ namespace Skyforge.Game
         [Tooltip("Gravitációs hullám alatt látszik; előtte villog.")]
         [SerializeField] private GameObject gravityEffect;
 
+        [Tooltip("A főellenség magja körül látszik, amíg a generátorai működnek.")]
+        [SerializeField] private Transform shieldEffect;
+
         private IonCannon cannon;
         private EnemyDesign projectile;
         private EscortYard<EnemyOrder> yard;
@@ -49,8 +52,10 @@ namespace Skyforge.Game
         private bool hasArrived;
         private bool wasCharging;
         private bool wasWarning;
+        private bool wasShielded;
 
         public bool IsShipVisible => distantShip != null && distantShip.gameObject.activeSelf;
+        public bool IsShieldVisible => shieldEffect.gameObject.activeSelf;
         public bool IsCharging => chargeMarker.activeSelf || riftMarker.gameObject.activeSelf;
 
         private IReadOnlyList<int> RiftColumns => battle.Level.RiftColumns;
@@ -60,6 +65,7 @@ namespace Skyforge.Game
         {
             HideCharge();
             gravityEffect.SetActive(false);
+            shieldEffect.gameObject.SetActive(false);
             LevelDefinition level = battle.Level;
             enabled = level.HasBoss || level.HasShots || level.HasGravityPulses;
             if (level.HasShots)
@@ -90,6 +96,7 @@ namespace Skyforge.Game
                 Arrive();
             }
 
+            ShowShield(boss);
             if (distantShip != null)
             {
                 MoveDistantShip();
@@ -122,6 +129,23 @@ namespace Skyforge.Game
             }
 
             ShowCharge(Mathf.Min(shotOrigin, ScreenLayout.Battle.XMax + 1f));
+        }
+
+        private void ShowShield(BattleUnit boss)
+        {
+            bool isShielded = boss != null && boss.IsShielded;
+            if (wasShielded && !isShielded && boss != null)
+            {
+                sounds.Play(Sound.PerfectBuild);
+                captain.AnnounceShieldDown();
+            }
+
+            wasShielded = isShielded;
+            shieldEffect.gameObject.SetActive(isShielded);
+            if (isShielded)
+            {
+                shieldEffect.position = new Vector3(boss.PartX(boss.Core), boss.PartY(boss.Core), shieldEffect.position.z);
+            }
         }
 
         /// <summary>A szünetben, a főellenség halála után és az utolsó ellenfél nélkül nincs veszély.</summary>

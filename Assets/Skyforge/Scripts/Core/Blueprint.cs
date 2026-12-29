@@ -59,6 +59,7 @@ namespace Skyforge.Core
             stats.Attack * attackFactor,
             stats.LoadCapacity,
             stats.Durability * durabilityFactor,
-            stats.Cooldown);
+            stats.Cooldown,
+            stats.Trait);
     }
 }

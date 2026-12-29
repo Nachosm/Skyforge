@@ -21,6 +21,9 @@ namespace Skyforge.Game
         [Tooltip("Ennyi fejezet végigvitele után választható; 0 esetén kezdettől.")]
         [SerializeField, Min(0)] private int requiredChapters;
 
+        [Tooltip("Különleges képesség.")]
+        [SerializeField] private PartTrait trait;
+
         [Header("Hangolandó értékek")]
         [Tooltip("m – előjeles effektív súly; negatív érték emel.")]
         [SerializeField] private float weight;
@@ -49,6 +52,6 @@ namespace Skyforge.Game
         public int RequiredChapters => requiredChapters;
 
         public PartStats Stats => new PartStats(
-            type, weight, mass, speed, attack, loadCapacity, durability, cooldown);
+            type, weight, mass, speed, attack, loadCapacity, durability, cooldown, trait);
     }
 }

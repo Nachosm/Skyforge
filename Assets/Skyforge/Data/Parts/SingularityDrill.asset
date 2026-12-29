@@ -17,7 +17,8 @@ MonoBehaviour:
     hungarian: "Szingularit\xE1sf\xFAr\xF3"
   type: 2
   visualId: singularity_drill
-  requiredChapters: 1
+  requiredChapters: 2
+  trait: 0
   weight: 9
   mass: 14
   speed: 0

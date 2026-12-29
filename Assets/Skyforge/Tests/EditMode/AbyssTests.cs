@@ -164,7 +164,7 @@ namespace Skyforge.Tests
         public void NothingOnTheAbyssLevels_NeedsTheGround()
         {
             LevelDefinition[] levels = AbyssLevels();
-            Assert.That(levels.Length, Is.EqualTo(8));
+            Assert.That(levels.Length, Is.EqualTo(10), "a féreglyuk és két állomásközi pálya");
             foreach (LevelDefinition level in levels)
             {
                 Assert.That(level.Parts.All(level.Allows), level.name);

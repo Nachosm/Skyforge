@@ -130,6 +130,14 @@ namespace Skyforge.Core
             return closingSpeed;
         }
 
+        private static void Damage(BattleUnit unit, StructurePart part, float damage)
+        {
+            if (unit.CanBeDamaged(part))
+            {
+                part.TakeDamage(damage);
+            }
+        }
+
         private static float SeparationSpeed(float closingSpeed) =>
             Math.Max(closingSpeed * Bounciness, MinSeparationSpeed);
 
@@ -140,8 +148,8 @@ namespace Skyforge.Core
             float speedFactor = 1f + SpeedDamage * closingSpeed;
             foreach (Contact contact in contacts)
             {
-                contact.PartB.TakeDamage((contact.PartA.Stats.Attack + MassDamage * massA) * speedFactor);
-                contact.PartA.TakeDamage((contact.PartB.Stats.Attack + MassDamage * massB) * speedFactor);
+                Damage(b, contact.PartB, (contact.PartA.Stats.Attack + MassDamage * massA) * speedFactor);
+                Damage(a, contact.PartA, (contact.PartB.Stats.Attack + MassDamage * massB) * speedFactor);
             }
         }
     }

@@ -13,40 +13,40 @@ MonoBehaviour:
   m_Name: Level11
   m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.LevelDefinition
   displayName:
-    english: Rift Storm
-    hungarian: "Hasad\xE9kvihar"
+    english: Between Stations
+    hungarian: "K\xE9t \xE1llom\xE1s k\xF6z\xF6tt"
   description:
-    english: 'Rifts open all over the battlefield
+    english: 'Open space between two stations.
 
-      and fire at the mothership.'
-    hungarian: "Hasad\xE9kok ny\xEDlnak szerte a harct\xE9ren,\n\xE9s az anyahaj\xF3ra
-      l\u0151nek."
-  plan: {fileID: 11400000, guid: 0e4eca7a5428bfa4db86a6b608b5332c, type: 2}
+      Whatever cannot fly is lost.'
+    hungarian: "Ny\xEDlt \u0171r k\xE9t \xE1llom\xE1s k\xF6z\xF6tt.\nAmi nem tud
+      rep\xFClni, az elv\xE9sz."
+  plan: {fileID: 11400000, guid: 37f9ce7a77e8ecd4080c37061abf3501, type: 2}
   advice:
-    english: A bolt stops only if a vehicle is in its way. Tough builds survive several
-      of them.
-    hungarian: "A l\xF6ved\xE9ket csak egy \xFAtj\xE1ba es\u0151 j\xE1rm\u0171 \xE1ll\xEDtja
-      meg. A sz\xEDv\xF3s \xE9p\xEDtm\xE9ny t\xF6bbet is kib\xEDr."
+    english: There is no deck here, so wheels cannot be taken. Mine layers fly on
+      the lowest level.
+    hungarian: "Itt nincs fed\xE9lzet, ez\xE9rt ker\xE9k sem vihet\u0151. Az aknarak\xF3k
+      a legals\xF3 szinten rep\xFClnek."
   parts:
-  - {fileID: 11400000, guid: bdc9b2ac6a007634884bf5ccb37e1ff3, type: 2}
-  - {fileID: 11400000, guid: 1a93cd97354f2974cb4ca188fa81dd8c, type: 2}
-  - {fileID: 11400000, guid: a5b62f8cf914f02449f4a2294afc4455, type: 2}
-  - {fileID: 11400000, guid: 574d600f83d6ecb408ef26fdb1c43051, type: 2}
-  - {fileID: 11400000, guid: a6a47e4035596a946a2596814da8d88b, type: 2}
-  - {fileID: 11400000, guid: 493ae76c2eef88b43b00513eccde1fb7, type: 2}
+  - {fileID: 11400000, guid: dd5412544f7bb3c44b7c47b2a01957fe, type: 2}
   - {fileID: 11400000, guid: ff0cee3eb35a8e140b8ec53b22a19fa8, type: 2}
+  - {fileID: 11400000, guid: 12fddbae4b4f1774e8d9b1a7b437ad71, type: 2}
+  - {fileID: 11400000, guid: d889bfd41eeeb1f418b34a4e53e8b098, type: 2}
+  - {fileID: 11400000, guid: bdc964a5b20fb9c4b9c5f2d2e21ebf06, type: 2}
+  - {fileID: 11400000, guid: d33f5c0dacc68bd42a7a12dc02850d32, type: 2}
+  - {fileID: 11400000, guid: 5b25c439f2e27e94fb551246e09c8ccf, type: 2}
   blueprints:
-  - {fileID: 11400000, guid: 0f76be08bd36c9e4c8c38d644fe4a858, type: 2}
-  - {fileID: 11400000, guid: d95bd6d72052541498c74029a5e163ce, type: 2}
+  - {fileID: 11400000, guid: 11313e20174a8a6479b3a8e08c15e34e, type: 2}
+  - {fileID: 11400000, guid: 0cc61eb8a40391347b7181114da23c7e, type: 2}
   difficulty: 4
   hasGround: 0
-  startPace: 0.43
-  finalPace: 0.6
-  bossProjectile: {fileID: 11400000, guid: 55c74336e93daac418234652d94f58ef, type: 2}
-  shotInterval: 10
-  shotRows: 020000000400000001000000050000000300000006000000
+  startPace: 0.42
+  finalPace: 0.58
+  bossProjectile: {fileID: 0}
+  shotInterval: 7
+  shotRows: 
   distantBoss: {fileID: 0}
-  riftColumns: 160000001100000019000000
+  riftColumns: 
   fightProjectile: {fileID: 0}
   fightShotInterval: 5
   escorts: []
@@ -57,13 +57,19 @@ MonoBehaviour:
   gravityInterval: 14
   gravityDuration: 3
   bossAltitudes: 
-  introLine: 27
-  bossLine: 20
-  picture: {fileID: 2800000, guid: 22f076a99f9b1bf469b7b3122263acfc, type: 3}
-  mapIcon: {fileID: 2100000, guid: 23a2e502ce0625348b8e795431bf1e35, type: 2}
+  gateColumns: 
+  gateRows: 
+  gateHeight: 2
+  gateInterval: 11
+  gateDuration: 4
+  introLine: 35
+  bossLine: 41
+  picture: {fileID: 2800000, guid: b2fd1660c7983b84b8243851651bd2ec, type: 3}
+  mapIcon: {fileID: 2100000, guid: 9719e00f1cb87874b9fdba42360c3f2c, type: 2}
+  scenery: 2
   music:
-  - {fileID: 8300000, guid: d61cab9dd58a350e0ec5159875080c0f, type: 3}
-  - {fileID: 8300000, guid: fd41207b2967dfa2f5a5aca7f606474c, type: 3}
-  - {fileID: 8300000, guid: fc582deac2dedf0076d2f92e15c310ca, type: 3}
-  skyColor: {r: 0.03, g: 0.01, b: 0.1, a: 1}
-  backgroundTint: {r: 1.25, g: 0.7, b: 1, a: 1}
+  - {fileID: 8300000, guid: aea0e3215582b861035c3a4f26ab5866, type: 3}
+  - {fileID: 8300000, guid: c642109d30f6d3ca526ae3e022300bd4, type: 3}
+  - {fileID: 8300000, guid: ef97d5bf91bb104d5f602ab3d680915c, type: 3}
+  skyColor: {r: 0.025, g: 0.035, b: 0.08, a: 1}
+  backgroundTint: {r: 0.8, g: 0.9, b: 1.1, a: 1}

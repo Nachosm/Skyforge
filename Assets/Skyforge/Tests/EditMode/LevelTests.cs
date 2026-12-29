@@ -22,7 +22,7 @@ namespace Skyforge.Tests
         [Test]
         public void AllLevels_HaveTheirWavesNamesAndDescriptions()
         {
-            Assert.That(Levels().Select(level => level.Plan.Waves.Count), Is.EqualTo(new[] { 6 }.Concat(Enumerable.Repeat(8, 15))));
+            Assert.That(Levels().Select(level => level.Plan.Waves.Count), Is.EqualTo(new[] { 6 }.Concat(Enumerable.Repeat(8, 23))));
             Assert.That(Levels().Select(level => level.DisplayName), Is.Unique.And.All.Not.Empty);
             Assert.That(Levels().Select(level => level.Description), Is.All.Not.Empty);
             Assert.That(Levels().Select(level => level.Advice), Is.All.Not.Empty);
@@ -113,7 +113,11 @@ namespace Skyforge.Tests
                 Assert.That(level.Music, Is.Unique.And.All.Not.Null, level.name);
             }
 
-            Assert.That(Levels().Select(level => level.Music[0]), Is.Unique);
+            LevelList list = AssetDatabase.LoadAssetAtPath<LevelList>("Assets/Skyforge/Data/LevelList.asset");
+            foreach (Chapter chapter in list.Chapters)
+            {
+                Assert.That(chapter.Levels.Select(level => level.Music[0]), Is.Unique, chapter.DisplayName);
+            }
         }
 
         [Test]

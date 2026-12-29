@@ -41,7 +41,18 @@ namespace Skyforge.Game
         UpdraftIntro,
         MaelstromIntro,
         NestIntro,
-        ChapterComplete
+        ChapterComplete,
+        StationIntro,
+        TurretIntro,
+        GapIntro,
+        MagnetIntro,
+        LaserIntro,
+        SolarIntro,
+        ReactorIntro,
+        GatekeeperIntro,
+        GatekeeperArrives,
+        MagnetPulse,
+        ShieldDown
     }
 
     /// <summary>A kapitány kimondott és kiírt üzenetei a csata állásáról.</summary>
@@ -143,7 +154,11 @@ namespace Skyforge.Game
             Say(CaptainLine.PerfectBuild, $"{blueprintName}!");
 
         public void WarnOfGravity() =>
-            Say(battle.Level.GravityPull > 0 ? CaptainLine.GravityPulse : CaptainLine.Updraft);
+            Say(battle.Level.GravityPull < 0 ? CaptainLine.Updraft
+                : battle.Level.HasGround ? CaptainLine.MagnetPulse
+                : CaptainLine.GravityPulse);
+
+        public void AnnounceShieldDown() => Say(CaptainLine.ShieldDown);
 
         public void AnnounceSupply() => Say(CaptainLine.SupplyIncoming);
 

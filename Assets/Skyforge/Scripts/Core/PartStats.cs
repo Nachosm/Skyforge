@@ -29,9 +29,12 @@ namespace Skyforge.Core
         /// <summary>Visszatöltési idő másodpercben.</summary>
         public readonly float Cooldown;
 
+        public readonly PartTrait Trait;
+
         public PartStats(
             PartType type, float weight, float mass, float speed,
-            float attack, float loadCapacity, float durability, float cooldown)
+            float attack, float loadCapacity, float durability, float cooldown,
+            PartTrait trait = PartTrait.None)
         {
             Type = type;
             Weight = weight;
@@ -41,6 +44,7 @@ namespace Skyforge.Core
             LoadCapacity = loadCapacity;
             Durability = durability;
             Cooldown = cooldown;
+            Trait = trait;
         }
     }
 }

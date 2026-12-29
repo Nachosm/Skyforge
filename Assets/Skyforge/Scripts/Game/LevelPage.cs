@@ -228,7 +228,10 @@ namespace Skyforge.Game
             if (level.HasShots) hazards.Add(level.RiftColumns.Count > 0
                 ? Localization.Text("shots from rifts", "lövések hasadékokból")
                 : Localization.Text("ion cannon", "ionágyú"));
-            if (level.GravityPull > 0) hazards.Add(Localization.Text("gravity waves", "gravitációs hullámok"));
+            if (level.HasLaserGates) hazards.Add(Localization.Text("laser gates", "lézerkapuk"));
+            if (level.GravityPull > 0) hazards.Add(level.HasGround
+                ? Localization.Text("magnetic floor", "mágneses padló")
+                : Localization.Text("gravity waves", "gravitációs hullámok"));
             if (level.GravityPull < 0) hazards.Add(Localization.Text("updraft", "feláramlás"));
 
             return hazards.Count == 0
