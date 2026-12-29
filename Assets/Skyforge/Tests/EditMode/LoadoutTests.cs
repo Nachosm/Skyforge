@@ -48,11 +48,29 @@ namespace Skyforge.Tests
                 PartDefinition wheel = Collection().Parts.First(part => part.Type == PartType.Wheel);
                 Assert.That(level.Allows(wheel), Is.False);
                 GameSession.SetLoadout(8, level.Parts.Skip(1).Append(wheel).Select(part => part.VisualId));
-                Assert.That(Collection().GetLoadout(8, level), Is.EqualTo(level.Parts));
+                Assert.That(Collection().GetLoadout(8, level, 1), Is.EqualTo(level.Parts));
             }
             finally
             {
                 GameSession.SetLoadout(8, original);
+            }
+        }
+
+        [Test]
+        public void LockedParts_CannotBeTakenBeforeTheirChapter()
+        {
+            string[] original = GameSession.GetLoadout(0);
+            try
+            {
+                PartDefinition locked = Collection().Parts.First(part => part.RequiredChapters == 1);
+                PartDefinition[] chosen = Level().Parts.Skip(1).Append(locked).ToArray();
+                GameSession.SetLoadout(0, chosen.Select(part => part.VisualId));
+                Assert.That(Collection().GetLoadout(0, Level(), 0), Is.EqualTo(Level().Parts));
+                Assert.That(Collection().GetLoadout(0, Level(), 1), Is.EqualTo(chosen));
+            }
+            finally
+            {
+                GameSession.SetLoadout(0, original);
             }
         }
 
@@ -73,14 +91,14 @@ namespace Skyforge.Tests
             string[] original = GameSession.GetLoadout(0);
             try
             {
-                string[] chosen = Collection().Parts.Reverse().Take(Loadout.Size).Select(part => part.VisualId).ToArray();
+                string[] chosen = Collection().Parts.Reverse().Where(part => part.RequiredChapters == 0).Take(Loadout.Size).Select(part => part.VisualId).ToArray();
                 GameSession.SetLoadout(0, chosen);
-                Assert.That(Collection().GetLoadout(0, Level()).Select(part => part.VisualId), Is.EqualTo(chosen));
+                Assert.That(Collection().GetLoadout(0, Level(), 1).Select(part => part.VisualId), Is.EqualTo(chosen));
 
                 GameSession.SetLoadout(0, chosen.Skip(1).Append("removed_part"));
-                Assert.That(Collection().GetLoadout(0, Level()), Is.EqualTo(Level().Parts));
+                Assert.That(Collection().GetLoadout(0, Level(), 1), Is.EqualTo(Level().Parts));
                 GameSession.SetLoadout(0, new string[0]);
-                Assert.That(Collection().GetLoadout(0, Level()), Is.EqualTo(Level().Parts));
+                Assert.That(Collection().GetLoadout(0, Level(), 1), Is.EqualTo(Level().Parts));
             }
             finally
             {

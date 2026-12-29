@@ -153,7 +153,7 @@ namespace Skyforge.Tests
         }
 
         [TestCase(7)]
-        [TestCase(9)]
+        [TestCase(15)]
         public void FightingBoss_ShootsHarderAndFaster(int levelIndex)
         {
             LevelDefinition level =

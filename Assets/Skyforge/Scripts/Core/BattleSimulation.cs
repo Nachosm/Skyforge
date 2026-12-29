@@ -29,7 +29,7 @@ namespace Skyforge.Core
 
         public bool HasGround { get; }
 
-        /// <summary>Most ennyi szinttel húzza lejjebb a gravitáció a saját egységeket.</summary>
+        /// <summary>Most ennyi szinttel húzza lejjebb a gravitáció a saját egységeket; a negatív érték emeli.</summary>
         public float GravityPull { get; set; }
 
         public IReadOnlyList<BattleUnit> Units => units;

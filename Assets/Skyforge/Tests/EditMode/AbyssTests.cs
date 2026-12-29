@@ -92,6 +92,28 @@ namespace Skyforge.Tests
         }
 
         [Test]
+        public void Updraft_LiftsOwnUnitsButNeverOutOfTheBattlefield()
+        {
+            BattleSimulation battle = Battle();
+            var low = new BattleUnit(TestParts.Build("rdw"), Heading.Right, 2f, 0f);
+            var high = new BattleUnit(TestParts.Build("R"), Heading.Right, 10f, 5f);
+            var heavy = new BattleUnit(TestParts.Build("rdd"), Heading.Right, 18f, 0f);
+            Assume.That(Lift.HoverLevel(heavy.Structure), Is.EqualTo(-2f));
+            battle.Add(low);
+            battle.Add(high);
+            battle.Add(heavy);
+            battle.GravityPull = -4f;
+            Run(battle, 1.5f);
+            Assert.That(low.Height, Is.EqualTo(4f).Within(0.5f));
+            Assert.That(high.Height, Is.LessThanOrEqualTo(GameRules.BattleRows - 1));
+            Assert.That(battle.Units, Has.Member(heavy), "amíg tart, a túl nehezet is megtartja");
+
+            battle.GravityPull = 0f;
+            Run(battle, 2f);
+            Assert.That(battle.Units, Has.No.Member(heavy));
+        }
+
+        [Test]
         public void GravityPulse_WarnsThenPullsThenRests()
         {
             var pulse = new GravityPulse(10f, 3f);
@@ -142,7 +164,7 @@ namespace Skyforge.Tests
         public void NothingOnTheAbyssLevels_NeedsTheGround()
         {
             LevelDefinition[] levels = AbyssLevels();
-            Assert.That(levels.Length, Is.EqualTo(2));
+            Assert.That(levels.Length, Is.EqualTo(8));
             foreach (LevelDefinition level in levels)
             {
                 Assert.That(level.Parts.All(level.Allows), level.name);

@@ -13,60 +13,56 @@ MonoBehaviour:
   m_Name: Level10
   m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.LevelDefinition
   displayName:
-    english: Event Horizon
-    hungarian: "Esem\xE9nyhorizont"
+    english: Gravity Tides
+    hungarian: "Gravit\xE1ci\xF3s dag\xE1ly"
   description:
-    english: 'The Leviathan of the wormhole shoots through rifts,
+    english: 'Gravity comes in waves, and each one pulls
 
-      and its
-      gravity drags you into the abyss.'
-    hungarian: "A f\xE9reglyuk Leviat\xE1nja hasad\xE9kokon \xE1t l\u0151,\na gravit\xE1ci\xF3ja
-      pedig a m\xE9lybe h\xFAz."
-  plan: {fileID: 11400000, guid: d716408049acd164dbb42553d2b772d1, type: 2}
+      your vehicles two
+      levels down.'
+    hungarian: "Hull\xE1mokban j\xF6n a gravit\xE1ci\xF3, \xE9s mindegyik\nk\xE9t
+      szinttel h\xFAzza lejjebb a j\xE1rm\u0171veidet."
+  plan: {fileID: 11400000, guid: 0fda483b7728f3b42899c25a7642bd15, type: 2}
   advice:
-    english: 'Its gravity wave pulls you two levels down: fly at altitude 3 or higher.
-      After each wave it moves, so follow its eye.'
-    hungarian: "A gravit\xE1ci\xF3s hull\xE1ma k\xE9t szinttel h\xFAz lejjebb: rep\xFClj
-      legal\xE1bb a 3. szinten. Ut\xE1na helyet v\xE1lt, k\xF6vesd a szem\xE9t."
+    english: Whatever flies below altitude 3 is lost in the gravity waves. Watch
+      for the purple arrows.
+    hungarian: "Ami a 3. szint alatt rep\xFCl, az a hull\xE1mokban elv\xE9sz. Figyeld
+      a lila nyilakat."
   parts:
-  - {fileID: 11400000, guid: 5b25c439f2e27e94fb551246e09c8ccf, type: 2}
-  - {fileID: 11400000, guid: b7b7353b86208554ba3b262046e6f316, type: 2}
-  - {fileID: 11400000, guid: b9e6d19f609aa784aa6b41b0b0bb3b23, type: 2}
-  - {fileID: 11400000, guid: 87cab57a73ed31d45b0a1771e5d06e53, type: 2}
+  - {fileID: 11400000, guid: 4659be60a62f18c418e9b6e5a81f1ff2, type: 2}
+  - {fileID: 11400000, guid: 1a93cd97354f2974cb4ca188fa81dd8c, type: 2}
+  - {fileID: 11400000, guid: a5b62f8cf914f02449f4a2294afc4455, type: 2}
+  - {fileID: 11400000, guid: 574d600f83d6ecb408ef26fdb1c43051, type: 2}
+  - {fileID: 11400000, guid: 971ddf3987c47ea4ca2b1c1246a71b7a, type: 2}
+  - {fileID: 11400000, guid: 9fbec6e194430ea4cae74c66eaa0f349, type: 2}
   - {fileID: 11400000, guid: 493ae76c2eef88b43b00513eccde1fb7, type: 2}
-  - {fileID: 11400000, guid: 5ea8a70d78bcd26419ed9c8170ea0174, type: 2}
-  - {fileID: 11400000, guid: ff0cee3eb35a8e140b8ec53b22a19fa8, type: 2}
   blueprints:
-  - {fileID: 11400000, guid: 7ac8feaf6fdc1504cb7d18271c6a63e6, type: 2}
-  - {fileID: 11400000, guid: c4fa8865d40d58c469f7f9431f4166f9, type: 2}
+  - {fileID: 11400000, guid: f08c1c9787fe67b4eb0f4f76ff1cab33, type: 2}
+  - {fileID: 11400000, guid: 6db97295ed10ca94ba2b3552ab420cc0, type: 2}
   difficulty: 4
   hasGround: 0
-  startPace: 0.43
-  finalPace: 0.6
-  bossProjectile: {fileID: 11400000, guid: 55c74336e93daac418234652d94f58ef, type: 2}
-  shotInterval: 9
-  shotRows: 0200000004000000010000000500000003000000
-  distantBoss: {fileID: 2157320239206168620, guid: bdf05e5089f136e42967374ca3556275, type: 3}
-  riftColumns: 180000001200000015000000
-  fightProjectile: {fileID: 11400000, guid: d2ef8f688f57d5d4c999625ded73e7fa, type: 2}
-  fightShotInterval: 7.5
-  escorts:
-  - {fileID: 11400000, guid: 8e7b69aeb4f4bbf4bbc1c29477177355, type: 2}
-  - {fileID: 11400000, guid: a663e03f4766b4d48b82bf8a8205d6d0, type: 2}
-  - {fileID: 11400000, guid: d5ab8f32f0248204fb8ee22019889f50, type: 2}
-  - {fileID: 11400000, guid: 6f08967a027b1de4cbd29c41961c5c8a, type: 2}
-  escortCargo: 01000000000000000200000000000000
-  escortInterval: 15
-  maxEscorts: 2
+  startPace: 0.42
+  finalPace: 0.59
+  bossProjectile: {fileID: 0}
+  shotInterval: 7
+  shotRows: 
+  distantBoss: {fileID: 0}
+  riftColumns: 
+  fightProjectile: {fileID: 0}
+  fightShotInterval: 5
+  escorts: []
+  escortCargo: 
+  escortInterval: 8
+  maxEscorts: 3
   gravityPull: 2
-  gravityInterval: 10
+  gravityInterval: 16
   gravityDuration: 3
-  bossAltitudes: 00000000020000000100000003000000
-  introLine: 22
-  bossLine: 23
+  bossAltitudes: 
+  introLine: 26
+  bossLine: 20
   music:
+  - {fileID: 8300000, guid: 4df2dad1d8363b6fe233daab4b99e982, type: 3}
+  - {fileID: 8300000, guid: aea0e3215582b861035c3a4f26ab5866, type: 3}
   - {fileID: 8300000, guid: fc582deac2dedf0076d2f92e15c310ca, type: 3}
-  - {fileID: 8300000, guid: fd41207b2967dfa2f5a5aca7f606474c, type: 3}
-  - {fileID: 8300000, guid: 0f7645eef38d7c0b5e754ed032947761, type: 3}
   skyColor: {r: 0.03, g: 0.01, b: 0.1, a: 1}
-  backgroundTint: {r: 1, g: 0.75, b: 0.95, a: 1}
+  backgroundTint: {r: 0.75, g: 0.8, b: 1.25, a: 1}

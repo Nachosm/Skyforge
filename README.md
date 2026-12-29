@@ -15,11 +15,18 @@ A projekt az Universal Render Pipeline-t (URP) és az új Input Systemet haszná
 
 ## A játék célja
 
-Bírd ki egy pálya összes hullámát úgy, hogy az anyahajó életereje ne fogyjon el. Tíz pálya van, egyre nehezebbek, mindegyik más alkatrészkészlettel. Néhány hullámonként rövid szünet jön; utána gyorsabb a csata. A hullámokkal érkező ládákat egy járművel szedheted fel: a zöld javítja az anyahajót, a sárga egy ideig gyorsítja a cooldownokat.
+Bírd ki egy pálya összes hullámát úgy, hogy az anyahajó életereje ne fogyjon el. Tizenhat pálya van két fejezetben, egyre nehezebbek, mindegyik más alkatrészkészlettel. Néhány hullámonként rövid szünet jön; utána gyorsabb a csata. A hullámokkal érkező ládákat egy járművel szedheted fel: a zöld javítja az anyahajót, a sárga egy ideig gyorsítja a cooldownokat.
 
 ## Profilok
 
 Legfeljebb három profil lehet, mindegyik külön haladással. A főmenü *Profile* pontjában látszik, melyik pályák vannak teljesítve, és ott lehet váltani vagy törölni. Egy pálya akkor nyílik meg, ha az előzőt már teljesítetted.
+
+## Fejezetek
+
+1. **Szilárd talajon:** az első nyolc pálya, talajjal.
+2. **A féreglyukban:** nyolc pálya talaj nélkül, a végén a Leviatánnal. Az első fejezet végigvitele után nyílik meg.
+
+Az első fejezet végén hat új eszköz is választható lesz, bármelyik pályán: térhajtómű, antigravitációs cella, plazmavágó, szingularitásfúró, ürpáncél és csillagkorong. Addig sötéten látszanak az eszközválasztóban. A 10. pályától minden tervrajz használ belőlük.
 
 ## Eszközválasztás
 
@@ -50,11 +57,13 @@ Az ellenfelek ládákat vihetnek. A fölöttük lévő felirat megmondja, mi van
 
 A kalóz zászlóhajó előttünk menekül, és ionágyúval lő. Lövés előtt kék jel villog abban a sorban, ahová céloz: ha egy járműved ott van, felfogja a lövedéket, különben az anyahajót éri. Az utolsó hullámban a hajó szembefordul: erősebb, narancssárga lövedékekkel lő, és kisebb építményeket küld ellened. A burkolatán át kell törni, és az izzó magját elpusztítani; a mag tartóssága a hajó fölött olvasható.
 
-## A féreglyuk (9. és 10. pálya)
+## A féreglyuk (9–16. pálya)
 
 Itt nincs talaj. Ami túl nehéz ahhoz, hogy lebegjen, a mélybe zuhan és elvész; az előnézet előre szól. Kereket és más, talajon hajtó eszközt nem lehet vinni. Az ellenfelekre is ugyanez igaz: ha letöröd az emelőjüket, lezuhannak, és nem sebzik az anyahajót.
 
-A 10. pálya végén a Leviatán vár:
+Pályánként más veszélyre kell számítani: gravitációs hullám húz lejjebb (10., 14.), feláramlás emel feljebb (13.), vagy hasadékokból jönnek lövedékek (11., 14., 15.). A lila nyilak a húzás irányát mutatják.
+
+A 16. pálya végén a Leviatán vár:
 
 - **Hasadékok:** a lövedékei a harctér közepén nyíló, rózsaszín örvényekből jönnek.
 - **Gravitációs hullám:** figyelmeztetés után néhány másodpercig két szinttel lejjebb húzza a járműveidet. Aki a 3. szint alatt repül, lezuhan.

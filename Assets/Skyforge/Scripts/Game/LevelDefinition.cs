@@ -40,8 +40,8 @@ namespace Skyforge.Game
         [SerializeField, Range(0.1f, 2f)] private float startPace = 0.4f;
         [SerializeField, Range(0.1f, 2f)] private float finalPace = 1f;
 
-        [Header("Üldözött főellenség; lövedék nélkül nincs")]
-        [Tooltip("Az ionágyú lövedéke; a hajó az egész pályán ezzel lő.")]
+        [Header("Lövések az egész pályán; lövedék nélkül nincsenek")]
+        [Tooltip("A menekülő főellenség vagy a hasadékok lövedéke.")]
         [SerializeField] private EnemyDesign bossProjectile;
 
         [Tooltip("Két lövés közötti játékidő.")]
@@ -50,7 +50,7 @@ namespace Skyforge.Game
         [Tooltip("Ezekre a sorokra lő felváltva; 0 a talaj.")]
         [SerializeField] private int[] shotRows;
 
-        [Tooltip("A távolban repülő főellenség modellje.")]
+        [Tooltip("A távolban repülő főellenség modellje; nélküle a pályán nincs főellenség.")]
         [SerializeField] private GameObject distantBoss;
 
         [Tooltip("Ha nem üres, a lövések ezekben az oszlopokban nyíló hasadékokból jönnek, felváltva.")]
@@ -71,8 +71,8 @@ namespace Skyforge.Game
         [SerializeField, Min(1)] private int maxEscorts = 3;
 
         [Header("Gravitációs hullám; 0 szintnél nincs")]
-        [Tooltip("Ennyi szinttel húzza lejjebb a játékos egységeit.")]
-        [SerializeField, Min(0)] private int gravityPull;
+        [Tooltip("Ennyi szinttel húzza lejjebb a játékos egységeit; a negatív érték feláramlás. Főellenségnél csak a harc alatt.")]
+        [SerializeField, Range(-4, 4)] private int gravityPull;
 
         [Tooltip("Két hullám kezdete közötti játékidő.")]
         [SerializeField, Min(5f)] private float gravityInterval = 14f;
@@ -104,7 +104,9 @@ namespace Skyforge.Game
         public bool Allows(PartDefinition part) => hasGround || part.Type != PartType.Wheel;
         public float StartPace => startPace;
         public float FinalPace => finalPace;
-        public bool HasBoss => bossProjectile != null;
+        public bool HasBoss => distantBoss != null;
+        public bool HasShots => bossProjectile != null;
+        public bool HasGravityPulses => gravityPull != 0;
         public EnemyDesign BossProjectile => bossProjectile;
         public IonCannon CreateCannon() => new IonCannon(shotRows, shotInterval);
 

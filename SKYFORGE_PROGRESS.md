@@ -714,3 +714,25 @@ Nehézségpróba egyszeri szimulált játékossal, amely csak a pálya két terv
 | 14 mp | 50 | 22 | 25 | 19 | 59 mp |
 
 Ismert hibák: nincs. Ember még nem játszotta végig az új pályákat; a hangokat és a zenét füllel senki sem ellenőrizte.
+
+### Módosítás – két fejezet, hat új féreglyuk-pálya, feloldható eszközök
+
+**DONE, 2026-12-29**, a felhasználó kérésére.
+
+- Két fejezet (`LevelList.Chapters`): „Szilárd talajon” (1–8.) és „A féreglyukban” (9–16.). A menüben előbb fejezetet kell választani; a második az első végigvitele után nyílik meg.
+- Hat új pálya: Gravitációs dagály, Hasadékvihar, Az elveszett flotta, Feláramlás, A nagy örvény, A fészek. A Leviatán pályája az utolsó, a 16. lett; a korábbi mentés ezt követi.
+- A gravitációs hullám és a hasadékok főellenség nélküli pályán is működnek; a negatív húzás feláramlás.
+- Hat új eszköz (`PartDefinition.RequiredChapters`), amely az első fejezet után választható. Tizenkét új tervrajz készült velük, és a 16. pálya két tervrajza is ezeket használja.
+- Hét új ellenfél, négy zene, kilenc kapitánymondat két nyelven. A Leviatán szívósabb lett az új eszközök miatt.
+
+Tesztek: EditMode 245/245, PlayMode 71/71 sikeres. Renderelt képek átnézve.
+
+Nehézségpróba egyszeri szimulált játékossal, amely csak a pálya két tervrajzát építi (az anyahajó végső életereje az 50-ből):
+
+| Építési idő | 10. | 11. | 12. | 13. | 14. | 15. | 16. |
+|---|---|---|---|---|---|---|---|
+| 8 mp | 50 | 46 | 50 | 25 | 50 | 38 | 50 |
+| 11 mp | 50 | 46 | 37 | 25 | 50 | 34 | 50 |
+| 14 mp | 36 | 50 | 33 | 36 | 32 | 32 | 29 |
+
+Ismert hibák: nincs. Ember még nem játszotta végig az új pályákat; a hangokat és a zenét füllel senki sem ellenőrizte.

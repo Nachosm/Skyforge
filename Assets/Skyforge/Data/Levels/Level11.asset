@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8fe9137c00ce3704485582a8bda43f72, type: 3}
+  m_Name: Level11
+  m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.LevelDefinition
+  displayName:
+    english: Rift Storm
+    hungarian: "Hasad\xE9kvihar"
+  description:
+    english: 'Rifts open all over the battlefield
+
+      and fire at the mothership.'
+    hungarian: "Hasad\xE9kok ny\xEDlnak szerte a harct\xE9ren,\n\xE9s az anyahaj\xF3ra
+      l\u0151nek."
+  plan: {fileID: 11400000, guid: 0e4eca7a5428bfa4db86a6b608b5332c, type: 2}
+  advice:
+    english: A bolt stops only if a vehicle is in its way. Tough builds survive several
+      of them.
+    hungarian: "A l\xF6ved\xE9ket csak egy \xFAtj\xE1ba es\u0151 j\xE1rm\u0171 \xE1ll\xEDtja
+      meg. A sz\xEDv\xF3s \xE9p\xEDtm\xE9ny t\xF6bbet is kib\xEDr."
+  parts:
+  - {fileID: 11400000, guid: bdc9b2ac6a007634884bf5ccb37e1ff3, type: 2}
+  - {fileID: 11400000, guid: 1a93cd97354f2974cb4ca188fa81dd8c, type: 2}
+  - {fileID: 11400000, guid: a5b62f8cf914f02449f4a2294afc4455, type: 2}
+  - {fileID: 11400000, guid: 574d600f83d6ecb408ef26fdb1c43051, type: 2}
+  - {fileID: 11400000, guid: a6a47e4035596a946a2596814da8d88b, type: 2}
+  - {fileID: 11400000, guid: 493ae76c2eef88b43b00513eccde1fb7, type: 2}
+  - {fileID: 11400000, guid: ff0cee3eb35a8e140b8ec53b22a19fa8, type: 2}
+  blueprints:
+  - {fileID: 11400000, guid: 0f76be08bd36c9e4c8c38d644fe4a858, type: 2}
+  - {fileID: 11400000, guid: d95bd6d72052541498c74029a5e163ce, type: 2}
+  difficulty: 4
+  hasGround: 0
+  startPace: 0.43
+  finalPace: 0.6
+  bossProjectile: {fileID: 11400000, guid: 55c74336e93daac418234652d94f58ef, type: 2}
+  shotInterval: 10
+  shotRows: 020000000400000001000000050000000300000006000000
+  distantBoss: {fileID: 0}
+  riftColumns: 160000001100000019000000
+  fightProjectile: {fileID: 0}
+  fightShotInterval: 5
+  escorts: []
+  escortCargo: 
+  escortInterval: 8
+  maxEscorts: 3
+  gravityPull: 0
+  gravityInterval: 14
+  gravityDuration: 3
+  bossAltitudes: 
+  introLine: 27
+  bossLine: 20
+  music:
+  - {fileID: 8300000, guid: d61cab9dd58a350e0ec5159875080c0f, type: 3}
+  - {fileID: 8300000, guid: fd41207b2967dfa2f5a5aca7f606474c, type: 3}
+  - {fileID: 8300000, guid: fc582deac2dedf0076d2f92e15c310ca, type: 3}
+  skyColor: {r: 0.03, g: 0.01, b: 0.1, a: 1}
+  backgroundTint: {r: 1.25, g: 0.7, b: 1, a: 1}

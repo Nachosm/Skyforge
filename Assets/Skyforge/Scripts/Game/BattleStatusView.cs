@@ -63,6 +63,13 @@ namespace Skyforge.Game
                     "Az anyahajó elpusztult!\nR: újra     Esc: menü");
             }
 
+            if (battle.EndsChapter)
+            {
+                return Localization.Text(
+                    "Chapter complete!\nNew parts are waiting for you.\nEnter: next chapter\nR: replay     Esc: menu",
+                    "Fejezet teljesítve!\nÚj eszközök várnak rád.\nEnter: következő fejezet\nR: újra     Esc: menü");
+            }
+
             return battle.HasNextLevel
                 ? Localization.Text(
                     "Level complete!\nEnter: next level\nR: replay     Esc: menu",

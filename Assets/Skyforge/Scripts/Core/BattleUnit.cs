@@ -229,7 +229,7 @@ namespace Skyforge.Core
             ? X + Structure.LeftmostColumn - 0.5f >= ScreenLayout.Battle.XMax
             : X + Structure.RightmostColumn + 0.5f <= ScreenLayout.Battle.XMin;
 
-        /// <param name="gravityPull">Ennyi szinttel húzza lejjebb a gravitáció a szokásos magasságánál.</param>
+        /// <param name="gravityPull">Ennyi szinttel húzza lejjebb a gravitáció a szokásos magasságánál; negatív értéknél emeli.</param>
         public void Step(float deltaTime, float gravityPull = 0f)
         {
             float targetHeight = fixedHeight ?? HoverHeight(gravityPull);
@@ -267,6 +267,7 @@ namespace Skyforge.Core
         private float HoverHeight(float gravityPull)
         {
             float level = Lift.HoverLevel(Structure) - gravityPull ?? VerticalMotion.Falling;
+            level = Math.Min(level, GameRules.BattleRows - (Structure.HighestRow - Structure.LowestRow + 1));
             return HasGround ? Math.Max(0f, level) : level >= 0f ? level : VerticalMotion.Falling;
         }
 

@@ -17,10 +17,11 @@ MonoBehaviour:
     hungarian: "Leviat\xE1nfarok"
   type: 3
   visualId: void_tail
+  requiredChapters: 0
   weight: 4
   mass: 4
   speed: 6
   attack: 4
   loadCapacity: 999
-  durability: 24
+  durability: 40
   cooldown: 1

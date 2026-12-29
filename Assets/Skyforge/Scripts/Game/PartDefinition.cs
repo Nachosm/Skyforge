@@ -18,6 +18,9 @@ namespace Skyforge.Game
         [Tooltip("Az alkatrész megjelenését azonosítja; minden alkatrésznél egyedi.")]
         [SerializeField] private string visualId;
 
+        [Tooltip("Ennyi fejezet végigvitele után választható; 0 esetén kezdettől.")]
+        [SerializeField, Min(0)] private int requiredChapters;
+
         [Header("Hangolandó értékek")]
         [Tooltip("m – előjeles effektív súly; negatív érték emel.")]
         [SerializeField] private float weight;
@@ -43,6 +46,7 @@ namespace Skyforge.Game
         public string DisplayName => displayName.Text;
         public PartType Type => type;
         public string VisualId => visualId;
+        public int RequiredChapters => requiredChapters;
 
         public PartStats Stats => new PartStats(
             type, weight, mass, speed, attack, loadCapacity, durability, cooldown);

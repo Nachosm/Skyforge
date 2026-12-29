@@ -17,10 +17,11 @@ MonoBehaviour:
     hungarian: "Leviat\xE1npofa"
   type: 2
   visualId: void_maw
+  requiredChapters: 0
   weight: 4
   mass: 4
   speed: 0
   attack: 12
   loadCapacity: 999
-  durability: 40
+  durability: 65
   cooldown: 1

@@ -91,17 +91,21 @@ namespace Skyforge.Tests
         }
 
         [UnityTest]
-        public IEnumerator EveryLevel_CanBeStarted([Values(0, 1, 2, 3, 4, 5, 6, 7, 8, 9)] int levelIndex)
+        public IEnumerator EveryLevel_CanBeStarted([Values(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15)] int levelIndex)
         {
             for (int i = 0; i < levelIndex; i++)
             {
                 GameSession.SetCompleted(i, true);
             }
 
-            // A menü az első befejezetlen pályát ajánlja fel.
+            // A menü az első befejezetlen pályát és annak fejezetét ajánlja fel.
             yield return Press(Key.Enter);
-            Assert.That(menu.Title, Does.StartWith("Levels"));
-            Assert.That(menu.SelectedIndex, Is.EqualTo(levelIndex));
+            Assert.That(menu.Title, Does.StartWith("Chapters"));
+            Assert.That(menu.SelectedIndex, Is.EqualTo(levelIndex / 8));
+            yield return Press(Key.Enter);
+            Assert.That(menu.Title, Does.StartWith($"{levelIndex / 8 + 1}."));
+            Assert.That(menu.SelectedIndex, Is.EqualTo(levelIndex % 8));
+            Assert.That(menu.SelectedLabel, Does.StartWith($"{levelIndex + 1}."));
 
             // Előbb az eszközválasztó nyílik meg, az ajánlott készlettel.
             yield return Press(Key.Enter);
@@ -115,20 +119,36 @@ namespace Skyforge.Tests
                 Is.EqualTo(Object.FindFirstObjectByType<BattleRunner>().Level.Parts));
             Assert.That(
                 Object.FindFirstObjectByType<EnemySpawner>().Schedule.WaveCount,
-                Is.EqualTo(new[] { 6, 8, 8, 8, 8, 8, 8, 8, 8, 8 }[levelIndex]));
+                Is.EqualTo(levelIndex == 0 ? 6 : 8));
         }
 
         [UnityTest]
         public IEnumerator LockedLevel_CannotBeStarted()
         {
-            yield return Press(Key.Enter, Key.DownArrow, Key.Enter);
+            yield return Press(Key.Enter, Key.Enter, Key.DownArrow, Key.Enter);
             Assert.That(menu.IsOpen);
-            Assert.That(menu.Title, Does.StartWith("Levels"));
+            Assert.That(menu.Title, Does.StartWith("1."));
             Assert.That(menu.SelectedLabel, Does.Contain("locked"));
 
             GameSession.SetCompleted(0, true);
             yield return Press(Key.Enter);
             Assert.That(Object.FindFirstObjectByType<LoadoutPage>().IsOpen);
+        }
+
+        [UnityTest]
+        public IEnumerator SecondChapter_OpensAfterTheFirst()
+        {
+            GameSession.SetCompleted(6, true);
+            yield return Press(Key.Enter, Key.DownArrow, Key.Enter);
+            Assert.That(menu.Title, Does.StartWith("Chapters"), "még zárolt");
+
+            GameSession.SetCompleted(7, true);
+            yield return Press(Key.Enter);
+            Assert.That(menu.Title, Does.StartWith("2."));
+            Assert.That(menu.SelectedLabel, Does.StartWith("9."));
+            yield return Press(Key.Escape);
+            Assert.That(menu.Title, Does.StartWith("Chapters"));
+            Assert.That(menu.SelectedIndex, Is.EqualTo(1));
         }
 
         [UnityTest]
@@ -139,7 +159,7 @@ namespace Skyforge.Tests
             // Új profil a második helyen: az első pályától indul.
             yield return Press(Key.DownArrow, Key.Enter);
             Assert.That(menu.Title, Is.EqualTo("Profiles"));
-            Assert.That(menu.SelectedLabel, Does.Contain("Profile 1").And.Contain("1 / 10"));
+            Assert.That(menu.SelectedLabel, Does.Contain("Profile 1").And.Contain("1 / 16"));
             yield return Press(Key.DownArrow);
             Assert.That(menu.SelectedLabel, Is.EqualTo("New profile"));
             yield return Press(Key.Enter);
@@ -166,12 +186,12 @@ namespace Skyforge.Tests
         [UnityTest]
         public IEnumerator Loadout_ShowsWhichBlueprintsCanBeBuilt()
         {
-            yield return Press(Key.Enter, Key.Enter);
+            yield return Press(Key.Enter, Key.Enter, Key.Enter);
             var page = Object.FindFirstObjectByType<LoadoutPage>();
             Assert.That(page.Blueprints.BuildableCount, Is.EqualTo(2));
 
             // Fúró nélkül az 1. pálya egyik rajza sem építhető meg.
-            for (int i = 0; i < 24; i++)
+            for (int i = 0; i < 30; i++)
             {
                 if (page.HighlightedPart.Type == Skyforge.Core.PartType.Drill && page.Loadout.Parts.Contains(page.HighlightedPart))
                 {
@@ -197,12 +217,12 @@ namespace Skyforge.Tests
         [UnityTest]
         public IEnumerator Loadout_WithoutGround_OffersNoWheels()
         {
-            for (int i = 0; i < 9; i++)
+            for (int i = 0; i < 8; i++)
             {
-                GameSession.SetCompleted(i, i < 8);
+                GameSession.SetCompleted(i, true);
             }
 
-            yield return Press(Key.Enter, Key.Enter);
+            yield return Press(Key.Enter, Key.Enter, Key.Enter);
             var page = Object.FindFirstObjectByType<LoadoutPage>();
             var offered = new System.Collections.Generic.HashSet<PartDefinition>();
             while (offered.Add(page.HighlightedPart))
@@ -211,19 +231,52 @@ namespace Skyforge.Tests
                 yield return Press(Key.RightArrow);
             }
 
-            Assert.That(offered.Count, Is.EqualTo(18));
+            Assert.That(offered.Count, Is.EqualTo(24));
 
-            // Az utolsó sor rövidebb: a 3. oszlopból fölfelé a második sorba lép.
+            // Az első sorból fölfelé ugyanannak az oszlopnak az aljára lép.
             yield return Press(Key.RightArrow, Key.RightArrow, Key.UpArrow);
-            Assert.That(page.SelectedIndex, Is.EqualTo(10));
+            Assert.That(page.SelectedIndex, Is.EqualTo(18));
             yield return Press(Key.DownArrow);
             Assert.That(page.SelectedIndex, Is.EqualTo(2));
         }
 
         [UnityTest]
+        public IEnumerator Loadout_NewPartsUnlockWithTheFirstChapter()
+        {
+            GameSession.OpenLoadout(0);
+            yield return null;
+            yield return null;
+            yield return TryToTakeANewPart(false);
+
+            GameSession.SetCompleted(7, true);
+            GameSession.OpenLoadout(0);
+            yield return null;
+            yield return null;
+            yield return TryToTakeANewPart(true);
+        }
+
+        private IEnumerator TryToTakeANewPart(bool isUnlocked)
+        {
+            var page = Object.FindFirstObjectByType<LoadoutPage>();
+            while (!page.Loadout.Parts.Contains(page.HighlightedPart))
+            {
+                yield return Press(Key.RightArrow);
+            }
+
+            yield return Press(Key.Space);
+            while (page.HighlightedPart.RequiredChapters == 0)
+            {
+                yield return Press(Key.RightArrow);
+            }
+
+            yield return Press(Key.Space);
+            Assert.That(page.Loadout.Parts.Contains(page.HighlightedPart), Is.EqualTo(isUnlocked));
+        }
+
+        [UnityTest]
         public IEnumerator Loadout_CanBeChangedAndIsRemembered()
         {
-            yield return Press(Key.Enter, Key.Enter);
+            yield return Press(Key.Enter, Key.Enter, Key.Enter);
             var page = Object.FindFirstObjectByType<LoadoutPage>();
             while (!page.Loadout.Parts.Contains(page.HighlightedPart))
             {
@@ -260,7 +313,7 @@ namespace Skyforge.Tests
 
             yield return Press(Key.Escape);
             Assert.That(page.IsOpen, Is.False);
-            Assert.That(Object.FindFirstObjectByType<MenuView>().Title, Does.StartWith("Levels"));
+            Assert.That(Object.FindFirstObjectByType<MenuView>().Title, Does.StartWith("1."));
         }
 
         [UnityTest]

@@ -4472,10 +4472,9 @@ MonoBehaviour:
     hungarianClip: {fileID: 8300000, guid: e5eace9dee368931fd9605100f54c663, type: 3}
   - line: 22
     text:
-      english: Something lives in this wormhole. It shoots through rifts, so watch
-        every row.
-      hungarian: "Valami \xE9l ebben a f\xE9reglyukban. Hasad\xE9kokon \xE1t l\u0151,
-        figyelj minden sorra."
+      english: This is her lair. She shoots through rifts, so watch every row.
+      hungarian: "Ez az \u0151 od\xFAja. Hasad\xE9kokon \xE1t l\u0151, figyelj minden
+        sorra."
     englishClip: {fileID: 8300000, guid: c23d607b3f7fda4047c9a676975301f1, type: 3}
     hungarianClip: {fileID: 8300000, guid: 154b5223e7032d6a91400d8064fb26ec, type: 3}
   - line: 23
@@ -4492,6 +4491,61 @@ MonoBehaviour:
       hungarian: "Gravit\xE1ci\xF3s hull\xE1m! Maradj magasan!"
     englishClip: {fileID: 8300000, guid: 57d3ff00f55115a2061d785da4ec2a15, type: 3}
     hungarianClip: {fileID: 8300000, guid: 7ee671f27380798c22ac07ecb71e8511, type: 3}
+  - line: 26
+    text:
+      english: Gravity comes in waves here. Stay well above the abyss.
+      hungarian: "Itt hull\xE1mokban j\xF6n a gravit\xE1ci\xF3. Maradj j\xF3val a
+        m\xE9lys\xE9g f\xF6l\xF6tt."
+    englishClip: {fileID: 8300000, guid: 078e5a613b755b2ad208840effdd0e89, type: 3}
+    hungarianClip: {fileID: 8300000, guid: d7655e40c74dd70d6cbe43c0c30bfb52, type: 3}
+  - line: 27
+    text:
+      english: The rifts are firing on their own. Keep something in every row.
+      hungarian: "A hasad\xE9kok magukt\xF3l l\u0151nek. Legyen valami minden sorban."
+    englishClip: {fileID: 8300000, guid: 425d69a3f2cc8ff393f90d56d3c6a9b6, type: 3}
+    hungarianClip: {fileID: 8300000, guid: eaf6ae1a243537c8f6d376c7432367e1, type: 3}
+  - line: 28
+    text:
+      english: The wrecks of a lost fleet, and they still fight. Bring something
+        heavy.
+      hungarian: "Egy elveszett flotta roncsai, \xE9s m\xE9g mindig harcolnak. Hozz
+        valami nehezet."
+    englishClip: {fileID: 8300000, guid: 7b6676d16429846c331171264bf7166e, type: 3}
+    hungarianClip: {fileID: 8300000, guid: 9eef944bc3c151efd54cf6f6b2deff93, type: 3}
+  - line: 29
+    text:
+      english: An updraft lifts our vehicles from time to time. Aim lower than usual.
+      hungarian: "Id\u0151nk\xE9nt fel\xE1raml\xE1s emeli meg a j\xE1rm\u0171veinket.
+        C\xE9lozz lejjebb a szok\xE1sosn\xE1l."
+    englishClip: {fileID: 8300000, guid: b4849b11db5fa484cac616292629581a, type: 3}
+    hungarianClip: {fileID: 8300000, guid: 427bd7bb1bea0b53de0e7655194f22b9, type: 3}
+  - line: 30
+    text:
+      english: Gravity waves and rifts together. This is where the others turned
+        back.
+      hungarian: "Gravit\xE1ci\xF3s hull\xE1mok \xE9s hasad\xE9kok egyszerre. A t\xF6bbiek
+        innen fordultak vissza."
+    englishClip: {fileID: 8300000, guid: 770673d0b0a973369beeb8886fd4897a, type: 3}
+    hungarianClip: {fileID: 8300000, guid: 13ea6ec343ff61ef6a94dae75cd22b26, type: 3}
+  - line: 31
+    text:
+      english: This is a nest. Where there are young, there is a mother.
+      hungarian: "Ez egy f\xE9szek. Ahol kicsinyek vannak, ott anya is van."
+    englishClip: {fileID: 8300000, guid: f9b92637ccb4d80f34a57dc71a24546e, type: 3}
+    hungarianClip: {fileID: 8300000, guid: f555dc559176b707d3203e389f2a6c9a, type: 3}
+  - line: 25
+    text:
+      english: Updraft! Everything goes up!
+      hungarian: "Fel\xE1raml\xE1s! Minden f\xF6ljebb ker\xFCl!"
+    englishClip: {fileID: 8300000, guid: 7869147aa185159e35c0a55ba11cd0be, type: 3}
+    hungarianClip: {fileID: 8300000, guid: 3429c3fc85a252f1449eb6c4c15ca0cd, type: 3}
+  - line: 32
+    text:
+      english: The first chapter is behind us. The engineers have new toys for you.
+      hungarian: "Az els\u0151 fejezet m\xF6g\xF6tt\xFCnk van. A m\xE9rn\xF6k\xF6k
+        \xFAj eszk\xF6z\xF6ket k\xE9sz\xEDtettek neked."
+    englishClip: {fileID: 8300000, guid: 723f56294a9b6d9e26587409cdfadf30, type: 3}
+    hungarianClip: {fileID: 8300000, guid: b932b02bf9d5c00aabc0b0785e77b1db, type: 3}
 --- !u!4 &950681031
 Transform:
   m_ObjectHideFlags: 0
@@ -7880,7 +7934,7 @@ MonoBehaviour:
   - {fileID: 349395335}
   - {fileID: 1729720719}
   - {fileID: 1389387165}
-  wormhole: {fileID: 611022740}
+  wormhole: {fileID: 611022741}
 --- !u!4 &1836720406
 Transform:
   m_ObjectHideFlags: 0

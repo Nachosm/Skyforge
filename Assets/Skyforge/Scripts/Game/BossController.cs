@@ -6,10 +6,10 @@ using UnityEngine;
 namespace Skyforge.Game
 {
     /// <summary>
-    /// A pálya főellensége. A pálya alatt a távolban repül előttünk, és lő felénk; az utolsó
-    /// hullámban maga is a harctérre ér. Onnan erősebb lövedékekkel tüzel, és kisebb
-    /// építményeket küld ellenünk. A pályától függően hasadékokon át lő, és gravitációs
-    /// hullámokkal húzza a mélybe a járműveinket.
+    /// A pálya veszélyei és főellensége. A főellenség a pálya alatt a távolban repül előttünk, és
+    /// lő felénk; az utolsó hullámban maga is a harctérre ér. Onnan erősebb lövedékekkel tüzel,
+    /// és kisebb építményeket küld ellenünk. A féreglyukban a lövések hasadékokból jönnek, és
+    /// gravitációs hullámok mozdítják el a járműveinket; ezek főellenség nélkül is előfordulnak.
     /// </summary>
     public class BossController : MonoBehaviour
     {
@@ -60,16 +60,26 @@ namespace Skyforge.Game
         {
             HideCharge();
             gravityEffect.SetActive(false);
-            if (!battle.Level.HasBoss)
+            LevelDefinition level = battle.Level;
+            enabled = level.HasBoss || level.HasShots || level.HasGravityPulses;
+            if (level.HasShots)
             {
-                enabled = false;
-                return;
+                cannon = level.CreateCannon();
+                projectile = level.BossProjectile;
             }
 
-            distantShip = Instantiate(battle.Level.DistantBoss, distantAnchor).transform;
-            cannon = battle.Level.CreateCannon();
-            projectile = battle.Level.BossProjectile;
-            shipHome = distantShip.position;
+            if (level.HasBoss)
+            {
+                distantShip = Instantiate(level.DistantBoss, distantAnchor).transform;
+                shipHome = distantShip.position;
+            }
+            else if (level.HasGravityPulses)
+            {
+                gravity = level.CreateGravityPulse();
+            }
+
+            // A feláramlás nyilai fölfelé haladnak.
+            gravityEffect.transform.rotation = Quaternion.Euler(0f, 0f, level.GravityPull < 0 ? 180f : 0f);
         }
 
         private void Update()
@@ -80,15 +90,15 @@ namespace Skyforge.Game
                 Arrive();
             }
 
-            MoveDistantShip();
-            float battleTime = Time.deltaTime * battle.Pace;
-            UpdateGravity(battleTime, boss);
+            if (distantShip != null)
+            {
+                MoveDistantShip();
+            }
 
-            // A szünetben és a főellenség halála után nincs lövés.
-            WavePhase phase = spawner.Schedule.Phase;
-            bool canShoot = !battle.IsOver && phase != WavePhase.Break && phase != WavePhase.ClearingBeforeBreak &&
-                (boss != null || !hasArrived);
-            if (!canShoot)
+            float battleTime = Time.deltaTime * battle.Pace;
+            bool isCalm = battle.IsOver || IsCalm(boss);
+            UpdateGravity(battleTime, boss, isCalm);
+            if (isCalm || cannon == null)
             {
                 HideCharge();
                 return;
@@ -114,20 +124,37 @@ namespace Skyforge.Game
             ShowCharge(Mathf.Min(shotOrigin, ScreenLayout.Battle.XMax + 1f));
         }
 
+        /// <summary>A szünetben, a főellenség halála után és az utolsó ellenfél nélkül nincs veszély.</summary>
+        private bool IsCalm(BattleUnit boss)
+        {
+            switch (spawner.Schedule.Phase)
+            {
+                case WavePhase.Break:
+                case WavePhase.ClearingBeforeBreak:
+                    return true;
+                case WavePhase.Finished when battle.Level.HasBoss:
+                    return boss == null && hasArrived;
+                case WavePhase.Finished:
+                    return spawner.Schedule.HasEveryoneArrived && !battle.Simulation.Units.Any(unit => unit.IsEscort);
+                default:
+                    return false;
+            }
+        }
+
         private void Arrive()
         {
             hasArrived = true;
             cannon = battle.Level.CreateFightCannon();
             projectile = battle.Level.FightProjectile;
             yard = battle.Level.CreateEscortYard();
-            gravity = battle.Level.GravityPull > 0 ? battle.Level.CreateGravityPulse() : null;
+            gravity = battle.Level.HasGravityPulses ? battle.Level.CreateGravityPulse() : null;
             music.PlayFinal();
         }
 
-        /// <summary>A hullám lehúzza a saját egységeket, a végén pedig a főellenség magasságot vált.</summary>
-        private void UpdateGravity(float battleTime, BattleUnit boss)
+        /// <summary>A hullám elmozdítja a saját egységeket, a végén pedig a főellenség magasságot vált.</summary>
+        private void UpdateGravity(float battleTime, BattleUnit boss, bool isCalm)
         {
-            if (gravity == null || boss == null || battle.IsOver)
+            if (gravity == null || isCalm)
             {
                 battle.Simulation.GravityPull = 0f;
                 gravityEffect.SetActive(false);
@@ -135,7 +162,7 @@ namespace Skyforge.Game
             }
 
             IReadOnlyList<int> altitudes = battle.Level.BossAltitudes;
-            if (gravity.Tick(battleTime) && altitudes.Count > 0)
+            if (gravity.Tick(battleTime) && boss != null && altitudes.Count > 0)
             {
                 altitudeIndex = (altitudeIndex + 1) % altitudes.Count;
                 boss.MoveBossTo(altitudes[altitudeIndex]);

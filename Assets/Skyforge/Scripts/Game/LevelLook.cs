@@ -6,6 +6,7 @@ namespace Skyforge.Game
     public class LevelLook : MonoBehaviour
     {
         private static readonly int BaseColor = Shader.PropertyToID("_BaseColor");
+        private static readonly int Tint = Shader.PropertyToID("_Tint");
 
         [SerializeField] private BattleRunner battle;
         [SerializeField] private Renderer[] tintedLayers;
@@ -14,12 +15,13 @@ namespace Skyforge.Game
         [SerializeField] private GameObject[] landscape;
 
         [Tooltip("Talaj nélküli pályán ez a háttér.")]
-        [SerializeField] private GameObject wormhole;
+        [SerializeField] private Renderer wormhole;
 
         private void Start()
         {
             LevelDefinition level = battle.Level;
-            wormhole.SetActive(!level.HasGround);
+            wormhole.gameObject.SetActive(!level.HasGround);
+            wormhole.material.SetColor(Tint, level.BackgroundTint);
             foreach (GameObject element in landscape)
             {
                 element.SetActive(level.HasGround);

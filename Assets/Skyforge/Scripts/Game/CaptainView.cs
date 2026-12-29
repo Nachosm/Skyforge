@@ -34,7 +34,15 @@ namespace Skyforge.Game
         WormholeIntro,
         LeviathanIntro,
         LeviathanArrives,
-        GravityPulse
+        GravityPulse,
+        Updraft,
+        GravityTidesIntro,
+        RiftStormIntro,
+        LostFleetIntro,
+        UpdraftIntro,
+        MaelstromIntro,
+        NestIntro,
+        ChapterComplete
     }
 
     /// <summary>A kapitány kimondott és kiírt üzenetei a csata állásáról.</summary>
@@ -135,7 +143,8 @@ namespace Skyforge.Game
         public void AnnouncePerfectBuild(string blueprintName) =>
             Say(CaptainLine.PerfectBuild, $"{blueprintName}!");
 
-        public void WarnOfGravity() => Say(CaptainLine.GravityPulse);
+        public void WarnOfGravity() =>
+            Say(battle.Level.GravityPull > 0 ? CaptainLine.GravityPulse : CaptainLine.Updraft);
 
         public void AnnounceSupply() => Say(CaptainLine.SupplyIncoming);
 
@@ -164,7 +173,9 @@ namespace Skyforge.Game
             {
                 hasReportedEnd = true;
                 sounds.Play(battle.IsWon ? Sound.PerfectBuild : Sound.GameOver);
-                Say(battle.IsWon ? CaptainLine.Victory : CaptainLine.Defeat);
+                Say(!battle.IsWon ? CaptainLine.Defeat
+                    : battle.EndsChapter ? CaptainLine.ChapterComplete
+                    : CaptainLine.Victory);
             }
 
             ShowText(string.Empty);

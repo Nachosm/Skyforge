@@ -89,3 +89,15 @@ MonoBehaviour:
     prefab: {fileID: 4373791847187820604, guid: 914373cc55e58284e92142af86a03aab, type: 3}
   - visualId: rift_bolt_heavy
     prefab: {fileID: 4373791847187820604, guid: 9221316e782137043bf00db7762eb588, type: 3}
+  - visualId: warp_drive
+    prefab: {fileID: 4373791847187820604, guid: c6e06ff044f2dfc40a92f6bdfc26ad9f, type: 3}
+  - visualId: antigrav_cell
+    prefab: {fileID: 4373791847187820604, guid: a86c8b8a89500ac419708058182d0724, type: 3}
+  - visualId: plasma_cutter
+    prefab: {fileID: 4373791847187820604, guid: 8eba8923642c7084aa1341590a3bfcef, type: 3}
+  - visualId: singularity_drill
+    prefab: {fileID: 4373791847187820604, guid: 03e974466a071b34a87edc598a24bd57, type: 3}
+  - visualId: void_plating
+    prefab: {fileID: 4373791847187820604, guid: 638f54dd97f123e40af250d97c576618, type: 3}
+  - visualId: star_disc
+    prefab: {fileID: 4373791847187820604, guid: 4d4c9feb564036140844f2e05b340681, type: 3}

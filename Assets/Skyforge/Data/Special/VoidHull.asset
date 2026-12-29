@@ -17,10 +17,11 @@ MonoBehaviour:
     hungarian: "Leviat\xE1npikkely"
   type: 4
   visualId: void_hull
+  requiredChapters: 0
   weight: 4
   mass: 4
   speed: 0
   attack: 5
   loadCapacity: 999
-  durability: 40
+  durability: 65
   cooldown: 1

@@ -12,14 +12,42 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fdf0c2e9b513b474dad23267e0494a08, type: 3}
   m_Name: LevelList
   m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.LevelList
-  levels:
-  - {fileID: 11400000, guid: dd97a7ba15e1644419f332dfea6669dc, type: 2}
-  - {fileID: 11400000, guid: 48b0c4240eacce9409f53e353f8ec7bc, type: 2}
-  - {fileID: 11400000, guid: 5edb26bc5f6cbc94e99d1170555717c9, type: 2}
-  - {fileID: 11400000, guid: 2d8a614d66ab498498899f4e074d5144, type: 2}
-  - {fileID: 11400000, guid: c5e190f652cb47b44877fba86110ba9f, type: 2}
-  - {fileID: 11400000, guid: ce30016df76b5f948b251f87c5dd8817, type: 2}
-  - {fileID: 11400000, guid: 4872ce1acf6fbef47992a465e1333f81, type: 2}
-  - {fileID: 11400000, guid: d31623a89848b0042b0f3d91c84eb0c5, type: 2}
-  - {fileID: 11400000, guid: 72689a6e0e30b494b805bcb29fac0de6, type: 2}
-  - {fileID: 11400000, guid: 653ac2a85404d8345883545e8f7c2d83, type: 2}
+  chapters:
+  - displayName:
+      english: On Solid Ground
+      hungarian: "Szil\xE1rd talajon"
+    description:
+      english: 'Eight worlds with ground under the wheels.
+
+        Finishing it
+        unlocks six new parts.'
+      hungarian: "Nyolc vil\xE1g, talajjal a kerekek alatt.\nA v\xE9g\xE9n hat \xFAj
+        eszk\xF6z ny\xEDlik meg."
+    levels:
+    - {fileID: 11400000, guid: dd97a7ba15e1644419f332dfea6669dc, type: 2}
+    - {fileID: 11400000, guid: 48b0c4240eacce9409f53e353f8ec7bc, type: 2}
+    - {fileID: 11400000, guid: 5edb26bc5f6cbc94e99d1170555717c9, type: 2}
+    - {fileID: 11400000, guid: 2d8a614d66ab498498899f4e074d5144, type: 2}
+    - {fileID: 11400000, guid: c5e190f652cb47b44877fba86110ba9f, type: 2}
+    - {fileID: 11400000, guid: ce30016df76b5f948b251f87c5dd8817, type: 2}
+    - {fileID: 11400000, guid: 4872ce1acf6fbef47992a465e1333f81, type: 2}
+    - {fileID: 11400000, guid: d31623a89848b0042b0f3d91c84eb0c5, type: 2}
+  - displayName:
+      english: Into the Wormhole
+      hungarian: "A f\xE9reglyukban"
+    description:
+      english: 'Eight levels above the abyss, without ground.
+
+        The Leviathan
+        waits at the end.'
+      hungarian: "Nyolc p\xE1lya a m\xE9lys\xE9g f\xF6l\xF6tt, talaj n\xE9lk\xFCl.\nA
+        v\xE9g\xE9n a Leviat\xE1n v\xE1r."
+    levels:
+    - {fileID: 11400000, guid: 72689a6e0e30b494b805bcb29fac0de6, type: 2}
+    - {fileID: 11400000, guid: 3bbf2ce74bd87e04fa6e13a042b56bdb, type: 2}
+    - {fileID: 11400000, guid: c3f7bdfdfcf61d447bc5bc45f9722d91, type: 2}
+    - {fileID: 11400000, guid: c3ad45d649fbded428992759ca900059, type: 2}
+    - {fileID: 11400000, guid: 2697aba974ddc30479e5013ca4e037e7, type: 2}
+    - {fileID: 11400000, guid: f8e54096d97245f4b988bb320decc101, type: 2}
+    - {fileID: 11400000, guid: c1d930c31823e8b408bf8845b9682bc0, type: 2}
+    - {fileID: 11400000, guid: 653ac2a85404d8345883545e8f7c2d83, type: 2}

@@ -20,9 +20,11 @@ namespace Skyforge.Game
             public Renderer Frame;
             public GameObject RecommendedMark;
             public GameObject IngredientMark;
+            public GameObject LockedShade;
         }
 
-        private const int Columns = 8;
+        private const int DefaultColumns = 8;
+        private const int Rows = 3;
 
         [SerializeField] private InputActionAsset controls;
         [SerializeField] private PartCollection collection;
@@ -46,6 +48,7 @@ namespace Skyforge.Game
         [SerializeField] private Renderer frameTemplate;
         [SerializeField] private GameObject recommendedTemplate;
         [SerializeField] private GameObject ingredientTemplate;
+        [SerializeField] private GameObject lockedTemplate;
         [SerializeField] private Material chosenMaterial;
         [SerializeField] private Material availableMaterial;
 
@@ -65,6 +68,9 @@ namespace Skyforge.Game
         private Loadout loadout;
         private Action back;
         private int levelIndex;
+        private int finishedChapters;
+        private int columns;
+        private Vector3 cursorScale;
         private int openedFrame;
         private Vector2 lastPointer;
 
@@ -74,15 +80,18 @@ namespace Skyforge.Game
         public PartDefinition HighlightedPart => slots[SelectedIndex].Part;
         public int SelectedIndex { get; private set; }
 
-        public void Open(int index, LevelDefinition shownLevel, Action onBack)
+        private void Awake() => cursorScale = cursor.localScale;
+
+        public void Open(int index, LevelDefinition shownLevel, int finishedChapterCount, Action onBack)
         {
             SetVisible(true);
+            finishedChapters = finishedChapterCount;
             controls.FindActionMap("Menu", throwIfNotFound: true).Enable();
             controls.FindActionMap("Build", throwIfNotFound: true).Enable();
             levelIndex = index;
             level = shownLevel;
             back = onBack;
-            loadout = new Loadout(collection.GetLoadout(index, level));
+            loadout = new Loadout(collection.GetLoadout(index, level, finishedChapters));
             openedFrame = Time.frameCount;
             CreateSlots();
 
@@ -115,14 +124,19 @@ namespace Skyforge.Game
                 Destroy(slot.Frame.gameObject);
                 Destroy(slot.RecommendedMark);
                 Destroy(slot.IngredientMark);
+                Destroy(slot.LockedShade);
             }
 
             slots.Clear();
             PartDefinition[] parts = collection.Parts.Where(level.Allows).ToArray();
+
+            // Több eszköznél több oszlop van, arányosan kisebb mezőkkel, így a rács mérete nem nő.
+            columns = Mathf.Max(DefaultColumns, Mathf.CeilToInt((float)parts.Length / Rows));
+            origin.localScale = Vector3.one * Scale;
             for (int i = 0; i < parts.Length; i++)
             {
                 PartDefinition part = parts[i];
-                var position = new Vector3(i % Columns * spacing, -(i / Columns) * spacing, 0f);
+                var position = new Vector3(i % columns * spacing, -(i / columns) * spacing, 0f);
                 GameObject visual = visuals.Create(part.VisualId, origin, position);
                 visual.transform.localScale *= partSize;
 
@@ -133,16 +147,23 @@ namespace Skyforge.Game
                 mark.transform.localPosition = position + recommendedTemplate.transform.localPosition;
                 GameObject ingredientMark = Instantiate(ingredientTemplate, origin);
                 ingredientMark.transform.localPosition = position + ingredientTemplate.transform.localPosition;
+                GameObject shade = Instantiate(lockedTemplate, origin);
+                shade.transform.localPosition = position + lockedTemplate.transform.localPosition;
+                shade.SetActive(IsLocked(part));
                 slots.Add(new Slot
                 {
                     Part = part,
                     Visual = visual,
                     Frame = frame,
                     RecommendedMark = mark,
-                    IngredientMark = ingredientMark
+                    IngredientMark = ingredientMark,
+                    LockedShade = shade
                 });
             }
         }
+
+        private float Scale => (float)DefaultColumns / columns;
+        private bool IsLocked(PartDefinition part) => part.RequiredChapters > finishedChapters;
 
         private void Update()
         {
@@ -193,10 +214,10 @@ namespace Skyforge.Game
         /// <summary>Az oszlopban marad; a nem teljes utolsó sor hiányzó helyeit átugorja.</summary>
         private void MoveCursorVertically(int direction)
         {
-            int cells = (slots.Count + Columns - 1) / Columns * Columns;
+            int cells = (slots.Count + columns - 1) / columns * columns;
             do
             {
-                SelectedIndex = (SelectedIndex + direction * Columns + cells) % cells;
+                SelectedIndex = (SelectedIndex + direction * columns + cells) % cells;
             }
             while (SelectedIndex >= slots.Count);
 
@@ -205,7 +226,8 @@ namespace Skyforge.Game
 
         private void Toggle()
         {
-            sounds.Play(loadout.Toggle(HighlightedPart) ? Sound.Place : Sound.Warning);
+            bool isChanged = !IsLocked(HighlightedPart) && loadout.Toggle(HighlightedPart);
+            sounds.Play(isChanged ? Sound.Place : Sound.Warning);
             blueprintList.SetAvailableParts(loadout.Parts);
         }
 
@@ -250,7 +272,7 @@ namespace Skyforge.Game
             for (int i = 0; i < slots.Count; i++)
             {
                 Vector2 distance = position - (Vector2)slots[i].Frame.transform.position;
-                if (Mathf.Abs(distance.x) <= spacing / 2f && Mathf.Abs(distance.y) <= spacing / 2f)
+                if (Mathf.Abs(distance.x) <= spacing * Scale / 2f && Mathf.Abs(distance.y) <= spacing * Scale / 2f)
                 {
                     SelectedIndex = i;
                     if (isClicked)
@@ -272,11 +294,19 @@ namespace Skyforge.Game
 
             Vector3 position = slots[SelectedIndex].Frame.transform.position;
             cursor.position = new Vector3(position.x, position.y, cursor.position.z);
+            cursor.localScale = cursorScale * Scale;
 
             titleLabel.text = $"{levelIndex + 1}. {level.DisplayName}";
             adviceLabel.text = level.Advice;
             partLabel.text = HighlightedPart.DisplayName;
             statsLabel.text = PartPalette.DescribeStats(HighlightedPart.Stats);
+            if (IsLocked(HighlightedPart))
+            {
+                statsLabel.text += Localization.Text(
+                    $"\nLocked: finish chapter {HighlightedPart.RequiredChapters}",
+                    $"\nZárolva: teljesítsd a(z) {HighlightedPart.RequiredChapters}. fejezetet");
+            }
+
             countLabel.text = Localization.Text(
                 $"Chosen: {loadout.Parts.Count} / {Loadout.Size}", $"Kiválasztva: {loadout.Parts.Count} / {Loadout.Size}");
             bool isReady = loadout.Problem == LoadoutProblem.None;

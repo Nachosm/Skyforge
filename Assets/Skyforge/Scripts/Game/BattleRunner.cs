@@ -43,8 +43,12 @@ namespace Skyforge.Game
         public LevelDefinition Level => level != null ? level : level = levels.Levels[GameSession.LevelIndex];
 
         /// <summary>A játékos által erre a pályára választott alkatrészek.</summary>
-        public IReadOnlyList<PartDefinition> Parts => partCollection.GetLoadout(GameSession.LevelIndex, Level);
+        public IReadOnlyList<PartDefinition> Parts =>
+            partCollection.GetLoadout(GameSession.LevelIndex, Level, levels.CountFinishedChapters());
         public bool HasNextLevel => GameSession.LevelIndex + 1 < levels.Levels.Count;
+
+        /// <summary>Ezzel a pályával egy fejezet is véget ér, és van következő.</summary>
+        public bool EndsChapter => HasNextLevel && levels.IsLastOfChapter(GameSession.LevelIndex);
 
         /// <summary>A csata jelenlegi tempója a valós időhöz képest.</summary>
         public float Pace => GamePace.At(Stage, StageCount, Level.StartPace, Level.FinalPace);

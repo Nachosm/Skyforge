@@ -1,7 +1,7 @@
 namespace Skyforge.Core
 {
     /// <summary>
-    /// A féreglyuk szörnyének gravitációs hulláma, játékidő szerint: szünet, figyelmeztetés,
+    /// A féreglyuk gravitációs hulláma vagy feláramlása, játékidő szerint: szünet, figyelmeztetés,
     /// majd egy ideig tartó húzás, ismétlődve.
     /// </summary>
     public class GravityPulse

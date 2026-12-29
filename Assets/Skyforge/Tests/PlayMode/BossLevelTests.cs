@@ -12,7 +12,9 @@ namespace Skyforge.Tests
     public class BossLevelTests : KeyboardTestBase
     {
         private const int RaiderLevel = 7;
-        private const int LeviathanLevel = 9;
+        private const int LeviathanLevel = 15;
+        private const int RiftStormLevel = 10;
+        private const int UpdraftLevel = 12;
 
         private BattleRunner battle;
         private EnemySpawner spawner;
@@ -53,6 +55,36 @@ namespace Skyforge.Tests
             Assert.That(battle.Simulation.GravityPull, Is.EqualTo(battle.Level.GravityPull));
             yield return new WaitUntil(() => battle.Simulation.GravityPull <= 0f);
             yield return new WaitUntil(() => leviathan.Height > 1.5f);
+        }
+
+        [UnityTest]
+        public IEnumerator RiftStorm_ShootsWithoutABoss()
+        {
+            yield return Open(RiftStormLevel);
+            Assert.That(boss.IsShipVisible, Is.False);
+            Time.timeScale = 5f;
+            yield return new WaitUntil(() => battle.Simulation.Units.Any(unit => unit.IsProjectile));
+        }
+
+        [UnityTest]
+        public IEnumerator Updraft_LiftsWithoutABoss()
+        {
+            yield return Open(UpdraftLevel);
+            Time.timeScale = 5f;
+            yield return new WaitUntil(() => battle.Simulation.GravityPull < 0f);
+            yield return new WaitUntil(() => battle.Simulation.GravityPull >= 0f);
+        }
+
+        [UnityTest]
+        public IEnumerator EndOfTheFirstChapter_IsAnnounced()
+        {
+            yield return Open(RaiderLevel);
+            Assert.That(battle.EndsChapter);
+            battle.DeclareVictory();
+            yield return null;
+            yield return null;
+            Assert.That(
+                Object.FindObjectsByType<TextMesh>(FindObjectsSortMode.None).Any(label => label.text.StartsWith("Chapter complete")));
         }
 
         [UnityTest]

@@ -18,15 +18,15 @@ MonoBehaviour:
   entries:
   - part: {fileID: 11400000, guid: 5b25c439f2e27e94fb551246e09c8ccf, type: 2}
     cell: {x: 0, y: 0}
-  - part: {fileID: 11400000, guid: b7b7353b86208554ba3b262046e6f316, type: 2}
+  - part: {fileID: 11400000, guid: 574d600f83d6ecb408ef26fdb1c43051, type: 2}
     cell: {x: 1, y: 0}
-  - part: {fileID: 11400000, guid: 87cab57a73ed31d45b0a1771e5d06e53, type: 2}
+  - part: {fileID: 11400000, guid: a6a47e4035596a946a2596814da8d88b, type: 2}
     cell: {x: 2, y: 0}
-  - part: {fileID: 11400000, guid: b9e6d19f609aa784aa6b41b0b0bb3b23, type: 2}
+  - part: {fileID: 11400000, guid: bdc9b2ac6a007634884bf5ccb37e1ff3, type: 2}
     cell: {x: 0, y: 1}
   - part: {fileID: 11400000, guid: 5ea8a70d78bcd26419ed9c8170ea0174, type: 2}
     cell: {x: 1, y: 1}
-  - part: {fileID: 11400000, guid: 493ae76c2eef88b43b00513eccde1fb7, type: 2}
+  - part: {fileID: 11400000, guid: a5b62f8cf914f02449f4a2294afc4455, type: 2}
     cell: {x: 2, y: 1}
   speed: 1.2
   attack: 1.6

@@ -22,7 +22,7 @@ namespace Skyforge.Tests
         [Test]
         public void AllLevels_HaveTheirWavesNamesAndDescriptions()
         {
-            Assert.That(Levels().Select(level => level.Plan.Waves.Count), Is.EqualTo(new[] { 6, 8, 8, 8, 8, 8, 8, 8, 8, 8 }));
+            Assert.That(Levels().Select(level => level.Plan.Waves.Count), Is.EqualTo(new[] { 6 }.Concat(Enumerable.Repeat(8, 15))));
             Assert.That(Levels().Select(level => level.DisplayName), Is.Unique.And.All.Not.Empty);
             Assert.That(Levels().Select(level => level.Description), Is.All.Not.Empty);
             Assert.That(Levels().Select(level => level.Advice), Is.All.Not.Empty);
