@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Bastion
   m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.BlueprintDefinition
   displayName:
-    english: "Bastion"
+    english: Bastion
     hungarian: "B\xE1stya"
   entries:
   - part: {fileID: 11400000, guid: cac33479eae0dab4284939e3b8dbfba9, type: 2}

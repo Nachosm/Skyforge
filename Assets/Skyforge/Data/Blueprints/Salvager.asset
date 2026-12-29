@@ -16,13 +16,13 @@ MonoBehaviour:
     english: Salvager
     hungarian: "Roncshal\xE1sz"
   entries:
-  - part: {fileID: 11400000, guid: 4659be60a62f18c418e9b6e5a81f1ff2, type: 2}
+  - part: {fileID: 11400000, guid: 5b25c439f2e27e94fb551246e09c8ccf, type: 2}
     cell: {x: 0, y: 0}
-  - part: {fileID: 11400000, guid: 574d600f83d6ecb408ef26fdb1c43051, type: 2}
+  - part: {fileID: 11400000, guid: bdc964a5b20fb9c4b9c5f2d2e21ebf06, type: 2}
     cell: {x: 1, y: 0}
   - part: {fileID: 11400000, guid: a6a47e4035596a946a2596814da8d88b, type: 2}
     cell: {x: 2, y: 0}
-  - part: {fileID: 11400000, guid: bdc9b2ac6a007634884bf5ccb37e1ff3, type: 2}
+  - part: {fileID: 11400000, guid: dd5412544f7bb3c44b7c47b2a01957fe, type: 2}
     cell: {x: 0, y: 1}
   - part: {fileID: 11400000, guid: 1a93cd97354f2974cb4ca188fa81dd8c, type: 2}
     cell: {x: 1, y: 1}

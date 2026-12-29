@@ -29,11 +29,11 @@ MonoBehaviour:
   parts:
   - {fileID: 11400000, guid: dd5412544f7bb3c44b7c47b2a01957fe, type: 2}
   - {fileID: 11400000, guid: d889bfd41eeeb1f418b34a4e53e8b098, type: 2}
-  - {fileID: 11400000, guid: d33f5c0dacc68bd42a7a12dc02850d32, type: 2}
-  - {fileID: 11400000, guid: bdc964a5b20fb9c4b9c5f2d2e21ebf06, type: 2}
-  - {fileID: 11400000, guid: 5b25c439f2e27e94fb551246e09c8ccf, type: 2}
   - {fileID: 11400000, guid: 12fddbae4b4f1774e8d9b1a7b437ad71, type: 2}
-  - {fileID: 11400000, guid: 971ddf3987c47ea4ca2b1c1246a71b7a, type: 2}
+  - {fileID: 11400000, guid: 5b25c439f2e27e94fb551246e09c8ccf, type: 2}
+  - {fileID: 11400000, guid: bdc964a5b20fb9c4b9c5f2d2e21ebf06, type: 2}
+  - {fileID: 11400000, guid: d33f5c0dacc68bd42a7a12dc02850d32, type: 2}
+  - {fileID: 11400000, guid: a337d6d395d144b478c0d10697f57ae0, type: 2}
   blueprints:
   - {fileID: 11400000, guid: 0f34ebbea8385b54fa9baec75211adb0, type: 2}
   - {fileID: 11400000, guid: 2c28001625606c9479d1634011805c7c, type: 2}

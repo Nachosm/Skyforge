@@ -24,18 +24,18 @@ MonoBehaviour:
       a j\xE1r\u0151rei gyorsak."
   plan: {fileID: 11400000, guid: 77c366d618fabed4c8269141765b333c, type: 2}
   advice:
-    english: The new magnetic tracks carry a lot. Mirror plating is a strong armor
-      even without lasers.
-    hungarian: "Az \xFAj m\xE1gnesl\xE1nctalp sokat elb\xEDr. A t\xFCk\xF6rp\xE1nc\xE9l
-      l\xE9zer n\xE9lk\xFCl is er\u0151s v\xE9delem."
+    english: 'The new magnetic track carries a lot: stack armor on it. Its patrols
+      are fast.'
+    hungarian: "Az \xFAj m\xE1gnesl\xE1nctalp sokat elb\xEDr: rakj r\xE1 p\xE1nc\xE9lt.
+      A j\xE1r\u0151r\xF6k gyorsak."
   parts:
   - {fileID: 11400000, guid: da4df8b97ddbbfb48ad445b5474ecd5f, type: 2}
-  - {fileID: 11400000, guid: d889bfd41eeeb1f418b34a4e53e8b098, type: 2}
-  - {fileID: 11400000, guid: 12fddbae4b4f1774e8d9b1a7b437ad71, type: 2}
-  - {fileID: 11400000, guid: dd5412544f7bb3c44b7c47b2a01957fe, type: 2}
-  - {fileID: 11400000, guid: d33f5c0dacc68bd42a7a12dc02850d32, type: 2}
-  - {fileID: 11400000, guid: bdc964a5b20fb9c4b9c5f2d2e21ebf06, type: 2}
+  - {fileID: 11400000, guid: 8c520246115588c489e307adb0836e20, type: 2}
+  - {fileID: 11400000, guid: 32e08985955a3f44094e9a297cdd4b22, type: 2}
   - {fileID: 11400000, guid: 4659be60a62f18c418e9b6e5a81f1ff2, type: 2}
+  - {fileID: 11400000, guid: a337d6d395d144b478c0d10697f57ae0, type: 2}
+  - {fileID: 11400000, guid: 493ae76c2eef88b43b00513eccde1fb7, type: 2}
+  - {fileID: 11400000, guid: aaa93bb742eed4240a8ff05eb44c1aa6, type: 2}
   blueprints:
   - {fileID: 11400000, guid: 964ee1a2e84dfa34097b4f794cf3c8fb, type: 2}
   - {fileID: 11400000, guid: 53a03be9c15b9ae40873c3768cf20795, type: 2}

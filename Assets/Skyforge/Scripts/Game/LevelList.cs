@@ -42,10 +42,5 @@ namespace Skyforge.Game
             int chapter = ChapterOf(levelIndex);
             return levelIndex == FirstLevelOf(chapter) + chapters[chapter].Levels.Count - 1;
         }
-
-        /// <summary>Az elejétől végigvitt fejezetek száma a jelenlegi profilban; ez oldja fel az új eszközöket.</summary>
-        public int CountFinishedChapters() => Enumerable.Range(0, chapters.Length)
-            .TakeWhile(chapter => GameSession.IsCompleted(FirstLevelOf(chapter) + chapters[chapter].Levels.Count - 1))
-            .Count();
     }
 }

@@ -13,10 +13,13 @@ MonoBehaviour:
   m_Name: BatteringRam
   m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.PartDefinition
   displayName:
-    english: "Battering ram"
+    english: Battering ram
     hungarian: "Falt\xF6r\u0151 kos"
   type: 2
   visualId: battering_ram
+  unlockLevel: 3
+  upgrade: {fileID: 11400000, guid: a6a47e4035596a946a2596814da8d88b, type: 2}
+  trait: 0
   weight: 8
   mass: 12
   speed: 0

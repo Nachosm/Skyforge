@@ -17,12 +17,13 @@ MonoBehaviour:
     hungarian: "M\xE1gnesl\xE1nctalp"
   type: 0
   visualId: mag_track
-  requiredChapters: 1
+  unlockLevel: 9
+  upgrade: {fileID: 0}
   trait: 0
   weight: 5
   mass: 6
   speed: 9
-  attack: 4
+  attack: 6
   loadCapacity: 60
-  durability: 28
+  durability: 32
   cooldown: 5

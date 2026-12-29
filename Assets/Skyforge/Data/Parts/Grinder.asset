@@ -17,6 +17,9 @@ MonoBehaviour:
     hungarian: "\u0150rl\u0151henger"
   type: 2
   visualId: grinder
+  unlockLevel: 6
+  upgrade: {fileID: 11400000, guid: 12fddbae4b4f1774e8d9b1a7b437ad71, type: 2}
+  trait: 0
   weight: 5
   mass: 5
   speed: 0

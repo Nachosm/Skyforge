@@ -17,11 +17,12 @@ MonoBehaviour:
     hungarian: "Giroszk\xF3pkorong"
   type: 3
   visualId: gyro_disc
-  requiredChapters: 1
+  unlockLevel: 12
+  upgrade: {fileID: 0}
   trait: 2
   weight: 4
   mass: 4
-  speed: 8
+  speed: 9
   attack: 4
   loadCapacity: 20
   durability: 20

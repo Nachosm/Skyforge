@@ -13,10 +13,13 @@ MonoBehaviour:
   m_Name: ArmorPlate
   m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.PartDefinition
   displayName:
-    english: "Armor plate"
+    english: Armor plate
     hungarian: "P\xE1nc\xE9llemez"
   type: 4
   visualId: armor_plate
+  unlockLevel: 1
+  upgrade: {fileID: 11400000, guid: d889bfd41eeeb1f418b34a4e53e8b098, type: 2}
+  trait: 0
   weight: 4
   mass: 4
   speed: 0

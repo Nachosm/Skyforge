@@ -13,10 +13,13 @@ MonoBehaviour:
   m_Name: HeavySaucer
   m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.PartDefinition
   displayName:
-    english: "Battle saucer"
+    english: Battle saucer
     hungarian: Csatakorong
   type: 3
   visualId: saucer_heavy
+  unlockLevel: 5
+  upgrade: {fileID: 11400000, guid: 574d600f83d6ecb408ef26fdb1c43051, type: 2}
+  trait: 0
   weight: 5
   mass: 5
   speed: 8

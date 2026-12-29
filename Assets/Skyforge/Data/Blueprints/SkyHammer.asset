@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: SkyHammer
   m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.BlueprintDefinition
   displayName:
-    english: "Sky Hammer"
+    english: Sky Hammer
     hungarian: "\xC9gi p\xF6r\xF6ly"
   entries:
   - part: {fileID: 11400000, guid: b9e6d19f609aa784aa6b41b0b0bb3b23, type: 2}
     cell: {x: 0, y: 0}
-  - part: {fileID: 11400000, guid: b7b7353b86208554ba3b262046e6f316, type: 2}
+  - part: {fileID: 11400000, guid: 4779ce75f8218664dbd7489e6e78d213, type: 2}
     cell: {x: 1, y: 0}
   - part: {fileID: 11400000, guid: 87cab57a73ed31d45b0a1771e5d06e53, type: 2}
     cell: {x: 2, y: 0}

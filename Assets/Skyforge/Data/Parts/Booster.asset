@@ -17,6 +17,9 @@ MonoBehaviour:
     hungarian: "Gyors\xEDt\xF3rak\xE9ta"
   type: 1
   visualId: booster
+  unlockLevel: 7
+  upgrade: {fileID: 11400000, guid: eef20b4fa8fb8e5428bf10503bba800e, type: 2}
+  trait: 0
   weight: -5
   mass: 5
   speed: 16

@@ -17,7 +17,8 @@ MonoBehaviour:
     hungarian: "Plazmav\xE1g\xF3"
   type: 2
   visualId: plasma_cutter
-  requiredChapters: 2
+  unlockLevel: 17
+  upgrade: {fileID: 0}
   trait: 0
   weight: 3
   mass: 4

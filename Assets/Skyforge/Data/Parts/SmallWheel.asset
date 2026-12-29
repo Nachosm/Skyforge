@@ -13,10 +13,13 @@ MonoBehaviour:
   m_Name: SmallWheel
   m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.PartDefinition
   displayName:
-    english: "Small wheel"
+    english: Small wheel
     hungarian: "Kis ker\xE9k"
   type: 0
   visualId: wheel_small
+  unlockLevel: 1
+  upgrade: {fileID: 11400000, guid: 2cc2a102aa5d39e45b08cc1801ac7a01, type: 2}
+  trait: 0
   weight: 2
   mass: 2
   speed: 4

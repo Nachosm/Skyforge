@@ -16,7 +16,7 @@ MonoBehaviour:
   - enemies:
     - {fileID: 11400000, guid: 431ddeb51097a8b46b27b33a1094f497, type: 2}
     - {fileID: 11400000, guid: c5107f7df4e5aaa489d2463de409e0aa, type: 2}
-    cargo: 
+    cargo: 0000000000000000
     delay: 6
     supply: 0
     supplyRow: 0

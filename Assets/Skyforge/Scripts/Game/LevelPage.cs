@@ -31,6 +31,8 @@ namespace Skyforge.Game
         private const int DescriptionLength = 54;
         private const int EnemiesLength = 62;
 
+        [SerializeField] private PartCollection partCollection;
+
         [Header("Képek")]
         [Tooltip("Kikapcsolt minta a középső kép helyén; a gyereke a kép.")]
         [SerializeField] private Transform cardTemplate;
@@ -56,6 +58,9 @@ namespace Skyforge.Game
         [SerializeField] private TextMesh descriptionLabel;
         [SerializeField] private TextMesh enemiesLabel;
         [SerializeField] private TextMesh startLabel;
+
+        [Tooltip("A pályán megnyíló eszközök.")]
+        [SerializeField] private TextMesh newsLabel;
         [SerializeField] private Color readyColor = Color.green;
         [SerializeField] private Color lockedColor = Color.red;
 
@@ -197,6 +202,7 @@ namespace Skyforge.Game
             stateLabel.color = isAvailable ? readyColor : lockedColor;
             descriptionLabel.text = TextWrap.Wrap(level.Description.Replace('\n', ' ') + DescribeHazards(level), DescriptionLength);
             enemiesLabel.text = TextWrap.Wrap(DescribeEnemies(level), EnemiesLength);
+            newsLabel.text = partCollection.DescribeNew(SelectedLevel, level);
             startLabel.text = isAvailable
                 ? Localization.Text("Enter: choose parts", "Enter: eszközválasztás")
                 : string.Empty;

@@ -19,10 +19,10 @@ MonoBehaviour:
     description:
       english: 'Eight worlds with ground under the wheels.
 
-        Finishing it
-        unlocks seven station parts.'
-      hungarian: "Nyolc vil\xE1g, talajjal a kerekek alatt.\nA v\xE9g\xE9n h\xE9t
-        \xE1llom\xE1si eszk\xF6z ny\xEDlik meg."
+        Your workshop
+        grows with every level.'
+      hungarian: "Nyolc vil\xE1g, talajjal a kerekek alatt.\nA m\u0171helyed minden
+        p\xE1ly\xE1val fejl\u0151dik."
     mapIcon: {fileID: 2100000, guid: 6ba58f3fe8d1832428a33a5d8f07bad2, type: 2}
     levels:
     - {fileID: 11400000, guid: dd97a7ba15e1644419f332dfea6669dc, type: 2}
@@ -39,10 +39,10 @@ MonoBehaviour:
     description:
       english: 'Giant stations guard the wormhole.
 
-        Finishing it unlocks
-        six rift parts.'
-      hungarian: "\xD3ri\xE1si \xE1llom\xE1sok v\xE9dik a f\xE9reglyukat.\nA v\xE9g\xE9n
-        hat hasad\xE9keszk\xF6z ny\xEDlik meg."
+        Their technology becomes
+        yours.'
+      hungarian: "\xD3ri\xE1si \xE1llom\xE1sok v\xE9dik a f\xE9reglyukat.\nA technol\xF3gi\xE1juk
+        a ti\xE9d lesz."
     mapIcon: {fileID: 2100000, guid: 352b68f41817be94db88d8af18425fbe, type: 2}
     levels:
     - {fileID: 11400000, guid: 8d717b3d5cd7fa445b096b7047fe4444, type: 2}

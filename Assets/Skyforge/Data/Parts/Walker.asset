@@ -17,9 +17,12 @@ MonoBehaviour:
     hungarian: "L\xE9peget\u0151"
   type: 0
   visualId: walker
+  unlockLevel: 6
+  upgrade: {fileID: 11400000, guid: da4df8b97ddbbfb48ad445b5474ecd5f, type: 2}
+  trait: 0
   weight: 4
   mass: 5
-  speed: 5
+  speed: 7
   attack: 6
   loadCapacity: 50
   durability: 28

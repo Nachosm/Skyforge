@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: RamHead
   m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.BlueprintDefinition
   displayName:
-    english: "Ram Head"
+    english: Ram Head
     hungarian: Kosfej
   entries:
   - part: {fileID: 11400000, guid: 5d1ef6081e7af614b921b26266f8d04e, type: 2}

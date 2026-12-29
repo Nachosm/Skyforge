@@ -20,13 +20,14 @@ namespace Skyforge.Game
             public Renderer Frame;
             public GameObject RecommendedMark;
             public GameObject IngredientMark;
-            public GameObject LockedShade;
+            public TextMesh NewsMark;
         }
 
         private const int DefaultColumns = 8;
 
         // Teljes méretű mezőkkel ennyi sor fér ki.
         private const float FullSizeRows = 3.3f;
+        private const int NewsLineLength = 112;
 
         [SerializeField] private InputActionAsset controls;
         [SerializeField] private PartCollection collection;
@@ -50,13 +51,16 @@ namespace Skyforge.Game
         [SerializeField] private Renderer frameTemplate;
         [SerializeField] private GameObject recommendedTemplate;
         [SerializeField] private GameObject ingredientTemplate;
-        [SerializeField] private GameObject lockedTemplate;
+        [SerializeField] private TextMesh newsTemplate;
         [SerializeField] private Material chosenMaterial;
         [SerializeField] private Material availableMaterial;
 
         [Header("Feliratok")]
         [SerializeField] private TextMesh titleLabel;
         [SerializeField] private TextMesh adviceLabel;
+
+        [Tooltip("A pálya új és továbbfejlesztett eszközei.")]
+        [SerializeField] private TextMesh newsLabel;
         [SerializeField] private TextMesh partLabel;
         [SerializeField] private TextMesh statsLabel;
         [SerializeField] private TextMesh countLabel;
@@ -70,7 +74,6 @@ namespace Skyforge.Game
         private Loadout loadout;
         private Action back;
         private int levelIndex;
-        private int finishedChapters;
         private int columns;
         private Vector3 cursorScale;
         private int openedFrame;
@@ -79,21 +82,21 @@ namespace Skyforge.Game
         public bool IsOpen => gameObject.activeSelf;
         public Loadout Loadout => loadout;
         public BlueprintListView Blueprints => blueprintList;
+        public string News => newsLabel.text;
         public PartDefinition HighlightedPart => slots[SelectedIndex].Part;
         public int SelectedIndex { get; private set; }
 
         private void Awake() => cursorScale = cursor.localScale;
 
-        public void Open(int index, LevelDefinition shownLevel, int finishedChapterCount, Action onBack)
+        public void Open(int index, LevelDefinition shownLevel, Action onBack)
         {
             SetVisible(true);
-            finishedChapters = finishedChapterCount;
             controls.FindActionMap("Menu", throwIfNotFound: true).Enable();
             controls.FindActionMap("Build", throwIfNotFound: true).Enable();
             levelIndex = index;
             level = shownLevel;
             back = onBack;
-            loadout = new Loadout(collection.GetLoadout(index, level, finishedChapters));
+            loadout = new Loadout(collection.GetLoadout(index, level));
             openedFrame = Time.frameCount;
             CreateSlots();
 
@@ -126,11 +129,12 @@ namespace Skyforge.Game
                 Destroy(slot.Frame.gameObject);
                 Destroy(slot.RecommendedMark);
                 Destroy(slot.IngredientMark);
-                Destroy(slot.LockedShade);
+                Destroy(slot.NewsMark.gameObject);
             }
 
             slots.Clear();
-            PartDefinition[] parts = collection.Parts.Where(level.Allows).ToArray();
+            PartDefinition[] parts = collection.GetAvailable(levelIndex, level).ToArray();
+            IReadOnlyList<PartDefinition> news = collection.GetNew(levelIndex, level);
 
             // Több eszköznél több oszlop van, arányosan kisebb mezőkkel, így a rács mérete nem nő.
             columns = DefaultColumns;
@@ -154,9 +158,12 @@ namespace Skyforge.Game
                 mark.transform.localPosition = position + recommendedTemplate.transform.localPosition;
                 GameObject ingredientMark = Instantiate(ingredientTemplate, origin);
                 ingredientMark.transform.localPosition = position + ingredientTemplate.transform.localPosition;
-                GameObject shade = Instantiate(lockedTemplate, origin);
-                shade.transform.localPosition = position + lockedTemplate.transform.localPosition;
-                shade.SetActive(IsLocked(part));
+                TextMesh newsMark = Instantiate(newsTemplate, origin);
+                newsMark.transform.localPosition = position + newsTemplate.transform.localPosition;
+                newsMark.text = collection.PredecessorOf(part) == null
+                    ? Localization.Text("NEW", "ÚJ")
+                    : Localization.Text("UPGRADE", "FEJLESZTETT");
+                newsMark.gameObject.SetActive(news.Contains(part));
                 slots.Add(new Slot
                 {
                     Part = part,
@@ -164,13 +171,21 @@ namespace Skyforge.Game
                     Frame = frame,
                     RecommendedMark = mark,
                     IngredientMark = ingredientMark,
-                    LockedShade = shade
+                    NewsMark = newsMark
                 });
             }
         }
 
         private float Scale => (float)DefaultColumns / columns;
-        private bool IsLocked(PartDefinition part) => part.RequiredChapters > finishedChapters;
+
+        /// <summary>Hányadik változat, és mikor jön a következő.</summary>
+        private string DescribeVersion(PartDefinition part)
+        {
+            string version = Localization.Text($"Version {collection.VersionOf(part)}", $"{collection.VersionOf(part)}. változat");
+            return part.Upgrade == null
+                ? version + Localization.Text(", the best of its kind", ", a legfejlettebb")
+                : version + Localization.Text($", next at level {part.Upgrade.UnlockLevel}", $", a következő a {part.Upgrade.UnlockLevel}. pályán");
+        }
 
         private void Update()
         {
@@ -233,8 +248,7 @@ namespace Skyforge.Game
 
         private void Toggle()
         {
-            bool isChanged = !IsLocked(HighlightedPart) && loadout.Toggle(HighlightedPart);
-            sounds.Play(isChanged ? Sound.Place : Sound.Warning);
+            sounds.Play(loadout.Toggle(HighlightedPart) ? Sound.Place : Sound.Warning);
             blueprintList.SetAvailableParts(loadout.Parts);
         }
 
@@ -306,14 +320,10 @@ namespace Skyforge.Game
             titleLabel.text = $"{levelIndex + 1}. {level.DisplayName}";
             adviceLabel.text = level.Advice;
             partLabel.text = HighlightedPart.DisplayName;
-            statsLabel.text = PartPalette.DescribeStats(HighlightedPart.Stats);
-            if (IsLocked(HighlightedPart))
-            {
-                statsLabel.text += Localization.Text(
-                    $"\nLocked: finish chapter {HighlightedPart.RequiredChapters}",
-                    $"\nZárolva: teljesítsd a(z) {HighlightedPart.RequiredChapters}. fejezetet");
-            }
-
+            PartDefinition older = collection.PredecessorOf(HighlightedPart);
+            statsLabel.text = PartPalette.DescribeStats(HighlightedPart.Stats, older != null ? older.Stats : (PartStats?)null) +
+                $"\n{DescribeVersion(HighlightedPart)}";
+            newsLabel.text = TextWrap.Wrap(collection.DescribeNew(levelIndex, level), NewsLineLength);
             countLabel.text = Localization.Text(
                 $"Chosen: {loadout.Parts.Count} / {Loadout.Size}", $"Kiválasztva: {loadout.Parts.Count} / {Loadout.Size}");
             bool isReady = loadout.Problem == LoadoutProblem.None;

@@ -16,23 +16,19 @@ MonoBehaviour:
     english: Steel Planet
     hungarian: "Ac\xE9lbolyg\xF3"
   description:
-    english: 'New: battle saucer, battering ram.
-
-      Huge structures and a sky
-      fort.'
-    hungarian: "\xDAj: csatakorong, falt\xF6r\u0151 kos.\nHatalmas \xE9p\xEDtm\xE9nyek
-      \xE9s egy l\xE9gi er\u0151d."
+    english: Huge structures of steel, and a fort in the sky.
+    hungarian: "Hatalmas ac\xE9lszerkezetek \xE9s egy er\u0151d az \xE9gen."
   plan: {fileID: 11400000, guid: 19fbaeb91f745fc4983f997c0dd2ef89, type: 2}
   advice:
-    english: Tall towers and sky forts. The battering ram breaks them, the battle
-      saucer lifts it.
-    hungarian: "Magas tornyok \xE9s l\xE9gi er\u0151d\xF6k. A falt\xF6r\u0151 kos
-      \xE1tt\xF6ri \u0151ket, a csatakorong fel is emeli."
+    english: Tall towers and sky forts. The new battering ram breaks them, a saucer
+      with large rockets lifts it.
+    hungarian: "Magas tornyok \xE9s l\xE9gi er\u0151d\xF6k. Az \xFAj falt\xF6r\u0151
+      kos bet\xF6ri \u0151ket, a cs\xE9szealj \xE9s a nagy rak\xE9ta fel is emeli."
   parts:
   - {fileID: 11400000, guid: cac33479eae0dab4284939e3b8dbfba9, type: 2}
-  - {fileID: 11400000, guid: 5d1ef6081e7af614b921b26266f8d04e, type: 2}
+  - {fileID: 11400000, guid: 2cc2a102aa5d39e45b08cc1801ac7a01, type: 2}
   - {fileID: 11400000, guid: b9e6d19f609aa784aa6b41b0b0bb3b23, type: 2}
-  - {fileID: 11400000, guid: b7b7353b86208554ba3b262046e6f316, type: 2}
+  - {fileID: 11400000, guid: 4779ce75f8218664dbd7489e6e78d213, type: 2}
   - {fileID: 11400000, guid: 2a4716e478a48884db060a45de109d55, type: 2}
   - {fileID: 11400000, guid: 87cab57a73ed31d45b0a1771e5d06e53, type: 2}
   - {fileID: 11400000, guid: 8c520246115588c489e307adb0836e20, type: 2}
@@ -58,10 +54,16 @@ MonoBehaviour:
   gravityInterval: 14
   gravityDuration: 3
   bossAltitudes: 
+  gateColumns: 
+  gateRows: 
+  gateHeight: 2
+  gateInterval: 11
+  gateDuration: 4
   introLine: 0
   bossLine: 20
   picture: {fileID: 2800000, guid: c23f1b7402793a24299aba73c833c089, type: 3}
   mapIcon: {fileID: 2100000, guid: 3c50058b5bb67874a961a94d1e6e9f1d, type: 2}
+  scenery: 0
   music:
   - {fileID: 8300000, guid: 833953d233e368f32292822a1c6a1d9e, type: 3}
   - {fileID: 8300000, guid: b63a5118de0718e42970ae4449e12787, type: 3}

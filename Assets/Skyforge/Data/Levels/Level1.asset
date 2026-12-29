@@ -16,10 +16,12 @@ MonoBehaviour:
     english: Border City
     hungarian: "Peremv\xE1ros"
   description:
-    english: 'Starter kit.
+    english: 'The first line of defense, with the simplest tools.
 
-      A battle tower waits at the end.'
-    hungarian: "Alapk\xE9szlet.\nA v\xE9g\xE9n egy harci torony v\xE1r."
+      A battle
+      tower waits at the end.'
+    hungarian: "Az els\u0151 v\xE9dvonal, a legegyszer\u0171bb eszk\xF6z\xF6kkel.\nA
+      v\xE9g\xE9n egy harci torony v\xE1r."
   plan: {fileID: 11400000, guid: 36c304249b902504bb8774285dd27d01, type: 2}
   advice:
     english: Ground carts and low flyers. Wheels with a drill stop most of them.
@@ -29,7 +31,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: cba36c1e078fa184a9d53ac1fba51abc, type: 2}
   - {fileID: 11400000, guid: 5d1ef6081e7af614b921b26266f8d04e, type: 2}
   - {fileID: 11400000, guid: 7c83e046df19fb04bbf6afbdc7383bc3, type: 2}
-  - {fileID: 11400000, guid: b9e6d19f609aa784aa6b41b0b0bb3b23, type: 2}
+  - {fileID: 11400000, guid: 971ddf3987c47ea4ca2b1c1246a71b7a, type: 2}
   - {fileID: 11400000, guid: 2a4716e478a48884db060a45de109d55, type: 2}
   - {fileID: 11400000, guid: b18dc160af59d684bb39d9afba5458f2, type: 2}
   - {fileID: 11400000, guid: 4779ce75f8218664dbd7489e6e78d213, type: 2}
@@ -55,10 +57,16 @@ MonoBehaviour:
   gravityInterval: 14
   gravityDuration: 3
   bossAltitudes: 
+  gateColumns: 
+  gateRows: 
+  gateHeight: 2
+  gateInterval: 11
+  gateDuration: 4
   introLine: 0
   bossLine: 20
   picture: {fileID: 2800000, guid: 62548767ff9bb7641b0c86e9b7e011f8, type: 3}
   mapIcon: {fileID: 2100000, guid: 63545dc7f614d754385501a424deace7, type: 2}
+  scenery: 0
   music:
   - {fileID: 8300000, guid: 4c4e51800ee45be45802cea400f3264e, type: 3}
   - {fileID: 8300000, guid: 7f535cde43b174546883c26fc22dcc25, type: 3}

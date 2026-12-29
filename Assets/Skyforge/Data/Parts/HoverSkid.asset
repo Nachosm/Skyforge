@@ -17,6 +17,9 @@ MonoBehaviour:
     hungarian: "L\xE9gp\xE1rna"
   type: 0
   visualId: hover_skid
+  unlockLevel: 3
+  upgrade: {fileID: 11400000, guid: ad55da737de83984bbb45f1ae7801118, type: 2}
+  trait: 0
   weight: 1
   mass: 2
   speed: 7

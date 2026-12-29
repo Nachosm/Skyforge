@@ -13,10 +13,13 @@ MonoBehaviour:
   m_Name: Balloon
   m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.PartDefinition
   displayName:
-    english: "Balloon"
+    english: Balloon
     hungarian: Ballon
   type: 1
   visualId: balloon
+  unlockLevel: 1
+  upgrade: {fileID: 11400000, guid: a337d6d395d144b478c0d10697f57ae0, type: 2}
+  trait: 0
   weight: -6
   mass: 2
   speed: 1

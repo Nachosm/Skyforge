@@ -48,7 +48,7 @@ namespace Skyforge.Tests
             Transform arrow = palette.transform.Find("SelectionArrow");
             string[] order =
             {
-                "wheel_small", "wheel_large", "rocket_small", "rocket_large", "drill_small", "drill_large", "saucer"
+                "wheel_small", "wheel_large", "rocket_small", "balloon", "drill_small", "drill_large", "saucer"
             };
 
             foreach (string visualId in order)

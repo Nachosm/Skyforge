@@ -247,7 +247,7 @@ namespace Skyforge.Tests
             Assert.That(page.Blueprints.BuildableCount, Is.EqualTo(2));
 
             // Fúró nélkül az 1. pálya egyik rajza sem építhető meg.
-            for (int i = 0; i < 37; i++)
+            for (int i = 0; i < 14; i++)
             {
                 if (page.HighlightedPart.Type == Skyforge.Core.PartType.Drill && page.Loadout.Parts.Contains(page.HighlightedPart))
                 {
@@ -287,46 +287,39 @@ namespace Skyforge.Tests
                 yield return Press(Key.RightArrow);
             }
 
-            Assert.That(offered.Count, Is.EqualTo(29));
+            Assert.That(offered.Count, Is.EqualTo(12));
 
-            // Az első sorból fölfelé ugyanannak az oszlopnak az aljára lép; tíz oszlop van.
+            // Az első sorból fölfelé ugyanannak az oszlopnak az aljára lép.
             yield return Press(Key.RightArrow, Key.RightArrow, Key.UpArrow);
-            Assert.That(page.SelectedIndex, Is.EqualTo(22));
+            Assert.That(page.SelectedIndex, Is.EqualTo(10));
             yield return Press(Key.DownArrow);
             Assert.That(page.SelectedIndex, Is.EqualTo(2));
         }
 
         [UnityTest]
-        public IEnumerator Loadout_NewPartsUnlockWithTheFirstChapter()
+        public IEnumerator Loadout_OffersTheUpgradeInsteadOfTheOldPart()
         {
-            GameSession.OpenLoadout(0);
-            yield return null;
-            yield return null;
-            yield return TryToTakeANewPart(false);
-
-            GameSession.SetCompleted(7, true);
-            GameSession.OpenLoadout(0);
-            yield return null;
-            yield return null;
-            yield return TryToTakeANewPart(true);
-        }
-
-        private IEnumerator TryToTakeANewPart(bool isUnlocked)
-        {
-            var page = Object.FindFirstObjectByType<LoadoutPage>();
-            while (!page.Loadout.Parts.Contains(page.HighlightedPart))
+            var news = new string[2];
+            var offered = new System.Collections.Generic.List<string>[2];
+            for (int level = 0; level < 2; level++)
             {
-                yield return Press(Key.RightArrow);
+                GameSession.OpenLoadout(level);
+                yield return null;
+                yield return null;
+                var page = Object.FindFirstObjectByType<LoadoutPage>();
+                news[level] = page.News;
+                offered[level] = new System.Collections.Generic.List<string>();
+                while (!offered[level].Contains(page.HighlightedPart.name))
+                {
+                    offered[level].Add(page.HighlightedPart.name);
+                    yield return Press(Key.RightArrow);
+                }
             }
 
-            yield return Press(Key.Space);
-            while (page.HighlightedPart.RequiredChapters == 0)
-            {
-                yield return Press(Key.RightArrow);
-            }
-
-            yield return Press(Key.Space);
-            Assert.That(page.Loadout.Parts.Contains(page.HighlightedPart), Is.EqualTo(isUnlocked));
+            Assert.That(offered[0], Has.Member("LargeWheel").And.No.Member("Track"));
+            Assert.That(offered[1], Has.Member("Track").And.No.Member("LargeWheel"));
+            Assert.That(news[0], Is.Empty);
+            Assert.That(news[1], Does.Contain("Large wheel > Track"));
         }
 
         [UnityTest]
@@ -385,6 +378,9 @@ namespace Skyforge.Tests
             Assert.That(GameSession.IsCompleted(0));
             Assert.That(GameSession.IsUnlocked(1));
             Assert.That(GameSession.IsUnlocked(2), Is.False);
+            Assert.That(
+                Object.FindObjectsByType<TextMesh>(FindObjectsSortMode.None).Any(label => label.text.Contains("New parts:")),
+                "a győzelem után látszik, mi nyílt meg");
 
             // A következő pálya előtt is lehet eszközt választani.
             yield return Press(Key.Enter);

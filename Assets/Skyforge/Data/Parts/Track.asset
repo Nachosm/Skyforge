@@ -13,13 +13,16 @@ MonoBehaviour:
   m_Name: Track
   m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.PartDefinition
   displayName:
-    english: "Track"
+    english: Track
     hungarian: "L\xE1nctalp"
   type: 0
   visualId: track
+  unlockLevel: 2
+  upgrade: {fileID: 11400000, guid: 315cda90bf87f674ea5b0ecb520337a0, type: 2}
+  trait: 0
   weight: 5
   mass: 6
-  speed: 5
+  speed: 6
   attack: 3
   loadCapacity: 42
   durability: 24

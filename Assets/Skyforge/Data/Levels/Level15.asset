@@ -27,13 +27,13 @@ MonoBehaviour:
     hungarian: "Minden egyszerre: giroszk\xF3p a m\xE1gnesek, p\xE1nc\xE9l a l\xF6vegek
       ellen."
   parts:
+  - {fileID: 11400000, guid: da4df8b97ddbbfb48ad445b5474ecd5f, type: 2}
+  - {fileID: 11400000, guid: 283e0ee2503be744fa300ebca6fda219, type: 2}
   - {fileID: 11400000, guid: d889bfd41eeeb1f418b34a4e53e8b098, type: 2}
   - {fileID: 11400000, guid: 12fddbae4b4f1774e8d9b1a7b437ad71, type: 2}
-  - {fileID: 11400000, guid: da4df8b97ddbbfb48ad445b5474ecd5f, type: 2}
   - {fileID: 11400000, guid: b9e6d19f609aa784aa6b41b0b0bb3b23, type: 2}
-  - {fileID: 11400000, guid: 4659be60a62f18c418e9b6e5a81f1ff2, type: 2}
+  - {fileID: 11400000, guid: 5b25c439f2e27e94fb551246e09c8ccf, type: 2}
   - {fileID: 11400000, guid: bdc964a5b20fb9c4b9c5f2d2e21ebf06, type: 2}
-  - {fileID: 11400000, guid: d33f5c0dacc68bd42a7a12dc02850d32, type: 2}
   blueprints:
   - {fileID: 11400000, guid: b3a82a3089758f5428ea03438f9c2897, type: 2}
   - {fileID: 11400000, guid: 80e3568934af26e4889c58694fd78d7a, type: 2}

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: AirLance
   m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.BlueprintDefinition
   displayName:
-    english: "Air Lance"
+    english: Air Lance
     hungarian: "L\xE9gi l\xE1ndzsa"
   entries:
   - part: {fileID: 11400000, guid: 7c83e046df19fb04bbf6afbdc7383bc3, type: 2}

@@ -16,9 +16,9 @@ MonoBehaviour:
     english: Low Pass
     hungarian: "M\xE9lyrep\xFCl\u0151"
   entries:
-  - part: {fileID: 11400000, guid: d889bfd41eeeb1f418b34a4e53e8b098, type: 2}
+  - part: {fileID: 11400000, guid: 8c520246115588c489e307adb0836e20, type: 2}
     cell: {x: 0, y: 0}
-  - part: {fileID: 11400000, guid: bdc964a5b20fb9c4b9c5f2d2e21ebf06, type: 2}
+  - part: {fileID: 11400000, guid: aaa93bb742eed4240a8ff05eb44c1aa6, type: 2}
     cell: {x: 1, y: 0}
   - part: {fileID: 11400000, guid: d33f5c0dacc68bd42a7a12dc02850d32, type: 2}
     cell: {x: 2, y: 0}

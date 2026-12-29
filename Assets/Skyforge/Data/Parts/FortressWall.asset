@@ -17,6 +17,9 @@ MonoBehaviour:
     hungarian: "Er\u0151dfal"
   type: 4
   visualId: fortress_wall
+  unlockLevel: 8
+  upgrade: {fileID: 11400000, guid: 312ddc2a3a5e6814582fdf7336263a87, type: 2}
+  trait: 0
   weight: 8
   mass: 9
   speed: 0

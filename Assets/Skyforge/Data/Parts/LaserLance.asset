@@ -17,6 +17,9 @@ MonoBehaviour:
     hungarian: "L\xE9zerl\xE1ndzsa"
   type: 2
   visualId: laser_lance
+  unlockLevel: 5
+  upgrade: {fileID: 11400000, guid: d33f5c0dacc68bd42a7a12dc02850d32, type: 2}
+  trait: 0
   weight: 4
   mass: 4
   speed: 0

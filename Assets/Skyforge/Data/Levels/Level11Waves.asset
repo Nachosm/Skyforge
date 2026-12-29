@@ -50,7 +50,7 @@ MonoBehaviour:
     supply: 2
     supplyRow: 2
   - enemies:
-    - {fileID: 11400000, guid: 4524afa95f318da4db326c8a03b2fe10, type: 2}
+    - {fileID: 11400000, guid: efc3f03c52404ba49afd20db102060b6, type: 2}
     - {fileID: 11400000, guid: efc3f03c52404ba49afd20db102060b6, type: 2}
     - {fileID: 11400000, guid: 2c216ee8c69c693468dfdd938cdbcf60, type: 2}
     cargo: 020000000000000005000000
@@ -65,7 +65,7 @@ MonoBehaviour:
     supply: 2
     supplyRow: 2
   - enemies:
-    - {fileID: 11400000, guid: 4524afa95f318da4db326c8a03b2fe10, type: 2}
+    - {fileID: 11400000, guid: 8e7b69aeb4f4bbf4bbc1c29477177355, type: 2}
     - {fileID: 11400000, guid: fde61825c01b8694dab3c73f96919c42, type: 2}
     - {fileID: 11400000, guid: ed0d6bb6d0a8e64458df1414ccd4b54a, type: 2}
     cargo: 050000000100000000000000

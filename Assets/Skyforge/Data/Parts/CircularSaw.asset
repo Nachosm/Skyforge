@@ -13,14 +13,17 @@ MonoBehaviour:
   m_Name: CircularSaw
   m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.PartDefinition
   displayName:
-    english: "Circular saw"
+    english: Circular saw
     hungarian: "K\xF6rf\u0171r\xE9sz"
   type: 2
   visualId: circular_saw
+  unlockLevel: 4
+  upgrade: {fileID: 11400000, guid: 32e08985955a3f44094e9a297cdd4b22, type: 2}
+  trait: 0
   weight: 3
   mass: 3
   speed: 0
   attack: 14
-  loadCapacity: 5
-  durability: 9
+  loadCapacity: 6
+  durability: 12
   cooldown: 3

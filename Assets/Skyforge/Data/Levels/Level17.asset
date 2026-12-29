@@ -31,12 +31,12 @@ MonoBehaviour:
       lezuhan."
   parts:
   - {fileID: 11400000, guid: a337d6d395d144b478c0d10697f57ae0, type: 2}
-  - {fileID: 11400000, guid: 4659be60a62f18c418e9b6e5a81f1ff2, type: 2}
-  - {fileID: 11400000, guid: aaa93bb742eed4240a8ff05eb44c1aa6, type: 2}
-  - {fileID: 11400000, guid: 493ae76c2eef88b43b00513eccde1fb7, type: 2}
-  - {fileID: 11400000, guid: 32e08985955a3f44094e9a297cdd4b22, type: 2}
-  - {fileID: 11400000, guid: 8c520246115588c489e307adb0836e20, type: 2}
-  - {fileID: 11400000, guid: 971ddf3987c47ea4ca2b1c1246a71b7a, type: 2}
+  - {fileID: 11400000, guid: d889bfd41eeeb1f418b34a4e53e8b098, type: 2}
+  - {fileID: 11400000, guid: a5b62f8cf914f02449f4a2294afc4455, type: 2}
+  - {fileID: 11400000, guid: bdc964a5b20fb9c4b9c5f2d2e21ebf06, type: 2}
+  - {fileID: 11400000, guid: 12fddbae4b4f1774e8d9b1a7b437ad71, type: 2}
+  - {fileID: 11400000, guid: dd5412544f7bb3c44b7c47b2a01957fe, type: 2}
+  - {fileID: 11400000, guid: 5b25c439f2e27e94fb551246e09c8ccf, type: 2}
   blueprints:
   - {fileID: 11400000, guid: 08649dcdfddfc5646b4c1bd1aac3497a, type: 2}
   - {fileID: 11400000, guid: ce0e3254b85f0734a820576e03159401, type: 2}

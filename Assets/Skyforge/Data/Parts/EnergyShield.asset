@@ -13,10 +13,13 @@ MonoBehaviour:
   m_Name: EnergyShield
   m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.PartDefinition
   displayName:
-    english: "Energy shield"
+    english: Energy shield
     hungarian: Energiapajzs
   type: 4
   visualId: energy_shield
+  unlockLevel: 2
+  upgrade: {fileID: 11400000, guid: 22f025e4c7e9ce1479775c0239dcd3c2, type: 2}
+  trait: 0
   weight: 1
   mass: 1
   speed: 0

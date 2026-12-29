@@ -125,3 +125,9 @@ MonoBehaviour:
     prefab: {fileID: 4373791847187820604, guid: 5fcdddf771a80744f8e7e63159da3089, type: 3}
   - visualId: station_engine
     prefab: {fileID: 4373791847187820604, guid: d55a46b2129e38c4c8daa03e1d4fc7bb, type: 3}
+  - visualId: afterburner
+    prefab: {fileID: 4373791847187820604, guid: 6d5a92d41b24e494691618bceb7da5bd, type: 3}
+  - visualId: phase_shield
+    prefab: {fileID: 4373791847187820604, guid: 6c0a4729337ed79449f100715f6723e5, type: 3}
+  - visualId: citadel_wall
+    prefab: {fileID: 4373791847187820604, guid: a64a9dbff5752644c8c78d41acfb0d5e, type: 3}

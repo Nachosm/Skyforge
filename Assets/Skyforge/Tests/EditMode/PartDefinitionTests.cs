@@ -19,10 +19,10 @@ namespace Skyforge.Tests
                 .ToArray();
 
         [TestCase(PartType.Wheel, 8)]
-        [TestCase(PartType.Rocket, 9)]
+        [TestCase(PartType.Rocket, 10)]
         [TestCase(PartType.Drill, 10)]
         [TestCase(PartType.Saucer, 5)]
-        [TestCase(PartType.Armor, 5)]
+        [TestCase(PartType.Armor, 7)]
         public void EachType_HasItsVariants(PartType type, int expectedCount)
         {
             Assert.That(LoadParts().Count(part => part.Type == type), Is.EqualTo(expectedCount));

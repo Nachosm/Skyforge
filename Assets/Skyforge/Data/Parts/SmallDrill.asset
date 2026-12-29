@@ -13,10 +13,13 @@ MonoBehaviour:
   m_Name: SmallDrill
   m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.PartDefinition
   displayName:
-    english: "Small drill"
+    english: Small drill
     hungarian: "Kis f\xFAr\xF3"
   type: 2
   visualId: drill_small
+  unlockLevel: 1
+  upgrade: {fileID: 11400000, guid: 7b4919b11d8b4b94eabeb5fb487220c1, type: 2}
+  trait: 0
   weight: 5
   mass: 5
   speed: 0

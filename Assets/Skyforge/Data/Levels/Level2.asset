@@ -16,18 +16,19 @@ MonoBehaviour:
     english: Red Desert
     hungarian: "V\xF6r\xF6s sivatag"
   description:
-    english: 'New: track, balloon, armor plate.
+    english: 'Armored columns roll across the red sand.
 
-      Panzers and towers.'
-    hungarian: "\xDAj: l\xE1nctalp, ballon, p\xE1nc\xE9llemez.\nP\xE1nc\xE9losok
-      \xE9s tornyok."
+      They are slow, but
+      hard to stop.'
+    hungarian: "P\xE1nc\xE9los oszlopok g\xF6rd\xFClnek a v\xF6r\xF6s homokon.\nLass\xFAak,
+      de neh\xE9z meg\xE1ll\xEDtani \u0151ket."
   plan: {fileID: 11400000, guid: 7718a93c86259fa4ba258ce67d67add5, type: 2}
   advice:
     english: Slow, armored ground vehicles. Bring tracks, armor and a large drill.
     hungarian: "Lass\xFA, p\xE1nc\xE9lozott j\xE1rm\u0171vek a talajon. Vigy\xE9l
       l\xE1nctalpat, p\xE1nc\xE9lt \xE9s nagy f\xFAr\xF3t."
   parts:
-  - {fileID: 11400000, guid: cba36c1e078fa184a9d53ac1fba51abc, type: 2}
+  - {fileID: 11400000, guid: ff0cee3eb35a8e140b8ec53b22a19fa8, type: 2}
   - {fileID: 11400000, guid: cac33479eae0dab4284939e3b8dbfba9, type: 2}
   - {fileID: 11400000, guid: 7c83e046df19fb04bbf6afbdc7383bc3, type: 2}
   - {fileID: 11400000, guid: 971ddf3987c47ea4ca2b1c1246a71b7a, type: 2}
@@ -56,10 +57,16 @@ MonoBehaviour:
   gravityInterval: 14
   gravityDuration: 3
   bossAltitudes: 
+  gateColumns: 
+  gateRows: 
+  gateHeight: 2
+  gateInterval: 11
+  gateDuration: 4
   introLine: 0
   bossLine: 20
   picture: {fileID: 2800000, guid: c7d1350a9073b404f8b1624bdac94783, type: 3}
   mapIcon: {fileID: 2100000, guid: 59a1dee7f30642c4092aea45758d0695, type: 2}
+  scenery: 0
   music:
   - {fileID: 8300000, guid: 4108cfae5a8636228cc2cf02bfb14fc3, type: 3}
   - {fileID: 8300000, guid: 7f535cde43b174546883c26fc22dcc25, type: 3}

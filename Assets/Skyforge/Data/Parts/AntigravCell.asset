@@ -17,12 +17,13 @@ MonoBehaviour:
     hungarian: "Antigravit\xE1ci\xF3s cella"
   type: 1
   visualId: antigrav_cell
-  requiredChapters: 2
+  unlockLevel: 18
+  upgrade: {fileID: 0}
   trait: 0
   weight: -10
   mass: 2
-  speed: 2
-  attack: 0
-  loadCapacity: 8
-  durability: 11
+  speed: 5
+  attack: 4
+  loadCapacity: 10
+  durability: 13
   cooldown: 5

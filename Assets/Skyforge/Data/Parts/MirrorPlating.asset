@@ -17,7 +17,8 @@ MonoBehaviour:
     hungarian: "T\xFCk\xF6rp\xE1nc\xE9l"
   type: 4
   visualId: mirror_plating
-  requiredChapters: 1
+  unlockLevel: 13
+  upgrade: {fileID: 11400000, guid: 1a93cd97354f2974cb4ca188fa81dd8c, type: 2}
   trait: 1
   weight: 4
   mass: 5

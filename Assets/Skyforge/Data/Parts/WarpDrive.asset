@@ -17,12 +17,13 @@ MonoBehaviour:
     hungarian: "T\xE9rhajt\xF3m\u0171"
   type: 1
   visualId: warp_drive
-  requiredChapters: 2
+  unlockLevel: 21
+  upgrade: {fileID: 0}
   trait: 0
   weight: -9
   mass: 4
   speed: 14
-  attack: 4
+  attack: 5
   loadCapacity: 10
   durability: 13
   cooldown: 7

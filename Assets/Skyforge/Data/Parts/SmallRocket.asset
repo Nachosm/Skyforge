@@ -13,10 +13,13 @@ MonoBehaviour:
   m_Name: SmallRocket
   m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.PartDefinition
   displayName:
-    english: "Small rocket"
+    english: Small rocket
     hungarian: "Kis rak\xE9ta"
   type: 1
   visualId: rocket_small
+  unlockLevel: 1
+  upgrade: {fileID: 11400000, guid: b9e6d19f609aa784aa6b41b0b0bb3b23, type: 2}
+  trait: 0
   weight: -4
   mass: 4
   speed: 7

@@ -29,10 +29,11 @@ Legfeljebb három profil lehet, mindegyik külön haladással. A főmenü *Profi
 
 Egy fejezet az előző végigvitele után nyílik meg.
 
-A fejezetek végén új eszközök nyílnak meg. Bármelyik pályára vihetők, a későbbi fejezetekbe is; addig sötéten látszanak az eszközválasztóban.
+## Fejlődő eszköztár
 
-- **Az 1. fejezet után, állomási eszközök:** mágneslánctalp, mágnespárna, plazmahajtómű, sínlándzsa, dokkolókarom, tükörpáncél, giroszkópkorong.
-- **A 2. fejezet után, hasadékeszközök:** térhajtómű, antigravitációs cella, plazmavágó, szingularitásfúró, ürpáncél, csillagkorong.
+Az eszközök fejlődési vonalakat alkotnak, például kis fúró, körfűrész, őrlőhenger, dokkolókarom. Minden pályán a vonal akkor elérhető legjobb tagja választható; a régi változat ilyenkor kikerül a készletből. A második pályától minden pálya hoz legalább egy új vagy továbbfejlesztett eszközt, ezt a pályaválasztó, az eszközválasztó és a győzelem felirata is jelzi.
+
+A készlet mindig a kiválasztott pályához igazodik, ezért egy korábbi pályát újrajátszva is az ottani eszközökkel játszol. Az eszközválasztóban látszik, mennyivel jobb egy eszköz az elődjénél, és melyik pályán jön a következő változata.
 
 Kettőnek különleges képessége van. A tükörpáncélt és a vele érintkező alkatrészeket nem sebzi a lézerkapu. A giroszkópkorongos járművet nem mozdítja el a mágneses és a gravitációs hullám.
 

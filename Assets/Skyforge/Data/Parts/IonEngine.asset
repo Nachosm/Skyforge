@@ -13,10 +13,13 @@ MonoBehaviour:
   m_Name: IonEngine
   m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.PartDefinition
   displayName:
-    english: "Ion engine"
+    english: Ion engine
     hungarian: "Ionhajt\xF3m\u0171"
   type: 1
   visualId: ion_engine
+  unlockLevel: 4
+  upgrade: {fileID: 11400000, guid: dd5412544f7bb3c44b7c47b2a01957fe, type: 2}
+  trait: 0
   weight: -3
   mass: 3
   speed: 12

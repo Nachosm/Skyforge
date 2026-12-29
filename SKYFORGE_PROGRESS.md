@@ -774,3 +774,19 @@ Nehézségpróba egyszeri szimulált játékossal, amely csak a pálya két terv
 A harc a Kapuőrrel ebben a próbában 25–38 másodpercig tartott, tervrajzbónusz nélkül közel öt percig.
 
 Ismert hibák: nincs. Ember még nem játszotta végig az új pályákat; a hangokat és a zenét füllel senki sem ellenőrizte.
+
+### Módosítás – fejlődési vonalak
+
+**DONE, 2026-12-29**, a felhasználó kérésére.
+
+- A 40 alkatrész 14 fejlődési vonalba került (`PartDefinition.Upgrade`, `UnlockLevel`). Egy pályán vonalanként csak az akkor elérhető legjobb változat választható.
+- A 2. pályától minden pálya 1–3 új vagy továbbfejlesztett eszközt hoz, és legalább az egyik szerepel a pálya tervrajzaiban. A tükör az első lézeres, a giroszkóp az első mágneses pályán jelenik meg.
+- A készlet a pályához igazodik, nem a haladáshoz; a fejezet végéhez kötött feloldás megszűnt.
+- Három új záró változat: utánégető, fázispajzs, citadellafal. Néhány érték módosult, hogy a továbbfejlesztett változat sehol se legyen gyengébb.
+- Minden pálya ajánlott készlete és a tervrajzok többsége átdolgozva; a pályaképek újra elkészültek.
+
+Tesztek: EditMode 259/259, PlayMode 88/88 sikeres. Renderelt képek átnézve.
+
+Nehézségpróba egyszeri szimulált játékossal, amely csak a pálya két tervrajzát építi: 8, 11 és 14 mp-es építési idővel is teljesíti mind a 24 pályát.
+
+Ismert hibák: nincs. Ember még nem játszotta végig az új készletekkel.

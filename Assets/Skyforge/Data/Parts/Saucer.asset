@@ -13,10 +13,13 @@ MonoBehaviour:
   m_Name: Saucer
   m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.PartDefinition
   displayName:
-    english: "Saucer"
+    english: Saucer
     hungarian: "Cs\xE9szealj"
   type: 3
   visualId: saucer
+  unlockLevel: 1
+  upgrade: {fileID: 11400000, guid: b7b7353b86208554ba3b262046e6f316, type: 2}
+  trait: 0
   weight: 3
   mass: 3
   speed: 5

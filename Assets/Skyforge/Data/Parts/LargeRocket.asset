@@ -13,10 +13,13 @@ MonoBehaviour:
   m_Name: LargeRocket
   m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.PartDefinition
   displayName:
-    english: "Large rocket"
+    english: Large rocket
     hungarian: "Nagy rak\xE9ta"
   type: 1
   visualId: rocket_large
+  unlockLevel: 3
+  upgrade: {fileID: 11400000, guid: bdc9b2ac6a007634884bf5ccb37e1ff3, type: 2}
+  trait: 0
   weight: -8
   mass: 8
   speed: 11

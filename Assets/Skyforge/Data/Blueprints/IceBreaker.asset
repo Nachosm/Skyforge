@@ -13,20 +13,20 @@ MonoBehaviour:
   m_Name: IceBreaker
   m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.BlueprintDefinition
   displayName:
-    english: "Ice Breaker"
+    english: Ice Breaker
     hungarian: "J\xE9gt\xF6r\u0151"
   entries:
-  - part: {fileID: 11400000, guid: 5d1ef6081e7af614b921b26266f8d04e, type: 2}
+  - part: {fileID: 11400000, guid: cac33479eae0dab4284939e3b8dbfba9, type: 2}
     cell: {x: 0, y: 0}
-  - part: {fileID: 11400000, guid: 5d1ef6081e7af614b921b26266f8d04e, type: 2}
+  - part: {fileID: 11400000, guid: cac33479eae0dab4284939e3b8dbfba9, type: 2}
     cell: {x: 1, y: 0}
-  - part: {fileID: 11400000, guid: b18dc160af59d684bb39d9afba5458f2, type: 2}
+  - part: {fileID: 11400000, guid: 87cab57a73ed31d45b0a1771e5d06e53, type: 2}
     cell: {x: 2, y: 0}
   - part: {fileID: 11400000, guid: ff0cee3eb35a8e140b8ec53b22a19fa8, type: 2}
     cell: {x: 0, y: 1}
   - part: {fileID: 11400000, guid: ff0cee3eb35a8e140b8ec53b22a19fa8, type: 2}
     cell: {x: 1, y: 1}
-  - part: {fileID: 11400000, guid: b18dc160af59d684bb39d9afba5458f2, type: 2}
+  - part: {fileID: 11400000, guid: 87cab57a73ed31d45b0a1771e5d06e53, type: 2}
     cell: {x: 2, y: 1}
   speed: 1.2
   attack: 1.7

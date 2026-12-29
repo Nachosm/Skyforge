@@ -16,7 +16,7 @@ MonoBehaviour:
     english: Sun Spear
     hungarian: "Napd\xE1rda"
   entries:
-  - part: {fileID: 11400000, guid: 971ddf3987c47ea4ca2b1c1246a71b7a, type: 2}
+  - part: {fileID: 11400000, guid: a337d6d395d144b478c0d10697f57ae0, type: 2}
     cell: {x: 0, y: 0}
   - part: {fileID: 11400000, guid: bdc964a5b20fb9c4b9c5f2d2e21ebf06, type: 2}
     cell: {x: 1, y: 0}

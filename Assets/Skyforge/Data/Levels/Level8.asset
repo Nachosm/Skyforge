@@ -34,7 +34,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: a337d6d395d144b478c0d10697f57ae0, type: 2}
   - {fileID: 11400000, guid: b7b7353b86208554ba3b262046e6f316, type: 2}
   - {fileID: 11400000, guid: 87cab57a73ed31d45b0a1771e5d06e53, type: 2}
-  - {fileID: 11400000, guid: 493ae76c2eef88b43b00513eccde1fb7, type: 2}
+  - {fileID: 11400000, guid: 32e08985955a3f44094e9a297cdd4b22, type: 2}
   - {fileID: 11400000, guid: 5ea8a70d78bcd26419ed9c8170ea0174, type: 2}
   blueprints:
   - {fileID: 11400000, guid: b0a192e353af88144b2a70044fd9ab67, type: 2}
@@ -64,10 +64,16 @@ MonoBehaviour:
   gravityInterval: 14
   gravityDuration: 3
   bossAltitudes: 
+  gateColumns: 
+  gateRows: 
+  gateHeight: 2
+  gateInterval: 11
+  gateDuration: 4
   introLine: 19
   bossLine: 20
   picture: {fileID: 2800000, guid: 37d27d372c682034abd94e02509fe2f2, type: 3}
   mapIcon: {fileID: 2100000, guid: 068500d66c5174046ac62bfea6cb95b0, type: 2}
+  scenery: 0
   music:
   - {fileID: 8300000, guid: 5fc004ff6862bfb41a02f306d4517377, type: 3}
   - {fileID: 8300000, guid: ef97d5bf91bb104d5f602ab3d680915c, type: 3}

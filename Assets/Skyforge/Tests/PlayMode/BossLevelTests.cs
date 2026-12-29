@@ -152,8 +152,8 @@ namespace Skyforge.Tests
             Assert.That(GameObject.Find("Ground"), Is.Null);
             Assert.That(GameObject.Find("Wormhole"), Is.Not.Null);
 
-            // A 4. alkatrész fúró: magában nem repül.
-            yield return Press(Key.RightArrow, Key.RightArrow, Key.RightArrow, Key.Space, Key.Space);
+            // A 3. alkatrész fúró: magában nem repül.
+            yield return Press(Key.RightArrow, Key.RightArrow, Key.Space, Key.Space);
             yield return null;
             Assert.That(Object.FindFirstObjectByType<LandingPreviewView>().Summary, Does.Contain("abyss"));
             yield return Press(Key.Enter);

@@ -28,13 +28,13 @@ MonoBehaviour:
     hungarian: "A t\xFCk\xF6rp\xE1nc\xE9l mag\xE1t \xE9s a vele \xE9rintkez\u0151
       alkatr\xE9szeket v\xE9di. A kapuk piros jelz\xE9s ut\xE1n z\xE1rnak."
   parts:
-  - {fileID: 11400000, guid: d889bfd41eeeb1f418b34a4e53e8b098, type: 2}
-  - {fileID: 11400000, guid: 12fddbae4b4f1774e8d9b1a7b437ad71, type: 2}
   - {fileID: 11400000, guid: da4df8b97ddbbfb48ad445b5474ecd5f, type: 2}
+  - {fileID: 11400000, guid: d889bfd41eeeb1f418b34a4e53e8b098, type: 2}
+  - {fileID: 11400000, guid: 32e08985955a3f44094e9a297cdd4b22, type: 2}
   - {fileID: 11400000, guid: d33f5c0dacc68bd42a7a12dc02850d32, type: 2}
   - {fileID: 11400000, guid: dd5412544f7bb3c44b7c47b2a01957fe, type: 2}
   - {fileID: 11400000, guid: bdc964a5b20fb9c4b9c5f2d2e21ebf06, type: 2}
-  - {fileID: 11400000, guid: a337d6d395d144b478c0d10697f57ae0, type: 2}
+  - {fileID: 11400000, guid: 87cab57a73ed31d45b0a1771e5d06e53, type: 2}
   blueprints:
   - {fileID: 11400000, guid: dda2828a113488240bfd977f3f5bd009, type: 2}
   - {fileID: 11400000, guid: 5d97f83b2a470734a82dd47e2957e68b, type: 2}

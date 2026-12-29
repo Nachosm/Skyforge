@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: ThunderCart
   m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.BlueprintDefinition
   displayName:
-    english: "Thunder Cart"
+    english: Thunder Cart
     hungarian: "Viharszek\xE9r"
   entries:
-  - part: {fileID: 11400000, guid: 5d1ef6081e7af614b921b26266f8d04e, type: 2}
+  - part: {fileID: 11400000, guid: cac33479eae0dab4284939e3b8dbfba9, type: 2}
     cell: {x: 0, y: 0}
-  - part: {fileID: 11400000, guid: 5d1ef6081e7af614b921b26266f8d04e, type: 2}
+  - part: {fileID: 11400000, guid: cac33479eae0dab4284939e3b8dbfba9, type: 2}
     cell: {x: 1, y: 0}
   - part: {fileID: 11400000, guid: 7b4919b11d8b4b94eabeb5fb487220c1, type: 2}
     cell: {x: 2, y: 0}
@@ -29,5 +29,5 @@ MonoBehaviour:
   - part: {fileID: 11400000, guid: 7b4919b11d8b4b94eabeb5fb487220c1, type: 2}
     cell: {x: 2, y: 1}
   speed: 1.2
-  attack: 1.5
+  attack: 1.6
   durability: 1.5

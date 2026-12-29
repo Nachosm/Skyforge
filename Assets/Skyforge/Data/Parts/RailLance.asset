@@ -17,7 +17,8 @@ MonoBehaviour:
     hungarian: "S\xEDnl\xE1ndzsa"
   type: 2
   visualId: rail_lance
-  requiredChapters: 1
+  unlockLevel: 11
+  upgrade: {fileID: 11400000, guid: a5b62f8cf914f02449f4a2294afc4455, type: 2}
   trait: 0
   weight: 4
   mass: 5

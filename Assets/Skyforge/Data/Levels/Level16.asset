@@ -30,12 +30,12 @@ MonoBehaviour:
       \xFCsd a magot a 3. szinten."
   parts:
   - {fileID: 11400000, guid: da4df8b97ddbbfb48ad445b5474ecd5f, type: 2}
+  - {fileID: 11400000, guid: d33f5c0dacc68bd42a7a12dc02850d32, type: 2}
   - {fileID: 11400000, guid: d889bfd41eeeb1f418b34a4e53e8b098, type: 2}
   - {fileID: 11400000, guid: 12fddbae4b4f1774e8d9b1a7b437ad71, type: 2}
-  - {fileID: 11400000, guid: d33f5c0dacc68bd42a7a12dc02850d32, type: 2}
   - {fileID: 11400000, guid: dd5412544f7bb3c44b7c47b2a01957fe, type: 2}
   - {fileID: 11400000, guid: bdc964a5b20fb9c4b9c5f2d2e21ebf06, type: 2}
-  - {fileID: 11400000, guid: 87cab57a73ed31d45b0a1771e5d06e53, type: 2}
+  - {fileID: 11400000, guid: 22f025e4c7e9ce1479775c0239dcd3c2, type: 2}
   blueprints:
   - {fileID: 11400000, guid: b4e7e999256eeb545b004b3894908dd3, type: 2}
   - {fileID: 11400000, guid: 83609ef081cb8a044855c5cffd17ef68, type: 2}

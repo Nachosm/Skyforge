@@ -27,13 +27,13 @@ MonoBehaviour:
     hungarian: "A l\xF6vegek az 1\u20134. szinten t\xFCzelnek. Legyen mindig valami
       sz\xEDv\xF3s az \xFAtjukban."
   parts:
-  - {fileID: 11400000, guid: d889bfd41eeeb1f418b34a4e53e8b098, type: 2}
-  - {fileID: 11400000, guid: d33f5c0dacc68bd42a7a12dc02850d32, type: 2}
   - {fileID: 11400000, guid: da4df8b97ddbbfb48ad445b5474ecd5f, type: 2}
-  - {fileID: 11400000, guid: 12fddbae4b4f1774e8d9b1a7b437ad71, type: 2}
+  - {fileID: 11400000, guid: 8c520246115588c489e307adb0836e20, type: 2}
+  - {fileID: 11400000, guid: 493ae76c2eef88b43b00513eccde1fb7, type: 2}
+  - {fileID: 11400000, guid: 32e08985955a3f44094e9a297cdd4b22, type: 2}
   - {fileID: 11400000, guid: dd5412544f7bb3c44b7c47b2a01957fe, type: 2}
-  - {fileID: 11400000, guid: ff0cee3eb35a8e140b8ec53b22a19fa8, type: 2}
-  - {fileID: 11400000, guid: bdc964a5b20fb9c4b9c5f2d2e21ebf06, type: 2}
+  - {fileID: 11400000, guid: 87cab57a73ed31d45b0a1771e5d06e53, type: 2}
+  - {fileID: 11400000, guid: aaa93bb742eed4240a8ff05eb44c1aa6, type: 2}
   blueprints:
   - {fileID: 11400000, guid: 3337701b8c2a3f440a7f0ec50033298c, type: 2}
   - {fileID: 11400000, guid: 27087988fe417ff46800dcef727b1ad3, type: 2}

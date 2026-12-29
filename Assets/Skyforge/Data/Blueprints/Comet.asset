@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Comet
   m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.BlueprintDefinition
   displayName:
-    english: "Comet"
+    english: Comet
     hungarian: "\xDCst\xF6k\xF6s"
   entries:
   - part: {fileID: 11400000, guid: b9e6d19f609aa784aa6b41b0b0bb3b23, type: 2}

@@ -22,7 +22,7 @@ MonoBehaviour:
     cell: {x: 1, y: 0}
   - part: {fileID: 11400000, guid: 12fddbae4b4f1774e8d9b1a7b437ad71, type: 2}
     cell: {x: 2, y: 0}
-  - part: {fileID: 11400000, guid: d889bfd41eeeb1f418b34a4e53e8b098, type: 2}
+  - part: {fileID: 11400000, guid: 22f025e4c7e9ce1479775c0239dcd3c2, type: 2}
     cell: {x: 1, y: 1}
   - part: {fileID: 11400000, guid: 12fddbae4b4f1774e8d9b1a7b437ad71, type: 2}
     cell: {x: 2, y: 1}

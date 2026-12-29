@@ -13,14 +13,17 @@ MonoBehaviour:
   m_Name: TurboWheel
   m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.PartDefinition
   displayName:
-    english: "Turbo wheel"
+    english: Turbo wheel
     hungarian: "Turb\xF3ker\xE9k"
   type: 0
   visualId: wheel_turbo
+  unlockLevel: 7
+  upgrade: {fileID: 11400000, guid: 283e0ee2503be744fa300ebca6fda219, type: 2}
+  trait: 0
   weight: 3
   mass: 3
   speed: 9
   attack: 1
-  loadCapacity: 14
-  durability: 8
+  loadCapacity: 20
+  durability: 11
   cooldown: 4

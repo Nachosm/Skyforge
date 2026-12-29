@@ -16,18 +16,18 @@ MonoBehaviour:
     english: Night Comet
     hungarian: "\xC9ji \xFCst\xF6k\xF6s"
   entries:
-  - part: {fileID: 11400000, guid: 4659be60a62f18c418e9b6e5a81f1ff2, type: 2}
+  - part: {fileID: 11400000, guid: dd5412544f7bb3c44b7c47b2a01957fe, type: 2}
     cell: {x: 0, y: 0}
-  - part: {fileID: 11400000, guid: aaa93bb742eed4240a8ff05eb44c1aa6, type: 2}
+  - part: {fileID: 11400000, guid: bdc964a5b20fb9c4b9c5f2d2e21ebf06, type: 2}
     cell: {x: 1, y: 0}
-  - part: {fileID: 11400000, guid: 32e08985955a3f44094e9a297cdd4b22, type: 2}
+  - part: {fileID: 11400000, guid: 12fddbae4b4f1774e8d9b1a7b437ad71, type: 2}
     cell: {x: 2, y: 0}
-  - part: {fileID: 11400000, guid: 971ddf3987c47ea4ca2b1c1246a71b7a, type: 2}
+  - part: {fileID: 11400000, guid: a337d6d395d144b478c0d10697f57ae0, type: 2}
     cell: {x: 0, y: 1}
-  - part: {fileID: 11400000, guid: 8c520246115588c489e307adb0836e20, type: 2}
+  - part: {fileID: 11400000, guid: d889bfd41eeeb1f418b34a4e53e8b098, type: 2}
     cell: {x: 1, y: 1}
-  - part: {fileID: 11400000, guid: 493ae76c2eef88b43b00513eccde1fb7, type: 2}
+  - part: {fileID: 11400000, guid: 12fddbae4b4f1774e8d9b1a7b437ad71, type: 2}
     cell: {x: 2, y: 1}
   speed: 1.2
-  attack: 1.8
-  durability: 1.6
+  attack: 1.6
+  durability: 1.5

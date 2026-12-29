@@ -16,25 +16,22 @@ MonoBehaviour:
     english: Ice Moon
     hungarian: "J\xE9ghold"
   description:
-    english: 'New: turbo wheel, ion engine, circular saw,
+    english: 'On the ice everything is faster.
 
-      energy shield. Fast
-      enemies.'
-    hungarian: "\xDAj: turb\xF3ker\xE9k, ionhajt\xF3m\u0171, k\xF6rf\u0171r\xE9sz,\nenergiapajzs.
-      Gyors ellenfelek."
+      So are they.'
+    hungarian: "A j\xE9gen minden gyorsabb.\n\u0150k is."
   plan: {fileID: 11400000, guid: 2d9b1b2dc9a3cc8479e1288812105fe3, type: 2}
   advice:
-    english: Fast enemies. Quick wheels, ion engines and cheap saws keep up with
-      them.
-    hungarian: "Gyors ellenfelek. Turb\xF3ker\xE9k, ionhajt\xF3m\u0171 \xE9s olcs\xF3
-      f\u0171r\xE9sz tart vel\xFCk l\xE9p\xE9st."
+    english: Fast enemies. The new ion engine and cheap saws keep up with them.
+    hungarian: "Gyors ellenfelek. Az \xFAj ionhajt\xF3m\u0171 \xE9s az olcs\xF3 f\u0171r\xE9sz
+      l\xE9p\xE9st tart vel\xFCk."
   parts:
-  - {fileID: 11400000, guid: 5d1ef6081e7af614b921b26266f8d04e, type: 2}
-  - {fileID: 11400000, guid: ad55da737de83984bbb45f1ae7801118, type: 2}
+  - {fileID: 11400000, guid: cac33479eae0dab4284939e3b8dbfba9, type: 2}
+  - {fileID: 11400000, guid: 2cc2a102aa5d39e45b08cc1801ac7a01, type: 2}
   - {fileID: 11400000, guid: b9e6d19f609aa784aa6b41b0b0bb3b23, type: 2}
   - {fileID: 11400000, guid: 4659be60a62f18c418e9b6e5a81f1ff2, type: 2}
   - {fileID: 11400000, guid: 7b4919b11d8b4b94eabeb5fb487220c1, type: 2}
-  - {fileID: 11400000, guid: b18dc160af59d684bb39d9afba5458f2, type: 2}
+  - {fileID: 11400000, guid: 87cab57a73ed31d45b0a1771e5d06e53, type: 2}
   - {fileID: 11400000, guid: ff0cee3eb35a8e140b8ec53b22a19fa8, type: 2}
   blueprints:
   - {fileID: 11400000, guid: 862bb382dfdd68843a5aec3c1d326772, type: 2}
@@ -58,10 +55,16 @@ MonoBehaviour:
   gravityInterval: 14
   gravityDuration: 3
   bossAltitudes: 
+  gateColumns: 
+  gateRows: 
+  gateHeight: 2
+  gateInterval: 11
+  gateDuration: 4
   introLine: 0
   bossLine: 20
   picture: {fileID: 2800000, guid: 2f4b56c764f599345858fc8165a1dddd, type: 3}
   mapIcon: {fileID: 2100000, guid: d3516f2f74e9b024f955af86e196cfb7, type: 2}
+  scenery: 0
   music:
   - {fileID: 8300000, guid: 11e6e475ebe02e14891cf5543c1a9365, type: 3}
   - {fileID: 8300000, guid: 7f535cde43b174546883c26fc22dcc25, type: 3}

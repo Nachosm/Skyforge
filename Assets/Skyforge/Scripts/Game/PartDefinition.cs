@@ -18,8 +18,12 @@ namespace Skyforge.Game
         [Tooltip("Az alkatrész megjelenését azonosítja; minden alkatrésznél egyedi.")]
         [SerializeField] private string visualId;
 
-        [Tooltip("Ennyi fejezet végigvitele után választható; 0 esetén kezdettől.")]
-        [SerializeField, Min(0)] private int requiredChapters;
+        [Header("Fejlődés")]
+        [Tooltip("Ettől a pályától választható; az első pálya az 1.")]
+        [SerializeField, Min(1)] private int unlockLevel = 1;
+
+        [Tooltip("A továbbfejlesztett változat; amint az elérhető, ez az eszköz kikerül a készletből.")]
+        [SerializeField] private PartDefinition upgrade;
 
         [Tooltip("Különleges képesség.")]
         [SerializeField] private PartTrait trait;
@@ -49,7 +53,12 @@ namespace Skyforge.Game
         public string DisplayName => displayName.Text;
         public PartType Type => type;
         public string VisualId => visualId;
-        public int RequiredChapters => requiredChapters;
+        public int UnlockLevel => unlockLevel;
+        public PartDefinition Upgrade => upgrade;
+
+        /// <summary>Az adott sorszámú pályán ez a fejlődési vonalának elérhető tagja.</summary>
+        public bool IsCurrentAt(int levelNumber) =>
+            unlockLevel <= levelNumber && (upgrade == null || upgrade.unlockLevel > levelNumber);
 
         public PartStats Stats => new PartStats(
             type, weight, mass, speed, attack, loadCapacity, durability, cooldown, trait);

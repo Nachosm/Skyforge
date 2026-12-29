@@ -34,7 +34,7 @@ namespace Skyforge.Game
         {
             menu.Close();
             loadoutPage.Open(
-                levelIndex, levels.Levels[levelIndex], levels.CountFinishedChapters(), () => ShowLevels(levelIndex));
+                levelIndex, levels.Levels[levelIndex], () => ShowLevels(levelIndex));
         }
 
         private void ShowMain() => menu.Open(() => Localization.Text("Main menu", "Főmenü"), new List<MenuItem>

@@ -17,6 +17,9 @@ MonoBehaviour:
     hungarian: "Dr\xF3n"
   type: 3
   visualId: drone
+  unlockLevel: 7
+  upgrade: {fileID: 11400000, guid: bdc964a5b20fb9c4b9c5f2d2e21ebf06, type: 2}
+  trait: 0
   weight: 1
   mass: 2
   speed: 9

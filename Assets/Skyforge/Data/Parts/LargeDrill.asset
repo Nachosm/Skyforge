@@ -13,10 +13,13 @@ MonoBehaviour:
   m_Name: LargeDrill
   m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.PartDefinition
   displayName:
-    english: "Large drill"
+    english: Large drill
     hungarian: "Nagy f\xFAr\xF3"
   type: 2
   visualId: drill_large
+  unlockLevel: 1
+  upgrade: {fileID: 11400000, guid: 87cab57a73ed31d45b0a1771e5d06e53, type: 2}
+  trait: 0
   weight: 6
   mass: 8
   speed: 0

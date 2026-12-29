@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Skyforge.Core;
 using UnityEngine;
@@ -49,11 +50,25 @@ namespace Skyforge.Game
         }
 
         /// <summary>Az alkatrész értékei két sorban, a képessége egy harmadikban.</summary>
-        public static string DescribeStats(PartStats stats) => Localization.Text(
-            $"Weight {stats.Weight:0}   Speed {stats.Speed:0}   Attack {stats.Attack:0}\n" +
-            $"Durability {stats.Durability:0}   Capacity {stats.LoadCapacity:0}",
-            $"Súly {stats.Weight:0}   Sebesség {stats.Speed:0}   Támadás {stats.Attack:0}\n" +
-            $"Tartósság {stats.Durability:0}   Teherbírás {stats.LoadCapacity:0}") + DescribeTrait(stats.Trait);
+        /// <param name="older">Az előző változat; ha van, a javult értékek mellett a különbség is látszik.</param>
+        public static string DescribeStats(PartStats stats, PartStats? older = null)
+        {
+            string Value(float now, Func<PartStats, float> before)
+            {
+                float gain = older is PartStats previous ? now - before(previous) : 0f;
+                return Mathf.Abs(gain) >= 0.5f ? $"{now:0} ({gain:+0;-0})" : $"{now:0}";
+            }
+
+            string weight = $"{stats.Weight:0}";
+            string speed = Value(stats.Speed, previous => previous.Speed);
+            string attack = Value(stats.Attack, previous => previous.Attack);
+            string durability = Value(stats.Durability, previous => previous.Durability);
+            string capacity = Value(stats.LoadCapacity, previous => previous.LoadCapacity);
+            return Localization.Text(
+                $"Weight {weight}   Speed {speed}   Attack {attack}\nDurability {durability}   Capacity {capacity}",
+                $"Súly {weight}   Sebesség {speed}   Támadás {attack}\nTartósság {durability}   Teherbírás {capacity}") +
+                DescribeTrait(stats.Trait);
+        }
 
         private static string DescribeTrait(PartTrait trait) => trait switch
         {

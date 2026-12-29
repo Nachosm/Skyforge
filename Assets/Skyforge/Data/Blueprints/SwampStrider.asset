@@ -22,8 +22,10 @@ MonoBehaviour:
     cell: {x: 1, y: 0}
   - part: {fileID: 11400000, guid: 32e08985955a3f44094e9a297cdd4b22, type: 2}
     cell: {x: 2, y: 0}
-  - part: {fileID: 11400000, guid: 5ea8a70d78bcd26419ed9c8170ea0174, type: 2}
+  - part: {fileID: 11400000, guid: 8c520246115588c489e307adb0836e20, type: 2}
+    cell: {x: 0, y: 1}
+  - part: {fileID: 11400000, guid: 8c520246115588c489e307adb0836e20, type: 2}
     cell: {x: 1, y: 1}
   speed: 1.4
   attack: 1.6
-  durability: 1.4
+  durability: 1.5

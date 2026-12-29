@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: DesertHawk
   m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.BlueprintDefinition
   displayName:
-    english: "Desert Hawk"
+    english: Desert Hawk
     hungarian: "Sivatagi s\xF3lyom"
   entries:
   - part: {fileID: 11400000, guid: 7c83e046df19fb04bbf6afbdc7383bc3, type: 2}

@@ -16,18 +16,18 @@ MonoBehaviour:
     english: Rift Lightning
     hungarian: "Hasad\xE9kvill\xE1m"
   entries:
-  - part: {fileID: 11400000, guid: ff0cee3eb35a8e140b8ec53b22a19fa8, type: 2}
+  - part: {fileID: 11400000, guid: 22f025e4c7e9ce1479775c0239dcd3c2, type: 2}
     cell: {x: 0, y: 0}
-  - part: {fileID: 11400000, guid: 574d600f83d6ecb408ef26fdb1c43051, type: 2}
+  - part: {fileID: 11400000, guid: bdc964a5b20fb9c4b9c5f2d2e21ebf06, type: 2}
     cell: {x: 1, y: 0}
-  - part: {fileID: 11400000, guid: a5b62f8cf914f02449f4a2294afc4455, type: 2}
+  - part: {fileID: 11400000, guid: 12fddbae4b4f1774e8d9b1a7b437ad71, type: 2}
     cell: {x: 2, y: 0}
-  - part: {fileID: 11400000, guid: bdc9b2ac6a007634884bf5ccb37e1ff3, type: 2}
+  - part: {fileID: 11400000, guid: 9fbec6e194430ea4cae74c66eaa0f349, type: 2}
     cell: {x: 0, y: 1}
-  - part: {fileID: 11400000, guid: 493ae76c2eef88b43b00513eccde1fb7, type: 2}
+  - part: {fileID: 11400000, guid: a5b62f8cf914f02449f4a2294afc4455, type: 2}
     cell: {x: 1, y: 1}
-  - part: {fileID: 11400000, guid: 493ae76c2eef88b43b00513eccde1fb7, type: 2}
+  - part: {fileID: 11400000, guid: a5b62f8cf914f02449f4a2294afc4455, type: 2}
     cell: {x: 2, y: 1}
-  speed: 1.1
+  speed: 1.2
   attack: 1.6
   durability: 1.7

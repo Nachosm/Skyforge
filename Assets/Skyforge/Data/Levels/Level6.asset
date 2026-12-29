@@ -16,26 +16,26 @@ MonoBehaviour:
     english: Toxic Swamp
     hungarian: "M\xE9rgez\u0151 mocs\xE1r"
   description:
-    english: 'New: walker, hover skid, propeller, laser lance,
+    english: 'Walking fortresses wade through the poison,
 
-      grinder, fortress
-      wall. Walking fortresses.'
-    hungarian: "\xDAj: l\xE9peget\u0151, l\xE9gp\xE1rna, l\xE9gcsavar, l\xE9zerl\xE1ndzsa,\n\u0151rl\u0151henger,
-      er\u0151dfal. L\xE9pked\u0151 er\u0151d\xF6k."
+      and drones circle
+      above them.'
+    hungarian: "J\xE1r\xF3 er\u0151d\xF6k g\xE1zolnak a m\xE9rgez\u0151 l\xE1pban,\nf\xF6l\xF6tt\xFCk
+      dr\xF3nok k\xF6r\xF6znek."
   plan: {fileID: 11400000, guid: 865c6211362107c48a61133261d5ef21, type: 2}
   advice:
-    english: Heavy walkers below, drones above. Walkers with a fortress wall hold
+    english: Heavy walkers below, drones above. Your own walkers and grinders hold
       the ground.
-    hungarian: "Neh\xE9z l\xE9peget\u0151k lent, dr\xF3nok fent. A l\xE9peget\u0151
-      \xE9s az er\u0151dfal tartja a talajt."
+    hungarian: "Lent neh\xE9z l\xE9peget\u0151k, fent dr\xF3nok. A saj\xE1t l\xE9peget\u0151id
+      \xE9s \u0151rl\u0151hengereid tartj\xE1k a talajt."
   parts:
   - {fileID: 11400000, guid: 315cda90bf87f674ea5b0ecb520337a0, type: 2}
   - {fileID: 11400000, guid: 2cc2a102aa5d39e45b08cc1801ac7a01, type: 2}
   - {fileID: 11400000, guid: a337d6d395d144b478c0d10697f57ae0, type: 2}
-  - {fileID: 11400000, guid: 971ddf3987c47ea4ca2b1c1246a71b7a, type: 2}
-  - {fileID: 11400000, guid: 32e08985955a3f44094e9a297cdd4b22, type: 2}
   - {fileID: 11400000, guid: 493ae76c2eef88b43b00513eccde1fb7, type: 2}
-  - {fileID: 11400000, guid: 5ea8a70d78bcd26419ed9c8170ea0174, type: 2}
+  - {fileID: 11400000, guid: 32e08985955a3f44094e9a297cdd4b22, type: 2}
+  - {fileID: 11400000, guid: 8c520246115588c489e307adb0836e20, type: 2}
+  - {fileID: 11400000, guid: b7b7353b86208554ba3b262046e6f316, type: 2}
   blueprints:
   - {fileID: 11400000, guid: bcb1c203480fbfd4d855bfb7d7dd7d59, type: 2}
   - {fileID: 11400000, guid: 6620dfc70ce75e24a9b5aaf36ea327d6, type: 2}
@@ -58,10 +58,16 @@ MonoBehaviour:
   gravityInterval: 14
   gravityDuration: 3
   bossAltitudes: 
+  gateColumns: 
+  gateRows: 
+  gateHeight: 2
+  gateInterval: 11
+  gateDuration: 4
   introLine: 0
   bossLine: 20
   picture: {fileID: 2800000, guid: 3900f513a98f35542be67334fe4f84da, type: 3}
   mapIcon: {fileID: 2100000, guid: 3b3fd13cb0d0f5d4ca67183038b9c218, type: 2}
+  scenery: 0
   music:
   - {fileID: 8300000, guid: aea0e3215582b861035c3a4f26ab5866, type: 3}
   - {fileID: 8300000, guid: 833953d233e368f32292822a1c6a1d9e, type: 3}
