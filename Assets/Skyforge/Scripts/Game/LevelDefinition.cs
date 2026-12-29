@@ -85,6 +85,13 @@ namespace Skyforge.Game
         [SerializeField] private CaptainLine introLine = CaptainLine.Intro;
         [SerializeField] private CaptainLine bossLine = CaptainLine.BossArrives;
 
+        [Header("Pályaválasztó")]
+        [Tooltip("A pálya képe az ellenfeleivel, 16:9 arányban.")]
+        [SerializeField] private Texture2D picture;
+
+        [Tooltip("A pálya bolygója vagy örvénye az útvonalon.")]
+        [SerializeField] private Material mapIcon;
+
         [Header("Hangulat")]
         [Tooltip("A pálya zenéi, a nyugodttól a feszültig.")]
         [SerializeField] private AudioClip[] music;
@@ -125,6 +132,8 @@ namespace Skyforge.Game
         public CaptainLine IntroLine => introLine;
         public CaptainLine BossLine => bossLine;
         public IReadOnlyList<AudioClip> Music => music;
+        public Texture2D Picture => picture;
+        public Material MapIcon => mapIcon;
         public Color SkyColor => skyColor;
         public Color BackgroundTint => backgroundTint;
     }

@@ -736,3 +736,16 @@ Nehézségpróba egyszeri szimulált játékossal, amely csak a pálya két terv
 | 14 mp | 36 | 50 | 33 | 36 | 32 | 32 | 29 |
 
 Ismert hibák: nincs. Ember még nem játszotta végig az új pályákat; a hangokat és a zenét füllel senki sem ellenőrizte.
+
+### Módosítás – képes fejezet- és pályaválasztó
+
+**DONE, 2026-12-29**, a felhasználó kérésére.
+
+- Fejezetválasztó (`ChapterPage`): az űrben forgó bolygó és örvénylő féreglyuk, kattintható képként. A zárolt fejezet sötét.
+- Pályaválasztó (`LevelPage`): vízszintesen egymás után a pályák képei, alattuk név, nehézség, leírás, veszélyek és ellenfelek. Alul útvonal, amelyen minden pálya saját bolygó vagy örvény; pipa jelzi a teljesítettet.
+- A 16 pályakép a játék harcteréről készült (`Art/Pictures`), a pálya színeivel, ellenfeleivel és a hozzá tartozó tervrajzokkal.
+- Billentyűzettel és egérrel is kezelhető; a közös kezelés a `MapPage` osztályban van.
+
+Tesztek: EditMode 246/246, PlayMode 74/74 sikeres. Renderelt képek átnézve.
+
+Ismert hibák: nincs.

@@ -28,6 +28,14 @@ Legfeljebb három profil lehet, mindegyik külön haladással. A főmenü *Profi
 
 Az első fejezet végén hat új eszköz is választható lesz, bármelyik pályán: térhajtómű, antigravitációs cella, plazmavágó, szingularitásfúró, ürpáncél és csillagkorong. Addig sötéten látszanak az eszközválasztóban. A 10. pályától minden tervrajz használ belőlük.
 
+## Fejezet- és pályaválasztás
+
+A *Play* után egy bolygó és egy féreglyuk közül választhatsz: ezek a fejezetek. A fejezeten belül a pályák egy útvonalon sorakoznak. Mindegyiknél látszik egy kép az ellenfeleivel, a nehézsége, a leírása és a veszélyei.
+
+A bal és jobb nyíl lépeget, az Enter vagy a Space belép, az Esc visszalép. Egérrel a bolygókra és a képekre lehet kattintani; a pályáknál az első kattintás kiválaszt, a második belép.
+
+A pályák képei a játékból készültek (`Art/Pictures`). Ha egy pálya ellenfelei megváltoznak, a képét is érdemes újra elkészíteni.
+
 ## Eszközválasztás
 
 Minden pálya előtt kiválaszthatod a hét eszközt, amelyet magaddal viszel. A sárga jel a pályára ajánlottakat mutatja, a kék négyzet azokat, amelyek a tökéletes építményekhez kellenek. A pálya két tervrajza és egy rövid tanács is látszik. A választásod pályánként megmarad.

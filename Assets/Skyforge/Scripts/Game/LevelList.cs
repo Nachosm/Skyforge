@@ -11,10 +11,13 @@ namespace Skyforge.Game
     {
         [SerializeField] private LocalizedText displayName;
         [SerializeField] private LocalizedText description;
+        [Tooltip("A fejezet bolygója vagy örvénye a fejezetválasztóban.")]
+        [SerializeField] private Material mapIcon;
         [SerializeField] private LevelDefinition[] levels;
 
         public string DisplayName => displayName.Text;
         public string Description => description.Text;
+        public Material MapIcon => mapIcon;
         public IReadOnlyList<LevelDefinition> Levels => levels;
     }
 

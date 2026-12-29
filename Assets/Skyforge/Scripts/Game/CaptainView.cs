@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
 using Skyforge.Core;
 using UnityEngine;
 
@@ -232,34 +231,10 @@ namespace Skyforge.Game
             if (Message != text)
             {
                 Message = text;
-                messageLabel.text = string.Join("\n", text.Split('\n').Select(Wrap));
+                messageLabel.text = TextWrap.Wrap(text, LineLength);
             }
         }
 
         private bool IsFlying(EnemyDesign design) => !battle.Level.HasGround || design.FlightHeight > 0f;
-
-        private static string Wrap(string message)
-        {
-            var result = new StringBuilder();
-            int length = 0;
-            foreach (string word in message.Split(' '))
-            {
-                if (length > 0 && length + 1 + word.Length > LineLength)
-                {
-                    result.Append('\n');
-                    length = 0;
-                }
-                else if (length > 0)
-                {
-                    result.Append(' ');
-                    length++;
-                }
-
-                result.Append(word);
-                length += word.Length;
-            }
-
-            return result.ToString();
-        }
     }
 }

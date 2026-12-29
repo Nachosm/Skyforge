@@ -23,6 +23,7 @@ MonoBehaviour:
         unlocks six new parts.'
       hungarian: "Nyolc vil\xE1g, talajjal a kerekek alatt.\nA v\xE9g\xE9n hat \xFAj
         eszk\xF6z ny\xEDlik meg."
+    mapIcon: {fileID: 2100000, guid: 6ba58f3fe8d1832428a33a5d8f07bad2, type: 2}
     levels:
     - {fileID: 11400000, guid: dd97a7ba15e1644419f332dfea6669dc, type: 2}
     - {fileID: 11400000, guid: 48b0c4240eacce9409f53e353f8ec7bc, type: 2}
@@ -42,6 +43,7 @@ MonoBehaviour:
         waits at the end.'
       hungarian: "Nyolc p\xE1lya a m\xE9lys\xE9g f\xF6l\xF6tt, talaj n\xE9lk\xFCl.\nA
         v\xE9g\xE9n a Leviat\xE1n v\xE1r."
+    mapIcon: {fileID: 2100000, guid: 6f5e66b18c1fe2e429fbff396d01b4dc, type: 2}
     levels:
     - {fileID: 11400000, guid: 72689a6e0e30b494b805bcb29fac0de6, type: 2}
     - {fileID: 11400000, guid: 3bbf2ce74bd87e04fa6e13a042b56bdb, type: 2}

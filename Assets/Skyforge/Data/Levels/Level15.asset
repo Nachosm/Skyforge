@@ -59,6 +59,8 @@ MonoBehaviour:
   bossAltitudes: 
   introLine: 31
   bossLine: 20
+  picture: {fileID: 2800000, guid: 7c873c717c5d2c749bab390da6e8c52a, type: 3}
+  mapIcon: {fileID: 2100000, guid: 506a13b9a028219419b22146f400bc7d, type: 2}
   music:
   - {fileID: 8300000, guid: 40563e0a1eeb76e54426b12c6165ce88, type: 3}
   - {fileID: 8300000, guid: d61cab9dd58a350e0ec5159875080c0f, type: 3}

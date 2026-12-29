@@ -37,11 +37,28 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 6d1647c732ff04e4881425720822f9a2, type: 2}
   - {fileID: 11400000, guid: 4c1ecef1793bfef45866f03d09166664, type: 2}
   difficulty: 3
+  hasGround: 1
   startPace: 0.42
   finalPace: 0.57
   bossProjectile: {fileID: 0}
   shotInterval: 7
   shotRows: 
+  distantBoss: {fileID: 0}
+  riftColumns: 
+  fightProjectile: {fileID: 0}
+  fightShotInterval: 5
+  escorts: []
+  escortCargo: 
+  escortInterval: 8
+  maxEscorts: 3
+  gravityPull: 0
+  gravityInterval: 14
+  gravityDuration: 3
+  bossAltitudes: 
+  introLine: 0
+  bossLine: 20
+  picture: {fileID: 2800000, guid: 5050008fd6a7d384f91e9e5cf7371ed4, type: 3}
+  mapIcon: {fileID: 2100000, guid: e73b7e98ed4e79841a6cb39f44be57d1, type: 2}
   music:
   - {fileID: 8300000, guid: 7f535cde43b174546883c26fc22dcc25, type: 3}
   - {fileID: 8300000, guid: ef97d5bf91bb104d5f602ab3d680915c, type: 3}

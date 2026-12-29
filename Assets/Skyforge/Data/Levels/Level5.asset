@@ -13,15 +13,21 @@ MonoBehaviour:
   m_Name: Level5
   m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.LevelDefinition
   displayName:
-    english: "Storm Belt"
+    english: Storm Belt
     hungarian: "Vihar\xF6v"
   description:
-    english: "Air fleets, and the Colossus at the end.\nYou will need everything you have learned."
-    hungarian: "L\u00e9gi flott\u00e1k, a v\u00e9g\u00e9n a Kolosszus.\nMindenre sz\u00fcks\u00e9ged lesz, amit tanult\u00e1l."
-  advice:
-    english: "Mostly air fleets at altitude 4 to 6. Bring balloons and the battle saucer."
-    hungarian: "F\u0151leg l\u00e9gi flott\u00e1k a 4\u20136. szinten. Vigy\u00e9l ballont \u00e9s csatakorongot."
+    english: 'Air fleets, and the Colossus at the end.
+
+      You will need everything
+      you have learned.'
+    hungarian: "L\xE9gi flott\xE1k, a v\xE9g\xE9n a Kolosszus.\nMindenre sz\xFCks\xE9ged
+      lesz, amit tanult\xE1l."
   plan: {fileID: 11400000, guid: 8dd3518de4c7f3046842274cc827b508, type: 2}
+  advice:
+    english: Mostly air fleets at altitude 4 to 6. Bring balloons and the battle
+      saucer.
+    hungarian: "F\u0151leg l\xE9gi flott\xE1k a 4\u20136. szinten. Vigy\xE9l ballont
+      \xE9s csatakorongot."
   parts:
   - {fileID: 11400000, guid: 5d1ef6081e7af614b921b26266f8d04e, type: 2}
   - {fileID: 11400000, guid: 971ddf3987c47ea4ca2b1c1246a71b7a, type: 2}
@@ -34,8 +40,28 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 724b91359de0b4e4091f6fd4ef6b20b6, type: 2}
   - {fileID: 11400000, guid: e6c3aa902678ed74290c5bb53dbf2e1b, type: 2}
   difficulty: 3
+  hasGround: 1
   startPace: 0.4
   finalPace: 0.55
+  bossProjectile: {fileID: 0}
+  shotInterval: 7
+  shotRows: 
+  distantBoss: {fileID: 0}
+  riftColumns: 
+  fightProjectile: {fileID: 0}
+  fightShotInterval: 5
+  escorts: []
+  escortCargo: 
+  escortInterval: 8
+  maxEscorts: 3
+  gravityPull: 0
+  gravityInterval: 14
+  gravityDuration: 3
+  bossAltitudes: 
+  introLine: 0
+  bossLine: 20
+  picture: {fileID: 2800000, guid: d62dcdba61ad7ed4fabce6bf8a70ac4b, type: 3}
+  mapIcon: {fileID: 2100000, guid: d7c895493a5df204fa308b9bc1d2044e, type: 2}
   music:
   - {fileID: 8300000, guid: ef97d5bf91bb104d5f602ab3d680915c, type: 3}
   - {fileID: 8300000, guid: b63a5118de0718e42970ae4449e12787, type: 3}

@@ -13,15 +13,18 @@ MonoBehaviour:
   m_Name: Level1
   m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.LevelDefinition
   displayName:
-    english: "Border City"
+    english: Border City
     hungarian: "Peremv\xE1ros"
   description:
-    english: "Starter kit.\nA battle tower waits at the end."
-    hungarian: "Alapk\u00e9szlet.\nA v\u00e9g\u00e9n egy harci torony v\u00e1r."
-  advice:
-    english: "Ground carts and low flyers. Wheels with a drill stop most of them."
-    hungarian: "F\u00f6ldi kocsik \u00e9s alacsonyan sz\u00e1ll\u00f3 t\u00e1mad\u00f3k. Ker\u00e9k \u00e9s f\u00far\u00f3 a legt\u00f6bbet meg\u00e1ll\u00edtja."
+    english: 'Starter kit.
+
+      A battle tower waits at the end.'
+    hungarian: "Alapk\xE9szlet.\nA v\xE9g\xE9n egy harci torony v\xE1r."
   plan: {fileID: 11400000, guid: 36c304249b902504bb8774285dd27d01, type: 2}
+  advice:
+    english: Ground carts and low flyers. Wheels with a drill stop most of them.
+    hungarian: "F\xF6ldi kocsik \xE9s alacsonyan sz\xE1ll\xF3 t\xE1mad\xF3k. Ker\xE9k
+      \xE9s f\xFAr\xF3 a legt\xF6bbet meg\xE1ll\xEDtja."
   parts:
   - {fileID: 11400000, guid: cba36c1e078fa184a9d53ac1fba51abc, type: 2}
   - {fileID: 11400000, guid: 5d1ef6081e7af614b921b26266f8d04e, type: 2}
@@ -34,8 +37,28 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 924c4757d7241b94faafe78126ae94c7, type: 2}
   - {fileID: 11400000, guid: 1545067c62de6aa4fb4aeb24f0d9f937, type: 2}
   difficulty: 0
+  hasGround: 1
   startPace: 0.36
   finalPace: 0.45
+  bossProjectile: {fileID: 0}
+  shotInterval: 7
+  shotRows: 
+  distantBoss: {fileID: 0}
+  riftColumns: 
+  fightProjectile: {fileID: 0}
+  fightShotInterval: 5
+  escorts: []
+  escortCargo: 
+  escortInterval: 8
+  maxEscorts: 3
+  gravityPull: 0
+  gravityInterval: 14
+  gravityDuration: 3
+  bossAltitudes: 
+  introLine: 0
+  bossLine: 20
+  picture: {fileID: 2800000, guid: 62548767ff9bb7641b0c86e9b7e011f8, type: 3}
+  mapIcon: {fileID: 2100000, guid: 63545dc7f614d754385501a424deace7, type: 2}
   music:
   - {fileID: 8300000, guid: 4c4e51800ee45be45802cea400f3264e, type: 3}
   - {fileID: 8300000, guid: 7f535cde43b174546883c26fc22dcc25, type: 3}

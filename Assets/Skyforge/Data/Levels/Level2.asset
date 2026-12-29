@@ -13,15 +13,19 @@ MonoBehaviour:
   m_Name: Level2
   m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.LevelDefinition
   displayName:
-    english: "Red Desert"
+    english: Red Desert
     hungarian: "V\xF6r\xF6s sivatag"
   description:
-    english: "New: track, balloon, armor plate.\nPanzers and towers."
-    hungarian: "\u00daj: l\u00e1nctalp, ballon, p\u00e1nc\u00e9llemez.\nP\u00e1nc\u00e9losok \u00e9s tornyok."
-  advice:
-    english: "Slow, armored ground vehicles. Bring tracks, armor and a large drill."
-    hungarian: "Lass\u00fa, p\u00e1nc\u00e9lozott j\u00e1rm\u0171vek a talajon. Vigy\u00e9l l\u00e1nctalpat, p\u00e1nc\u00e9lt \u00e9s nagy f\u00far\u00f3t."
+    english: 'New: track, balloon, armor plate.
+
+      Panzers and towers.'
+    hungarian: "\xDAj: l\xE1nctalp, ballon, p\xE1nc\xE9llemez.\nP\xE1nc\xE9losok
+      \xE9s tornyok."
   plan: {fileID: 11400000, guid: 7718a93c86259fa4ba258ce67d67add5, type: 2}
+  advice:
+    english: Slow, armored ground vehicles. Bring tracks, armor and a large drill.
+    hungarian: "Lass\xFA, p\xE1nc\xE9lozott j\xE1rm\u0171vek a talajon. Vigy\xE9l
+      l\xE1nctalpat, p\xE1nc\xE9lt \xE9s nagy f\xFAr\xF3t."
   parts:
   - {fileID: 11400000, guid: cba36c1e078fa184a9d53ac1fba51abc, type: 2}
   - {fileID: 11400000, guid: cac33479eae0dab4284939e3b8dbfba9, type: 2}
@@ -34,8 +38,28 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 62d72282e779531478d52abf862b6d55, type: 2}
   - {fileID: 11400000, guid: 1698e17851ecf914297b6c7ae2b83266, type: 2}
   difficulty: 1
+  hasGround: 1
   startPace: 0.37
   finalPace: 0.48
+  bossProjectile: {fileID: 0}
+  shotInterval: 7
+  shotRows: 
+  distantBoss: {fileID: 0}
+  riftColumns: 
+  fightProjectile: {fileID: 0}
+  fightShotInterval: 5
+  escorts: []
+  escortCargo: 
+  escortInterval: 8
+  maxEscorts: 3
+  gravityPull: 0
+  gravityInterval: 14
+  gravityDuration: 3
+  bossAltitudes: 
+  introLine: 0
+  bossLine: 20
+  picture: {fileID: 2800000, guid: c7d1350a9073b404f8b1624bdac94783, type: 3}
+  mapIcon: {fileID: 2100000, guid: 59a1dee7f30642c4092aea45758d0695, type: 2}
   music:
   - {fileID: 8300000, guid: 4108cfae5a8636228cc2cf02bfb14fc3, type: 3}
   - {fileID: 8300000, guid: 7f535cde43b174546883c26fc22dcc25, type: 3}

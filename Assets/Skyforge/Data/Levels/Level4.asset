@@ -13,15 +13,21 @@ MonoBehaviour:
   m_Name: Level4
   m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.LevelDefinition
   displayName:
-    english: "Ice Moon"
+    english: Ice Moon
     hungarian: "J\xE9ghold"
   description:
-    english: "New: turbo wheel, ion engine, circular saw,\nenergy shield. Fast enemies."
-    hungarian: "\u00daj: turb\u00f3ker\u00e9k, ionhajt\u00f3m\u0171, k\u00f6rf\u0171r\u00e9sz,\nenergiapajzs. Gyors ellenfelek."
-  advice:
-    english: "Fast enemies. Quick wheels, ion engines and cheap saws keep up with them."
-    hungarian: "Gyors ellenfelek. Turb\u00f3ker\u00e9k, ionhajt\u00f3m\u0171 \u00e9s olcs\u00f3 f\u0171r\u00e9sz tart vel\u00fck l\u00e9p\u00e9st."
+    english: 'New: turbo wheel, ion engine, circular saw,
+
+      energy shield. Fast
+      enemies.'
+    hungarian: "\xDAj: turb\xF3ker\xE9k, ionhajt\xF3m\u0171, k\xF6rf\u0171r\xE9sz,\nenergiapajzs.
+      Gyors ellenfelek."
   plan: {fileID: 11400000, guid: 2d9b1b2dc9a3cc8479e1288812105fe3, type: 2}
+  advice:
+    english: Fast enemies. Quick wheels, ion engines and cheap saws keep up with
+      them.
+    hungarian: "Gyors ellenfelek. Turb\xF3ker\xE9k, ionhajt\xF3m\u0171 \xE9s olcs\xF3
+      f\u0171r\xE9sz tart vel\xFCk l\xE9p\xE9st."
   parts:
   - {fileID: 11400000, guid: 5d1ef6081e7af614b921b26266f8d04e, type: 2}
   - {fileID: 11400000, guid: ad55da737de83984bbb45f1ae7801118, type: 2}
@@ -34,8 +40,28 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 862bb382dfdd68843a5aec3c1d326772, type: 2}
   - {fileID: 11400000, guid: 26c52ea5d3b6e8b4c9450d4c3f078a31, type: 2}
   difficulty: 2
+  hasGround: 1
   startPace: 0.39
   finalPace: 0.53
+  bossProjectile: {fileID: 0}
+  shotInterval: 7
+  shotRows: 
+  distantBoss: {fileID: 0}
+  riftColumns: 
+  fightProjectile: {fileID: 0}
+  fightShotInterval: 5
+  escorts: []
+  escortCargo: 
+  escortInterval: 8
+  maxEscorts: 3
+  gravityPull: 0
+  gravityInterval: 14
+  gravityDuration: 3
+  bossAltitudes: 
+  introLine: 0
+  bossLine: 20
+  picture: {fileID: 2800000, guid: 2f4b56c764f599345858fc8165a1dddd, type: 3}
+  mapIcon: {fileID: 2100000, guid: d3516f2f74e9b024f955af86e196cfb7, type: 2}
   music:
   - {fileID: 8300000, guid: 11e6e475ebe02e14891cf5543c1a9365, type: 3}
   - {fileID: 8300000, guid: 7f535cde43b174546883c26fc22dcc25, type: 3}

@@ -28,6 +28,15 @@ namespace Skyforge.Tests
         }
 
         [Test]
+        public void EveryDestination_HasItsPictureAndIcon()
+        {
+            LevelList list = Levels();
+            Assert.That(list.Levels.Select(level => level.Picture), Is.Unique.And.All.Not.Null);
+            Assert.That(list.Levels.Select(level => level.MapIcon), Is.Unique.And.All.Not.Null);
+            Assert.That(list.Chapters.Select(chapter => chapter.MapIcon), Is.Unique.And.All.Not.Null);
+        }
+
+        [Test]
         public void LevelNumbers_RunThroughTheChapters()
         {
             LevelList list = Levels();

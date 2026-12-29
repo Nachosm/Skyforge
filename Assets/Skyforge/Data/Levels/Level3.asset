@@ -13,15 +13,21 @@ MonoBehaviour:
   m_Name: Level3
   m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.LevelDefinition
   displayName:
-    english: "Steel Planet"
+    english: Steel Planet
     hungarian: "Ac\xE9lbolyg\xF3"
   description:
-    english: "New: battle saucer, battering ram.\nHuge structures and a sky fort."
-    hungarian: "\u00daj: csatakorong, falt\u00f6r\u0151 kos.\nHatalmas \u00e9p\u00edtm\u00e9nyek \u00e9s egy l\u00e9gi er\u0151d."
-  advice:
-    english: "Tall towers and sky forts. The battering ram breaks them, the battle saucer lifts it."
-    hungarian: "Magas tornyok \u00e9s l\u00e9gi er\u0151d\u00f6k. A falt\u00f6r\u0151 kos \u00e1tt\u00f6ri \u0151ket, a csatakorong fel is emeli."
+    english: 'New: battle saucer, battering ram.
+
+      Huge structures and a sky
+      fort.'
+    hungarian: "\xDAj: csatakorong, falt\xF6r\u0151 kos.\nHatalmas \xE9p\xEDtm\xE9nyek
+      \xE9s egy l\xE9gi er\u0151d."
   plan: {fileID: 11400000, guid: 19fbaeb91f745fc4983f997c0dd2ef89, type: 2}
+  advice:
+    english: Tall towers and sky forts. The battering ram breaks them, the battle
+      saucer lifts it.
+    hungarian: "Magas tornyok \xE9s l\xE9gi er\u0151d\xF6k. A falt\xF6r\u0151 kos
+      \xE1tt\xF6ri \u0151ket, a csatakorong fel is emeli."
   parts:
   - {fileID: 11400000, guid: cac33479eae0dab4284939e3b8dbfba9, type: 2}
   - {fileID: 11400000, guid: 5d1ef6081e7af614b921b26266f8d04e, type: 2}
@@ -34,8 +40,28 @@ MonoBehaviour:
   - {fileID: 11400000, guid: ca1ef4163274237478cc5a03829149ee, type: 2}
   - {fileID: 11400000, guid: e7c2fcc8e5c9b4247b5f57325f7de7f6, type: 2}
   difficulty: 1
+  hasGround: 1
   startPace: 0.38
   finalPace: 0.5
+  bossProjectile: {fileID: 0}
+  shotInterval: 7
+  shotRows: 
+  distantBoss: {fileID: 0}
+  riftColumns: 
+  fightProjectile: {fileID: 0}
+  fightShotInterval: 5
+  escorts: []
+  escortCargo: 
+  escortInterval: 8
+  maxEscorts: 3
+  gravityPull: 0
+  gravityInterval: 14
+  gravityDuration: 3
+  bossAltitudes: 
+  introLine: 0
+  bossLine: 20
+  picture: {fileID: 2800000, guid: c23f1b7402793a24299aba73c833c089, type: 3}
+  mapIcon: {fileID: 2100000, guid: 3c50058b5bb67874a961a94d1e6e9f1d, type: 2}
   music:
   - {fileID: 8300000, guid: 833953d233e368f32292822a1c6a1d9e, type: 3}
   - {fileID: 8300000, guid: b63a5118de0718e42970ae4449e12787, type: 3}

@@ -5,16 +5,20 @@ using UnityEngine;
 
 namespace Skyforge.Game
 {
-    /// <summary>A főmenü: profilok, fejezetek, pályaválasztás, beállítások, kilépés.</summary>
+    /// <summary>A főmenü: profilok, beállítások, kilépés, és az út a fejezetektől az eszközválasztóig.</summary>
     public class MainMenu : MonoBehaviour
     {
         [SerializeField] private MenuView menu;
         [SerializeField] private SoundPlayer sounds;
         [SerializeField] private LevelList levels;
+        [SerializeField] private ChapterPage chapterPage;
+        [SerializeField] private LevelPage levelPage;
         [SerializeField] private LoadoutPage loadoutPage;
 
         private void Start()
         {
+            chapterPage.Close();
+            levelPage.Close();
             loadoutPage.Close();
             if (GameSession.TakePendingLoadout() is int levelIndex)
             {
@@ -69,28 +73,23 @@ namespace Skyforge.Game
 
         private void ShowChapters(int selectedChapter)
         {
-            var items = new List<MenuItem>();
-            for (int i = 0; i < levels.Chapters.Count; i++)
-            {
-                int index = i;
-                Chapter chapter = levels.Chapters[i];
-                int first = levels.FirstLevelOf(i);
-                int[] indices = Enumerable.Range(first, chapter.Levels.Count).ToArray();
-                items.Add(new MenuItem
-                {
-                    Label = () => $"{index + 1}. {chapter.DisplayName}",
-                    Detail = () => DescribeChapter(indices) + $"\n{chapter.Description}",
-                    IsAvailable = () => GameSession.IsUnlocked(first),
+            menu.Close();
+            chapterPage.Open(levels, selectedChapter, chapter => ShowLevels(FirstUnfinishedLevelOf(chapter)), ShowMain);
+        }
 
-                    // Az első még nem teljesített pályát ajánlja fel, a végigvitt fejezetnél a legelsőt.
-                    Select = () => ShowLevels(indices.Cast<int?>().FirstOrDefault(level => !GameSession.IsCompleted(level.Value)) ?? first)
-                });
-            }
+        /// <summary>Az első még nem teljesített pálya; a végigvitt fejezetnél a legelső.</summary>
+        private int FirstUnfinishedLevelOf(int chapter)
+        {
+            int first = levels.FirstLevelOf(chapter);
+            return Enumerable.Range(first, levels.Chapters[chapter].Levels.Count)
+                .Cast<int?>()
+                .FirstOrDefault(level => !GameSession.IsCompleted(level.Value)) ?? first;
+        }
 
-            items.Add(new MenuItem { Label = () => Localization.Text("Back", "Vissza"), Select = ShowMain });
-            menu.Open(
-                () => Localization.Text("Chapters", "Fejezetek") + $" – {NameOf(Profiles.Current)}",
-                items, ShowMain, selectedChapter);
+        private void ShowLevels(int selectedLevel)
+        {
+            menu.Close();
+            levelPage.Open(levels, selectedLevel, ShowLoadout, () => ShowChapters(levels.ChapterOf(selectedLevel)));
         }
 
         private void ShowProfiles(Action onBack)
@@ -175,60 +174,5 @@ namespace Skyforge.Game
                 .Select(line => string.Join(", ", line)));
             return Localization.Text($"Finished: {names}", $"Teljesítve: {names}");
         }
-
-        private static string DescribeChapter(int[] indices)
-        {
-            int finished = indices.Count(level => GameSession.IsCompleted(level));
-            return GameSession.IsUnlocked(indices[0])
-                ? Localization.Text(
-                    $"Finished levels: {finished} / {indices.Length}", $"Teljesített pályák: {finished} / {indices.Length}")
-                : Localization.Text("Locked: finish the previous chapter first.", "Zárolva: előbb teljesítsd az előző fejezetet.");
-        }
-
-        /// <summary>A pálya fejezetének pályái.</summary>
-        private void ShowLevels(int selectedLevel)
-        {
-            int chapterIndex = levels.ChapterOf(selectedLevel);
-            Chapter chapter = levels.Chapters[chapterIndex];
-            int first = levels.FirstLevelOf(chapterIndex);
-            void Back() => ShowChapters(chapterIndex);
-
-            var items = new List<MenuItem>();
-            for (int i = first; i < first + chapter.Levels.Count; i++)
-            {
-                int index = i;
-                LevelDefinition level = levels.Levels[i];
-                items.Add(new MenuItem
-                {
-                    Label = () => $"{index + 1}. {level.DisplayName}{DescribeState(index)}",
-                    Detail = () => GameSession.IsUnlocked(index) ? DescribeLevel(level) : Localization.Text(
-                        $"Finish level {index} first: {levels.Levels[index - 1].DisplayName}",
-                        $"Előbb teljesítsd a(z) {index}. pályát: {levels.Levels[index - 1].DisplayName}"),
-                    IsAvailable = () => GameSession.IsUnlocked(index),
-                    Select = () => ShowLoadout(index)
-                });
-            }
-
-            items.Add(new MenuItem { Label = () => Localization.Text("Back", "Vissza"), Select = Back });
-            menu.Open(() => $"{chapterIndex + 1}. {chapter.DisplayName}", items, Back, selectedLevel - first);
-        }
-
-        private static string DescribeState(int levelIndex) =>
-            GameSession.IsCompleted(levelIndex) ? Localization.Text("  (done)", "  (kész)")
-            : GameSession.IsUnlocked(levelIndex) ? string.Empty
-            : Localization.Text("  (locked)", "  (zárolva)");
-
-        private static string DescribeLevel(LevelDefinition level) => Localization.Text(
-            $"Difficulty: {Describe(level.Difficulty)}. {level.Plan.Waves.Count} waves.\n",
-            $"Nehézség: {Describe(level.Difficulty)}. {level.Plan.Waves.Count} hullám.\n") + level.Description;
-
-        private static string Describe(Difficulty difficulty) => difficulty switch
-        {
-            Difficulty.Easy => Localization.Text("easy", "könnyű"),
-            Difficulty.Medium => Localization.Text("medium", "közepes"),
-            Difficulty.Hard => Localization.Text("hard", "nehéz"),
-            Difficulty.VeryHard => Localization.Text("very hard", "nagyon nehéz"),
-            _ => Localization.Text("extreme", "extrém")
-        };
     }
 }

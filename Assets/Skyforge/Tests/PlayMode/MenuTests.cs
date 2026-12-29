@@ -13,9 +13,17 @@ namespace Skyforge.Tests
     public class MenuTests : KeyboardTestBase
     {
         private MenuView menu;
+        private ChapterPage chapterPage;
+        private LevelPage levelPage;
 
         protected override string SceneName => GameSession.MenuScene;
-        protected override void OnSceneLoaded() => menu = Object.FindFirstObjectByType<MenuView>();
+
+        protected override void OnSceneLoaded()
+        {
+            menu = Object.FindFirstObjectByType<MenuView>();
+            chapterPage = Object.FindFirstObjectByType<ChapterPage>(FindObjectsInactive.Include);
+            levelPage = Object.FindFirstObjectByType<LevelPage>(FindObjectsInactive.Include);
+        }
 
         [UnityTest]
         public IEnumerator Settings_ChangeAndKeepTheVolumes()
@@ -100,12 +108,14 @@ namespace Skyforge.Tests
 
             // A menü az első befejezetlen pályát és annak fejezetét ajánlja fel.
             yield return Press(Key.Enter);
-            Assert.That(menu.Title, Does.StartWith("Chapters"));
-            Assert.That(menu.SelectedIndex, Is.EqualTo(levelIndex / 8));
+            Assert.That(chapterPage.IsOpen);
+            Assert.That(menu.IsOpen, Is.False);
+            Assert.That(chapterPage.SelectedIndex, Is.EqualTo(levelIndex / 8));
             yield return Press(Key.Enter);
-            Assert.That(menu.Title, Does.StartWith($"{levelIndex / 8 + 1}."));
-            Assert.That(menu.SelectedIndex, Is.EqualTo(levelIndex % 8));
-            Assert.That(menu.SelectedLabel, Does.StartWith($"{levelIndex + 1}."));
+            Assert.That(chapterPage.IsOpen, Is.False);
+            Assert.That(levelPage.IsOpen);
+            Assert.That(levelPage.SelectedLevel, Is.EqualTo(levelIndex));
+            Assert.That(levelPage.LevelName, Does.StartWith($"{levelIndex + 1}."));
 
             // Előbb az eszközválasztó nyílik meg, az ajánlott készlettel.
             yield return Press(Key.Enter);
@@ -125,10 +135,10 @@ namespace Skyforge.Tests
         [UnityTest]
         public IEnumerator LockedLevel_CannotBeStarted()
         {
-            yield return Press(Key.Enter, Key.Enter, Key.DownArrow, Key.Enter);
-            Assert.That(menu.IsOpen);
-            Assert.That(menu.Title, Does.StartWith("1."));
-            Assert.That(menu.SelectedLabel, Does.Contain("locked"));
+            yield return Press(Key.Enter, Key.Enter, Key.RightArrow, Key.Enter);
+            Assert.That(levelPage.IsOpen);
+            Assert.That(levelPage.SelectedLevel, Is.EqualTo(1));
+            Assert.That(levelPage.State, Does.StartWith("Locked"));
 
             GameSession.SetCompleted(0, true);
             yield return Press(Key.Enter);
@@ -139,16 +149,61 @@ namespace Skyforge.Tests
         public IEnumerator SecondChapter_OpensAfterTheFirst()
         {
             GameSession.SetCompleted(6, true);
-            yield return Press(Key.Enter, Key.DownArrow, Key.Enter);
-            Assert.That(menu.Title, Does.StartWith("Chapters"), "még zárolt");
+            yield return Press(Key.Enter, Key.RightArrow, Key.Enter);
+            Assert.That(chapterPage.IsOpen, "még zárolt");
 
             GameSession.SetCompleted(7, true);
             yield return Press(Key.Enter);
-            Assert.That(menu.Title, Does.StartWith("2."));
-            Assert.That(menu.SelectedLabel, Does.StartWith("9."));
+            Assert.That(levelPage.LevelName, Does.StartWith("9."));
             yield return Press(Key.Escape);
-            Assert.That(menu.Title, Does.StartWith("Chapters"));
-            Assert.That(menu.SelectedIndex, Is.EqualTo(1));
+            Assert.That(chapterPage.IsOpen);
+            Assert.That(chapterPage.SelectedIndex, Is.EqualTo(1));
+            yield return Press(Key.Escape);
+            Assert.That(chapterPage.IsOpen, Is.False);
+            Assert.That(menu.IsOpen);
+        }
+
+        [UnityTest]
+        public IEnumerator LevelRoute_StopsAtItsEnds()
+        {
+            yield return Press(Key.Enter, Key.Enter, Key.LeftArrow);
+            Assert.That(levelPage.SelectedLevel, Is.EqualTo(0));
+            for (int i = 0; i < 9; i++)
+            {
+                yield return Press(Key.RightArrow);
+            }
+
+            Assert.That(levelPage.SelectedLevel, Is.EqualTo(7));
+        }
+
+        [UnityTest]
+        public IEnumerator Mouse_TravelsThroughTheMaps()
+        {
+            for (int i = 0; i < 8; i++)
+            {
+                GameSession.SetCompleted(i, true);
+            }
+
+            Mouse mouse = InputSystem.AddDevice<Mouse>();
+            try
+            {
+                yield return Press(Key.Enter);
+                yield return Click(mouse, chapterPage.PositionOf(0));
+                Assert.That(levelPage.IsOpen);
+                Assert.That(levelPage.SelectedLevel, Is.EqualTo(0));
+
+                // Másik állomásra kattintva odalép, a kiválasztottra kattintva belép.
+                yield return Click(mouse, levelPage.PositionOf(3));
+                Assert.That(levelPage.IsOpen);
+                Assert.That(levelPage.SelectedLevel, Is.EqualTo(3));
+                yield return Click(mouse, levelPage.PositionOf(3));
+                Assert.That(levelPage.IsOpen, Is.False);
+                Assert.That(Object.FindFirstObjectByType<LoadoutPage>().IsOpen);
+            }
+            finally
+            {
+                InputSystem.RemoveDevice(mouse);
+            }
         }
 
         [UnityTest]
@@ -164,7 +219,8 @@ namespace Skyforge.Tests
             Assert.That(menu.SelectedLabel, Is.EqualTo("New profile"));
             yield return Press(Key.Enter);
             Assert.That(Profiles.Current, Is.EqualTo(1));
-            Assert.That(menu.SelectedIndex, Is.EqualTo(0));
+            Assert.That(chapterPage.IsOpen);
+            Assert.That(chapterPage.SelectedIndex, Is.EqualTo(0));
             Assert.That(GameSession.IsCompleted(0), Is.False);
             Assert.That(GameSession.IsUnlocked(1), Is.False);
 
@@ -207,7 +263,7 @@ namespace Skyforge.Tests
 
             // Másik pályát megnyitva annak a rajzai jönnek, a régiek eltűnnek.
             GameSession.SetCompleted(0, true);
-            yield return Press(Key.Escape, Key.DownArrow, Key.Enter);
+            yield return Press(Key.Escape, Key.RightArrow, Key.Enter);
             yield return null;
             TextMesh[] labels = page.Blueprints.GetComponentsInChildren<TextMesh>();
             Assert.That(labels.Length, Is.EqualTo(2));
@@ -313,7 +369,7 @@ namespace Skyforge.Tests
 
             yield return Press(Key.Escape);
             Assert.That(page.IsOpen, Is.False);
-            Assert.That(Object.FindFirstObjectByType<MenuView>().Title, Does.StartWith("1."));
+            Assert.That(Object.FindFirstObjectByType<LevelPage>().SelectedLevel, Is.EqualTo(0));
         }
 
         [UnityTest]
