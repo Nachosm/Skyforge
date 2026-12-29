@@ -99,7 +99,7 @@ namespace Skyforge.Tests
         }
 
         [UnityTest]
-        public IEnumerator EveryLevel_CanBeStarted([Values(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23)] int levelIndex)
+        public IEnumerator EveryLevel_CanBeStarted([Values(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31)] int levelIndex)
         {
             for (int i = 0; i < levelIndex; i++)
             {
@@ -214,7 +214,7 @@ namespace Skyforge.Tests
             // Új profil a második helyen: az első pályától indul.
             yield return Press(Key.DownArrow, Key.Enter);
             Assert.That(menu.Title, Is.EqualTo("Profiles"));
-            Assert.That(menu.SelectedLabel, Does.Contain("Profile 1").And.Contain("1 / 24"));
+            Assert.That(menu.SelectedLabel, Does.Contain("Profile 1").And.Contain("1 / 32"));
             yield return Press(Key.DownArrow);
             Assert.That(menu.SelectedLabel, Is.EqualTo("New profile"));
             yield return Press(Key.Enter);

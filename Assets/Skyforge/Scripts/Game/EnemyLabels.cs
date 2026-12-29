@@ -72,6 +72,11 @@ namespace Skyforge.Game
         {
             if (unit.IsBoss)
             {
+                if (unit.IsEthereal)
+                {
+                    return Localization.Text("Vanished!", "Eltűnt!");
+                }
+
                 string core = Localization.Text("Core", "Mag");
                 if (unit.IsShielded)
                 {

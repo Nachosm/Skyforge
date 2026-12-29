@@ -1,0 +1,80 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8fe9137c00ce3704485582a8bda43f72, type: 3}
+  m_Name: Level25
+  m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.LevelDefinition
+  displayName:
+    english: Cloud Harbor
+    hungarian: "Felh\u0151kik\xF6t\u0151"
+  description:
+    english: 'A harbor above the clouds, in another world.
+
+      Its guards ride
+      brooms and flying horses.'
+    hungarian: "Kik\xF6t\u0151 a felh\u0151k f\xF6l\xF6tt, egy m\xE1sik vil\xE1gban.\nAz
+      \u0151rei sepr\u0171n \xE9s rep\xFCl\u0151 lovon j\xE1rnak."
+  plan: {fileID: 11400000, guid: 37e9a83cd4b2dc64da0ec6c90b5a89e8, type: 2}
+  advice:
+    english: Every ship needs a sail, a balloon or a cloud under it. A cloud keel
+      holds itself, sails pull it higher.
+    hungarian: "Minden haj\xF3hoz kell vitorla, ballon vagy felh\u0151. A felh\u0151gerinc
+      megtartja mag\xE1t, a vitorla feljebb h\xFAzza."
+  parts:
+  - {fileID: 11400000, guid: b76381cf1f9d2714385bc5e0c7da69c7, type: 2}
+  - {fileID: 11400000, guid: 934e8aff7e1c90c45b3c212d829fa129, type: 2}
+  - {fileID: 11400000, guid: a5f6bf25a1aebd3488c75df5d76d0951, type: 2}
+  - {fileID: 11400000, guid: b143b0f8cb0ad9e44b9d89276270d7d6, type: 2}
+  - {fileID: 11400000, guid: f87b8e2db731c7b4c83bb459bc0b0c30, type: 2}
+  - {fileID: 11400000, guid: 98712fb88d61c5144b077814ac467a02, type: 2}
+  - {fileID: 11400000, guid: 0b71c0cd87cb6a34882bd34613ea3468, type: 2}
+  blueprints:
+  - {fileID: 11400000, guid: 5b629956a2a278b4fa9fc045851f6bde, type: 2}
+  - {fileID: 11400000, guid: 27cb66c1bef1d914686d57d80fcf4574, type: 2}
+  difficulty: 4
+  hasGround: 0
+  startPace: 0.45
+  finalPace: 0.63
+  bossProjectile: {fileID: 0}
+  shotInterval: 7
+  shotRows: 0200000004000000010000000300000005000000
+  distantBoss: {fileID: 0}
+  riftColumns: 
+  fightProjectile: {fileID: 0}
+  fightShotInterval: 5
+  escorts: []
+  escortCargo: 
+  escortInterval: 8
+  maxEscorts: 3
+  gravityPull: 0
+  gravityInterval: 14
+  gravityDuration: 3
+  bossAltitudes: 00000000020000000100000003000000
+  gateColumns: 
+  gateRows: 
+  gateHeight: 2
+  gateInterval: 11
+  gateDuration: 4
+  sleepInterval: 0
+  sleepDuration: 4
+  vanishInterval: 0
+  vanishDuration: 3
+  introLine: 44
+  bossLine: 52
+  picture: {fileID: 2800000, guid: 2bdbe813c3b7a584e9a01688d26df5be, type: 3}
+  mapIcon: {fileID: 2100000, guid: aaf6c54fac886b548af2d949fbcd2163, type: 2}
+  scenery: 3
+  music:
+  - {fileID: 8300000, guid: ebd914483956f5ee32a65bfd162167ec, type: 3}
+  - {fileID: 8300000, guid: 85cb76710a0210ecf1ba9d9b25f8097a, type: 3}
+  - {fileID: 8300000, guid: 416a99e7bb8d8063608db6be3e750de9, type: 3}
+  skyColor: {r: 0.07, g: 0.04, b: 0.18, a: 1}
+  backgroundTint: {r: 1, g: 1, b: 1, a: 1}

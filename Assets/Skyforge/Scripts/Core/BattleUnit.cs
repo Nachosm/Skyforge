@@ -104,6 +104,9 @@ namespace Skyforge.Core
         public StructurePart Core { get; private set; }
         public bool IsBoss => Core != null;
 
+        /// <summary>Köddé vált: semmivel sem ütközik, így nem is sebezhető.</summary>
+        public bool IsEthereal { get; set; }
+
         /// <summary>A főellenség magját pajzs védi, amíg van generátora.</summary>
         public bool IsShielded => IsBoss && Structure.Has(PartTrait.ShieldGenerator);
 
@@ -236,7 +239,8 @@ namespace Skyforge.Core
             : X + Structure.RightmostColumn + 0.5f <= ScreenLayout.Battle.XMin;
 
         /// <param name="gravityPull">Ennyi szinttel húzza lejjebb a gravitáció a szokásos magasságánál; negatív értéknél emeli.</param>
-        public void Step(float deltaTime, float gravityPull = 0f)
+        /// <param name="speedFactor">A végsebesség szorzója.</param>
+        public void Step(float deltaTime, float gravityPull = 0f, float speedFactor = 1f)
         {
             float targetHeight = fixedHeight ?? HoverHeight(gravityPull);
             float fallFactor = Lift.FallFactor(Structure);
@@ -264,7 +268,7 @@ namespace Skyforge.Core
 
             float stoppingDistance = Speed > 0f ? Drive.StoppingDistance(Speed) : 0f;
             bool isHolding = X + Structure.LeftmostColumn - stoppingDistance <= holdLeft;
-            float targetSpeed = isHolding ? 0f : Drive.TargetSpeed(Structure, IsOnGround);
+            float targetSpeed = isHolding ? 0f : Drive.TargetSpeed(Structure, IsOnGround) * speedFactor;
             strandedTime = fixedHeight == null && IsOnGround && targetSpeed <= 0f ? strandedTime + deltaTime : 0f;
             Speed = Drive.Approach(Speed, targetSpeed, deltaTime);
             X += (int)Heading * Speed * deltaTime;
@@ -289,6 +293,7 @@ namespace Skyforge.Core
             {
                 Core = IsBoss ? structure.GetPart(Core.Cell) : null,
                 IsProjectile = IsProjectile,
+                IsEthereal = IsEthereal,
                 fixedHeight = fixedHeight,
                 holdLeft = holdLeft,
                 IsDropping = IsDropping,

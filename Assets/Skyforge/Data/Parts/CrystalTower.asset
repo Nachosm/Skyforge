@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1572b0488289c574597d75ca578cfd45, type: 3}
+  m_Name: CrystalTower
+  m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.PartDefinition
+  displayName:
+    english: Crystal tower
+    hungarian: "Krist\xE1lytorony"
+  type: 4
+  visualId: crystal_tower
+  toolkit: 1
+  unlockLevel: 32
+  upgrade: {fileID: 0}
+  trait: 0
+  weight: 8
+  mass: 11
+  speed: 0
+  attack: 6
+  loadCapacity: 80
+  durability: 100
+  cooldown: 7

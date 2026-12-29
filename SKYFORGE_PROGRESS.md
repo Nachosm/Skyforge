@@ -790,3 +790,19 @@ Tesztek: EditMode 259/259, PlayMode 88/88 sikeres. Renderelt képek átnézve.
 Nehézségpróba egyszeri szimulált játékossal, amely csak a pálya két tervrajzát építi: 8, 11 és 14 mp-es építési idővel is teljesíti mind a 24 pályát.
 
 Ismert hibák: nincs. Ember még nem játszotta végig az új készletekkel.
+
+### Módosítás – varázsvilág fejezet
+
+**DONE, 2026-12-29**, a felhasználó kérésére.
+
+- Negyedik fejezet (25–32. pálya): Felhőkikötő, A lovagi torna, Mennydörgő csúcsok, Az elvarázsolt erdő, Az égi vár ostroma, A sárkányfészek, A boszorkányláp, A Boszorkány.
+- Külön eszközkészlet (`Toolkit`): 26 varázseszköz 11 fejlődési vonalban. A két készlet sosem keveredik.
+- Új szabályok: altató bűbáj, ébren tartó képesség, köddé váló főellenség (`SpellController`). A lézerkapu szabálya itt villámként jelenik meg.
+- Saját látványvilág, felhőgálya anyahajó, felhő a járművek alatt, tíz ellenfél, tizenhat tervrajz, négy zene, tizenegy kapitánymondat két nyelven, nyolc pályakép.
+- A Boszorkány legyőzése után megnyíló ötödik fejezet még nem készült el; a pályalista bővítésével magától megnyílik majd.
+
+Tesztek: EditMode 264/264, PlayMode 99/99 sikeres. Renderelt képek átnézve.
+
+Nehézségpróba egyszeri szimulált játékossal, amely csak a pálya két tervrajzát építi: 8, 11 és 14 mp-es építési idővel is teljesíti mind a nyolcat. A harc a Boszorkánnyal 31–81 másodpercig tartott.
+
+Ismert hibák: nincs. Ember még nem játszotta végig az új pályákat; a hangokat és a zenét füllel senki sem ellenőrizte.

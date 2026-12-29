@@ -114,9 +114,9 @@ namespace Skyforge.Tests
         }
 
         [Test]
-        public void GravityPulse_WarnsThenPullsThenRests()
+        public void TimedEffect_WarnsThenPullsThenRests()
         {
-            var pulse = new GravityPulse(10f, 3f);
+            var pulse = new TimedEffect(10f, 3f);
             Assert.That(pulse.Tick(4f), Is.False);
             Assert.That(pulse.IsWarning || pulse.IsActive, Is.False);
             pulse.Tick(1.5f);
@@ -164,7 +164,7 @@ namespace Skyforge.Tests
         public void NothingOnTheAbyssLevels_NeedsTheGround()
         {
             LevelDefinition[] levels = AbyssLevels();
-            Assert.That(levels.Length, Is.EqualTo(10), "a féreglyuk és két állomásközi pálya");
+            Assert.That(levels.Length, Is.EqualTo(18), "a féreglyuk, a varázsvilág és két állomásközi pálya");
             foreach (LevelDefinition level in levels)
             {
                 Assert.That(level.Parts.All(level.Allows), level.name);
@@ -189,7 +189,7 @@ namespace Skyforge.Tests
         [Test]
         public void Leviathan_FitsTheBattlefieldAtEveryAltitude()
         {
-            LevelDefinition level = AbyssLevels().Last();
+            LevelDefinition level = AbyssLevels().Last(candidate => candidate.HasBoss && candidate.HasGravityPulses);
             Structure boss = level.Plan.Waves.Last().Enemies.Single(order => order.Design.IsBoss).Design.CreateStructure();
             Assert.That(level.GravityPull, Is.GreaterThan(0));
             Assert.That(level.RiftColumns, Is.Not.Empty.And.All.InRange(8, GameRules.BattleColumns - 1));

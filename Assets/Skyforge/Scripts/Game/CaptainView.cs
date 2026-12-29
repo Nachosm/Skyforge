@@ -52,7 +52,18 @@ namespace Skyforge.Game
         GatekeeperIntro,
         GatekeeperArrives,
         MagnetPulse,
-        ShieldDown
+        ShieldDown,
+        CloudHarborIntro,
+        TournamentIntro,
+        ThunderIntro,
+        ForestIntro,
+        CastleIntro,
+        DragonIntro,
+        MoorIntro,
+        WitchIntro,
+        WitchArrives,
+        SleepSpell,
+        WitchVanishes
     }
 
     /// <summary>A kapitány kimondott és kiírt üzenetei a csata állásáról.</summary>
@@ -158,6 +169,8 @@ namespace Skyforge.Game
                 : battle.Level.HasGround ? CaptainLine.MagnetPulse
                 : CaptainLine.GravityPulse);
 
+        public void WarnOfSleep() => Say(CaptainLine.SleepSpell);
+        public void AnnounceVanishing() => Say(CaptainLine.WitchVanishes);
         public void AnnounceShieldDown() => Say(CaptainLine.ShieldDown);
 
         public void AnnounceSupply() => Say(CaptainLine.SupplyIncoming);

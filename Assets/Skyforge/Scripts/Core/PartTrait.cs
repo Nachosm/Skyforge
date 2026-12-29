@@ -6,13 +6,16 @@ namespace Skyforge.Core
     {
         None = 0,
 
-        /// <summary>A lézerkapu nem sebzi sem őt, sem a vele érintkező alkatrészeket.</summary>
+        /// <summary>A lézerkapu és a villám nem sebzi sem őt, sem a vele érintkező alkatrészeket.</summary>
         Mirror = 1,
 
         /// <summary>A járművét a gravitációs és a mágneses hullám nem mozdítja el.</summary>
         Stabilizer = 2,
 
         /// <summary>Amíg a főellenségnek van ilyenje, a magja nem sebezhető.</summary>
-        ShieldGenerator = 3
+        ShieldGenerator = 3,
+
+        /// <summary>A járművét az altató bűbáj nem lassítja.</summary>
+        Awake = 4
     }
 }

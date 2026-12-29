@@ -44,7 +44,7 @@ namespace Skyforge.Game
         private IonCannon cannon;
         private EnemyDesign projectile;
         private EscortYard<EnemyOrder> yard;
-        private GravityPulse gravity;
+        private TimedEffect gravity;
         private Transform distantShip;
         private Vector3 shipHome;
         private int shotCount;
@@ -105,7 +105,7 @@ namespace Skyforge.Game
             float battleTime = Time.deltaTime * battle.Pace;
             bool isCalm = battle.IsOver || IsCalm(boss);
             UpdateGravity(battleTime, boss, isCalm);
-            if (isCalm || cannon == null)
+            if (isCalm || cannon == null || (boss != null && boss.IsEthereal))
             {
                 HideCharge();
                 return;

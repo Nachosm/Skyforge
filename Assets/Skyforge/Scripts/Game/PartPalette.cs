@@ -72,8 +72,9 @@ namespace Skyforge.Game
 
         private static string DescribeTrait(PartTrait trait) => trait switch
         {
-            PartTrait.Mirror => Localization.Text("\nLaser-proof, neighbours too", "\nLézerálló, a szomszédai is"),
+            PartTrait.Mirror => Localization.Text("\nStops lasers and lightning", "\nVéd lézertől és villámtól"),
             PartTrait.Stabilizer => Localization.Text("\nIgnores gravity and magnets", "\nNem hat rá gravitáció, mágnes"),
+            PartTrait.Awake => Localization.Text("\nImmune to sleeping spells", "\nNem hat rá az altató bűbáj"),
             _ => string.Empty
         };
     }

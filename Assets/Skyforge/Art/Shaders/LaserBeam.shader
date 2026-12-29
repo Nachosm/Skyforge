@@ -4,6 +4,7 @@ Shader "Skyforge/Laser Beam"
     Properties
     {
         _BaseColor ("Szín", Color) = (1, 0.25, 0.3, 1)
+        _Jag ("Cikkcakk", Range(0, 0.5)) = 0
     }
     SubShader
     {
@@ -21,6 +22,7 @@ Shader "Skyforge/Laser Beam"
 
             CBUFFER_START(UnityPerMaterial)
                 half4 _BaseColor;
+                float _Jag;
             CBUFFER_END
 
             struct Varyings
@@ -40,6 +42,8 @@ Shader "Skyforge/Laser Beam"
             half4 Frag(Varyings input) : SV_Target
             {
                 float wave = 0.06 * sin(input.uv.y * 18 + _Time.y * 30);
+                float zigzag = abs(frac(input.uv.y * 2.5 + floor(_Time.y * 12) * 0.37) * 2 - 1) * 2 - 1;
+                wave += _Jag * zigzag;
                 float side = abs(input.uv.x + wave);
                 float core = 1 - smoothstep(0.08, 0.3, side);
                 float glow = pow(saturate(1 - side), 2);

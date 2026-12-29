@@ -3,6 +3,14 @@ using UnityEngine;
 
 namespace Skyforge.Game
 {
+    // Az assetek a számértéket tárolják, ezért a meglévő értékek nem változhatnak.
+    /// <summary>Az eszközkészlet, amelyhez az alkatrész tartozik; egy pályán csak az egyik használható.</summary>
+    public enum Toolkit
+    {
+        Technology = 0,
+        Magic = 1
+    }
+
     /// <summary>
     /// Egy alkatrész szerkeszthető adatai. Minden alkatrész pontosan egy mezőt foglal,
     /// ezért méretmező szándékosan nincs.
@@ -17,6 +25,8 @@ namespace Skyforge.Game
 
         [Tooltip("Az alkatrész megjelenését azonosítja; minden alkatrésznél egyedi.")]
         [SerializeField] private string visualId;
+
+        [SerializeField] private Toolkit toolkit;
 
         [Header("Fejlődés")]
         [Tooltip("Ettől a pályától választható; az első pálya az 1.")]
@@ -53,6 +63,7 @@ namespace Skyforge.Game
         public string DisplayName => displayName.Text;
         public PartType Type => type;
         public string VisualId => visualId;
+        public Toolkit Toolkit => toolkit;
         public int UnlockLevel => unlockLevel;
         public PartDefinition Upgrade => upgrade;
 

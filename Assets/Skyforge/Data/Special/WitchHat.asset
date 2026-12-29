@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1572b0488289c574597d75ca578cfd45, type: 3}
+  m_Name: WitchHat
+  m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.PartDefinition
+  displayName:
+    english: Witch's hat
+    hungarian: "Boszork\xE1nykalap"
+  type: 4
+  visualId: witch_hat
+  toolkit: 0
+  unlockLevel: 1
+  upgrade: {fileID: 0}
+  trait: 0
+  weight: 4
+  mass: 4
+  speed: 0
+  attack: 4
+  loadCapacity: 999
+  durability: 65
+  cooldown: 1

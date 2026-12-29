@@ -119,8 +119,8 @@ namespace Skyforge.Game
             {
                 summaryLabel.color = destroyedColor;
                 summaryLabel.text = Localization.Text(
-                    $"No lift     {weight}\nToo heavy: falls into the abyss!",
-                    $"Nem lebeg     {weight}\nTúl nehéz: a mélybe zuhan!");
+                    $"No lift     {weight}\nFalls into the abyss!",
+                    $"Nem lebeg     {weight}\nA mélybe zuhan!");
                 return;
             }
 

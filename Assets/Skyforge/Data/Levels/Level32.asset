@@ -1,0 +1,84 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8fe9137c00ce3704485582a8bda43f72, type: 3}
+  m_Name: Level32
+  m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.LevelDefinition
+  displayName:
+    english: The Witch
+    hungarian: "A Boszork\xE1ny"
+  description:
+    english: 'The Witch throws hexes, sings your ships to sleep,
+
+      and turns
+      into mist when you get close.'
+    hungarian: "A Boszork\xE1ny ront\xE1st sz\xF3r, elaltatja a haj\xF3idat,\n\xE9s
+      k\xF6dd\xE9 v\xE1lik, ha k\xF6zel \xE9rsz."
+  plan: {fileID: 11400000, guid: 5915653b76c90704a90ef0f62f25a856, type: 2}
+  advice:
+    english: Her heart is right above the broom. After every vanishing she returns
+      at another altitude.
+    hungarian: "A sz\xEDve k\xF6zvetlen\xFCl a sepr\u0171 f\xF6l\xF6tt van. Minden
+      elt\u0171n\xE9s ut\xE1n m\xE1sik magass\xE1gban t\xE9r vissza."
+  parts:
+  - {fileID: 11400000, guid: d32188ea02dd3744ca6eba4a6a1f5655, type: 2}
+  - {fileID: 11400000, guid: 719722937fd7e984bbfc88010c4e74d9, type: 2}
+  - {fileID: 11400000, guid: cfd794f30819ee34c919609522fb1024, type: 2}
+  - {fileID: 11400000, guid: 5df442fd11b4f9746b00f7a4e3fbd22e, type: 2}
+  - {fileID: 11400000, guid: f978e59d06e55014c93f2b9eb0dbe924, type: 2}
+  - {fileID: 11400000, guid: 86066c40e523c154c83fc3cb51c6cd30, type: 2}
+  - {fileID: 11400000, guid: 50c85a971b9fc394ab5e9c891f3704c4, type: 2}
+  blueprints:
+  - {fileID: 11400000, guid: fa35a8ad59675da4da86426ef372c009, type: 2}
+  - {fileID: 11400000, guid: 0b47a4a4ecbebe74b8396f062f66fa08, type: 2}
+  difficulty: 4
+  hasGround: 0
+  startPace: 0.46
+  finalPace: 0.65
+  bossProjectile: {fileID: 11400000, guid: 17e2dabbed3b75b48b56a5404bd5f67e, type: 2}
+  shotInterval: 10
+  shotRows: 0200000004000000010000000300000005000000
+  distantBoss: {fileID: 8240222158716007013, guid: de933b40430258e49999611890a70535, type: 3}
+  riftColumns: 
+  fightProjectile: {fileID: 11400000, guid: a1b6c39f00193ed438643348b835e658, type: 2}
+  fightShotInterval: 8
+  escorts:
+  - {fileID: 11400000, guid: 38ecd61e24669944eadb3e4da1009eb0, type: 2}
+  - {fileID: 11400000, guid: 8071f6b354bee044492c37a274633102, type: 2}
+  - {fileID: 11400000, guid: 7438cab42a2322642bf81e6fde99cd45, type: 2}
+  - {fileID: 11400000, guid: f7b16bc944533eb43b49e0373498bea4, type: 2}
+  escortCargo: 01000000000000000200000000000000
+  escortInterval: 14
+  maxEscorts: 2
+  gravityPull: 0
+  gravityInterval: 14
+  gravityDuration: 3
+  bossAltitudes: 00000000020000000100000003000000
+  gateColumns: 
+  gateRows: 
+  gateHeight: 2
+  gateInterval: 11
+  gateDuration: 4
+  sleepInterval: 20
+  sleepDuration: 3
+  vanishInterval: 15
+  vanishDuration: 4
+  introLine: 51
+  bossLine: 52
+  picture: {fileID: 2800000, guid: 5774f0993bb955343952dafa5b3a533f, type: 3}
+  mapIcon: {fileID: 2100000, guid: 5d5c0b2bb9cf09048b5ef15041aa039c, type: 2}
+  scenery: 3
+  music:
+  - {fileID: 8300000, guid: 5fc004ff6862bfb41a02f306d4517377, type: 3}
+  - {fileID: 8300000, guid: 85cb76710a0210ecf1ba9d9b25f8097a, type: 3}
+  - {fileID: 8300000, guid: 416a99e7bb8d8063608db6be3e750de9, type: 3}
+  skyColor: {r: 0.07, g: 0.04, b: 0.18, a: 1}
+  backgroundTint: {r: 0.92, g: 0.7, b: 1.08, a: 1}

@@ -15,7 +15,7 @@ A projekt az Universal Render Pipeline-t (URP) és az új Input Systemet haszná
 
 ## A játék célja
 
-Bírd ki egy pálya összes hullámát úgy, hogy az anyahajó életereje ne fogyjon el. Huszonnégy pálya van három fejezetben, egyre nehezebbek, mindegyik más alkatrészkészlettel. Néhány hullámonként rövid szünet jön; utána gyorsabb a csata. A hullámokkal érkező ládákat egy járművel szedheted fel: a zöld javítja az anyahajót, a sárga egy ideig gyorsítja a cooldownokat.
+Bírd ki egy pálya összes hullámát úgy, hogy az anyahajó életereje ne fogyjon el. Harminckét pálya van négy fejezetben, egyre nehezebbek, mindegyik más alkatrészkészlettel. Néhány hullámonként rövid szünet jön; utána gyorsabb a csata. A hullámokkal érkező ládákat egy járművel szedheted fel: a zöld javítja az anyahajót, a sárga egy ideig gyorsítja a cooldownokat.
 
 ## Profilok
 
@@ -26,6 +26,7 @@ Legfeljebb három profil lehet, mindegyik külön haladással. A főmenü *Profi
 1. **Szilárd talajon:** az első nyolc pálya, talajjal.
 2. **A blokád:** nyolc pálya a féreglyukat védő óriási űrállomások és hajók fölött, a végén a Kapuőrrel. Van, ahol a fedélzet a talaj, és van, ahol nincs alattunk semmi.
 3. **A féreglyukban:** nyolc pálya talaj nélkül, a végén a Leviatánnal.
+4. **A varázsvilág:** nyolc pálya várak és felhők között, saját eszközkészlettel, a végén a Boszorkánnyal.
 
 Egy fejezet az előző végigvitele után nyílik meg.
 
@@ -39,7 +40,7 @@ Kettőnek különleges képessége van. A tükörpáncélt és a vele érintkez�
 
 ## Fejezet- és pályaválasztás
 
-A *Play* után egy bolygó, egy űrállomás és egy féreglyuk közül választhatsz: ezek a fejezetek. A fejezeten belül a pályák egy útvonalon sorakoznak. Mindegyiknél látszik egy kép az ellenfeleivel, a nehézsége, a leírása és a veszélyei.
+A *Play* után egy bolygó, egy űrállomás, egy féreglyuk és egy varázsgömb közül választhatsz: ezek a fejezetek. A fejezeten belül a pályák egy útvonalon sorakoznak. Mindegyiknél látszik egy kép az ellenfeleivel, a nehézsége, a leírása és a veszélyei.
 
 A bal és jobb nyíl lépeget, az Enter vagy a Space belép, az Esc visszalép. Egérrel a bolygókra és a képekre lehet kattintani; a pályáknál az első kattintás kiválaszt, a második belép.
 
@@ -94,6 +95,16 @@ A 24. pálya végén a Leviatán vár:
 - **Hasadékok:** a lövedékei a harctér közepén nyíló, rózsaszín örvényekből jönnek.
 - **Gravitációs hullám:** figyelmeztetés után néhány másodpercig két szinttel lejjebb húzza a járműveidet. Aki a 3. szint alatt repül, lezuhan.
 - **Helyváltás:** minden hullám után másik magasságba megy, vele a szeme is, amelyet el kell pusztítani.
+
+## A varázsvilág (25–32. pálya)
+
+Itt a korábbi eszközök nem működnek. Felhőn repülő hajókat kell építeni fából, vitorlából és varázslatból; ezek az eszközök is pályáról pályára fejlődnek. Talaj nincs: minden hajóba kell vitorla, ballon, seprű vagy felhő.
+
+- **Villámok** (27., 31.): villogás után csapnak le egy oszlop két sorára. A lovagi pajzs és a varázspajzs magát és a szomszédait védi.
+- **Altató bűbáj** (28., 31., 32.): néhány másodpercre lelassítja a hajóidat. Az egyszarvúszarv és a varázskard ébren tartja a hajóját.
+- **Hajítógépek** (29.) és **forró feláramlás** (30.).
+
+A Boszorkány rontást szór, altat, és időnként köddé válik. Ilyenkor nem sebezhető, és másik magasságban tér vissza. A szíve közvetlenül a seprű fölött van.
 
 ## Nyelv
 

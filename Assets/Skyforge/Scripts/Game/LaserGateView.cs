@@ -6,7 +6,7 @@ namespace Skyforge.Game
 {
     /// <summary>
     /// Az űrállomás lézerkapui. Zárás előtt villogva jelzik, hol lesz a sugár; a szünetben
-    /// kikapcsolnak.
+    /// kikapcsolnak. A varázsvilágban ugyanez a szabály villámként jelenik meg.
     /// </summary>
     public class LaserGateView : MonoBehaviour
     {
@@ -23,7 +23,12 @@ namespace Skyforge.Game
         [SerializeField] private Transform topEmitter;
         [SerializeField] private Transform bottomEmitter;
 
+        [Header("A varázsvilágban villám csap le egy viharfelhőből")]
+        [SerializeField] private Material lightningMaterial;
+        [SerializeField] private Transform stormCloud;
+
         private LaserGate gate;
+        private bool isLightning;
         private bool wasWarning;
 
         public bool IsActive => battle.Simulation.Laser != null;
@@ -36,6 +41,11 @@ namespace Skyforge.Game
             if (enabled)
             {
                 gate = battle.Level.CreateLaserGate();
+                isLightning = battle.Level.Scenery == Scenery.Magic;
+                if (isLightning)
+                {
+                    beam.GetComponent<Renderer>().sharedMaterial = lightningMaterial;
+                }
             }
         }
 
@@ -67,13 +77,15 @@ namespace Skyforge.Game
             beam.gameObject.SetActive(false);
             topEmitter.gameObject.SetActive(false);
             bottomEmitter.gameObject.SetActive(false);
+            stormCloud.gameObject.SetActive(false);
         }
 
         private void Show()
         {
             bool isVisible = gate.IsActive || gate.IsWarning;
-            topEmitter.gameObject.SetActive(isVisible);
-            bottomEmitter.gameObject.SetActive(isVisible);
+            topEmitter.gameObject.SetActive(isVisible && !isLightning);
+            bottomEmitter.gameObject.SetActive(isVisible && !isLightning);
+            stormCloud.gameObject.SetActive(isVisible && isLightning);
             beam.gameObject.SetActive(gate.IsActive || (gate.IsWarning && Mathf.Repeat(Time.time * BlinksPerSecond, 1f) < 0.5f));
 
             LaserBeam place = gate.Beam;
@@ -84,6 +96,7 @@ namespace Skyforge.Game
             beam.position = new Vector3(place.Column, (top + bottom) / 2f, beam.position.z);
             topEmitter.position = new Vector3(place.Column, top, topEmitter.position.z);
             bottomEmitter.position = new Vector3(place.Column, bottom, bottomEmitter.position.z);
+            stormCloud.position = new Vector3(place.Column, top, stormCloud.position.z);
         }
     }
 }

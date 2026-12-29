@@ -24,6 +24,7 @@ namespace Skyforge.Tests
                 PartDefinition better = part.Upgrade;
                 string label = $"{part.name} > {better.name}";
                 Assert.That(better.Type, Is.EqualTo(part.Type), label);
+                Assert.That(better.Toolkit, Is.EqualTo(part.Toolkit), label);
                 Assert.That(better.UnlockLevel, Is.GreaterThan(part.UnlockLevel), label);
                 Assert.That(better.Stats.Speed, Is.GreaterThanOrEqualTo(part.Stats.Speed), label);
                 Assert.That(better.Stats.Attack, Is.GreaterThanOrEqualTo(part.Stats.Attack), label);
@@ -50,6 +51,13 @@ namespace Skyforge.Tests
             Assert.That(collection.DescribeNew(0, levels[0]), Is.Empty);
             for (int i = 1; i < levels.Length; i++)
             {
+                if (levels[i].Toolkit != levels[i - 1].Toolkit)
+                {
+                    Assert.That(collection.GetNew(i, levels[i]), Is.Empty, "új készletnél nincs mit kiemelni");
+                    Assert.That(collection.DescribeNew(i, levels[i]), Is.Not.Empty);
+                    continue;
+                }
+
                 IReadOnlyList<PartDefinition> news = collection.GetNew(i, levels[i]);
                 Assert.That(news.Count, Is.InRange(1, 3), levels[i].name);
                 Assert.That(news, Is.SubsetOf(collection.GetAvailable(i, levels[i])), levels[i].name);
@@ -100,12 +108,12 @@ namespace Skyforge.Tests
         public void SpecialAbilities_ArriveWithTheirHazard()
         {
             LevelDefinition[] levels = Levels();
-            PartDefinition mirror = Collection().Parts.Single(part => part.Stats.Trait == PartTrait.Mirror);
-            PartDefinition gyro = Collection().Parts.Single(part => part.Stats.Trait == PartTrait.Stabilizer);
             for (int i = 0; i < levels.Length; i++)
             {
-                Assert.That(levels[i].HasLaserGates && !mirror.IsCurrentAt(i + 1), Is.False, levels[i].name);
-                Assert.That(levels[i].HasGravityPulses && !gyro.IsCurrentAt(i + 1), Is.False, levels[i].name);
+                PartTrait[] offered = Collection().GetAvailable(i, levels[i]).Select(part => part.Stats.Trait).ToArray();
+                Assert.That(levels[i].HasLaserGates && !offered.Contains(PartTrait.Mirror), Is.False, levels[i].name);
+                Assert.That(levels[i].GravityPull > 0 && !offered.Contains(PartTrait.Stabilizer), Is.False, levels[i].name);
+                Assert.That(levels[i].HasSleepSpells && !offered.Contains(PartTrait.Awake), Is.False, levels[i].name);
             }
         }
 

@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1572b0488289c574597d75ca578cfd45, type: 3}
+  m_Name: PhoenixSail
+  m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.PartDefinition
+  displayName:
+    english: Phoenix sail
+    hungarian: "F\u0151nixvitorla"
+  type: 1
+  visualId: phoenix_sail
+  toolkit: 1
+  unlockLevel: 30
+  upgrade: {fileID: 0}
+  trait: 0
+  weight: -9
+  mass: 4
+  speed: 16
+  attack: 6
+  loadCapacity: 11
+  durability: 18
+  cooldown: 6

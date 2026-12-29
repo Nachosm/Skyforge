@@ -20,6 +20,7 @@ namespace Skyforge.Game
         private const float SelectedSize = 1.12f;
         private const float OtherSize = 0.86f;
         private const float GrowthPerSecond = 1.6f;
+        private const int DetailLength = 30;
 
         [Tooltip("Fejezetenként egy.")]
         [SerializeField] private Slot[] slots;
@@ -72,7 +73,8 @@ namespace Skyforge.Game
                 ShowIcon(slots[i].icon, IsAvailable(i));
                 slots[i].nameLabel.text = $"{i + 1}. {levels.Chapters[i].DisplayName}";
                 slots[i].nameLabel.color = isSelected ? selectedColor : normalColor;
-                slots[i].detailLabel.text = $"{DescribeProgress(i)}\n{levels.Chapters[i].Description}";
+                slots[i].detailLabel.text = $"{TextWrap.Wrap(DescribeProgress(i), DetailLength)}\n" +
+                    TextWrap.Wrap(levels.Chapters[i].Description.Replace('\n', ' '), DetailLength);
             }
         }
 

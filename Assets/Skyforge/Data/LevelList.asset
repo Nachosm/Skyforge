@@ -73,3 +73,22 @@ MonoBehaviour:
     - {fileID: 11400000, guid: f8e54096d97245f4b988bb320decc101, type: 2}
     - {fileID: 11400000, guid: c1d930c31823e8b408bf8845b9682bc0, type: 2}
     - {fileID: 11400000, guid: 653ac2a85404d8345883545e8f7c2d83, type: 2}
+  - displayName:
+      english: The Realm of Magic
+      hungarian: "A var\xE1zsvil\xE1g"
+    description:
+      english: Another world, with castles in the clouds. Only wood, cloud and magic
+        work here, and the Witch rules it.
+      hungarian: "Egy m\xE1sik vil\xE1g, v\xE1rakkal a felh\u0151k k\xF6z\xF6tt.
+        Itt csak a fa, a felh\u0151 \xE9s a var\xE1zslat m\u0171k\xF6dik, \xE9s a
+        Boszork\xE1ny az \xFAr."
+    mapIcon: {fileID: 2100000, guid: ecf5143acee5ef24aa2d143cdd17ab5a, type: 2}
+    levels:
+    - {fileID: 11400000, guid: 5e2f38dc68a4d764c9a03b308f166d80, type: 2}
+    - {fileID: 11400000, guid: 5c0c0d50642ac18478d677f2ebd1076f, type: 2}
+    - {fileID: 11400000, guid: c80d0d0747294ba4b8452816969c305b, type: 2}
+    - {fileID: 11400000, guid: f1e8a892bda56f74d94f59acc3e06057, type: 2}
+    - {fileID: 11400000, guid: 3f8f017d803e72744bcebea5d3cd859c, type: 2}
+    - {fileID: 11400000, guid: 63a7e7baddb761c459235f5c491e681b, type: 2}
+    - {fileID: 11400000, guid: 5d9bab706fe3d4b4c9ea39ab49c2ccdc, type: 2}
+    - {fileID: 11400000, guid: b2a8e22409aa2b447a0b9fbff638b190, type: 2}

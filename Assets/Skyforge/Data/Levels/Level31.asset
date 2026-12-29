@@ -1,0 +1,76 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8fe9137c00ce3704485582a8bda43f72, type: 3}
+  m_Name: Level31
+  m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.LevelDefinition
+  displayName:
+    english: The Witch's Moor
+    hungarian: "A boszork\xE1nyl\xE1p"
+  description:
+    english: Sleep and thunder guard the moor of the Witch.
+    hungarian: "\xC1lom \xE9s vill\xE1m \u0151rzi a Boszork\xE1ny l\xE1pj\xE1t."
+  plan: {fileID: 11400000, guid: 94cb4c8d9590892419a6f13839fb5094, type: 2}
+  advice:
+    english: The enchanted sword stays awake, the magic ward stops lightning. Build
+      both into one ship.
+    hungarian: "A var\xE1zskard \xE9bren tart, a var\xE1zspajzs meg\xE1ll\xEDtja
+      a vill\xE1mot. \xC9p\xEDtsd be mindkett\u0151t egy haj\xF3ba."
+  parts:
+  - {fileID: 11400000, guid: d41474e6fea92bf4abff724433f694c9, type: 2}
+  - {fileID: 11400000, guid: 0d28cf7f064316649a38ea70bdd03a6b, type: 2}
+  - {fileID: 11400000, guid: 50c85a971b9fc394ab5e9c891f3704c4, type: 2}
+  - {fileID: 11400000, guid: 5df442fd11b4f9746b00f7a4e3fbd22e, type: 2}
+  - {fileID: 11400000, guid: f978e59d06e55014c93f2b9eb0dbe924, type: 2}
+  - {fileID: 11400000, guid: cfd794f30819ee34c919609522fb1024, type: 2}
+  - {fileID: 11400000, guid: 86066c40e523c154c83fc3cb51c6cd30, type: 2}
+  blueprints:
+  - {fileID: 11400000, guid: 06d176b38db0a4c45a946471389be979, type: 2}
+  - {fileID: 11400000, guid: c27ba75581e1353409a370fb0e397858, type: 2}
+  difficulty: 4
+  hasGround: 0
+  startPace: 0.46
+  finalPace: 0.65
+  bossProjectile: {fileID: 0}
+  shotInterval: 7
+  shotRows: 0200000004000000010000000300000005000000
+  distantBoss: {fileID: 0}
+  riftColumns: 
+  fightProjectile: {fileID: 0}
+  fightShotInterval: 5
+  escorts: []
+  escortCargo: 
+  escortInterval: 8
+  maxEscorts: 3
+  gravityPull: 0
+  gravityInterval: 14
+  gravityDuration: 3
+  bossAltitudes: 00000000020000000100000003000000
+  gateColumns: 11000000150000000e000000
+  gateRows: 03000000000000000400000002000000
+  gateHeight: 2
+  gateInterval: 13
+  gateDuration: 4
+  sleepInterval: 18
+  sleepDuration: 4
+  vanishInterval: 0
+  vanishDuration: 3
+  introLine: 50
+  bossLine: 52
+  picture: {fileID: 2800000, guid: 5a9f9810e8123414fbfc27b6889d6b09, type: 3}
+  mapIcon: {fileID: 2100000, guid: 750b9913cdc94894f9ed9225a3960e25, type: 2}
+  scenery: 3
+  music:
+  - {fileID: 8300000, guid: aea0e3215582b861035c3a4f26ab5866, type: 3}
+  - {fileID: 8300000, guid: 8d06635115a083fcc9229c0b2cbfb2af, type: 3}
+  - {fileID: 8300000, guid: 416a99e7bb8d8063608db6be3e750de9, type: 3}
+  skyColor: {r: 0.07, g: 0.04, b: 0.18, a: 1}
+  backgroundTint: {r: 0.78, g: 0.95, b: 0.78, a: 1}

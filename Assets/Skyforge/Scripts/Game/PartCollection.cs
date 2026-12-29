@@ -21,9 +21,13 @@ namespace Skyforge.Game
             parts.Where(part => part.IsCurrentAt(levelIndex + 1) && level.Allows(part)).ToArray();
 
         /// <summary>A pályán először megjelenő, oda is vihető alkatrészek; az induló készlet nem számít újnak.</summary>
-        public IReadOnlyList<PartDefinition> GetNew(int levelIndex, LevelDefinition level) => levelIndex == 0
+        public IReadOnlyList<PartDefinition> GetNew(int levelIndex, LevelDefinition level) => HasFreshToolkit(levelIndex, level)
             ? new PartDefinition[0]
             : parts.Where(part => part.UnlockLevel == levelIndex + 1 && level.Allows(part)).ToArray();
+
+        /// <summary>Egy eszközkészlet első pályája, ahol még minden eszköz új.</summary>
+        private bool HasFreshToolkit(int levelIndex, LevelDefinition level) =>
+            GetAvailable(levelIndex, level).All(part => part.UnlockLevel == levelIndex + 1);
 
         /// <summary>Az alkatrész, amelynek ez a továbbfejlesztett változata; null, ha a vonal első tagja.</summary>
         public PartDefinition PredecessorOf(PartDefinition part) => parts.FirstOrDefault(other => other.Upgrade == part);
@@ -43,6 +47,11 @@ namespace Skyforge.Game
         /// <summary>A pálya újdonságai egy mondatban; üres, ha nincs.</summary>
         public string DescribeNew(int levelIndex, LevelDefinition level)
         {
+            if (levelIndex > 0 && HasFreshToolkit(levelIndex, level))
+            {
+                return Localization.Text("A whole new toolkit, the old parts stay behind", "Teljesen új eszközkészlet, a régi eszközök itt nem használhatók");
+            }
+
             IReadOnlyList<PartDefinition> all = GetNew(levelIndex, level);
             var sentences = new List<string>();
             PartDefinition[] fresh = all.Where(part => PredecessorOf(part) == null).ToArray();
@@ -62,8 +71,9 @@ namespace Skyforge.Game
         }
 
         /// <summary>A pálya újdonságainak neve, felsorolva; üres, ha nincs.</summary>
-        public string ListNew(int levelIndex, LevelDefinition level) =>
-            string.Join(", ", GetNew(levelIndex, level).Select(part => part.DisplayName));
+        public string ListNew(int levelIndex, LevelDefinition level) => HasFreshToolkit(levelIndex, level)
+            ? Localization.Text("a whole new toolkit", "teljesen új készlet")
+            : string.Join(", ", GetNew(levelIndex, level).Select(part => part.DisplayName));
 
         /// <summary>A pályára mentett készlet, vagy az ajánlott, ha nincs érvényes mentés.</summary>
         public IReadOnlyList<PartDefinition> GetLoadout(int levelIndex, LevelDefinition level)

@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1572b0488289c574597d75ca578cfd45, type: 3}
+  m_Name: IronHull
+  m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.PartDefinition
+  displayName:
+    english: Iron-bound hull
+    hungarian: "Vasalt pal\xE1nk"
+  type: 4
+  visualId: iron_hull
+  toolkit: 1
+  unlockLevel: 27
+  upgrade: {fileID: 11400000, guid: 0d28cf7f064316649a38ea70bdd03a6b, type: 2}
+  trait: 0
+  weight: 4
+  mass: 6
+  speed: 0
+  attack: 3
+  loadCapacity: 50
+  durability: 48
+  cooldown: 5

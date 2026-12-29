@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1082050af9606e442bceadf3b833e4ff, type: 3}
+  m_Name: PeakPiercer
+  m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.BlueprintDefinition
+  displayName:
+    english: Peak Piercer
+    hungarian: "Cs\xFAcst\xF6r\u0151"
+  entries:
+  - part: {fileID: 11400000, guid: 47880520c1ad2ab4a9b2eb7079921494, type: 2}
+    cell: {x: 0, y: 0}
+  - part: {fileID: 11400000, guid: b143b0f8cb0ad9e44b9d89276270d7d6, type: 2}
+    cell: {x: 1, y: 0}
+  - part: {fileID: 11400000, guid: f87b8e2db731c7b4c83bb459bc0b0c30, type: 2}
+    cell: {x: 2, y: 0}
+  - part: {fileID: 11400000, guid: 47880520c1ad2ab4a9b2eb7079921494, type: 2}
+    cell: {x: 0, y: 1}
+  - part: {fileID: 11400000, guid: 740206825c3c6464d8f03e9e005cdef7, type: 2}
+    cell: {x: 1, y: 1}
+  - part: {fileID: 11400000, guid: 32511dab5da9a2040aaec6fa58f89d02, type: 2}
+    cell: {x: 2, y: 1}
+  speed: 1.2
+  attack: 1.7
+  durability: 1.6

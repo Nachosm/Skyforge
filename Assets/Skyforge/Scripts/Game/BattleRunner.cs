@@ -27,6 +27,9 @@ namespace Skyforge.Game
         [SerializeField] private PartCollection partCollection;
         [SerializeField] private BattleEffects effects;
 
+        [Tooltip("A varázsvilágban a járművek alját tartó felhő.")]
+        [SerializeField] private GameObject cloudPrefab;
+
         private readonly Dictionary<StructurePart, PartView> partViews = new Dictionary<StructurePart, PartView>();
         private readonly HashSet<StructurePart> aliveParts = new HashSet<StructurePart>();
         private readonly List<StructurePart> removedParts = new List<StructurePart>();
@@ -91,6 +94,11 @@ namespace Skyforge.Game
                 visual.SetParent(transform, worldPositionStays: true);
                 Vector3 position = PositionOf(unit, part);
                 visual.position = position;
+                if (Level.Toolkit == Toolkit.Magic && unit.Heading == Heading.Right && part.Cell.Y == unit.Structure.LowestRow)
+                {
+                    Instantiate(cloudPrefab, visual);
+                }
+
                 partViews.Add(part, new PartView
                 {
                     Visual = visual.GetComponent<PartVisual>(),
@@ -166,6 +174,7 @@ namespace Skyforge.Game
                 {
                     aliveParts.Add(part);
                     PartView view = partViews[part];
+                    view.Visual.gameObject.SetActive(!unit.IsEthereal);
                     view.Visual.transform.position = Vector3.Lerp(view.Previous, view.Current, blend);
                     view.Visual.Animate(visibleSpeed * Pace, unit.IsOnGround, Time.deltaTime);
                     ShowDamage(view, part);

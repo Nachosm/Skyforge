@@ -29,9 +29,17 @@ namespace Skyforge.Game
         [SerializeField] private BattleRunner battle;
         [SerializeField] private Element[] elements;
 
+        [Tooltip("A technikai világok anyahajója.")]
+        [SerializeField] private GameObject mothership;
+
+        [Tooltip("A varázsvilágban ez a felhőgálya az anyahajó.")]
+        [SerializeField] private GameObject cloudGalleon;
+
         private void Start()
         {
             LevelDefinition level = battle.Level;
+            mothership.SetActive(level.Toolkit == Toolkit.Technology);
+            cloudGalleon.SetActive(level.Toolkit == Toolkit.Magic);
             Camera.main.backgroundColor = level.SkyColor;
             foreach (Element element in elements)
             {

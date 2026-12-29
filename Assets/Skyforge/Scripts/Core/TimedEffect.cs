@@ -1,10 +1,10 @@
 namespace Skyforge.Core
 {
     /// <summary>
-    /// A féreglyuk gravitációs hulláma vagy feláramlása, játékidő szerint: szünet, figyelmeztetés,
+    /// Ismétlődő hatás, például gravitációs hullám vagy varázslat, játékidő szerint: szünet, figyelmeztetés,
     /// majd egy ideig tartó húzás, ismétlődve.
     /// </summary>
-    public class GravityPulse
+    public class TimedEffect
     {
         /// <summary>Ennyi játékidővel a hullám előtt figyelmeztet. Hangolandó.</summary>
         public const float WarningTime = 2f;
@@ -15,7 +15,7 @@ namespace Skyforge.Core
 
         /// <param name="interval">Két hullám kezdete közötti idő.</param>
         /// <param name="duration">Egy hullám hossza.</param>
-        public GravityPulse(float interval, float duration)
+        public TimedEffect(float interval, float duration)
         {
             this.interval = interval;
             this.duration = duration;

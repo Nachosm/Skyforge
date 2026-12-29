@@ -131,3 +131,79 @@ MonoBehaviour:
     prefab: {fileID: 4373791847187820604, guid: 6c0a4729337ed79449f100715f6723e5, type: 3}
   - visualId: citadel_wall
     prefab: {fileID: 4373791847187820604, guid: a64a9dbff5752644c8c78d41acfb0d5e, type: 3}
+  - visualId: cloud_keel
+    prefab: {fileID: 4373791847187820604, guid: f46a370b790157e499c27830093b4eb2, type: 3}
+  - visualId: storm_cloud
+    prefab: {fileID: 4373791847187820604, guid: 00537a2fe4b7e894082960a47211faaa, type: 3}
+  - visualId: thunderhead
+    prefab: {fileID: 4373791847187820604, guid: 339d1c80630eff8448a44bdf21ff2e4c, type: 3}
+  - visualId: flying_broom
+    prefab: {fileID: 4373791847187820604, guid: abfb5219da4d68e47b7d7cb83d550ba6, type: 3}
+  - visualId: witch_broom
+    prefab: {fileID: 4373791847187820604, guid: 1c06db04e885e0241b9633496c96c1f6, type: 3}
+  - visualId: linen_sail
+    prefab: {fileID: 4373791847187820604, guid: ea551465b18b2454f824029af0f54531, type: 3}
+  - visualId: wind_sail
+    prefab: {fileID: 4373791847187820604, guid: 4b794ae48f05ebd499f4ad283fb058c2, type: 3}
+  - visualId: phoenix_sail
+    prefab: {fileID: 4373791847187820604, guid: 8eb473eee0395c44a97a38ad11667eac, type: 3}
+  - visualId: hot_air_balloon
+    prefab: {fileID: 4373791847187820604, guid: 846613083ffe9fc4f91ca7c32cd48085, type: 3}
+  - visualId: levitation_rune
+    prefab: {fileID: 4373791847187820604, guid: 2533ce692902c2c4cb3608ce4e0df0f2, type: 3}
+  - visualId: firework_rocket
+    prefab: {fileID: 4373791847187820604, guid: 91a2a37a38b2f9e4c88f60da7229d275, type: 3}
+  - visualId: dragon_breath
+    prefab: {fileID: 4373791847187820604, guid: 1fe3b0c947d61c645bf04aac5716db44, type: 3}
+  - visualId: knight_lance
+    prefab: {fileID: 4373791847187820604, guid: 713cf77e235c6cc499899d6c324edad5, type: 3}
+  - visualId: unicorn_horn
+    prefab: {fileID: 4373791847187820604, guid: 4291976817ec9c74f91b9fd8d8678c5f, type: 3}
+  - visualId: enchanted_sword
+    prefab: {fileID: 4373791847187820604, guid: ba0109408052c994fb236efb3a658530, type: 3}
+  - visualId: ram_figurehead
+    prefab: {fileID: 4373791847187820604, guid: 33b94f2a45a8e354995e74c90e5650c8, type: 3}
+  - visualId: iron_dragon
+    prefab: {fileID: 4373791847187820604, guid: df5dbb6666b7f594598a8930b6e372f0, type: 3}
+  - visualId: battle_axe
+    prefab: {fileID: 4373791847187820604, guid: c4ebdd70bda79434ab5618e555475fa3, type: 3}
+  - visualId: rune_axe
+    prefab: {fileID: 4373791847187820604, guid: 189c12f40a8f2bf46ba451d9b3edce36, type: 3}
+  - visualId: oak_hull
+    prefab: {fileID: 4373791847187820604, guid: 31d3a25d3e97b054baff40e23b9f9217, type: 3}
+  - visualId: iron_hull
+    prefab: {fileID: 4373791847187820604, guid: 2f3cafae4a788b848b2e2c1c43cd83ab, type: 3}
+  - visualId: dragon_scale
+    prefab: {fileID: 4373791847187820604, guid: eefd3425d532de741b0d1cee14df731e, type: 3}
+  - visualId: knight_shield
+    prefab: {fileID: 4373791847187820604, guid: 564f50d6b4218624e831091a38d85e30, type: 3}
+  - visualId: magic_ward
+    prefab: {fileID: 4373791847187820604, guid: d114bccf63dbd31489e71dec33d32077, type: 3}
+  - visualId: castle_turret
+    prefab: {fileID: 4373791847187820604, guid: 0575ed9a244a3a048895c11fe599511e, type: 3}
+  - visualId: crystal_tower
+    prefab: {fileID: 4373791847187820604, guid: 43b80d605ddc9c04ab86a4f764126459, type: 3}
+  - visualId: witch_robe
+    prefab: {fileID: 4373791847187820604, guid: 2bf3009b56ef3cf4b8b497c24bd22cb5, type: 3}
+  - visualId: witch_heart
+    prefab: {fileID: 4373791847187820604, guid: 06974644580b2af41a3454ab2ec09ef1, type: 3}
+  - visualId: witch_face
+    prefab: {fileID: 4373791847187820604, guid: 297e194bc5ae59b43af06c3ae76dd009, type: 3}
+  - visualId: witch_hat
+    prefab: {fileID: 4373791847187820604, guid: 1873782b0f20c4f488d77fe8d5e792cc, type: 3}
+  - visualId: witch_hat_tip
+    prefab: {fileID: 4373791847187820604, guid: 1ea20a7705264cf4b8a9c3e7bf0e1297, type: 3}
+  - visualId: witch_cauldron
+    prefab: {fileID: 4373791847187820604, guid: ed72feafe9d8fd54b9526d4d612b4173, type: 3}
+  - visualId: great_broom
+    prefab: {fileID: 4373791847187820604, guid: 72e1d9390204fb94898631644cf06e71, type: 3}
+  - visualId: great_bristles
+    prefab: {fileID: 4373791847187820604, guid: bc9fddd9fec828740a05533974456ca9, type: 3}
+  - visualId: great_broom_tip
+    prefab: {fileID: 4373791847187820604, guid: 84f5f76a2724a604eaec1982f9df9924, type: 3}
+  - visualId: ballista_bolt
+    prefab: {fileID: 4373791847187820604, guid: 71f51c1f441ee164b9f428d4a0987f74, type: 3}
+  - visualId: hex_bolt
+    prefab: {fileID: 4373791847187820604, guid: cde06162b38f36541a8b8b240d1f6fc4, type: 3}
+  - visualId: hex_bolt_heavy
+    prefab: {fileID: 4373791847187820604, guid: 627e23c62c5592e4a8688de605206f52, type: 3}

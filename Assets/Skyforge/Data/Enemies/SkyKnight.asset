@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af0a87b1ce5baad44bed863024efe401, type: 3}
+  m_Name: SkyKnight
+  m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.EnemyDesign
+  displayName:
+    english: Sky knight
+    hungarian: "\xC9gi lovag"
+  entries:
+  - part: {fileID: 11400000, guid: b143b0f8cb0ad9e44b9d89276270d7d6, type: 2}
+    cell: {x: 0, y: 0}
+  - part: {fileID: 11400000, guid: e136251ef2292c34ba6be4114db62069, type: 2}
+    cell: {x: 1, y: 0}
+  - part: {fileID: 11400000, guid: a5f6bf25a1aebd3488c75df5d76d0951, type: 2}
+    cell: {x: 2, y: 0}
+  isBoss: 0
+  coreCell: {x: 0, y: 0}

@@ -21,7 +21,8 @@ namespace Skyforge.Game
     {
         Planet = 0,
         Wormhole = 1,
-        Station = 2
+        Station = 2,
+        Magic = 3
     }
 
     /// <summary>Egy pálya: hullámok, tempó és hangulat.</summary>
@@ -101,6 +102,15 @@ namespace Skyforge.Game
         [SerializeField, Min(5f)] private float gateInterval = 11f;
         [SerializeField, Min(0.5f)] private float gateDuration = 4f;
 
+        [Header("Varázslatok; 0 köznél nincsenek")]
+        [Tooltip("Két altató bűbáj kezdete közötti játékidő.")]
+        [SerializeField, Min(0f)] private float sleepInterval;
+        [SerializeField, Min(0.5f)] private float sleepDuration = 4f;
+
+        [Tooltip("A boszorkány két eltűnése közötti játékidő; utána másik magasságban jelenik meg.")]
+        [SerializeField, Min(0f)] private float vanishInterval;
+        [SerializeField, Min(0.5f)] private float vanishDuration = 3f;
+
         [Header("A kapitány mondatai")]
         [SerializeField] private CaptainLine introLine = CaptainLine.Intro;
         [SerializeField] private CaptainLine bossLine = CaptainLine.BossArrives;
@@ -130,7 +140,11 @@ namespace Skyforge.Game
         public bool HasGround => hasGround;
 
         /// <summary>Vihető-e a pályára; talaj nélkül semmi sem, ami a talajon hajt.</summary>
-        public bool Allows(PartDefinition part) => hasGround || part.Type != PartType.Wheel;
+        public bool Allows(PartDefinition part) =>
+            part.Toolkit == Toolkit && (hasGround || part.Type != PartType.Wheel);
+
+        /// <summary>A varázsvilágban csak a varázseszközök működnek, másutt csak a többi.</summary>
+        public Toolkit Toolkit => scenery == Scenery.Magic ? Toolkit.Magic : Toolkit.Technology;
         public float StartPace => startPace;
         public float FinalPace => finalPace;
         public bool HasBoss => distantBoss != null;
@@ -148,12 +162,17 @@ namespace Skyforge.Game
         public IReadOnlyList<int> RiftColumns => riftColumns;
 
         public int GravityPull => gravityPull;
-        public GravityPulse CreateGravityPulse() => new GravityPulse(gravityInterval, gravityDuration);
+        public TimedEffect CreateGravityPulse() => new TimedEffect(gravityInterval, gravityDuration);
         public IReadOnlyList<int> BossAltitudes => bossAltitudes;
 
         public bool HasLaserGates => gateColumns.Length > 0;
         public LaserGate CreateLaserGate() =>
             new LaserGate(gateColumns, gateRows, gateHeight, gateInterval, gateDuration);
+
+        public bool HasSleepSpells => sleepInterval > 0f;
+        public TimedEffect CreateSleepSpell() => new TimedEffect(sleepInterval, sleepDuration);
+        public bool HasVanishingBoss => vanishInterval > 0f;
+        public TimedEffect CreateVanishing() => new TimedEffect(vanishInterval, vanishDuration);
 
         public CaptainLine IntroLine => introLine;
         public CaptainLine BossLine => bossLine;

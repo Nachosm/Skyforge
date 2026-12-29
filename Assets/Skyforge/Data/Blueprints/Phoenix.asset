@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1082050af9606e442bceadf3b833e4ff, type: 3}
+  m_Name: Phoenix
+  m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.BlueprintDefinition
+  displayName:
+    english: Phoenix
+    hungarian: "F\u0151nix"
+  entries:
+  - part: {fileID: 11400000, guid: d32188ea02dd3744ca6eba4a6a1f5655, type: 2}
+    cell: {x: 0, y: 0}
+  - part: {fileID: 11400000, guid: b09cb20343f8c124287efaeb7ac19b65, type: 2}
+    cell: {x: 1, y: 0}
+  - part: {fileID: 11400000, guid: 50c85a971b9fc394ab5e9c891f3704c4, type: 2}
+    cell: {x: 2, y: 0}
+  - part: {fileID: 11400000, guid: 86066c40e523c154c83fc3cb51c6cd30, type: 2}
+    cell: {x: 0, y: 1}
+  - part: {fileID: 11400000, guid: 0d28cf7f064316649a38ea70bdd03a6b, type: 2}
+    cell: {x: 1, y: 1}
+  - part: {fileID: 11400000, guid: 50c85a971b9fc394ab5e9c891f3704c4, type: 2}
+    cell: {x: 2, y: 1}
+  speed: 1.2
+  attack: 1.7
+  durability: 1.6

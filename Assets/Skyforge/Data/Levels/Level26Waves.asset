@@ -1,0 +1,78 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3a1b60186ef6ba7458501c08e92e3534, type: 3}
+  m_Name: Level26Waves
+  m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.WavePlan
+  waves:
+  - enemies:
+    - {fileID: 11400000, guid: f7b16bc944533eb43b49e0373498bea4, type: 2}
+    - {fileID: 11400000, guid: f7b16bc944533eb43b49e0373498bea4, type: 2}
+    cargo: 0000000002000000
+    delay: 7
+    supply: 0
+    supplyRow: 2
+  - enemies:
+    - {fileID: 11400000, guid: 38ecd61e24669944eadb3e4da1009eb0, type: 2}
+    - {fileID: 11400000, guid: f7b16bc944533eb43b49e0373498bea4, type: 2}
+    cargo: 0400000000000000
+    delay: 11
+    supply: 2
+    supplyRow: 3
+  - enemies:
+    - {fileID: 11400000, guid: 8071f6b354bee044492c37a274633102, type: 2}
+    - {fileID: 11400000, guid: ab8c2e1492053ab43a0f4f7f7657a24c, type: 2}
+    - {fileID: 11400000, guid: f7b16bc944533eb43b49e0373498bea4, type: 2}
+    cargo: 000000000200000000000000
+    delay: 13
+    supply: 1
+    supplyRow: 2
+  - enemies:
+    - {fileID: 11400000, guid: 7438cab42a2322642bf81e6fde99cd45, type: 2}
+    - {fileID: 11400000, guid: fb7bf0f38acb83e48b13b3d65c9606c2, type: 2}
+    cargo: 0100000006000000
+    delay: 16
+    supply: 0
+    supplyRow: 3
+  - enemies:
+    - {fileID: 11400000, guid: f7b16bc944533eb43b49e0373498bea4, type: 2}
+    - {fileID: 11400000, guid: f7b16bc944533eb43b49e0373498bea4, type: 2}
+    - {fileID: 11400000, guid: ab8c2e1492053ab43a0f4f7f7657a24c, type: 2}
+    cargo: 020000000100000000000000
+    delay: 17
+    supply: 2
+    supplyRow: 2
+  - enemies:
+    - {fileID: 11400000, guid: 8071f6b354bee044492c37a274633102, type: 2}
+    - {fileID: 11400000, guid: 38ecd61e24669944eadb3e4da1009eb0, type: 2}
+    cargo: 0000000005000000
+    delay: 17
+    supply: 1
+    supplyRow: 3
+  - enemies:
+    - {fileID: 11400000, guid: fb7bf0f38acb83e48b13b3d65c9606c2, type: 2}
+    - {fileID: 11400000, guid: f7b16bc944533eb43b49e0373498bea4, type: 2}
+    cargo: 0000000004000000
+    delay: 19
+    supply: 2
+    supplyRow: 2
+  - enemies:
+    - {fileID: 11400000, guid: ab8c2e1492053ab43a0f4f7f7657a24c, type: 2}
+    - {fileID: 11400000, guid: a161c7bf168c19548a7177de5ba6e022, type: 2}
+    - {fileID: 11400000, guid: fb7bf0f38acb83e48b13b3d65c9606c2, type: 2}
+    cargo: 050000000100000002000000
+    delay: 21
+    supply: 1
+    supplyRow: 3
+  spacing: 3
+  wavesPerBreak: 3
+  breakSeconds: 15
+  idleSeconds: 10

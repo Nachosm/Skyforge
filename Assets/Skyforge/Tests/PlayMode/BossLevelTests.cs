@@ -13,6 +13,8 @@ namespace Skyforge.Tests
     {
         private const int RaiderLevel = 7;
         private const int LeviathanLevel = 23;
+        private const int WitchLevel = 31;
+        private const int ForestLevel = 27;
         private const int GatekeeperLevel = 15;
         private const int LaserLevel = 12;
         private const int MagnetLevel = 11;
@@ -37,7 +39,7 @@ namespace Skyforge.Tests
         }
 
         [UnityTest]
-        public IEnumerator FleeingShip_IsVisibleAndShootsWithAWarning([Values(RaiderLevel, GatekeeperLevel, LeviathanLevel)] int level)
+        public IEnumerator FleeingShip_IsVisibleAndShootsWithAWarning([Values(RaiderLevel, GatekeeperLevel, LeviathanLevel, WitchLevel)] int level)
         {
             yield return Open(level);
             Assert.That(boss.IsShipVisible);
@@ -113,6 +115,33 @@ namespace Skyforge.Tests
             yield return null;
             Assert.That(boss.IsShieldVisible, Is.False);
             Assert.That(Object.FindFirstObjectByType<CaptainView>().Message, Does.Contain("shield is down"));
+        }
+
+        [UnityTest]
+        public IEnumerator Witch_VanishesAndReturnsAtAnotherAltitude()
+        {
+            yield return Open(WitchLevel);
+            BattleUnit witch = SpawnBoss();
+            float before = witch.Height;
+            Time.timeScale = 5f;
+            yield return new WaitUntil(() => witch.IsEthereal);
+            yield return null;
+            Assert.That(Object.FindFirstObjectByType<EnemyLabels>().Texts, Has.Member("Vanished!"));
+            yield return new WaitUntil(() => !witch.IsEthereal);
+            Assert.That(witch.Height, Is.Not.EqualTo(before).Within(0.5f));
+        }
+
+        [UnityTest]
+        public IEnumerator Forest_PutsShipsToSleepAndUsesTheCloudGalleon()
+        {
+            yield return Open(ForestLevel);
+            Assert.That(GameObject.Find("CloudGalleon"), Is.Not.Null);
+            Assert.That(GameObject.Find("Mothership"), Is.Null);
+            Assert.That(GameObject.Find("MagicSky"), Is.Not.Null);
+            Assert.That(GameObject.Find("Wormhole"), Is.Null);
+            Time.timeScale = 5f;
+            yield return new WaitUntil(() => battle.Simulation.OwnSpeedFactor < 1f);
+            yield return new WaitUntil(() => battle.Simulation.OwnSpeedFactor >= 1f);
         }
 
         [UnityTest]

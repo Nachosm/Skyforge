@@ -13,13 +13,13 @@ namespace Skyforge.Tests
         public void Chapters_GoFromTheGroundThroughTheStationsToTheWormhole()
         {
             LevelList list = Levels();
-            Assert.That(list.Chapters.Select(chapter => chapter.Levels.Count), Is.EqualTo(new[] { 8, 8, 8 }));
+            Assert.That(list.Chapters.Select(chapter => chapter.Levels.Count), Is.EqualTo(new[] { 8, 8, 8, 8 }));
             Assert.That(list.Chapters[0].Levels.All(level => level.HasGround));
             Assert.That(list.Chapters[1].Levels.Select(level => level.HasGround), Has.Member(true).And.Member(false));
-            Assert.That(list.Chapters[2].Levels.Any(level => level.HasGround), Is.False);
+            Assert.That(list.Chapters.Skip(2).SelectMany(chapter => chapter.Levels).Any(level => level.HasGround), Is.False);
             Assert.That(
                 list.Chapters.Select(chapter => chapter.Levels.Select(level => level.Scenery).Distinct().Single()),
-                Is.EqualTo(new[] { Scenery.Planet, Scenery.Station, Scenery.Wormhole }));
+                Is.EqualTo(new[] { Scenery.Planet, Scenery.Station, Scenery.Wormhole, Scenery.Magic }));
             Assert.That(list.Levels, Is.Unique);
             Assert.That(list.Levels.Count, Is.EqualTo(GameSession.MaxLevels), "minden pálya haladása menthető");
             Assert.That(list.Chapters.Select(chapter => chapter.DisplayName), Is.Unique.And.All.Not.Empty);
@@ -42,7 +42,7 @@ namespace Skyforge.Tests
             Assert.That(list.FirstLevelOf(0), Is.EqualTo(0));
             Assert.That(list.FirstLevelOf(1), Is.EqualTo(8));
             Assert.That(new[] { 0, 7, 8, 15, 16, 23 }.Select(list.ChapterOf), Is.EqualTo(new[] { 0, 0, 1, 1, 2, 2 }));
-            Assert.That(Enumerable.Range(0, 24).Where(list.IsLastOfChapter), Is.EqualTo(new[] { 7, 15, 23 }));
+            Assert.That(Enumerable.Range(0, 32).Where(list.IsLastOfChapter), Is.EqualTo(new[] { 7, 15, 23, 31 }));
         }
     }
 }

@@ -1,0 +1,80 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8fe9137c00ce3704485582a8bda43f72, type: 3}
+  m_Name: Level30
+  m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.LevelDefinition
+  displayName:
+    english: The Dragon's Nest
+    hungarian: "A s\xE1rk\xE1nyf\xE9szek"
+  description:
+    english: 'Hot air rises from the nest and lifts your ships.
+
+      The dragons
+      like it that way.'
+    hungarian: "A f\xE9szekb\u0151l forr\xF3 leveg\u0151 sz\xE1ll fel, \xE9s megemeli
+      a haj\xF3idat.\nA s\xE1rk\xE1nyok \xEDgy szeretik."
+  plan: {fileID: 11400000, guid: 7dfce6ef2bdda2440b338b185b150715, type: 2}
+  advice:
+    english: Dragons fly at altitudes 3 and 4 and are very heavy. Dragon scale is
+      the best answer to dragons.
+    hungarian: "A s\xE1rk\xE1nyok a 3\u20134. szinten rep\xFClnek, \xE9s nagyon nehezek.
+      A s\xE1rk\xE1ny ellen s\xE1rk\xE1nypikkely a legjobb."
+  parts:
+  - {fileID: 11400000, guid: d32188ea02dd3744ca6eba4a6a1f5655, type: 2}
+  - {fileID: 11400000, guid: 0d28cf7f064316649a38ea70bdd03a6b, type: 2}
+  - {fileID: 11400000, guid: 385e66ff344c3b14bb5cc232b415aac6, type: 2}
+  - {fileID: 11400000, guid: b09cb20343f8c124287efaeb7ac19b65, type: 2}
+  - {fileID: 11400000, guid: 86066c40e523c154c83fc3cb51c6cd30, type: 2}
+  - {fileID: 11400000, guid: 50c85a971b9fc394ab5e9c891f3704c4, type: 2}
+  - {fileID: 11400000, guid: d41474e6fea92bf4abff724433f694c9, type: 2}
+  blueprints:
+  - {fileID: 11400000, guid: 42702a1d2a518c24b90bbf82d2da4ffa, type: 2}
+  - {fileID: 11400000, guid: 4170f00ed298049439b73311b99f79a4, type: 2}
+  difficulty: 4
+  hasGround: 0
+  startPace: 0.46
+  finalPace: 0.65
+  bossProjectile: {fileID: 0}
+  shotInterval: 7
+  shotRows: 0200000004000000010000000300000005000000
+  distantBoss: {fileID: 0}
+  riftColumns: 
+  fightProjectile: {fileID: 0}
+  fightShotInterval: 5
+  escorts: []
+  escortCargo: 
+  escortInterval: 8
+  maxEscorts: 3
+  gravityPull: -2
+  gravityInterval: 16
+  gravityDuration: 5
+  bossAltitudes: 00000000020000000100000003000000
+  gateColumns: 
+  gateRows: 
+  gateHeight: 2
+  gateInterval: 11
+  gateDuration: 4
+  sleepInterval: 0
+  sleepDuration: 4
+  vanishInterval: 0
+  vanishDuration: 3
+  introLine: 49
+  bossLine: 52
+  picture: {fileID: 2800000, guid: 4af71ce8358783d49bda78cf74faa1c5, type: 3}
+  mapIcon: {fileID: 2100000, guid: fc3766dd0ffbf38499985c05272e4e9e, type: 2}
+  scenery: 3
+  music:
+  - {fileID: 8300000, guid: 0f7645eef38d7c0b5e754ed032947761, type: 3}
+  - {fileID: 8300000, guid: 8d06635115a083fcc9229c0b2cbfb2af, type: 3}
+  - {fileID: 8300000, guid: 416a99e7bb8d8063608db6be3e750de9, type: 3}
+  skyColor: {r: 0.07, g: 0.04, b: 0.18, a: 1}
+  backgroundTint: {r: 1.15, g: 0.72, b: 0.66, a: 1}

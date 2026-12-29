@@ -230,11 +230,17 @@ namespace Skyforge.Game
         private static string DescribeHazards(LevelDefinition level)
         {
             var hazards = new List<string>();
+            bool isMagic = level.Toolkit == Toolkit.Magic;
             if (!level.HasGround) hazards.Add(Localization.Text("no ground", "nincs talaj"));
             if (level.HasShots) hazards.Add(level.RiftColumns.Count > 0
                 ? Localization.Text("shots from rifts", "lövések hasadékokból")
-                : Localization.Text("ion cannon", "ionágyú"));
-            if (level.HasLaserGates) hazards.Add(Localization.Text("laser gates", "lézerkapuk"));
+                : isMagic
+                    ? Localization.Text("enemy missiles", "ellenséges lövedékek")
+                    : Localization.Text("ion cannon", "ionágyú"));
+            if (level.HasLaserGates) hazards.Add(isMagic
+                ? Localization.Text("lightning", "villámok")
+                : Localization.Text("laser gates", "lézerkapuk"));
+            if (level.HasSleepSpells) hazards.Add(Localization.Text("sleeping spells", "altató bűbájok"));
             if (level.GravityPull > 0) hazards.Add(level.HasGround
                 ? Localization.Text("magnetic floor", "mágneses padló")
                 : Localization.Text("gravity waves", "gravitációs hullámok"));

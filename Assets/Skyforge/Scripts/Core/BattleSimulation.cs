@@ -35,6 +35,9 @@ namespace Skyforge.Core
         /// <summary>Most ennyi szinttel húzza lejjebb a gravitáció a saját egységeket; a negatív érték emeli.</summary>
         public float GravityPull { get; set; }
 
+        /// <summary>A saját egységek végsebességének szorzója; az altató bűbáj csökkenti.</summary>
+        public float OwnSpeedFactor { get; set; } = 1f;
+
         /// <summary>A most bekapcsolt lézerkapu; null, ha nincs.</summary>
         public LaserBeam? Laser { get; set; }
 
@@ -92,7 +95,10 @@ namespace Skyforge.Core
         /// </summary>
         public BattleSimulation Clone()
         {
-            var clone = new BattleSimulation(null, HasGround) { stepCount = stepCount, GravityPull = GravityPull, Laser = Laser };
+            var clone = new BattleSimulation(null, HasGround)
+            {
+                stepCount = stepCount, GravityPull = GravityPull, Laser = Laser, OwnSpeedFactor = OwnSpeedFactor
+            };
             foreach (BattleUnit unit in units)
             {
                 clone.Add(unit.Clone());
@@ -155,7 +161,10 @@ namespace Skyforge.Core
         }
 
         private void StepUnit(BattleUnit unit) =>
-            unit.Step(GameRules.FixedTimeStep, IsPulled(unit) ? GravityPull : 0f);
+            unit.Step(GameRules.FixedTimeStep, IsPulled(unit) ? GravityPull : 0f, IsSlowed(unit) ? OwnSpeedFactor : 1f);
+
+        private static bool IsSlowed(BattleUnit unit) =>
+            unit.Heading == Heading.Right && !unit.Structure.Has(PartTrait.Awake);
 
         private static bool IsPulled(BattleUnit unit) =>
             unit.Heading == Heading.Right && !unit.Structure.Has(PartTrait.Stabilizer);
@@ -244,6 +253,11 @@ namespace Skyforge.Core
             {
                 for (int j = i + 1; j < units.Count; j++)
                 {
+                    if (units[i].IsEthereal || units[j].IsEthereal)
+                    {
+                        continue;
+                    }
+
                     bool areAllies = units[i].Heading == units[j].Heading;
                     if (areAllies && (units[i].PassesThroughAllies || units[j].PassesThroughAllies))
                     {

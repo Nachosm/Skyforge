@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1572b0488289c574597d75ca578cfd45, type: 3}
+  m_Name: OakHull
+  m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.PartDefinition
+  displayName:
+    english: Oak hull
+    hungarian: "T\xF6lgyfa pal\xE1nk"
+  type: 4
+  visualId: oak_hull
+  toolkit: 1
+  unlockLevel: 25
+  upgrade: {fileID: 11400000, guid: 740206825c3c6464d8f03e9e005cdef7, type: 2}
+  trait: 0
+  weight: 4
+  mass: 5
+  speed: 0
+  attack: 2
+  loadCapacity: 40
+  durability: 38
+  cooldown: 4
