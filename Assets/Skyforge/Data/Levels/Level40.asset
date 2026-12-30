@@ -16,12 +16,13 @@ MonoBehaviour:
     english: The Most Wanted
     hungarian: "A k\xF6r\xF6z\xF6tt"
   description:
-    english: 'Baron Chrome flees in his flying limousine.
+    english: 'Baron Chrome, who attacked the free planets, flees in his limousine.
 
-      He shoots, calls
-      his gang and hides behind holograms.'
-    hungarian: "Kr\xF3m b\xE1r\xF3 a rep\xFCl\u0151 limuzinj\xE1n menek\xFCl.\nL\u0151,
-      h\xEDvja a band\xE1j\xE1t, \xE9s hologramok m\xF6g\xE9 b\xFAjik."
+      He
+      shoots, calls his gang and hides behind holograms.'
+    hungarian: "Kr\xF3m b\xE1r\xF3, a szabad bolyg\xF3k t\xE1mad\xF3ja a limuzinj\xE1n
+      menek\xFCl.\nL\u0151, h\xEDvja a band\xE1j\xE1t, \xE9s hologramok m\xF6g\xE9
+      b\xFAjik."
   plan: {fileID: 11400000, guid: 489a3951b52f0854cb9a289ff0fbe401, type: 2}
   advice:
     english: Break the safe in the middle of the limousine. After every hologram
@@ -77,8 +78,10 @@ MonoBehaviour:
   bossLine: 64
   victoryLine: 67
   epilogue:
-    english: Baron Chrome is behind bars, and the city is free again.
-    hungarian: "Kr\xF3m b\xE1r\xF3 r\xE1cs m\xF6g\xF6tt van, a v\xE1ros \xFAjra szabad."
+    english: The Baron who attacked the free planets is behind bars, and the captain
+      is no longer wanted.
+    hungarian: "R\xE1cs m\xF6g\xF6tt a B\xE1r\xF3, aki megt\xE1madta a szabad bolyg\xF3kat,
+      a kapit\xE1nyt pedig t\xF6bb\xE9 nem k\xF6r\xF6zik."
   opensPortalHome: 0
   picture: {fileID: 2800000, guid: 2871d4e103d8cc94185aa1d3fa2cf679, type: 3}
   mapIcon: {fileID: 2100000, guid: 789035dda688c0944bacb58649731133, type: 2}

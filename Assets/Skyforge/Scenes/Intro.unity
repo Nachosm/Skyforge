@@ -4384,39 +4384,41 @@ MonoBehaviour:
   shots:
   - stage: {fileID: 1323912211}
     text:
-      english: 'This was our world: wide roads, bright cities, and a quiet sky.'
-      hungarian: "Ez volt a mi vil\xE1gunk: sz\xE9les utak, f\xE9nyes v\xE1rosok
-        \xE9s csendes \xE9g."
+      english: 'These were free worlds: deserts, ice moons and bright cities, many
+        planets under one quiet sky.'
+      hungarian: "Ezek szabad vil\xE1gok voltak: sivatagok, j\xE9gholdak, f\xE9nyes
+        v\xE1rosok, sok bolyg\xF3 egyetlen csendes \xE9g alatt."
     englishClip: {fileID: 8300000, guid: 6e7d28b3287f7923bd6eca3de7fc01d4, type: 3}
     hungarianClip: {fileID: 8300000, guid: 6b089baf16c890e276a794a50c4705dc, type: 3}
   - stage: {fileID: 1177426514}
     text:
-      english: Then the raiders came. They took the sky, and our cities fell dark,
-        one by one.
-      hungarian: "Azt\xE1n j\xF6ttek a fosztogat\xF3k. Elfoglalt\xE1k az eget, \xE9s
-        a v\xE1rosaink sorra els\xF6t\xE9t\xFCltek."
+      english: Then Baron Chrome sent his raiders to take them all, planet by planet.
+      hungarian: "Azt\xE1n Kr\xF3m b\xE1r\xF3 r\xE1juk k\xFCldte a fosztogat\xF3it,
+        hogy bolyg\xF3r\xF3l bolyg\xF3ra mindet elfoglalja."
     englishClip: {fileID: 8300000, guid: 9aac9adb5d559ba608080682493e7824, type: 3}
     hungarianClip: {fileID: 8300000, guid: bd9c0a6c795366f08f4627ede0d22883, type: 3}
   - stage: {fileID: 1419574812}
     text:
-      english: 'But one ship got away: the Skyforge, a flying workshop.'
-      hungarian: "De egy haj\xF3 megmenek\xFClt: a Skyforge, a rep\xFCl\u0151 m\u0171hely."
+      english: I am a mercenary, and there is a price on my head too. This is my
+        ship, the Skyforge.
+      hungarian: "Zsoldos vagyok, \xE9s az \xE9n fejemen is v\xE9rd\xEDj van. Ez
+        a haj\xF3m, a Skyforge."
     englishClip: {fileID: 8300000, guid: c2d15b2728e861222be23cd50cfe029c, type: 3}
     hungarianClip: {fileID: 8300000, guid: 6e2cbef230eb7ef0ca902f6d0721f13e, type: 3}
   - stage: {fileID: 1796680697}
     text:
-      english: 'On board, we build fighting machines out of anything: wheels, drills,
-        rockets and scrap.'
-      hungarian: "A fed\xE9lzet\xE9n b\xE1rmib\u0151l harci g\xE9pet \xE9p\xEDt\xFCnk:
-        ker\xE9kb\u0151l, f\xFAr\xF3b\xF3l, rak\xE9t\xE1b\xF3l, \xF3cskavasb\xF3l."
+      english: The Baron is my biggest job yet. To catch him, I need machines, built
+        out of anything we find.
+      hungarian: "A B\xE1r\xF3 \xE9letem legnagyobb megb\xEDz\xE1sa. Hogy elkapjam,
+        g\xE9pek kellenek, b\xE1rmib\u0151l, amit tal\xE1lunk."
     englishClip: {fileID: 8300000, guid: 215a56a1c0b3516ee8c28180b5a0592e, type: 3}
     hungarianClip: {fileID: 8300000, guid: 7f9d6233047cd8575ddacf8eb38afe65, type: 3}
   - stage: {fileID: 2142239811}
     text:
-      english: Beyond the wormhole lies the great city, our last hope. The road starts
-        here, commander, with you.
-      hungarian: "A f\xE9reglyukon t\xFAl v\xE1r a nagyv\xE1ros, az utols\xF3 rem\xE9ny\xFCnk.
-        Az \xFAt itt kezd\u0151dik, parancsnok, veled."
+      english: His trail leads across these planets, and through the wormhole to
+        the great city. You build, engineer. I hunt.
+      hungarian: "A nyoma ezeken a bolyg\xF3kon \xE1t vezet, majd a f\xE9reglyukon
+        kereszt\xFCl a nagyv\xE1rosba. Te \xE9p\xEDtesz, m\xE9rn\xF6k. \xC9n vad\xE1szom."
     englishClip: {fileID: 8300000, guid: 93a20bc6de2d09483fdf3707d7d1819a, type: 3}
     hungarianClip: {fileID: 8300000, guid: 32cac7f9075a9c7168d589ccf87355c3, type: 3}
   controls: {fileID: -944628639613478452, guid: 81f1cbaaf3e201d4aa06f7433c2ba639, type: 3}

@@ -90,7 +90,16 @@ namespace Skyforge.Game
         PrologueSlots,
         PrologueCrate,
         PrologueExam,
-        PrologueDone
+        PrologueDone,
+        RedDesertIntro,
+        SteelPlanetIntro,
+        IceMoonIntro,
+        StormBeltIntro,
+        ToxicSwampIntro,
+        AsteroidIntro,
+        PartnerFound,
+        BlockadeBroken,
+        WaveCleared
     }
 
     /// <summary>A kapitány kimondott és kiírt üzenetei a csata állásáról.</summary>
@@ -114,6 +123,7 @@ namespace Skyforge.Game
         private const float CriticalHealth = 0.4f;
         private const float NodAngle = 2f;
         private const float SpeechDelay = 0.4f;
+        private const float SecondsForPraise = 5f;
         private const int BreakLineCount = CaptainLine.Break3 - CaptainLine.Break1 + 1;
 
         [SerializeField] private BattleRunner battle;
@@ -127,7 +137,10 @@ namespace Skyforge.Game
         [Tooltip("Egy helyzethez több mondat is tartozhat; ezek váltakoznak.")]
         [SerializeField] private Entry[] entries;
 
-        private readonly Dictionary<CaptainLine, int> lastVariants = new Dictionary<CaptainLine, int>();
+        // Pályák között is megmarad, hogy ne mindig ugyanazokkal a mondatokkal kezdődjön elölről.
+        private static readonly Dictionary<CaptainLine, List<int>> Unheard = new Dictionary<CaptainLine, List<int>>();
+        private static readonly Dictionary<CaptainLine, int> LastVariants = new Dictionary<CaptainLine, int>();
+
         private float messageTime;
         private float alarmTime;
         private float lastHealth = Mothership.MaxHealth;
@@ -135,6 +148,7 @@ namespace Skyforge.Game
         private Cargo breakthroughCargo;
         private WavePhase lastPhase;
         private bool hasReportedEnd;
+        private bool hadEnemies;
 
         public string Message { get; private set; }
         public bool IsSpeaking => voice.isPlaying;
@@ -148,6 +162,9 @@ namespace Skyforge.Game
             alarmTime -= Time.deltaTime;
             float health = battle.Simulation.Mothership.Health;
             WavePhase phase = spawner.Schedule.Phase;
+            bool hasEnemies = battle.Simulation.Units.Any(unit => unit.IsEscort);
+            bool isCleared = hadEnemies && !hasEnemies && !spawner.Schedule.IsWaveArriving;
+            hadEnemies = hasEnemies;
 
             if (battle.IsOver)
             {
@@ -167,6 +184,11 @@ namespace Skyforge.Game
             {
                 int index = (spawner.Schedule.BreakNumber - 1) % BreakLineCount;
                 Say(CaptainLine.Break1 + index);
+            }
+            else if (isCleared && phase == WavePhase.Countdown && !battle.IsPrologue && alarmTime <= 0f &&
+                messageTime <= ReadingSeconds && spawner.SecondsUntilNextWave > SecondsForPraise)
+            {
+                Say(CaptainLine.WaveCleared);
             }
             else if (forecast.IsWarning && announcedWave != spawner.Schedule.NextWaveNumber &&
                 alarmTime <= 0f && messageTime <= ReadingSeconds)
@@ -273,17 +295,27 @@ namespace Skyforge.Game
             voice.PlayDelayed(SpeechDelay);
         }
 
-        /// <summary>Véletlen mondat a helyzethez, de kétszer egymás után nem ugyanaz.</summary>
+        /// <summary>
+        /// Véletlen mondat a helyzethez. Egyik sem ismétlődik, amíg a többi el nem hangzott, és
+        /// kétszer egymás után sem jön ugyanaz.
+        /// </summary>
         private Entry ChooseVariant(CaptainLine line)
         {
             Entry[] variants = entries.Where(candidate => candidate.line == line).ToArray();
-            int index = UnityEngine.Random.Range(0, variants.Length);
-            if (lastVariants.TryGetValue(line, out int last) && index == last)
+            if (!Unheard.TryGetValue(line, out List<int> left) || left.Count == 0)
             {
-                index = (index + 1) % variants.Length;
+                left = Enumerable.Range(0, variants.Length).ToList();
+                if (variants.Length > 1 && LastVariants.TryGetValue(line, out int last))
+                {
+                    left.Remove(last);
+                }
+
+                Unheard[line] = left;
             }
 
-            lastVariants[line] = index;
+            int index = left[UnityEngine.Random.Range(0, left.Count)];
+            left.Remove(index);
+            LastVariants[line] = index;
             return variants[index];
         }
 

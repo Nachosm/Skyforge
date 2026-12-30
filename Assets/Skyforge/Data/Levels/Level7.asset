@@ -16,8 +16,12 @@ MonoBehaviour:
     english: Asteroid Belt
     hungarian: "Aszteroida\xF6v"
   description:
-    english: The fastest fleets so far, between drifting rocks.
-    hungarian: "Az eddigi leggyorsabb flott\xE1k, sodr\xF3d\xF3 szikl\xE1k k\xF6z\xF6tt."
+    english: 'Behind the last planet: the fastest fleets so far,
+
+      between drifting
+      rocks.'
+    hungarian: "Az utols\xF3 bolyg\xF3 m\xF6g\xF6tt: az eddigi leggyorsabb flott\xE1k,\nsodr\xF3d\xF3
+      szikl\xE1k k\xF6z\xF6tt."
   plan: {fileID: 11400000, guid: 31e5b6316a58a9248ae66f2ff609de6b, type: 2}
   advice:
     english: Darts and drones at altitude 3 to 6. Bring your own drone and lasers.
@@ -58,8 +62,19 @@ MonoBehaviour:
   gateHeight: 2
   gateInterval: 11
   gateDuration: 4
-  introLine: 0
+  laneRows: 
+  laneInterval: 18
+  sleepInterval: 0
+  sleepDuration: 4
+  vanishInterval: 0
+  vanishDuration: 3
+  introLine: 87
   bossLine: 20
+  victoryLine: 11
+  epilogue:
+    english: 
+    hungarian: 
+  opensPortalHome: 0
   picture: {fileID: 2800000, guid: 5050008fd6a7d384f91e9e5cf7371ed4, type: 3}
   mapIcon: {fileID: 2100000, guid: e73b7e98ed4e79841a6cb39f44be57d1, type: 2}
   scenery: 0

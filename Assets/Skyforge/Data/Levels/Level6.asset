@@ -16,12 +16,12 @@ MonoBehaviour:
     english: Toxic Swamp
     hungarian: "M\xE9rgez\u0151 mocs\xE1r"
   description:
-    english: 'Walking fortresses wade through the poison,
+    english: 'A poisonous planet. Walking fortresses wade through it,
 
-      and drones circle
-      above them.'
-    hungarian: "J\xE1r\xF3 er\u0151d\xF6k g\xE1zolnak a m\xE9rgez\u0151 l\xE1pban,\nf\xF6l\xF6tt\xFCk
-      dr\xF3nok k\xF6r\xF6znek."
+      and
+      drones circle above them.'
+    hungarian: "M\xE9rgez\u0151 bolyg\xF3. J\xE1r\xF3 er\u0151d\xF6k g\xE1zolnak
+      a l\xE1pban,\nf\xF6l\xF6tt\xFCk dr\xF3nok k\xF6r\xF6znek."
   plan: {fileID: 11400000, guid: 865c6211362107c48a61133261d5ef21, type: 2}
   advice:
     english: Heavy walkers below, drones above. Your own walkers and grinders hold
@@ -63,8 +63,19 @@ MonoBehaviour:
   gateHeight: 2
   gateInterval: 11
   gateDuration: 4
-  introLine: 0
+  laneRows: 
+  laneInterval: 18
+  sleepInterval: 0
+  sleepDuration: 4
+  vanishInterval: 0
+  vanishDuration: 3
+  introLine: 86
   bossLine: 20
+  victoryLine: 11
+  epilogue:
+    english: 
+    hungarian: 
+  opensPortalHome: 0
   picture: {fileID: 2800000, guid: 3900f513a98f35542be67334fe4f84da, type: 3}
   mapIcon: {fileID: 2100000, guid: 3b3fd13cb0d0f5d4ca67183038b9c218, type: 2}
   scenery: 0

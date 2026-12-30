@@ -67,6 +67,32 @@ namespace Skyforge.Tests
             Assert.That(lines.Count, Is.EqualTo(System.Enum.GetValues(typeof(CaptainLine)).Length));
         }
 
+        [TestCase(CaptainLine.WarningGround, 5)]
+        [TestCase(CaptainLine.WarningAir, 5)]
+        [TestCase(CaptainLine.WarningBoth, 5)]
+        [TestCase(CaptainLine.Breakthrough, 6)]
+        [TestCase(CaptainLine.Critical, 4)]
+        [TestCase(CaptainLine.PerfectBuild, 4)]
+        [TestCase(CaptainLine.WaveCleared, 5)]
+        [TestCase(CaptainLine.LastWave, 3)]
+        [TestCase(CaptainLine.SupplyIncoming, 3)]
+        public void Captain_HasManyLinesForFrequentEvents(CaptainLine line, int count)
+        {
+            var captain = new UnityEditor.SerializedObject(Object.FindFirstObjectByType<CaptainView>());
+            UnityEditor.SerializedProperty entries = captain.FindProperty("entries");
+            var texts = new System.Collections.Generic.HashSet<string>();
+            for (int i = 0; i < entries.arraySize; i++)
+            {
+                UnityEditor.SerializedProperty entry = entries.GetArrayElementAtIndex(i);
+                if (entry.FindPropertyRelative("line").intValue == (int)line)
+                {
+                    texts.Add(entry.FindPropertyRelative("text.english").stringValue);
+                }
+            }
+
+            Assert.That(texts.Count, Is.EqualTo(count));
+        }
+
         [Test]
         public void Palette_FillsItsArea()
         {

@@ -16,12 +16,12 @@ MonoBehaviour:
     english: Storm Belt
     hungarian: "Vihar\xF6v"
   description:
-    english: 'Air fleets, and the Colossus at the end.
+    english: 'The planet of endless storms. Air fleets, and the Colossus
 
-      You will need everything
-      you have learned.'
-    hungarian: "L\xE9gi flott\xE1k, a v\xE9g\xE9n a Kolosszus.\nMindenre sz\xFCks\xE9ged
-      lesz, amit tanult\xE1l."
+      at
+      the end. You will need everything you have learned.'
+    hungarian: "Az \xF6r\xF6k viharok bolyg\xF3ja. L\xE9gi flott\xE1k, a v\xE9g\xE9n
+      a Kolosszus.\nMindenre sz\xFCks\xE9ged lesz, amit tanult\xE1l."
   plan: {fileID: 11400000, guid: 8dd3518de4c7f3046842274cc827b508, type: 2}
   advice:
     english: Mostly air fleets at altitude 4 to 6. Bring propellers and the new battle
@@ -63,8 +63,19 @@ MonoBehaviour:
   gateHeight: 2
   gateInterval: 11
   gateDuration: 4
-  introLine: 0
+  laneRows: 
+  laneInterval: 18
+  sleepInterval: 0
+  sleepDuration: 4
+  vanishInterval: 0
+  vanishDuration: 3
+  introLine: 85
   bossLine: 20
+  victoryLine: 11
+  epilogue:
+    english: 
+    hungarian: 
+  opensPortalHome: 0
   picture: {fileID: 2800000, guid: d62dcdba61ad7ed4fabce6bf8a70ac4b, type: 3}
   mapIcon: {fileID: 2100000, guid: d7c895493a5df204fa308b9bc1d2044e, type: 2}
   scenery: 0

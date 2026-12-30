@@ -16,12 +16,12 @@ MonoBehaviour:
     english: The Gatekeeper
     hungarian: "A Kapu\u0151r"
   description:
-    english: 'The last station guards the wormhole itself.
+    english: 'The last station guards the wormhole itself, with a warrant for
 
-      Its core hides
-      behind a shield.'
-    hungarian: "Az utols\xF3 \xE1llom\xE1s mag\xE1t a f\xE9reglyukat \u0151rzi.\nA
-      magj\xE1t pajzs rejti."
+      the
+      captain. Its core hides behind a shield.'
+    hungarian: "Az utols\xF3 \xE1llom\xE1s mag\xE1t a f\xE9reglyukat \u0151rzi, \xE9s
+      elfogat\xF3parancsa\nvan a kapit\xE1ny ellen. A magj\xE1t pajzs rejti."
   plan: {fileID: 11400000, guid: 68cd8b074bd90e0498b1ca607be792b7, type: 2}
   advice:
     english: Destroy the generators at altitudes 1 and 5, then hit the core at altitude
@@ -67,8 +67,20 @@ MonoBehaviour:
   gateHeight: 2
   gateInterval: 13
   gateDuration: 4
+  laneRows: 
+  laneInterval: 18
+  sleepInterval: 0
+  sleepDuration: 4
+  vanishInterval: 0
+  vanishDuration: 3
   introLine: 40
   bossLine: 41
+  victoryLine: 89
+  epilogue:
+    english: The blockade is broken. The trail of the Baron leads into the wormhole.
+    hungarian: "\xC1tt\xF6rt\xFCk a blok\xE1dot. A B\xE1r\xF3 nyoma a f\xE9reglyukba
+      vezet."
+  opensPortalHome: 0
   picture: {fileID: 2800000, guid: 0678538a8ae355d4383ddd65c1647f03, type: 3}
   mapIcon: {fileID: 2100000, guid: 8643deaf2fbc97d40b6413dbcedebaad, type: 2}
   scenery: 2

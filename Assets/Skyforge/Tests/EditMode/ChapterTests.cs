@@ -37,6 +37,17 @@ namespace Skyforge.Tests
         }
 
         [Test]
+        public void Story_IsToldFromLevelToLevel()
+        {
+            LevelList list = Levels();
+            Assert.That(list.Levels.Select(level => level.IntroLine), Is.Unique, "minden pályának saját nyitómondata van");
+            Assert.That(list.Levels[7].VictoryLine, Is.EqualTo(CaptainLine.PartnerFound));
+            Assert.That(list.Levels[15].VictoryLine, Is.EqualTo(CaptainLine.BlockadeBroken));
+            Assert.That(list.Levels[39].VictoryLine, Is.EqualTo(CaptainLine.BaronCaught));
+            Assert.That(new[] { 7, 15, 31, 39 }.Select(index => list.Levels[index].Epilogue), Is.All.Not.Empty);
+        }
+
+        [Test]
         public void LevelNumbers_RunThroughTheChapters()
         {
             LevelList list = Levels();

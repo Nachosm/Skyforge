@@ -14,15 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.LevelList
   chapters:
   - displayName:
-      english: On Solid Ground
-      hungarian: "Szil\xE1rd talajon"
+      english: The Free Planets
+      hungarian: "A szabad bolyg\xF3k"
     description:
-      english: 'Eight worlds with ground under the wheels.
-
-        Your workshop
-        grows with every level.'
-      hungarian: "Nyolc vil\xE1g, talajjal a kerekek alatt.\nA m\u0171helyed minden
-        p\xE1ly\xE1val fejl\u0151dik."
+      english: Many planets, one villain. Our mercenary captain hunts the Baron who
+        wants to seize them.
+      hungarian: "Sok bolyg\xF3, egy gonosztev\u0151. A zsoldos kapit\xE1ny a B\xE1r\xF3t
+        keresi, aki el akarja foglalni \u0151ket."
     mapIcon: {fileID: 2100000, guid: 6ba58f3fe8d1832428a33a5d8f07bad2, type: 2}
     levels:
     - {fileID: 11400000, guid: dd97a7ba15e1644419f332dfea6669dc, type: 2}
@@ -37,12 +35,10 @@ MonoBehaviour:
       english: The Blockade
       hungarian: "A blok\xE1d"
     description:
-      english: 'Giant stations guard the wormhole.
-
-        Their technology becomes
-        yours.'
-      hungarian: "\xD3ri\xE1si \xE1llom\xE1sok v\xE9dik a f\xE9reglyukat.\nA technol\xF3gi\xE1juk
-        a ti\xE9d lesz."
+      english: The captain is wanted too, so the stations will not let her pass.
+        Fight your way through.
+      hungarian: "A kapit\xE1nyt is k\xF6r\xF6zik, ez\xE9rt az \xE1llom\xE1sok nem
+        engedik \xE1t. T\xF6rj utat k\xF6z\xF6tt\xFCk!"
     mapIcon: {fileID: 2100000, guid: 352b68f41817be94db88d8af18425fbe, type: 2}
     levels:
     - {fileID: 11400000, guid: 8d717b3d5cd7fa445b096b7047fe4444, type: 2}
@@ -57,10 +53,10 @@ MonoBehaviour:
       english: Into the Wormhole
       hungarian: "A f\xE9reglyukban"
     description:
-      english: Eight levels above the abyss, on the way to the great city. The Leviathan
-        waits at the end.
-      hungarian: "Nyolc p\xE1lya a m\xE9lys\xE9g f\xF6l\xF6tt, \xFAton a nagyv\xE1ros
-        fel\xE9. A v\xE9g\xE9n a Leviat\xE1n v\xE1r."
+      english: Above the abyss, on the trail of the Baron. The Leviathan waits at
+        the end.
+      hungarian: "A m\xE9lys\xE9g f\xF6l\xF6tt, a B\xE1r\xF3 nyom\xE1ban. A v\xE9g\xE9n
+        a Leviat\xE1n v\xE1r."
     mapIcon: {fileID: 2100000, guid: 6f5e66b18c1fe2e429fbff396d01b4dc, type: 2}
     levels:
     - {fileID: 11400000, guid: 72689a6e0e30b494b805bcb29fac0de6, type: 2}
@@ -93,10 +89,10 @@ MonoBehaviour:
       english: The Great City
       hungarian: "A nagyv\xE1ros"
     description:
-      english: Home at last, in a city of flying traffic. Its most wanted criminal
-        is waiting.
-      hungarian: "V\xE9gre itthon, a rep\xFCl\u0151 forgalom v\xE1ros\xE1ban. A legkeresettebb
-        b\u0171n\xF6z\u0151je v\xE1r r\xE1nk."
+      english: Home at last. Catch the wanted Baron Chrome, who attacked the free
+        planets.
+      hungarian: "V\xE9gre itthon. Kapd el a k\xF6r\xF6z\xF6tt Kr\xF3m b\xE1r\xF3t,
+        aki megt\xE1madta a szabad bolyg\xF3kat!"
     mapIcon: {fileID: 2100000, guid: 38ca67ef24e21f4439a4295a3549502e, type: 2}
     levels:
     - {fileID: 11400000, guid: b5533675bf844384bbf8a7e8f7dcb659, type: 2}

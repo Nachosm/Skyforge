@@ -16,12 +16,12 @@ MonoBehaviour:
     english: The Skyport
     hungarian: "Az \xE9gi kik\xF6t\u0151"
   description:
-    english: 'The great city at last, where the wormhole should have taken us.
+    english: 'The great city at last, where the trail of the Baron leads.
 
-      A
+      His
       gang has taken over its skyport.'
-    hungarian: "V\xE9gre a nagyv\xE1ros, ahov\xE1 a f\xE9reglyuknak vinnie kellett
-      volna.\nAz \xE9gi kik\xF6t\u0151j\xE9t elfoglalta egy banda."
+    hungarian: "V\xE9gre a nagyv\xE1ros, ahov\xE1 a B\xE1r\xF3 nyoma vezet.\nAz \xE9gi
+      kik\xF6t\u0151t a band\xE1ja foglalta el."
   plan: {fileID: 11400000, guid: 1333a3901d0fb0c47b01afd5bc66f26e, type: 2}
   advice:
     english: Your old machines work again. The taxi engine is strong enough to lift

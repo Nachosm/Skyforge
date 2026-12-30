@@ -16,8 +16,12 @@ MonoBehaviour:
     english: Steel Planet
     hungarian: "Ac\xE9lbolyg\xF3"
   description:
-    english: Huge structures of steel, and a fort in the sky.
-    hungarian: "Hatalmas ac\xE9lszerkezetek \xE9s egy er\u0151d az \xE9gen."
+    english: 'The factory planet of the Baron: huge structures of steel,
+
+      and
+      a fort in the sky.'
+    hungarian: "A B\xE1r\xF3 gy\xE1rbolyg\xF3ja: hatalmas ac\xE9lszerkezetek\n\xE9s
+      egy er\u0151d az \xE9gen."
   plan: {fileID: 11400000, guid: 19fbaeb91f745fc4983f997c0dd2ef89, type: 2}
   advice:
     english: Tall towers and sky forts. The new battering ram breaks them, a saucer
@@ -59,8 +63,19 @@ MonoBehaviour:
   gateHeight: 2
   gateInterval: 11
   gateDuration: 4
-  introLine: 0
+  laneRows: 
+  laneInterval: 18
+  sleepInterval: 0
+  sleepDuration: 4
+  vanishInterval: 0
+  vanishDuration: 3
+  introLine: 83
   bossLine: 20
+  victoryLine: 11
+  epilogue:
+    english: 
+    hungarian: 
+  opensPortalHome: 0
   picture: {fileID: 2800000, guid: c23f1b7402793a24299aba73c833c089, type: 3}
   mapIcon: {fileID: 2100000, guid: 3c50058b5bb67874a961a94d1e6e9f1d, type: 2}
   scenery: 0

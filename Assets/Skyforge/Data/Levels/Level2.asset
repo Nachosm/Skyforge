@@ -16,12 +16,12 @@ MonoBehaviour:
     english: Red Desert
     hungarian: "V\xF6r\xF6s sivatag"
   description:
-    english: 'Armored columns roll across the red sand.
+    english: 'A desert planet. Armored columns roll across the red sand.
 
-      They are slow, but
-      hard to stop.'
-    hungarian: "P\xE1nc\xE9los oszlopok g\xF6rd\xFClnek a v\xF6r\xF6s homokon.\nLass\xFAak,
-      de neh\xE9z meg\xE1ll\xEDtani \u0151ket."
+      They
+      are slow, but hard to stop.'
+    hungarian: "Sivatagos bolyg\xF3. V\xF6r\xF6s homokj\xE1n p\xE1nc\xE9los oszlopok\ng\xF6rd\xFClnek:
+      lass\xFAak, de neh\xE9z meg\xE1ll\xEDtani \u0151ket."
   plan: {fileID: 11400000, guid: 7718a93c86259fa4ba258ce67d67add5, type: 2}
   advice:
     english: Slow, armored ground vehicles. Bring tracks, armor and a large drill.
@@ -62,8 +62,19 @@ MonoBehaviour:
   gateHeight: 2
   gateInterval: 11
   gateDuration: 4
-  introLine: 0
+  laneRows: 
+  laneInterval: 18
+  sleepInterval: 0
+  sleepDuration: 4
+  vanishInterval: 0
+  vanishDuration: 3
+  introLine: 82
   bossLine: 20
+  victoryLine: 11
+  epilogue:
+    english: 
+    hungarian: 
+  opensPortalHome: 0
   picture: {fileID: 2800000, guid: c7d1350a9073b404f8b1624bdac94783, type: 3}
   mapIcon: {fileID: 2100000, guid: 59a1dee7f30642c4092aea45758d0695, type: 2}
   scenery: 0

@@ -6897,10 +6897,10 @@ MonoBehaviour:
   entries:
   - line: 0
     text:
-      english: Good, you're awake. I fly the ship, you build the wheels. Let's not
-        swap.
-      hungarian: "J\xF3, hogy \xE9bren vagy. \xC9n vezetem a haj\xF3t, te \xE9p\xEDtesz.
-        Ne cser\xE9lj\xFCnk."
+      english: The Baron wants these planets, and I want the Baron. His raiders are
+        here, so he cannot be far.
+      hungarian: "A B\xE1r\xF3nak ezek a bolyg\xF3k kellenek, nekem a B\xE1r\xF3.
+        Itt vannak a fosztogat\xF3i, \u0151 sem lehet messze."
     englishClip: {fileID: 8300000, guid: 9dd37a93bb1c5fe4b8fa89815e0a8079, type: 3}
     hungarianClip: {fileID: 8300000, guid: 4e83ff954379267469335133450a4380, type: 3}
   - line: 1
@@ -7053,8 +7053,10 @@ MonoBehaviour:
     hungarianClip: {fileID: 8300000, guid: c1571f845906cb44db51e626b35f0d94, type: 3}
   - line: 19
     text:
-      english: That ship is running, and we are faster. Stay on her tail.
-      hungarian: "Az a haj\xF3 menek\xFCl, de mi gyorsabbak vagyunk. Maradj a nyom\xE1ban."
+      english: There is his flagship, and it is running. Today I collect my bounty.
+        Stay on its tail.
+      hungarian: "Ott a z\xE1szl\xF3shaj\xF3ja, \xE9s menek\xFCl. Ma begy\u0171jt\xF6m
+        a v\xE9rd\xEDjat. Maradj a nyom\xE1ban."
     englishClip: {fileID: 8300000, guid: d9ebf3a390e0b094882b90fd35098759, type: 3}
     hungarianClip: {fileID: 8300000, guid: 027406938fa79de448fd21b30f8c7a7d, type: 3}
   - line: 20
@@ -7065,9 +7067,9 @@ MonoBehaviour:
     hungarianClip: {fileID: 8300000, guid: 4bd91dedd92761d47a3261922b13c3b0, type: 3}
   - line: 21
     text:
-      english: We are inside the wormhole. There is no ground here. Whatever cannot
+      english: The Baron came this way. There is no ground here, and whatever cannot
         fly is lost.
-      hungarian: "A f\xE9reglyukban vagyunk. Itt nincs talaj, ami nem tud rep\xFClni,
+      hungarian: "Erre ment a B\xE1r\xF3. Itt nincs talaj, ami nem tud rep\xFClni,
         az elveszett."
     englishClip: {fileID: 8300000, guid: 5b555cb5ce44fe732d38f3cc062f1caa, type: 3}
     hungarianClip: {fileID: 8300000, guid: e5eace9dee368931fd9605100f54c663, type: 3}
@@ -7149,17 +7151,18 @@ MonoBehaviour:
     hungarianClip: {fileID: 8300000, guid: b932b02bf9d5c00aabc0b0785e77b1db, type: 3}
   - line: 33
     text:
-      english: These stations guard the wormhole. We go straight over their decks.
-      hungarian: "Ezek az \xE1llom\xE1sok v\xE9dik a f\xE9reglyukat. \xC1tmegy\xFCnk
-        a fed\xE9lzet\xFCk f\xF6l\xF6tt."
+      english: The stations guard the wormhole, and they will not let us pass. It
+        seems I am on the wanted list too.
+      hungarian: "Az \xE1llom\xE1sok \u0151rzik a f\xE9reglyukat, \xE9s nem engednek
+        \xE1t. \xDAgy l\xE1tszik, engem is k\xF6r\xF6znek."
     englishClip: {fileID: 8300000, guid: 146c1b63b61797d8f7137d8d91fda398, type: 3}
     hungarianClip: {fileID: 8300000, guid: 3f26ea07bf3e028176d57762e0ccc0c7, type: 3}
   - line: 34
     text:
-      english: Their turrets are awake. Something has to stand in front of every
-        shot.
-      hungarian: "Fel\xE9bredtek a l\xF6vegtornyaik. Minden l\xF6v\xE9s el\xE9 \xE1ll\xEDtanunk
-        kell valamit."
+      english: They read my name on the radio, and then their turrets woke up. Put
+        something in front of every shot.
+      hungarian: "Beolvast\xE1k a nevemet a r\xE1di\xF3ba, azt\xE1n fel\xE9bredtek
+        a l\xF6vegtornyaik. Minden l\xF6v\xE9s el\xE9 \xE1ll\xEDts valamit."
     englishClip: {fileID: 8300000, guid: 9eb34072df8afd4002c0e45536e9fc4c, type: 3}
     hungarianClip: {fileID: 8300000, guid: 8bcb4ba50d9c704cf9028a49746f33e7, type: 3}
   - line: 35
@@ -7190,15 +7193,18 @@ MonoBehaviour:
     hungarianClip: {fileID: 8300000, guid: 022c800c690293336adcd622144f7d92, type: 3}
   - line: 39
     text:
-      english: This is the reactor deck. Magnets, turrets, and very angry engineers.
-      hungarian: "Ez a reaktorfed\xE9lzet. M\xE1gnesek, l\xF6vegek \xE9s nagyon d\xFCh\xF6s
-        m\xE9rn\xF6k\xF6k."
+      english: The reactor deck. Magnets, turrets, and my face on every screen. Not
+        my best picture.
+      hungarian: "A reaktorfed\xE9lzet. M\xE1gnesek, l\xF6vegek, \xE9s minden k\xE9perny\u0151n
+        az arcom. Nem a legjobb k\xE9pem."
     englishClip: {fileID: 8300000, guid: 4f073fd22e337bac4088442436bef29c, type: 3}
     hungarianClip: {fileID: 8300000, guid: d9e7cfb5a60e94b0826da9ccb10bdd45, type: 3}
   - line: 40
     text:
-      english: The Gatekeeper is the last station before the wormhole.
-      hungarian: "A Kapu\u0151r az utols\xF3 \xE1llom\xE1s a f\xE9reglyuk el\u0151tt."
+      english: The Gatekeeper, the last station before the wormhole. It has orders
+        to arrest me.
+      hungarian: "A Kapu\u0151r, az utols\xF3 \xE1llom\xE1s a f\xE9reglyuk el\u0151tt.
+        Parancsa van, hogy letart\xF3ztasson."
     englishClip: {fileID: 8300000, guid: ba0fe8d8fcccdda8d89f8b9d7cb13dcd, type: 3}
     hungarianClip: {fileID: 8300000, guid: 3634325d4522e76c1ed6f4a05102ba39, type: 3}
   - line: 41
@@ -7313,10 +7319,10 @@ MonoBehaviour:
     hungarianClip: {fileID: 8300000, guid: 20f24b7d16bc540bc17121be4afc6253, type: 3}
   - line: 56
     text:
-      english: Home at last! This is the city we wanted to reach all along. But a
-        gang has taken over its skyport.
-      hungarian: "V\xE9gre itthon! Ebbe a v\xE1rosba indultunk eredetileg. De az
-        \xE9gi kik\xF6t\u0151j\xE9t elfoglalta egy banda."
+      english: Home at last, in the great city. The gang that holds the skyport belongs
+        to the Baron.
+      hungarian: "V\xE9gre itthon, a nagyv\xE1rosban. Az \xE9gi kik\xF6t\u0151t a
+        B\xE1r\xF3 band\xE1ja tartja megsz\xE1llva."
     englishClip: {fileID: 8300000, guid: 4a8b87ea46de0d0c5ea964af98ac9acb, type: 3}
     hungarianClip: {fileID: 8300000, guid: 80e5fdce31f54b58ed36aee6d0b465bc, type: 3}
   - line: 57
@@ -7337,10 +7343,10 @@ MonoBehaviour:
     hungarianClip: {fileID: 8300000, guid: 0c5b50dc599e548eca3433cf8012df8f, type: 3}
   - line: 59
     text:
-      english: The police fire electromagnetic pulses at the gang. Sadly, we are
-        standing in the middle.
+      english: The police fire electromagnetic pulses at the gang. And at me. I really
+        should clear my name.
       hungarian: "A rend\u0151rs\xE9g elektrom\xE1gneses impulzusokkal l\xF6vi a
-        band\xE1t. Sajnos mi pont k\xF6z\xE9pen \xE1llunk."
+        band\xE1t. \xC9s engem. Ideje tiszt\xE1znom a nevemet."
     englishClip: {fileID: 8300000, guid: 889981ad8a6aebb602661d5f8047d617, type: 3}
     hungarianClip: {fileID: 8300000, guid: b88038e5f8bc13207b7f8762be770fa9, type: 3}
   - line: 60
@@ -7369,10 +7375,10 @@ MonoBehaviour:
     hungarianClip: {fileID: 8300000, guid: 140e4e0509badcf9737826a70f28a329, type: 3}
   - line: 63
     text:
-      english: Baron Chrome, the most wanted man in the city. His face is on every
-        wall.
-      hungarian: "Kr\xF3m b\xE1r\xF3, a v\xE1ros legkeresettebb b\u0171n\xF6z\u0151je.
-        Az arca minden falon ott van."
+      english: Baron Chrome. He tried to take those planets at the very beginning,
+        and I have followed him ever since.
+      hungarian: "Kr\xF3m b\xE1r\xF3. \u0150 akarta elfoglalni a bolyg\xF3kat a legelej\xE9n,
+        \xE9s az\xF3ta k\xF6vetem."
     englishClip: {fileID: 8300000, guid: 8c26843b3845a0a0ad1e6ccfb37cdd60, type: 3}
     hungarianClip: {fileID: 8300000, guid: 509d7204d5f86892a7bee2387d8cecab, type: 3}
   - line: 64
@@ -7397,16 +7403,19 @@ MonoBehaviour:
     hungarianClip: {fileID: 8300000, guid: 1c3a84eb3f5fac9528d34d33201aa152, type: 3}
   - line: 67
     text:
-      english: We got him! The Baron goes to prison, and the city can breathe again.
-      hungarian: "Megvan! A B\xE1r\xF3 b\xF6rt\xF6nbe megy, a v\xE1ros pedig fell\xE9legezhet."
+      english: Got you, Baron! The planets are free, the bounty is mine, and my name
+        is clean.
+      hungarian: "Megvagy, B\xE1r\xF3! A bolyg\xF3k szabadok, a v\xE9rd\xEDj az eny\xE9m,
+        \xE9s tiszta a nevem."
     englishClip: {fileID: 8300000, guid: 30839d4fa2870b2b7bba650b9fc50a7a, type: 3}
     hungarianClip: {fileID: 8300000, guid: c8a9c4c0d95a460fd3455ab31a161498, type: 3}
   - line: 68
     text:
-      english: Welcome aboard, commander. I am your captain. Before the real fight,
-        let me show you how this workshop works.
-      hungarian: "\xDCdv a fed\xE9lzeten, parancsnok! \xC9n vagyok a kapit\xE1ny.
-        Az igazi harc el\u0151tt megmutatom, hogyan m\u0171k\xF6dik a m\u0171hely."
+      english: Welcome aboard, engineer. I am the captain, and this is a hunt. Before
+        it starts, let me show you how the workshop works.
+      hungarian: "\xDCdv a fed\xE9lzeten, m\xE9rn\xF6k! \xC9n vagyok a kapit\xE1ny,
+        \xE9s vad\xE1szatra indulunk. El\u0151tte megmutatom, hogyan m\u0171k\xF6dik
+        a m\u0171hely."
     englishClip: {fileID: 8300000, guid: c6589a6762b4aeb13db2a91d00edb669, type: 3}
     hungarianClip: {fileID: 8300000, guid: 16ae929344e553a133815e48555aa72a, type: 3}
   - line: 69
@@ -7505,12 +7514,316 @@ MonoBehaviour:
     hungarianClip: {fileID: 8300000, guid: d5b67dcf942af03289a7283c524cee7a, type: 3}
   - line: 81
     text:
-      english: Well done, commander. You are ready. The Border City is waiting for
-        us.
-      hungarian: "Sz\xE9p munka, parancsnok! K\xE9szen \xE1llsz. V\xE1r r\xE1nk a
-        Peremv\xE1ros."
+      english: Well done, engineer. You are hired. The hunt begins in Border City.
+      hungarian: "Sz\xE9p munka, m\xE9rn\xF6k! Fel vagy v\xE9ve. A vad\xE1szat a
+        Peremv\xE1rosban kezd\u0151dik."
     englishClip: {fileID: 8300000, guid: 54688d5ecfc11f80bae5d072546c5ced, type: 3}
     hungarianClip: {fileID: 8300000, guid: e4be338085ca5b13bab113ff860edde4, type: 3}
+  - line: 82
+    text:
+      english: The second planet, nothing but sand. His columns are driving somewhere.
+        We follow the tracks.
+      hungarian: "A m\xE1sodik bolyg\xF3, csupa homok. Az oszlopai tartanak valahov\xE1.
+        K\xF6vess\xFCk a nyomukat."
+    englishClip: {fileID: 8300000, guid: e4452871247e08a4f181bb16f58d5849, type: 3}
+    hungarianClip: {fileID: 8300000, guid: 34a76b204294ab89201c1e54af69c307, type: 3}
+  - line: 83
+    text:
+      english: A planet of steel. This is where his fortresses are built. Let us
+        cancel the order.
+      hungarian: "Egy ac\xE9lb\xF3l \xE9p\xFClt bolyg\xF3. Itt k\xE9sz\xFClnek az
+        er\u0151djei. Mondjuk le a rendel\xE9s\xE9t."
+    englishClip: {fileID: 8300000, guid: e6b55186cf33856fa5027257ff73750c, type: 3}
+    hungarianClip: {fileID: 8300000, guid: 9ddf4183d99282da3d135c7a53aa7aa7, type: 3}
+  - line: 84
+    text:
+      english: An ice moon. A prisoner told me the Baron was here yesterday. His
+        guards still are.
+      hungarian: "Egy j\xE9ghold. Egy fogoly szerint tegnap m\xE9g itt volt a B\xE1r\xF3.
+        Az \u0151rei itt maradtak."
+    englishClip: {fileID: 8300000, guid: 5bd0dc34f0dc6f4a2e28d46d8b728db8, type: 3}
+    hungarianClip: {fileID: 8300000, guid: 9def2a9ec12f84cbaada3fbc1435085a, type: 3}
+  - line: 85
+    text:
+      english: His air fleet hides in the storms of this planet. Nobody guards an
+        empty nest that well.
+      hungarian: "A l\xE9gi flott\xE1ja ennek a bolyg\xF3nak a viharaiban rejt\u0151zik.
+        \xDCres f\xE9szket senki sem \u0151riz ennyire."
+    englishClip: {fileID: 8300000, guid: da263fbddbcfb92d12e993453215439b, type: 3}
+    hungarianClip: {fileID: 8300000, guid: fdc1352c5ff1e3a1da58e0e6ab9bac2c, type: 3}
+  - line: 86
+    text:
+      english: A poisonous planet, with walking fortresses in the middle. He really
+        does not like visitors.
+      hungarian: "M\xE9rgez\u0151 bolyg\xF3, a k\xF6zep\xE9n j\xE1r\xF3 er\u0151d\xF6kkel.
+        T\xE9nyleg nem szereti a l\xE1togat\xF3kat."
+    englishClip: {fileID: 8300000, guid: 1c4475f62414e18d763b9366c13140a8, type: 3}
+    hungarianClip: {fileID: 8300000, guid: e2b83d9eb2608d551caf0163004a2001, type: 3}
+  - line: 87
+    text:
+      english: Behind the last planet there are only rocks, and his fastest ships.
+        We are getting close.
+      hungarian: "Az utols\xF3 bolyg\xF3 m\xF6g\xF6tt m\xE1r csak szikl\xE1k vannak,
+        \xE9s a leggyorsabb haj\xF3i. K\xF6zel j\xE1runk."
+    englishClip: {fileID: 8300000, guid: 3d5a29181c4e8bdf6c3a87f412c4eeac, type: 3}
+    hungarianClip: {fileID: 8300000, guid: fe0ce2c4b641d4011136d9d4a76ab81c, type: 3}
+  - line: 88
+    text:
+      english: This is not the Baron, only his partner! He says the Baron fled through
+        the wormhole, to the great city.
+      hungarian: "Ez nem a B\xE1r\xF3, csak a t\xE1rsa! Azt mondja, a B\xE1r\xF3
+        a f\xE9reglyukon \xE1t a nagyv\xE1rosba sz\xF6k\xF6tt."
+    englishClip: {fileID: 8300000, guid: 1d157a4dc643294f403418de1a8148bc, type: 3}
+    hungarianClip: {fileID: 8300000, guid: fbe39f4ebcd1a827fcb108a096c8dacb, type: 3}
+  - line: 89
+    text:
+      english: We are through! They will keep hunting me, and I will keep hunting
+        the Baron.
+      hungarian: "\xC1tjutottunk! \u0150k tov\xE1bb \xFCld\xF6znek engem, \xE9n pedig
+        tov\xE1bb \xFCld\xF6z\xF6m a B\xE1r\xF3t."
+    englishClip: {fileID: 8300000, guid: 238d9f5692e63d718d06c3fa68348525, type: 3}
+    hungarianClip: {fileID: 8300000, guid: e0b545964513f54fbb20a6cc904de5ea, type: 3}
+  - line: 1
+    text:
+      english: Tracks in the dust, and they lead straight to us.
+      hungarian: "Ker\xE9knyomok a porban, \xE9s egyenesen fel\xE9nk tartanak."
+    englishClip: {fileID: 8300000, guid: c85fd8efcb873144faf070a133c1b4fa, type: 3}
+    hungarianClip: {fileID: 8300000, guid: 48f12c1c89cf5fbff813407ac5ecb138, type: 3}
+  - line: 1
+    text:
+      english: Ground contact. Give them something sharp.
+      hungarian: "F\xF6ldi ellenf\xE9l. Adj nekik valami hegyeset."
+    englishClip: {fileID: 8300000, guid: 83205c6368915d879218a5016b24fb4f, type: 3}
+    hungarianClip: {fileID: 8300000, guid: f43b6ff3f963f6fde7a36d22587d7eca, type: 3}
+  - line: 1
+    text:
+      english: They are rolling in. I would like them rolling out.
+      hungarian: "Begurulnak hozz\xE1nk. Jobban szeretn\xE9m, ha kiguruln\xE1nak."
+    englishClip: {fileID: 8300000, guid: ee0124e33f77d32ffbb3533d61a74434, type: 3}
+    hungarianClip: {fileID: 8300000, guid: 4a2be66f9d78b1a501b9e867dff2b04f, type: 3}
+  - line: 2
+    text:
+      english: Something is flying our way, and it is not the mail.
+      hungarian: "Valami errefel\xE9 rep\xFCl, \xE9s nem a posta."
+    englishClip: {fileID: 8300000, guid: 39e0fd39b719d4889ec4326dccbc6293, type: 3}
+    hungarianClip: {fileID: 8300000, guid: 83b459c77704495066f82762a36d1986, type: 3}
+  - line: 2
+    text:
+      english: Contacts in the air. Check their altitude, then spoil it.
+      hungarian: "L\xE9gi ellenf\xE9l. N\xE9zd meg a magass\xE1g\xE1t, azt\xE1n rontsd
+        el a napj\xE1t."
+    englishClip: {fileID: 8300000, guid: 0994665af8ea8ee7380b5fa257da724e, type: 3}
+    hungarianClip: {fileID: 8300000, guid: 0165cedda968a1afe7a9fef65ac1c79f, type: 3}
+  - line: 2
+    text:
+      english: They like heights. Let us teach them about falling.
+      hungarian: "Szeretik a magass\xE1got. Tan\xEDtsuk meg \u0151ket zuhanni."
+    englishClip: {fileID: 8300000, guid: 096e0a57653099b3087701418fa968fd, type: 3}
+    hungarianClip: {fileID: 8300000, guid: 54f32c2f7abd6908cc651a31c8aa9e3b, type: 3}
+  - line: 3
+    text:
+      english: Ground and air together. Somebody paid extra for this.
+      hungarian: "F\xF6ld\xF6n \xE9s leveg\u0151ben egyszerre. Ez\xE9rt valaki fel\xE1rat
+        fizetett."
+    englishClip: {fileID: 8300000, guid: 342d51f1ff98feb179769ffa3fdb319c, type: 3}
+    hungarianClip: {fileID: 8300000, guid: 7d6c354ee4b34e77139de327bbc7a301, type: 3}
+  - line: 3
+    text:
+      english: They come in two layers, like a bad cake.
+      hungarian: "K\xE9t r\xE9tegben j\xF6nnek, mint egy rossz torta."
+    englishClip: {fileID: 8300000, guid: a988d32addd988c1949d61f860e05431, type: 3}
+    hungarianClip: {fileID: 8300000, guid: b8db76d7d59dc93c543a7d6b584583ad, type: 3}
+  - line: 3
+    text:
+      english: Watch your feet and your head. They want both.
+      hungarian: "Figyelj a l\xE1badra \xE9s a fejedre is. Mindkett\u0151 kell nekik."
+    englishClip: {fileID: 8300000, guid: 5bff77bf46de0577cdd3cc1706403bf0, type: 3}
+    hungarianClip: {fileID: 8300000, guid: 7fdf50596363bcabffdb3b7a218ebad7, type: 3}
+  - line: 4
+    text:
+      english: We are hit! I am adding that to the bill.
+      hungarian: "Eltal\xE1ltak! Ezt is fel\xEDrom a sz\xE1ml\xE1ra."
+    englishClip: {fileID: 8300000, guid: d3a0f73bca6368670b95e81971c6db52, type: 3}
+    hungarianClip: {fileID: 8300000, guid: 7122fc305b8f62956806047a4c95e0a7, type: 3}
+  - line: 4
+    text:
+      english: One got through. I felt it in my teeth.
+      hungarian: "Egy \xE1tjutott. A fogamban is \xE9reztem."
+    englishClip: {fileID: 8300000, guid: df755ba34b9d0e7a83f807782336361a, type: 3}
+    hungarianClip: {fileID: 8300000, guid: 495ec36056e8534f497c42fd9f9fddbe, type: 3}
+  - line: 4
+    text:
+      english: That hole was not there this morning.
+      hungarian: "Az a lyuk reggel m\xE9g nem volt ott."
+    englishClip: {fileID: 8300000, guid: 716f83845de97b93126d0340b2b4ea09, type: 3}
+    hungarianClip: {fileID: 8300000, guid: 4df0cf741c8aed7a3a68de935c9bd851, type: 3}
+  - line: 4
+    text:
+      english: Direct hit! Still flying, still angry.
+      hungarian: "Telital\xE1lat! M\xE9g rep\xFCl\xFCnk, csak most m\xE1r m\xE9rgesen."
+    englishClip: {fileID: 8300000, guid: 82a1d5d34025a9722d044cc432a4e73c, type: 3}
+    hungarianClip: {fileID: 8300000, guid: 1bd40b70f7794171350427189a10d317, type: 3}
+  - line: 5
+    text:
+      english: One more hit and we walk home. There is no road home.
+      hungarian: "M\xE9g egy tal\xE1lat, \xE9s gyalog megy\xFCnk haza. Gyalog\xFAt
+        pedig nincs."
+    englishClip: {fileID: 8300000, guid: 4db251dccd25f234da5b0266d10cb707, type: 3}
+    hungarianClip: {fileID: 8300000, guid: 3c41ca379a9a34e7fe344da40fd5e746, type: 3}
+  - line: 5
+    text:
+      english: Everything on my panel is blinking red. I never liked red.
+      hungarian: "Minden l\xE1mpa pirosan villog el\u0151ttem. Sosem szerettem a
+        pirosat."
+    englishClip: {fileID: 8300000, guid: 962dc0f5399d08bb338f320944f4dc3e, type: 3}
+    hungarianClip: {fileID: 8300000, guid: f23039b12f0f49a5bf85d02640beaba1, type: 3}
+  - line: 5
+    text:
+      english: I can feel the wind through the hull. In space. Hold that line!
+      hungarian: "Huzatot \xE9rzek a burkolaton \xE1t. Az \u0171rben. Tartsd a vonalat!"
+    englishClip: {fileID: 8300000, guid: 20fa374483b0cf29c66abd3a05698136, type: 3}
+    hungarianClip: {fileID: 8300000, guid: 9516d01246ddcac8bb1b348a9a74c3ae, type: 3}
+  - line: 6
+    text:
+      english: Perfect. I have paid a lot more for a lot less.
+      hungarian: "T\xF6k\xE9letes. Fizettem m\xE1r sokkal t\xF6bbet sokkal kevesebb\xE9rt."
+    englishClip: {fileID: 8300000, guid: 801fece7bb5a49fc6037514c5896a4eb, type: 3}
+    hungarianClip: {fileID: 8300000, guid: ca624c8b20c99c091b42c48d93f19bce, type: 3}
+  - line: 6
+    text:
+      english: That one will cause nightmares. Not ours.
+      hungarian: "Ett\u0151l r\xE9m\xE1lmok lesznek. Nem nek\xFCnk."
+    englishClip: {fileID: 8300000, guid: 50da7f0142781e55ecc76ebd0f0967d9, type: 3}
+    hungarianClip: {fileID: 8300000, guid: 30f882937defbaea89a8046929151494, type: 3}
+  - line: 7
+    text:
+      english: Short break. My knife needs sharpening, and your grid needs filling.
+      hungarian: "R\xF6vid sz\xFCnet. Nekem a k\xE9semet kell meg\xE9lezni, neked
+        a r\xE1csot megt\xF6lteni."
+    englishClip: {fileID: 8300000, guid: 87f08d3d49624819243204e321fb3bb8, type: 3}
+    hungarianClip: {fileID: 8300000, guid: 568cd2c7f46167660493c73b2154ffc0, type: 3}
+  - line: 8
+    text:
+      english: Rest while you can. The next part goes faster.
+      hungarian: "Pihenj, am\xEDg lehet. A k\xF6vetkez\u0151 r\xE9sz gyorsabb lesz."
+    englishClip: {fileID: 8300000, guid: 8224a42b1157ac629bb914797866651b, type: 3}
+    hungarianClip: {fileID: 8300000, guid: 4227c605b742caec98292e66d480ff37, type: 3}
+  - line: 9
+    text:
+      english: Last chance to prepare. After this, we do not slow down.
+      hungarian: "Utols\xF3 alkalom felk\xE9sz\xFClni. Ezut\xE1n nem lass\xEDtunk."
+    englishClip: {fileID: 8300000, guid: 9454c908acbbd8a707a3b4928f8fd9eb, type: 3}
+    hungarianClip: {fileID: 8300000, guid: 64baa80b75a62d791217efbf3d6baab1, type: 3}
+  - line: 10
+    text:
+      english: The final wave. Leave nothing for the scavengers.
+      hungarian: "Az utols\xF3 hull\xE1m. Ne hagyj semmit a guber\xE1l\xF3knak."
+    englishClip: {fileID: 8300000, guid: a92692e8203543ffac8f8aff367e88bc, type: 3}
+    hungarianClip: {fileID: 8300000, guid: f587344567bf6a14f48cb966ffc1e906, type: 3}
+  - line: 10
+    text:
+      english: One more push, and then I am buying the drinks.
+      hungarian: "M\xE9g egy roham, azt\xE1n \xE9n fizetek."
+    englishClip: {fileID: 8300000, guid: b543a94f6e2b227236f9272facddc7f5, type: 3}
+    hungarianClip: {fileID: 8300000, guid: 4be24b3da93b9966e2fe127dd66a0dd2, type: 3}
+  - line: 11
+    text:
+      english: Clean work. Somebody will have to sweep that up.
+      hungarian: "Tiszta munka. Valakinek ezt majd \xF6ssze kell s\xF6p\xF6rnie."
+    englishClip: {fileID: 8300000, guid: cf569e91880d2824f1c12175d1de01a3, type: 3}
+    hungarianClip: {fileID: 8300000, guid: 87a2ee68885c0200366166fc4b40087a, type: 3}
+  - line: 11
+    text:
+      english: All quiet. That is what I call earning your pay.
+      hungarian: "Csend van. Ezt h\xEDvom \xE9n megszolg\xE1lt b\xE9rnek."
+    englishClip: {fileID: 8300000, guid: bf6c0369088f95902d3a3b4aae8ff12c, type: 3}
+    hungarianClip: {fileID: 8300000, guid: c3703e7e51d896eaa3989948d8a34592, type: 3}
+  - line: 12
+    text:
+      english: Abandon ship! I will be back, and in a worse mood.
+      hungarian: "Elhagyjuk a haj\xF3t! Visszaj\xF6v\xF6k, \xE9s rosszabb kedvem
+        lesz."
+    englishClip: {fileID: 8300000, guid: d87be6608a589df33240e65d32beff65, type: 3}
+    hungarianClip: {fileID: 8300000, guid: b32effce817b145d644f12c0f26792a6, type: 3}
+  - line: 12
+    text:
+      english: I have lost ships before. I have never stayed down.
+      hungarian: "Vesztettem m\xE1r haj\xF3t. A f\xF6ld\xF6n viszont sosem maradtam."
+    englishClip: {fileID: 8300000, guid: b4a180ca86b2b3b5beadc5b782bce291, type: 3}
+    hungarianClip: {fileID: 8300000, guid: 174c456916270709f555063db1cf0591, type: 3}
+  - line: 13
+    text:
+      english: A free delivery from the right. My favourite price.
+      hungarian: "Ingyen sz\xE1ll\xEDtm\xE1ny jobbr\xF3l. A kedvenc \xE1ram."
+    englishClip: {fileID: 8300000, guid: 82f1975ba5094e42dfea1d973980c078, type: 3}
+    hungarianClip: {fileID: 8300000, guid: 088353d857be7c5565d9a66d21c6209a, type: 3}
+  - line: 13
+    text:
+      english: A crate is coming. Somebody grab it before I do.
+      hungarian: "L\xE1da \xE9rkezik. Kapja el valaki, miel\u0151tt \xE9n teszem."
+    englishClip: {fileID: 8300000, guid: 2396981e632513c220514933241b9af1, type: 3}
+    hungarianClip: {fileID: 8300000, guid: 6dec8b6b8b7868ff48800968c6548529, type: 3}
+  - line: 14
+    text:
+      english: The leaks have stopped. I can hear myself think again.
+      hungarian: "El\xE1lltak a sziv\xE1rg\xE1sok. V\xE9gre hallom a gondolataimat."
+    englishClip: {fileID: 8300000, guid: 457dc1b0c020275505fb9b31d108e355, type: 3}
+    hungarianClip: {fileID: 8300000, guid: 60418c5e1155b6d9669bfb594014d6bf, type: 3}
+  - line: 15
+    text:
+      english: The workshop is on fire. In a good way.
+      hungarian: "L\xE1ngol a m\u0171hely. A sz\xF3 j\xF3 \xE9rtelm\xE9ben."
+    englishClip: {fileID: 8300000, guid: cb98ceb6f18861581dc6d4b0f30055ab, type: 3}
+    hungarianClip: {fileID: 8300000, guid: 6a3629394f2703003b82f0900f7b73ef, type: 3}
+  - line: 16
+    text:
+      english: Soft landings for a while. Drop whatever you like.
+      hungarian: "Egy ideig puha az \xE9rkez\xE9s. Dobj le b\xE1rmit."
+    englishClip: {fileID: 8300000, guid: f3dbeb26fce5d86c91e3c8fdc28b2c8d, type: 3}
+    hungarianClip: {fileID: 8300000, guid: fb75e51619d581b932dfe8646243974a, type: 3}
+  - line: 17
+    text:
+      english: Their lock sits on our lower rows. Build upstairs until it melts.
+      hungarian: "Z\xE1r ker\xFClt az als\xF3 sorainkra. \xC9p\xEDts az emeleten,
+        am\xEDg elolvad."
+    englishClip: {fileID: 8300000, guid: 197183314167b997ba7680c9e28afd68, type: 3}
+    hungarianClip: {fileID: 8300000, guid: d2c10928cfd34360527217b3a0e1ac9c, type: 3}
+  - line: 18
+    text:
+      english: The machines are limping. Choose your parts wisely.
+      hungarian: "S\xE1nt\xEDtanak a g\xE9pek. J\xF3l v\xE1laszd meg, mit haszn\xE1lsz."
+    englishClip: {fileID: 8300000, guid: 9c015c5e8ce13d2d800c255657fcd2ce, type: 3}
+    hungarianClip: {fileID: 8300000, guid: 20bb56dd6c0c0e4bc253474241a5a4ab, type: 3}
+  - line: 90
+    text:
+      english: That was the last one. For this minute.
+      hungarian: "Ez volt az utols\xF3. Erre a percre."
+    englishClip: {fileID: 8300000, guid: 4cbb96341a597b947825126400ae922b, type: 3}
+    hungarianClip: {fileID: 8300000, guid: 2773d6c3396373670842f7fcb43ba898, type: 3}
+  - line: 90
+    text:
+      english: Nobody left to shoot at. How rude of them.
+      hungarian: "Nincs kire l\u0151ni. Micsoda udvariatlans\xE1g."
+    englishClip: {fileID: 8300000, guid: 526a7a388d45eaf538da9b97218096d7, type: 3}
+    hungarianClip: {fileID: 8300000, guid: 8fbbc833a29a0e6d54fce9d62951d084, type: 3}
+  - line: 90
+    text:
+      english: Good work. Keep building like that.
+      hungarian: "J\xF3 munka. \xC9p\xEDts csak \xEDgy tov\xE1bb."
+    englishClip: {fileID: 8300000, guid: 9e5d7d1ff73ad9275b3fb50d1c2e63b6, type: 3}
+    hungarianClip: {fileID: 8300000, guid: 4f4c6ba96ee6b16a0ec89482f069c8b0, type: 3}
+  - line: 90
+    text:
+      english: The field is ours. Use the time.
+      hungarian: "Mi\xE9nk a p\xE1lya. Haszn\xE1ld ki az id\u0151t."
+    englishClip: {fileID: 8300000, guid: b3cc06e88fee936e119ec5860a84b5f6, type: 3}
+    hungarianClip: {fileID: 8300000, guid: fdf5b3f73cab4de9d909445bccb8e163, type: 3}
+  - line: 90
+    text:
+      english: I counted them. We are ahead.
+      hungarian: "Sz\xE1moltam \u0151ket. Mi vezet\xFCnk."
+    englishClip: {fileID: 8300000, guid: d5e280082f41ab6ac2d1be8a4e99917b, type: 3}
+    hungarianClip: {fileID: 8300000, guid: 94bb18b25e30f2487bd738cfd6bafa74, type: 3}
 --- !u!4 &950681031
 Transform:
   m_ObjectHideFlags: 0

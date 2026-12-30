@@ -27,9 +27,13 @@ Az első indításkor a játék nyelvet kérdez, majd lejátszik egy rövid, elm
 
 Később a prológus nem indul el magától; a fejezetválasztó bal felső sarkából játszható újra. Az állapota minden profilra közös.
 
+## Történet
+
+A kapitány zsoldos, akinek a fejére is vérdíj van kitűzve. Króm bárót üldözi, aki a szabad bolygókat akarja elfoglalni. A bolygókon csak a Báró társát találja meg, az űrállomások pedig nem engedik át, mert őt is körözik. A féreglyuk előbb egy rossz univerzumba dobja, onnan a Boszorkány viszi haza, végül a nagyvárosban kapja el a Bárót.
+
 ## Fejezetek
 
-1. **Szilárd talajon:** az első nyolc pálya, talajjal.
+1. **A szabad bolygók:** nyolc pálya több bolygón, talajjal; a végén a Báró társával.
 2. **A blokád:** nyolc pálya a féreglyukat védő óriási űrállomások és hajók fölött, a végén a Kapuőrrel. Van, ahol a fedélzet a talaj, és van, ahol nincs alattunk semmi.
 3. **A féreglyukban:** nyolc pálya talaj nélkül, a végén a Leviatánnal.
 4. **A varázsvilág:** a féreglyuk rossz univerzumba dobott ki, és csak a Boszorkány tud hazavinni. Nyolc pálya várak és felhők között, saját eszközkészlettel; a végén a legyőzött Boszorkány kegyelmet kap, és kaput nyit haza.

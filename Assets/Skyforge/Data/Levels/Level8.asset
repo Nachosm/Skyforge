@@ -16,12 +16,12 @@ MonoBehaviour:
     english: The Pursuit
     hungarian: "Az \xFCld\xF6z\xE9s"
   description:
-    english: 'Chase the raider flagship. It fires ion bolts on the way
+    english: 'Chase the flagship of the Baron. It fires ion bolts on the way
 
       and
       turns against you at the end.'
-    hungarian: "\xDCld\xF6zd a kal\xF3z z\xE1szl\xF3haj\xF3t. \xDAtk\xF6zben ion\xE1gy\xFAval
-      l\u0151,\na v\xE9g\xE9n pedig szembefordul veled."
+    hungarian: "\xDCld\xF6zd a B\xE1r\xF3 z\xE1szl\xF3shaj\xF3j\xE1t. \xDAtk\xF6zben
+      ion\xE1gy\xFAval l\u0151,\na v\xE9g\xE9n pedig szembefordul veled."
   plan: {fileID: 11400000, guid: 948c4358deb41be478b05a740f8e8ec9, type: 2}
   advice:
     english: 'Every bolt must be blocked in its row. The core sits at altitude 3:
@@ -69,8 +69,20 @@ MonoBehaviour:
   gateHeight: 2
   gateInterval: 11
   gateDuration: 4
+  laneRows: 
+  laneInterval: 18
+  sleepInterval: 0
+  sleepDuration: 4
+  vanishInterval: 0
+  vanishDuration: 3
   introLine: 19
   bossLine: 20
+  victoryLine: 88
+  epilogue:
+    english: Only the Baron's partner was aboard. The Baron fled to the wormhole.
+    hungarian: "Csak a B\xE1r\xF3 t\xE1rsa volt a fed\xE9lzeten. A B\xE1r\xF3 a f\xE9reglyukhoz
+      sz\xF6k\xF6tt."
+  opensPortalHome: 0
   picture: {fileID: 2800000, guid: 37d27d372c682034abd94e02509fe2f2, type: 3}
   mapIcon: {fileID: 2100000, guid: 068500d66c5174046ac62bfea6cb95b0, type: 2}
   scenery: 0

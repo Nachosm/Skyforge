@@ -840,3 +840,16 @@ Ismert hibák: nincs. Ember még nem játszotta végig; a hangokat és a zenét 
 **Javítás, 2026-12-30:** a bevezető filmben az alkatrészek pontosan a rács mezőibe esnek, a Skyforge-ot kis fosztogatóhajók üldözik, a kész gép lefelé távozik a műhelyből, és a gépek alkatrészeit váz köti össze. A prológus tesztjei (6/6) sikeresek.
 
 **Módosítás, 2026-12-30:** új kapitányportré a felhasználó vázlata alapján (hosszú, kék haj, bekötött szem, zárt, komoly száj, oldalra néző arc; forrása `Docs/Art/captain.svg`). A nyelvválasztó díszes hátteret és a kiválasztott nyelvet jelző keretet kapott. A prológus tesztjei (6/6) sikeresek.
+
+### Módosítás – a zsoldos kapitány története, több mondat, új portré
+
+**DONE, 2026-12-30**, a felhasználó kérésére.
+
+- Történet: a zsoldos kapitány Króm bárót üldözi. Az első fejezet („A szabad bolygók”) több bolygón játszódik, a végén csak a Báró társa kerül elő; a másodikban a kapitányt is körözik; az ötödikben elkapja a Bárót. A prológus szövege is ehhez igazodik.
+- Az első fejezet minden pályája saját nyitómondatot kapott; az első és a második fejezet végének saját győzelmi mondata és felirata van.
+- Harminckilenc új harci mondat két nyelven, köztük egy új helyzet: a pályáról elfogyott ellenfelek (`WaveCleared`). Egy mondat nem ismétlődik, amíg a helyzet többi mondata el nem hangzott, pályák között sem.
+- Új kapitányportré: természetesebb arc, szövetkötés, hosszú, kék haj (`Docs/Art/captain.svg`).
+
+Tesztek: EditMode 282/282, PlayMode 114/114 sikeres. Renderelt képek átnézve.
+
+Ismert hibák: nincs. Az új hangokat füllel senki sem ellenőrizte.

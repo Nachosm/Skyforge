@@ -16,12 +16,12 @@ MonoBehaviour:
     english: Outer Dock
     hungarian: "K\xFCls\u0151 dokk"
   description:
-    english: 'The first station of the blockade.
+    english: 'The first station of the blockade. The captain is wanted here,
 
-      Its deck is wide, and its
-      patrols are fast.'
-    hungarian: "A blok\xE1d els\u0151 \xE1llom\xE1sa.\nA fed\xE9lzete sz\xE9les,
-      a j\xE1r\u0151rei gyorsak."
+      and
+      the patrols are fast.'
+    hungarian: "A blok\xE1d els\u0151 \xE1llom\xE1sa. A kapit\xE1nyt itt is k\xF6r\xF6zik,\na
+      j\xE1r\u0151r\xF6k pedig gyorsak."
   plan: {fileID: 11400000, guid: 77c366d618fabed4c8269141765b333c, type: 2}
   advice:
     english: 'The new magnetic track carries a lot: stack armor on it. Its patrols
@@ -63,8 +63,19 @@ MonoBehaviour:
   gateHeight: 2
   gateInterval: 11
   gateDuration: 4
+  laneRows: 
+  laneInterval: 18
+  sleepInterval: 0
+  sleepDuration: 4
+  vanishInterval: 0
+  vanishDuration: 3
   introLine: 33
   bossLine: 41
+  victoryLine: 11
+  epilogue:
+    english: 
+    hungarian: 
+  opensPortalHome: 0
   picture: {fileID: 2800000, guid: a71e0b573583a2640aab70fe0d3a1aa2, type: 3}
   mapIcon: {fileID: 2100000, guid: 814d018caad43184fbb47cf71f8ec94b, type: 2}
   scenery: 2

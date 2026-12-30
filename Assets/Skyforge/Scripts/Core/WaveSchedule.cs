@@ -91,6 +91,9 @@ namespace Skyforge.Core
         public IReadOnlyList<T> NextEnemies =>
             Phase == WavePhase.Finished ? Array.Empty<T>() : waves[LaunchedWaves].Enemies;
 
+        /// <summary>Az elindult hullámból még nem érkezett meg mindenki.</summary>
+        public bool IsWaveArriving => arriving.Count > 0;
+
         /// <summary>Minden hullám minden ellenfele megérkezett.</summary>
         public bool HasEveryoneArrived => Phase == WavePhase.Finished && arriving.Count == 0;
 

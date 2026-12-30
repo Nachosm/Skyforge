@@ -16,11 +16,11 @@ MonoBehaviour:
     english: Border City
     hungarian: "Peremv\xE1ros"
   description:
-    english: 'The first line of defense, with the simplest tools.
+    english: 'The first planet: a city at the edge of the free worlds.
 
       A battle
       tower waits at the end.'
-    hungarian: "Az els\u0151 v\xE9dvonal, a legegyszer\u0171bb eszk\xF6z\xF6kkel.\nA
+    hungarian: "Az els\u0151 bolyg\xF3: egy v\xE1ros a szabad vil\xE1gok sz\xE9l\xE9n.\nA
       v\xE9g\xE9n egy harci torony v\xE1r."
   plan: {fileID: 11400000, guid: 36c304249b902504bb8774285dd27d01, type: 2}
   advice:
@@ -62,8 +62,19 @@ MonoBehaviour:
   gateHeight: 2
   gateInterval: 11
   gateDuration: 4
+  laneRows: 
+  laneInterval: 18
+  sleepInterval: 0
+  sleepDuration: 4
+  vanishInterval: 0
+  vanishDuration: 3
   introLine: 0
   bossLine: 20
+  victoryLine: 11
+  epilogue:
+    english: 
+    hungarian: 
+  opensPortalHome: 0
   picture: {fileID: 2800000, guid: 62548767ff9bb7641b0c86e9b7e011f8, type: 3}
   mapIcon: {fileID: 2100000, guid: 63545dc7f614d754385501a424deace7, type: 2}
   scenery: 0
