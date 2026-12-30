@@ -1,53 +1,49 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c2a4a"/><stop offset="1" stop-color="#0d1226"/></linearGradient>
-    <linearGradient id="skin" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d99a78"/><stop offset=".55" stop-color="#f2bd98"/><stop offset="1" stop-color="#e8ae89"/></linearGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#241a3c"/><stop offset="1" stop-color="#0d1226"/></linearGradient>
+    <linearGradient id="skin" x1="0" y1="0" x2="1" y2=".25"><stop offset="0" stop-color="#c98d70"/><stop offset=".45" stop-color="#ecb996"/><stop offset="1" stop-color="#f3c6a4"/></linearGradient>
+    <linearGradient id="hair" gradientUnits="userSpaceOnUse" x1="0" y1="20" x2="0" y2="500"><stop offset="0" stop-color="#46b9f2"/><stop offset=".5" stop-color="#1f86d1"/><stop offset="1" stop-color="#17519c"/></linearGradient>
+    <linearGradient id="back" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f7cc2"/><stop offset="1" stop-color="#123a78"/></linearGradient>
     <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dfe7ee"/><stop offset=".5" stop-color="#9fb0c0"/><stop offset="1" stop-color="#5f7084"/></linearGradient>
-    <linearGradient id="hair" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b2d78"/><stop offset="1" stop-color="#341547"/></linearGradient>
     <linearGradient id="suit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b4a78"/><stop offset="1" stop-color="#16233f"/></linearGradient>
-    <radialGradient id="glow"><stop offset="0" stop-color="#73fff0"/><stop offset=".45" stop-color="#22d6d0" stop-opacity=".65"/><stop offset="1" stop-color="#22d6d0" stop-opacity="0"/></radialGradient>
-    <clipPath id="face"><path d="M164 196 C164 120 206 88 256 88 C306 88 348 120 348 196 C348 262 330 306 298 336 C282 351 270 356 256 356 C242 356 230 351 214 336 C182 306 164 262 164 196 Z"/></clipPath>
+    <linearGradient id="band" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7d8490"/><stop offset=".55" stop-color="#b9bfc8"/><stop offset="1" stop-color="#d3d7dd"/></linearGradient>
+    <clipPath id="face"><path d="M178 190 C176 122 212 92 264 92 C320 92 347 130 345 192 C344 212 340 222 343 242 C342 284 328 322 306 350 C298 361 286 367 273 364 C246 358 214 332 197 298 C184 270 179 232 178 190 Z"/></clipPath>
   </defs>
   <rect width="512" height="512" fill="url(#bg)"/>
-  <g stroke="#3f6d92" stroke-opacity=".35" stroke-width="3" fill="none">
-    <circle cx="256" cy="210" r="172"/><circle cx="256" cy="210" r="214"/><path d="M0 100H70M442 100H512M0 330H52M460 330H512"/>
-  </g>
-  <!-- hátsó haj -->
-  <path d="M138 214 C126 110 186 48 258 48 C334 48 388 108 376 214 C374 268 384 306 366 334 L322 344 L190 344 L146 334 C130 306 140 268 138 214 Z" fill="url(#hair)"/>
+  <g stroke="#5f8fc0" stroke-opacity=".32" stroke-width="3" fill="none"><circle cx="262" cy="214" r="176"/><circle cx="262" cy="214" r="222"/><path d="M0 96H62M450 96H512M0 340H40M472 340H512"/></g>
+  <!-- hátsó, hosszú haj a két csúccsal -->
+  <path d="M168 26 C176 52 198 72 224 80 C250 72 284 72 306 80 C326 68 342 46 350 20 C364 62 392 116 402 182 C410 250 420 330 448 402 C456 440 452 478 446 512 H70 C58 470 62 426 78 384 C104 318 104 250 112 190 C120 126 150 76 168 26 Z" fill="url(#back)"/>
   <!-- váll, ruha -->
-  <path d="M34 512 C40 430 96 402 176 386 L336 386 C416 402 472 430 478 512 Z" fill="url(#suit)"/>
-  <path d="M34 512 C40 430 92 404 150 392 L168 512 Z" fill="#e0792b"/><path d="M478 512 C472 430 420 404 362 392 L344 512 Z" fill="url(#metal)"/>
-  <g stroke="#43546a" stroke-width="4" fill="none"><path d="M392 404 L376 512"/><path d="M428 424 L420 512"/></g>
-  <circle cx="404" cy="462" r="9" fill="#73fff0"/>
+  <path d="M44 512 C52 442 108 414 188 398 L340 398 C420 412 466 442 474 512 Z" fill="url(#suit)"/>
+  <path d="M44 512 C52 442 100 416 160 404 L178 512 Z" fill="#e0792b"/><path d="M474 512 C466 442 420 416 366 404 L350 512 Z" fill="url(#metal)"/>
+  <g stroke="#43546a" stroke-width="4" fill="none"><path d="M394 414 L380 512"/><path d="M430 434 L422 512"/></g><circle cx="407" cy="470" r="8" fill="#73fff0"/>
   <!-- nyak -->
-  <path d="M212 318 H300 V392 C284 418 228 418 212 392 Z" fill="#c98a69"/>
-  <path d="M258 318 H300 V392 C292 405 274 411 258 411 Z" fill="#8596a8"/>
-  <g stroke="#54657a" stroke-width="4"><path d="M260 352H300M260 370H300M260 388H299"/></g>
-  <path d="M168 392 L206 362 L256 424 L306 362 L344 392 L300 456 H212 Z" fill="#101a30"/><path d="M168 392 L206 362 L256 424 L306 362 L344 392" fill="none" stroke="#ffb347" stroke-width="7" stroke-linejoin="round"/>
-  <!-- arc -->
+  <path d="M222 316 C226 350 220 376 212 398 C232 426 296 426 316 398 C306 378 304 356 306 330 Z" fill="#c08466"/><path d="M222 316 C226 350 220 376 212 398 C224 414 246 420 262 419 C240 390 236 350 240 330 Z" fill="#a06a52"/>
+  <path d="M282 372 C286 388 290 400 298 412" stroke="#a06a52" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <path d="M178 402 L212 370 L264 436 L312 370 L346 402 L306 466 H220 Z" fill="#101a30"/><path d="M178 402 L212 370 L264 436 L312 370 L346 402" fill="none" stroke="#ffb347" stroke-width="7" stroke-linejoin="round"/>
+  <!-- arc, háromnegyed nézetben jobbra fordulva -->
   <g clip-path="url(#face)">
-    <rect x="150" y="80" width="212" height="290" fill="url(#skin)"/>
-    <path d="M150 250 C176 300 200 336 246 360 L150 370 Z" fill="#c98a69" opacity=".5"/>
-    <!-- gépi arcfél -->
-    <path d="M286 80 H362 V370 H280 L292 326 L276 292 L300 262 L290 232 L300 176 L282 138 Z" fill="url(#metal)"/>
-    <path d="M286 80 L282 138 L300 176 L290 232 L300 262 L276 292 L292 326 L280 370" fill="none" stroke="#3c4a5c" stroke-width="5"/>
-    <path d="M300 262 L350 250 M292 326 L334 296" stroke="#54657a" stroke-width="4" fill="none"/>
+    <rect x="160" y="80" width="200" height="300" fill="url(#skin)"/>
+    <path d="M160 226 C196 252 214 292 236 322 C250 344 262 356 284 370 L160 380 Z" fill="#b9795d" opacity=".55"/>
+    <path d="M196 262 C222 276 244 290 254 316 C238 306 214 292 196 286 Z" fill="#b9795d" opacity=".22"/>
+    <path d="M160 236 H360 V250 C300 262 220 262 160 250 Z" fill="#8f5a48" opacity=".35"/>
   </g>
-  <!-- emberi szem -->
-  <path d="M188 208 C200 192 228 192 240 210 C226 222 202 222 188 208 Z" fill="#fff"/><circle cx="215" cy="207" r="11" fill="#3a6b52"/><circle cx="215" cy="207" r="5" fill="#101820"/><circle cx="219" cy="203" r="3" fill="#fff"/>
-  <path d="M184 209 C198 188 230 188 243 210" fill="none" stroke="#2a1430" stroke-width="7" stroke-linecap="round"/>
-  <path d="M184 180 C200 166 226 166 242 176" fill="none" stroke="#4a2154" stroke-width="9" stroke-linecap="round"/>
-  <!-- gépi szem -->
-  <circle cx="318" cy="208" r="48" fill="url(#glow)"/><circle cx="318" cy="208" r="25" fill="#28374a" stroke="#e8eff5" stroke-width="5"/><circle cx="318" cy="208" r="13" fill="#73fff0"/><circle cx="318" cy="208" r="5" fill="#fff"/>
-  <path d="M290 172 L344 164" stroke="#3c4a5c" stroke-width="9" stroke-linecap="round"/>
-  <!-- orr, száj -->
-  <path d="M258 214 C262 240 272 254 264 264 C258 269 248 268 243 263" fill="none" stroke="#a9694b" stroke-width="5" stroke-linecap="round"/>
-  <path d="M222 302 C236 293 248 294 256 298 C264 294 276 293 288 302 C276 318 236 318 222 302 Z" fill="#b8434f"/><path d="M222 302 C242 306 268 306 288 302" fill="none" stroke="#74222e" stroke-width="4"/>
-  <!-- elülső haj -->
-  <path d="M146 250 C136 132 184 62 262 62 C330 62 368 112 368 180 C344 164 322 132 312 108 C288 138 226 152 188 160 C170 186 166 220 164 262 C160 286 158 306 152 318 C146 300 148 274 146 250 Z" fill="url(#hair)"/>
-  <path d="M196 96 C224 78 262 74 292 84" fill="none" stroke="#b665c4" stroke-width="7" stroke-linecap="round" opacity=".7"/>
-  <!-- fülhallgató és antenna -->
-  <rect x="352" y="186" width="30" height="62" rx="12" fill="#e0792b" stroke="#7a3b10" stroke-width="4"/><path d="M368 188 L388 104" stroke="#9fb0c0" stroke-width="6" stroke-linecap="round"/><circle cx="389" cy="100" r="9" fill="#ff5a48"/>
-  <path d="M362 246 C360 300 330 326 296 330" fill="none" stroke="#28374a" stroke-width="6" stroke-linecap="round"/><circle cx="294" cy="330" r="7" fill="#28374a"/>
+  <!-- orr, szájkörnyék, száj -->
+  <path d="M308 238 C312 254 320 268 321 279 C320 288 308 290 298 286" fill="none" stroke="#a9694b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M296 276 C290 279 289 286 294 289" fill="none" stroke="#a9694b" stroke-width="4" stroke-linecap="round"/>
+  <path d="M283 288 C272 296 266 304 263 312" fill="none" stroke="#b9795d" stroke-width="3.5" stroke-linecap="round" opacity=".75"/>
+  <path d="M268 322 C280 313 292 308 300 309 C304 311 308 310 311 308 C318 309 324 313 328 319 C320 333 306 337 296 336 C284 335 274 330 268 322 Z" fill="#8e1f35"/><path d="M266 323 C282 321 296 322 302 321 C312 320 322 319 330 320" fill="none" stroke="#4d0d1d" stroke-width="4" stroke-linecap="round"/><path d="M288 330 C298 332 308 330 314 327" fill="none" stroke="#c9586a" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+  <path d="M290 346 C298 349 306 347 311 343" fill="none" stroke="#b9795d" stroke-width="3.5" stroke-linecap="round" opacity=".7"/>
+  <!-- kötés a szemen -->
+  <path d="M168 176 C216 196 296 190 350 160 L352 226 C300 250 222 254 170 236 Z" fill="url(#band)"/>
+  <path d="M168 176 C216 196 296 190 350 160 L351 182 C298 212 220 216 169 198 Z" fill="#d9dde2" opacity=".55"/>
+  <path d="M169 222 C220 216 300 214 352 186 L352 204 C300 234 224 238 170 236 Z" fill="#8c939e" opacity=".55"/>
+  <g fill="none" stroke="#6a717d" stroke-width="3.5" stroke-linecap="round"><path d="M169 198 C220 216 298 212 351 182"/><path d="M169 222 C220 218 300 214 352 190"/><path d="M168 176 C216 196 296 190 350 160M170 236 C222 254 300 250 352 226"/><path d="M226 198 L238 203M286 222 L300 217M204 228 L216 230" stroke-width="2.5"/></g>
+  <!-- elülső haj: frufru a két csúcsból -->
+  <path d="M168 26 C176 52 198 72 224 80 C250 70 284 70 306 80 C326 68 342 46 350 20 C362 62 380 104 384 156 C378 172 366 184 352 190 C350 160 342 140 330 124 C332 146 326 162 316 172 C312 148 300 130 286 120 C286 146 274 166 256 178 C258 152 250 134 240 122 C234 150 216 172 194 182 C190 194 186 210 184 226 C170 210 160 196 146 188 C140 124 152 72 168 26 Z" fill="url(#hair)"/>
+  <!-- hosszú oldalsó tincsek -->
+  <path d="M150 170 C176 184 190 204 188 236 C186 276 198 306 188 350 C180 392 158 420 164 470 C150 452 146 438 146 424 C134 450 124 470 128 500 C100 474 96 438 108 398 C126 340 118 260 150 170 Z" fill="url(#hair)"/>
+  <path d="M378 150 C392 200 384 246 392 292 C400 340 420 376 412 432 C404 418 398 408 390 402 C392 426 386 442 376 456 C378 412 356 384 354 340 C352 296 362 262 352 224 C352 196 360 170 378 150 Z" fill="url(#hair)"/>
+  <!-- fények és hajszálak -->
+  <g fill="none" stroke-linecap="round"><path d="M172 58 C166 90 162 122 164 154M346 52 C358 86 366 116 368 148" stroke="#9fe3ff" stroke-width="6" opacity=".75"/><path d="M222 92 C246 84 280 84 304 92" stroke="#9fe3ff" stroke-width="6" opacity=".6"/><path d="M146 226 C142 290 146 340 130 396M166 236 C168 300 170 350 152 396M376 206 C372 262 378 312 394 366" stroke="#0f4a92" stroke-width="4" opacity=".6"/><path d="M206 86 C204 116 200 142 186 164M272 82 C276 104 274 128 264 150M322 86 C334 104 342 124 344 146" stroke="#125aa6" stroke-width="4" opacity=".6"/></g>
   <rect x="6" y="6" width="500" height="500" fill="none" stroke="#e0792b" stroke-width="12"/>
 </svg>

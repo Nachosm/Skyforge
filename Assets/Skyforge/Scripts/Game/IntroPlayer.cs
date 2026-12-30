@@ -27,6 +27,7 @@ namespace Skyforge.Game
         private const float SilenceAfter = 1.4f;
         private const float FadeSeconds = 0.6f;
         private const int SubtitleLength = 64;
+        private const float FrameSpeed = 60f;
         private static readonly int BaseColor = Shader.PropertyToID("_BaseColor");
 
         [SerializeField] private Shot[] shots;
@@ -43,6 +44,9 @@ namespace Skyforge.Game
         [SerializeField] private GameObject languagePage;
         [SerializeField] private TextMesh englishLabel;
         [SerializeField] private TextMesh hungarianLabel;
+
+        [Tooltip("A kiválasztott nyelv mögött áll, és átcsúszik a másikra.")]
+        [SerializeField] private Transform languageFrame;
         [SerializeField] private Color selectedColor = Color.green;
         [SerializeField] private Color normalColor = Color.white;
 
@@ -111,6 +115,9 @@ namespace Skyforge.Game
             bool isHungarian = Localization.Current == Language.Hungarian;
             englishLabel.color = isHungarian ? normalColor : selectedColor;
             hungarianLabel.color = isHungarian ? selectedColor : normalColor;
+            Vector3 place = languageFrame.localPosition;
+            place.x = (isHungarian ? hungarianLabel : englishLabel).transform.localPosition.x;
+            languageFrame.localPosition = Vector3.MoveTowards(languageFrame.localPosition, place, FrameSpeed * Time.deltaTime);
             if (Pressed("Select"))
             {
                 sounds.Play(Sound.Place);

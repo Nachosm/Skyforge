@@ -838,3 +838,5 @@ Tesztek: EditMode 272/272, PlayMode 112/112 sikeres. Az egyik teszt billentyűkk
 Ismert hibák: nincs. Ember még nem játszotta végig; a hangokat és a zenét füllel senki sem ellenőrizte.
 
 **Javítás, 2026-12-30:** a bevezető filmben az alkatrészek pontosan a rács mezőibe esnek, a Skyforge-ot kis fosztogatóhajók üldözik, a kész gép lefelé távozik a műhelyből, és a gépek alkatrészeit váz köti össze. A prológus tesztjei (6/6) sikeresek.
+
+**Módosítás, 2026-12-30:** új kapitányportré a felhasználó vázlata alapján (hosszú, kék haj, bekötött szem, zárt, komoly száj, oldalra néző arc; forrása `Docs/Art/captain.svg`). A nyelvválasztó díszes hátteret és a kiválasztott nyelvet jelző keretet kapott. A prológus tesztjei (6/6) sikeresek.
