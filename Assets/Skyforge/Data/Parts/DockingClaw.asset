@@ -17,8 +17,9 @@ MonoBehaviour:
     hungarian: "Dokkol\xF3karom"
   type: 2
   visualId: docking_claw
+  toolkit: 0
   unlockLevel: 14
-  upgrade: {fileID: 0}
+  upgrade: {fileID: 11400000, guid: badc2a10c48da894f902d08f3a85cd3b, type: 2}
   trait: 0
   weight: 6
   mass: 9

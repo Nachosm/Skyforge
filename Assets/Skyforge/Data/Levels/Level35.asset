@@ -1,0 +1,87 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8fe9137c00ce3704485582a8bda43f72, type: 3}
+  m_Name: Level35
+  m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.LevelDefinition
+  displayName:
+    english: The Lower Levels
+    hungarian: "Az als\xF3 szintek"
+  description:
+    english: 'The bottom of the city, where the sun never shines.
+
+      Hot steam
+      lifts everything that flies.'
+    hungarian: "A v\xE1ros alja, ahov\xE1 sosem s\xFCt be a nap.\nA forr\xF3 g\u0151z
+      megemel mindent, ami rep\xFCl."
+  plan: {fileID: 11400000, guid: 49ce98366bcb1004fa3ba89c0ce39583, type: 2}
+  advice:
+    english: Garbage haulers are heavy and slow. A tram bogie carries the armor you
+      need against them.
+    hungarian: "A szem\xE9tsz\xE1ll\xEDt\xF3k nehezek \xE9s lass\xFAak. A villamosalv\xE1z
+      elb\xEDrja az ellen\xFCk kell\u0151 p\xE1nc\xE9lt."
+  parts:
+  - {fileID: 11400000, guid: 527ddf3702a7a3041aa56aacea0a312a, type: 2}
+  - {fileID: 11400000, guid: 1a93cd97354f2974cb4ca188fa81dd8c, type: 2}
+  - {fileID: 11400000, guid: 7f1c2c30a3e3339499f4347571d75464, type: 2}
+  - {fileID: 11400000, guid: 12fddbae4b4f1774e8d9b1a7b437ad71, type: 2}
+  - {fileID: 11400000, guid: eef20b4fa8fb8e5428bf10503bba800e, type: 2}
+  - {fileID: 11400000, guid: 574d600f83d6ecb408ef26fdb1c43051, type: 2}
+  - {fileID: 11400000, guid: a6a47e4035596a946a2596814da8d88b, type: 2}
+  blueprints:
+  - {fileID: 11400000, guid: 1073041945e1a8441b0fd7a9c0ed3966, type: 2}
+  - {fileID: 11400000, guid: 8590413e9ec23a849870f8777769385c, type: 2}
+  difficulty: 4
+  hasGround: 1
+  startPace: 0.46
+  finalPace: 0.65
+  bossProjectile: {fileID: 0}
+  shotInterval: 7
+  shotRows: 0200000004000000010000000300000005000000
+  distantBoss: {fileID: 0}
+  riftColumns: 
+  fightProjectile: {fileID: 0}
+  fightShotInterval: 5
+  escorts: []
+  escortCargo: 
+  escortInterval: 8
+  maxEscorts: 3
+  gravityPull: -2
+  gravityInterval: 16
+  gravityDuration: 5
+  bossAltitudes: 00000000020000000400000001000000
+  gateColumns: 
+  gateRows: 
+  gateHeight: 2
+  gateInterval: 11
+  gateDuration: 4
+  laneRows: 
+  laneInterval: 18
+  sleepInterval: 0
+  sleepDuration: 4
+  vanishInterval: 0
+  vanishDuration: 3
+  introLine: 58
+  bossLine: 64
+  victoryLine: 11
+  epilogue:
+    english: 
+    hungarian: 
+  opensPortalHome: 0
+  picture: {fileID: 2800000, guid: 1613b398a11505e469a914ed66581c18, type: 3}
+  mapIcon: {fileID: 2100000, guid: c6cee9405f265614fb4421fcd45e9e98, type: 2}
+  scenery: 4
+  music:
+  - {fileID: 8300000, guid: 833953d233e368f32292822a1c6a1d9e, type: 3}
+  - {fileID: 8300000, guid: 0c49a52c9cebf94ac1334c403c4ed98b, type: 3}
+  - {fileID: 8300000, guid: 2d05603e3bc20b2eb7f1318c861229c1, type: 3}
+  skyColor: {r: 0.03, g: 0.05, b: 0.12, a: 1}
+  backgroundTint: {r: 0.72, g: 0.66, b: 0.62, a: 1}

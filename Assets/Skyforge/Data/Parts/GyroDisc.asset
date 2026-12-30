@@ -17,8 +17,9 @@ MonoBehaviour:
     hungarian: "Giroszk\xF3pkorong"
   type: 3
   visualId: gyro_disc
+  toolkit: 0
   unlockLevel: 12
-  upgrade: {fileID: 0}
+  upgrade: {fileID: 11400000, guid: 2913b31eca015694993d117cdbec6449, type: 2}
   trait: 2
   weight: 4
   mass: 4

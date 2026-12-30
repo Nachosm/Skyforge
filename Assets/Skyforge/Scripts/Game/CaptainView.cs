@@ -63,7 +63,20 @@ namespace Skyforge.Game
         WitchIntro,
         WitchArrives,
         SleepSpell,
-        WitchVanishes
+        WitchVanishes,
+        WitchMercy,
+        SkyportIntro,
+        RushHourIntro,
+        DepthsIntro,
+        CordonIntro,
+        MarketIntro,
+        CanyonIntro,
+        HideoutIntro,
+        BaronIntro,
+        BaronArrives,
+        EmpPulse,
+        HologramDecoy,
+        BaronCaught
     }
 
     /// <summary>A kapitány kimondott és kiírt üzenetei a csata állásáról.</summary>
@@ -169,8 +182,10 @@ namespace Skyforge.Game
                 : battle.Level.HasGround ? CaptainLine.MagnetPulse
                 : CaptainLine.GravityPulse);
 
-        public void WarnOfSleep() => Say(CaptainLine.SleepSpell);
-        public void AnnounceVanishing() => Say(CaptainLine.WitchVanishes);
+        private bool IsInCity => battle.Level.Scenery == Scenery.City;
+
+        public void WarnOfSleep() => Say(IsInCity ? CaptainLine.EmpPulse : CaptainLine.SleepSpell);
+        public void AnnounceVanishing() => Say(IsInCity ? CaptainLine.HologramDecoy : CaptainLine.WitchVanishes);
         public void AnnounceShieldDown() => Say(CaptainLine.ShieldDown);
 
         public void AnnounceSupply() => Say(CaptainLine.SupplyIncoming);
@@ -201,6 +216,7 @@ namespace Skyforge.Game
                 hasReportedEnd = true;
                 sounds.Play(battle.IsWon ? Sound.PerfectBuild : Sound.GameOver);
                 Say(!battle.IsWon ? CaptainLine.Defeat
+                    : battle.Level.VictoryLine != CaptainLine.Victory ? battle.Level.VictoryLine
                     : battle.EndsChapter ? CaptainLine.ChapterComplete
                     : CaptainLine.Victory);
             }

@@ -7,7 +7,8 @@ namespace Skyforge.Game
 {
     /// <summary>
     /// A varázsvilág bűbájai: az altató lelassítja a járműveinket, a boszorkány pedig időnként
-    /// köddé válik, és másik magasságban jelenik meg újra.
+    /// köddé válik, és másik magasságban jelenik meg újra. A nagyvárosban ugyanez elektromágneses
+    /// impulzus, illetve a báró hologramja.
     /// </summary>
     public class SpellController : MonoBehaviour
     {
@@ -27,9 +28,14 @@ namespace Skyforge.Game
         [Tooltip("Az eltűnt boszorkány helyén kavargó köd.")]
         [SerializeField] private Transform mistEffect;
 
+        [Header("A nagyvárosban ezekkel látszik ugyanez")]
+        [SerializeField] private Material pulseMaterial;
+        [SerializeField] private Material hologramMaterial;
+
         private TimedEffect sleep;
         private TimedEffect vanishing;
         private bool wasWarning;
+        private bool isCity;
         private int altitudeIndex;
 
         private void Start()
@@ -40,6 +46,12 @@ namespace Skyforge.Game
             enabled = level.HasSleepSpells || level.HasVanishingBoss;
             sleep = level.HasSleepSpells ? level.CreateSleepSpell() : null;
             vanishing = level.HasVanishingBoss ? level.CreateVanishing() : null;
+            isCity = level.Scenery == Scenery.City;
+            if (isCity)
+            {
+                sleepEffect.GetComponent<Renderer>().sharedMaterial = pulseMaterial;
+                mistEffect.GetComponent<Renderer>().sharedMaterial = hologramMaterial;
+            }
         }
 
         private void Update()
@@ -100,7 +112,10 @@ namespace Skyforge.Game
             boss.IsEthereal = vanishing.IsActive;
             mistEffect.gameObject.SetActive(vanishing.IsActive);
             mistEffect.position = new Vector3(boss.PartX(boss.Core), boss.PartY(boss.Core), mistEffect.position.z);
-            mistEffect.Rotate(0f, 0f, MistDegreesPerSecond * Time.deltaTime);
+            if (!isCity)
+            {
+                mistEffect.Rotate(0f, 0f, MistDegreesPerSecond * Time.deltaTime);
+            }
         }
     }
 }

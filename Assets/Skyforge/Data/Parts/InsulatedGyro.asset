@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1572b0488289c574597d75ca578cfd45, type: 3}
+  m_Name: InsulatedGyro
+  m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.PartDefinition
+  displayName:
+    english: Insulated gyro
+    hungarian: "Szigetelt giroszk\xF3p"
+  type: 3
+  visualId: insulated_gyro
+  toolkit: 0
+  unlockLevel: 36
+  upgrade: {fileID: 0}
+  trait: 4
+  weight: 4
+  mass: 4
+  speed: 12
+  attack: 7
+  loadCapacity: 24
+  durability: 28
+  cooldown: 7

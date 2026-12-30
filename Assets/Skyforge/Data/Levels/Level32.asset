@@ -16,12 +16,12 @@ MonoBehaviour:
     english: The Witch
     hungarian: "A Boszork\xE1ny"
   description:
-    english: 'The Witch throws hexes, sings your ships to sleep,
+    english: 'Defeat the Witch, and she has to take us home. She throws
 
-      and turns
-      into mist when you get close.'
-    hungarian: "A Boszork\xE1ny ront\xE1st sz\xF3r, elaltatja a haj\xF3idat,\n\xE9s
-      k\xF6dd\xE9 v\xE1lik, ha k\xF6zel \xE9rsz."
+      hexes,
+      sings ships to sleep and turns into mist.'
+    hungarian: "Gy\u0151zd le a Boszork\xE1nyt, \xE9s haza kell vinnie minket.\nRont\xE1st
+      sz\xF3r, altat, \xE9s k\xF6dd\xE9 v\xE1lik."
   plan: {fileID: 11400000, guid: 5915653b76c90704a90ef0f62f25a856, type: 2}
   advice:
     english: Her heart is right above the broom. After every vanishing she returns
@@ -67,12 +67,20 @@ MonoBehaviour:
   gateHeight: 2
   gateInterval: 11
   gateDuration: 4
+  laneRows: 
+  laneInterval: 18
   sleepInterval: 20
   sleepDuration: 3
   vanishInterval: 15
   vanishDuration: 4
   introLine: 51
   bossLine: 52
+  victoryLine: 55
+  epilogue:
+    english: We spare the Witch, and she sends us home to our own universe.
+    hungarian: "Megkegyelmez\xFCnk a Boszork\xE1nynak, \u0151 pedig hazarep\xEDt
+      az univerzumunkba."
+  opensPortalHome: 1
   picture: {fileID: 2800000, guid: 5774f0993bb955343952dafa5b3a533f, type: 3}
   mapIcon: {fileID: 2100000, guid: 5d5c0b2bb9cf09048b5ef15041aa039c, type: 2}
   scenery: 3

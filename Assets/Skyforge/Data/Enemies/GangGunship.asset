@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af0a87b1ce5baad44bed863024efe401, type: 3}
+  m_Name: GangGunship
+  m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.EnemyDesign
+  displayName:
+    english: Gang gunship
+    hungarian: "Bandahaj\xF3"
+  entries:
+  - part: {fileID: 11400000, guid: b099cc8fc8b93a148908d4b253796dd0, type: 2}
+    cell: {x: 0, y: 0}
+  - part: {fileID: 11400000, guid: 44d5c0d68c18ef44692dfe13b7fbc982, type: 2}
+    cell: {x: 1, y: 0}
+  - part: {fileID: 11400000, guid: 7f1c2c30a3e3339499f4347571d75464, type: 2}
+    cell: {x: 2, y: 0}
+  - part: {fileID: 11400000, guid: 5b1fed83528b85640928aa871a610eac, type: 2}
+    cell: {x: 0, y: 1}
+  - part: {fileID: 11400000, guid: b099cc8fc8b93a148908d4b253796dd0, type: 2}
+    cell: {x: 1, y: 1}
+  - part: {fileID: 11400000, guid: badc2a10c48da894f902d08f3a85cd3b, type: 2}
+    cell: {x: 2, y: 1}
+  isBoss: 0
+  coreCell: {x: 0, y: 0}

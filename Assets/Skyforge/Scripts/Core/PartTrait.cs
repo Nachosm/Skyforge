@@ -15,7 +15,7 @@ namespace Skyforge.Core
         /// <summary>Amíg a főellenségnek van ilyenje, a magja nem sebezhető.</summary>
         ShieldGenerator = 3,
 
-        /// <summary>A járművét az altató bűbáj nem lassítja.</summary>
+        /// <summary>A járművét az altató bűbáj és az elektromágneses impulzus nem lassítja.</summary>
         Awake = 4
     }
 }

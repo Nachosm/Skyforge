@@ -57,12 +57,10 @@ MonoBehaviour:
       english: Into the Wormhole
       hungarian: "A f\xE9reglyukban"
     description:
-      english: 'Eight levels above the abyss, without ground.
-
-        The Leviathan
-        waits at the end.'
-      hungarian: "Nyolc p\xE1lya a m\xE9lys\xE9g f\xF6l\xF6tt, talaj n\xE9lk\xFCl.\nA
-        v\xE9g\xE9n a Leviat\xE1n v\xE1r."
+      english: Eight levels above the abyss, on the way to the great city. The Leviathan
+        waits at the end.
+      hungarian: "Nyolc p\xE1lya a m\xE9lys\xE9g f\xF6l\xF6tt, \xFAton a nagyv\xE1ros
+        fel\xE9. A v\xE9g\xE9n a Leviat\xE1n v\xE1r."
     mapIcon: {fileID: 2100000, guid: 6f5e66b18c1fe2e429fbff396d01b4dc, type: 2}
     levels:
     - {fileID: 11400000, guid: 72689a6e0e30b494b805bcb29fac0de6, type: 2}
@@ -77,11 +75,10 @@ MonoBehaviour:
       english: The Realm of Magic
       hungarian: "A var\xE1zsvil\xE1g"
     description:
-      english: Another world, with castles in the clouds. Only wood, cloud and magic
-        work here, and the Witch rules it.
-      hungarian: "Egy m\xE1sik vil\xE1g, v\xE1rakkal a felh\u0151k k\xF6z\xF6tt.
-        Itt csak a fa, a felh\u0151 \xE9s a var\xE1zslat m\u0171k\xF6dik, \xE9s a
-        Boszork\xE1ny az \xFAr."
+      english: 'The wrong universe! Find the Witch: only she can send us home. Here
+        only wood, cloud and magic work.'
+      hungarian: "Rossz univerzum! Keresd meg a Boszork\xE1nyt: csak \u0151 tud hazavinni.
+        Itt csak a fa, a felh\u0151 \xE9s a var\xE1zslat m\u0171k\xF6dik."
     mapIcon: {fileID: 2100000, guid: ecf5143acee5ef24aa2d143cdd17ab5a, type: 2}
     levels:
     - {fileID: 11400000, guid: 5e2f38dc68a4d764c9a03b308f166d80, type: 2}
@@ -92,3 +89,21 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 63a7e7baddb761c459235f5c491e681b, type: 2}
     - {fileID: 11400000, guid: 5d9bab706fe3d4b4c9ea39ab49c2ccdc, type: 2}
     - {fileID: 11400000, guid: b2a8e22409aa2b447a0b9fbff638b190, type: 2}
+  - displayName:
+      english: The Great City
+      hungarian: "A nagyv\xE1ros"
+    description:
+      english: Home at last, in a city of flying traffic. Its most wanted criminal
+        is waiting.
+      hungarian: "V\xE9gre itthon, a rep\xFCl\u0151 forgalom v\xE1ros\xE1ban. A legkeresettebb
+        b\u0171n\xF6z\u0151je v\xE1r r\xE1nk."
+    mapIcon: {fileID: 2100000, guid: 38ca67ef24e21f4439a4295a3549502e, type: 2}
+    levels:
+    - {fileID: 11400000, guid: b5533675bf844384bbf8a7e8f7dcb659, type: 2}
+    - {fileID: 11400000, guid: 499788893923a07479b3e1665593245e, type: 2}
+    - {fileID: 11400000, guid: 21cf029a58380c94f9fc28312769e4c0, type: 2}
+    - {fileID: 11400000, guid: b51970b1fcecea94ab23a14ab971726d, type: 2}
+    - {fileID: 11400000, guid: 7cd38da820b380b4ca1c146c02719deb, type: 2}
+    - {fileID: 11400000, guid: a73ff6ac3ac7a78479a414b4ada682d0, type: 2}
+    - {fileID: 11400000, guid: ff7e16dae05841948a5e1b832560b41e, type: 2}
+    - {fileID: 11400000, guid: 0bd40fd73dd395c45a75e106362d1529, type: 2}

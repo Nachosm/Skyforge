@@ -9,6 +9,7 @@ namespace Skyforge.Game
     public class BattleStatusView : MonoBehaviour
     {
         private const int NewPartsLineLength = 28;
+        private const int EpilogueLineLength = 28;
 
         [SerializeField] private BattleRunner battle;
         [SerializeField] private InputActionAsset controls;
@@ -66,11 +67,14 @@ namespace Skyforge.Game
                     "Az anyahajó elpusztult!\nR: újra     Esc: menü");
             }
 
+            string epilogue = TextWrap.Wrap(battle.Level.Epilogue ?? string.Empty, EpilogueLineLength);
             if (!battle.HasNextLevel)
             {
-                return Localization.Text(
-                    "Victory!\nYou survived every level.\nR: replay     Esc: menu",
-                    "Győzelem!\nMinden pályát kibírtál.\nR: újra     Esc: menü");
+                return JoinLines(
+                    Localization.Text("Victory!", "Győzelem!"),
+                    epilogue,
+                    Localization.Text("You survived every level.", "Minden pályát kibírtál."),
+                    Localization.Text("R: replay     Esc: menu", "R: újra     Esc: menü"));
             }
 
             string title = battle.EndsChapter
@@ -82,7 +86,11 @@ namespace Skyforge.Game
                 : string.Empty;
             string keys = Localization.Text(
                 "Enter: next level\nR: replay     Esc: menu", "Enter: következő pálya\nR: újra     Esc: menü");
-            return string.Join("\n", new[] { title, parts, keys }.Where(line => line.Length > 0));
+            return JoinLines(title, epilogue, parts, keys);
         }
+
+        /// <summary>Egymás alá írja a nem üres részeket.</summary>
+        private static string JoinLines(params string[] parts) =>
+            string.Join("\n", parts.Where(part => part.Length > 0));
     }
 }

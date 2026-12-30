@@ -23,6 +23,9 @@ namespace Skyforge.Game
         /// <summary>A pálya sebessége a teljes tempónál, mező/s. Hangolandó.</summary>
         private const float GroundSpeed = 5f;
 
+        // A hologram villódzása. Hangolandó.
+        private const float HologramBlinksPerSecond = 9f;
+
         [SerializeField] private LevelList levels;
         [SerializeField] private PartCollection partCollection;
         [SerializeField] private BattleEffects effects;
@@ -164,6 +167,10 @@ namespace Skyforge.Game
             float dropBlend = unsimulatedDropTime / GameRules.FixedTimeStep;
             float battleBlend = unsimulatedBattleTime / GameRules.FixedTimeStep;
             aliveParts.Clear();
+
+            // A nagyvárosban az eltűnő főellenség helyén a villódzó hologramja látszik.
+            bool isEtherealVisible = Level.Scenery == Scenery.City &&
+                Mathf.Repeat(Time.time * HologramBlinksPerSecond, 1f) < 0.5f;
             foreach (BattleUnit unit in Simulation.Units)
             {
                 float blend = unit.IsDropping ? dropBlend : battleBlend;
@@ -174,7 +181,7 @@ namespace Skyforge.Game
                 {
                     aliveParts.Add(part);
                     PartView view = partViews[part];
-                    view.Visual.gameObject.SetActive(!unit.IsEthereal);
+                    view.Visual.gameObject.SetActive(!unit.IsEthereal || isEtherealVisible);
                     view.Visual.transform.position = Vector3.Lerp(view.Previous, view.Current, blend);
                     view.Visual.Animate(visibleSpeed * Pace, unit.IsOnGround, Time.deltaTime);
                     ShowDamage(view, part);

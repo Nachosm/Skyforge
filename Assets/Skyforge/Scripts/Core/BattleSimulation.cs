@@ -17,6 +17,9 @@ namespace Skyforge.Core
         // A lézerkapu sebzése játékidő-másodpercenként. Hangolandó.
         private const float LaserDamage = 45f;
 
+        // A gyorsforgalmi sávban haladó saját egységek végsebességének szorzója. Hangolandó.
+        private const float FastLaneSpeed = 1.6f;
+
         private readonly List<BattleUnit> units = new List<BattleUnit>();
         private readonly List<Pickup> pickups = new List<Pickup>();
         private readonly Action<string> log;
@@ -35,8 +38,11 @@ namespace Skyforge.Core
         /// <summary>Most ennyi szinttel húzza lejjebb a gravitáció a saját egységeket; a negatív érték emeli.</summary>
         public float GravityPull { get; set; }
 
-        /// <summary>A saját egységek végsebességének szorzója; az altató bűbáj csökkenti.</summary>
+        /// <summary>A saját egységek végsebességének szorzója; az altató bűbáj és az elektromágneses impulzus csökkenti.</summary>
         public float OwnSpeedFactor { get; set; } = 1f;
+
+        /// <summary>A gyorsforgalmi sáv alsó sora; null, ha a pályán nincs ilyen.</summary>
+        public int? FastLaneRow { get; set; }
 
         /// <summary>A most bekapcsolt lézerkapu; null, ha nincs.</summary>
         public LaserBeam? Laser { get; set; }
@@ -97,7 +103,8 @@ namespace Skyforge.Core
         {
             var clone = new BattleSimulation(null, HasGround)
             {
-                stepCount = stepCount, GravityPull = GravityPull, Laser = Laser, OwnSpeedFactor = OwnSpeedFactor
+                stepCount = stepCount, GravityPull = GravityPull, Laser = Laser, OwnSpeedFactor = OwnSpeedFactor,
+                FastLaneRow = FastLaneRow
             };
             foreach (BattleUnit unit in units)
             {
@@ -161,7 +168,15 @@ namespace Skyforge.Core
         }
 
         private void StepUnit(BattleUnit unit) =>
-            unit.Step(GameRules.FixedTimeStep, IsPulled(unit) ? GravityPull : 0f, IsSlowed(unit) ? OwnSpeedFactor : 1f);
+            unit.Step(GameRules.FixedTimeStep, IsPulled(unit) ? GravityPull : 0f, SpeedFactorOf(unit));
+
+        private float SpeedFactorOf(BattleUnit unit) =>
+            (IsSlowed(unit) ? OwnSpeedFactor : 1f) * (IsInFastLane(unit) ? FastLaneSpeed : 1f);
+
+        /// <summary>Saját egység, amelynek legalább egy alkatrésze a gyorsforgalmi sávban van.</summary>
+        public bool IsInFastLane(BattleUnit unit) =>
+            FastLaneRow is int row && unit.Heading == Heading.Right &&
+            unit.Structure.Parts.Any(part => unit.PartY(part) >= row - 0.5f && unit.PartY(part) < row + TrafficLane.Height - 0.5f);
 
         private static bool IsSlowed(BattleUnit unit) =>
             unit.Heading == Heading.Right && !unit.Structure.Has(PartTrait.Awake);

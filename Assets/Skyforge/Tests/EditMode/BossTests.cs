@@ -156,6 +156,7 @@ namespace Skyforge.Tests
         [TestCase(15)]
         [TestCase(23)]
         [TestCase(31)]
+        [TestCase(39)]
         public void FightingBoss_ShootsHarderAndFaster(int levelIndex)
         {
             LevelDefinition level =
@@ -174,7 +175,7 @@ namespace Skyforge.Tests
         {
             IReadOnlyList<LevelDefinition> levels =
                 AssetDatabase.LoadAssetAtPath<LevelList>("Assets/Skyforge/Data/LevelList.asset").Levels;
-            LevelDefinition[] bossLevels = { levels[7], levels[15], levels[23], levels[31] };
+            LevelDefinition[] bossLevels = { levels[7], levels[15], levels[23], levels[31], levels[39] };
             foreach (LevelDefinition level in levels)
             {
                 bool endsWithBoss = bossLevels.Contains(level);

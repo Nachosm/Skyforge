@@ -16,12 +16,12 @@ MonoBehaviour:
     english: Cloud Harbor
     hungarian: "Felh\u0151kik\xF6t\u0151"
   description:
-    english: 'A harbor above the clouds, in another world.
+    english: 'The wormhole threw us into the wrong universe.
 
-      Its guards ride
-      brooms and flying horses.'
-    hungarian: "Kik\xF6t\u0151 a felh\u0151k f\xF6l\xF6tt, egy m\xE1sik vil\xE1gban.\nAz
-      \u0151rei sepr\u0171n \xE9s rep\xFCl\u0151 lovon j\xE1rnak."
+      Only the Witch
+      can send us home: the search begins here.'
+    hungarian: "A f\xE9reglyuk rossz univerzumba dobott ki.\nCsak a Boszork\xE1ny
+      tud hazavinni: innen indul a keres\xE9se."
   plan: {fileID: 11400000, guid: 37e9a83cd4b2dc64da0ec6c90b5a89e8, type: 2}
   advice:
     english: Every ship needs a sail, a balloon or a cloud under it. A cloud keel
@@ -63,12 +63,19 @@ MonoBehaviour:
   gateHeight: 2
   gateInterval: 11
   gateDuration: 4
+  laneRows: 
+  laneInterval: 18
   sleepInterval: 0
   sleepDuration: 4
   vanishInterval: 0
   vanishDuration: 3
   introLine: 44
   bossLine: 52
+  victoryLine: 11
+  epilogue:
+    english: 
+    hungarian: 
+  opensPortalHome: 0
   picture: {fileID: 2800000, guid: 2bdbe813c3b7a584e9a01688d26df5be, type: 3}
   mapIcon: {fileID: 2100000, guid: aaf6c54fac886b548af2d949fbcd2163, type: 2}
   scenery: 3

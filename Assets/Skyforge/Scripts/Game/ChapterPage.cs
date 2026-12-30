@@ -20,7 +20,7 @@ namespace Skyforge.Game
         private const float SelectedSize = 1.12f;
         private const float OtherSize = 0.86f;
         private const float GrowthPerSecond = 1.6f;
-        private const int DetailLength = 30;
+        private const int DetailLength = 25;
 
         [Tooltip("Fejezetenként egy.")]
         [SerializeField] private Slot[] slots;

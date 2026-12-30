@@ -16,8 +16,12 @@ MonoBehaviour:
     english: The Witch's Moor
     hungarian: "A boszork\xE1nyl\xE1p"
   description:
-    english: Sleep and thunder guard the moor of the Witch.
-    hungarian: "\xC1lom \xE9s vill\xE1m \u0151rzi a Boszork\xE1ny l\xE1pj\xE1t."
+    english: 'The Witch lives beyond this moor.
+
+      Sleep and thunder keep her
+      visitors away.'
+    hungarian: "A Boszork\xE1ny ezen a l\xE1pon t\xFAl lakik.\n\xC1lom \xE9s vill\xE1m
+      tartja t\xE1vol a l\xE1togat\xF3it."
   plan: {fileID: 11400000, guid: 94cb4c8d9590892419a6f13839fb5094, type: 2}
   advice:
     english: The enchanted sword stays awake, the magic ward stops lightning. Build
@@ -59,12 +63,19 @@ MonoBehaviour:
   gateHeight: 2
   gateInterval: 13
   gateDuration: 4
+  laneRows: 
+  laneInterval: 18
   sleepInterval: 18
   sleepDuration: 4
   vanishInterval: 0
   vanishDuration: 3
   introLine: 50
   bossLine: 52
+  victoryLine: 11
+  epilogue:
+    english: 
+    hungarian: 
+  opensPortalHome: 0
   picture: {fileID: 2800000, guid: 5a9f9810e8123414fbfc27b6889d6b09, type: 3}
   mapIcon: {fileID: 2100000, guid: 750b9913cdc94894f9ed9225a3960e25, type: 2}
   scenery: 3

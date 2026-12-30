@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1082050af9606e442bceadf3b833e4ff, type: 3}
+  m_Name: Raid
+  m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.BlueprintDefinition
+  displayName:
+    english: Raid
+    hungarian: "Rajta\xFCt\xE9s"
+  entries:
+  - part: {fileID: 11400000, guid: b099cc8fc8b93a148908d4b253796dd0, type: 2}
+    cell: {x: 0, y: 0}
+  - part: {fileID: 11400000, guid: 2913b31eca015694993d117cdbec6449, type: 2}
+    cell: {x: 1, y: 0}
+  - part: {fileID: 11400000, guid: 7f1c2c30a3e3339499f4347571d75464, type: 2}
+    cell: {x: 2, y: 0}
+  - part: {fileID: 11400000, guid: eef20b4fa8fb8e5428bf10503bba800e, type: 2}
+    cell: {x: 0, y: 1}
+  - part: {fileID: 11400000, guid: 22f025e4c7e9ce1479775c0239dcd3c2, type: 2}
+    cell: {x: 1, y: 1}
+  - part: {fileID: 11400000, guid: badc2a10c48da894f902d08f3a85cd3b, type: 2}
+    cell: {x: 2, y: 1}
+  speed: 1.3
+  attack: 1.8
+  durability: 1.7

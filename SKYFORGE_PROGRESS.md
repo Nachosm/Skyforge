@@ -806,3 +806,19 @@ Tesztek: EditMode 264/264, PlayMode 99/99 sikeres. Renderelt képek átnézve.
 Nehézségpróba egyszeri szimulált játékossal, amely csak a pálya két tervrajzát építi: 8, 11 és 14 mp-es építési idővel is teljesíti mind a nyolcat. A harc a Boszorkánnyal 31–81 másodpercig tartott.
 
 Ismert hibák: nincs. Ember még nem játszotta végig az új pályákat; a hangokat és a zenét füllel senki sem ellenőrizte.
+
+### Módosítás – hazatérés a Boszorkánnyal, a nagyváros fejezet
+
+**DONE, 2026-12-30**, a felhasználó kérésére.
+
+- A varázsvilág küldetése: megkeresni a Boszorkányt, mert csak ő tud hazavinni. Átírt fejezet- és pályaleírások, négy újra felvett kapitánymondat.
+- A 32. pálya vége: a Boszorkány kegyelmet kap, kaput nyit, és az anyahajó azon át távozik (`HomewardView`, `LevelDefinition.OpensPortalHome`, `Epilogue`, `VictoryLine`).
+- Ötödik fejezet, „A nagyváros” (33–40. pálya): Az égi kikötő, Csúcsforgalom, Az alsó szintek, Rendőrségi zárlat, A neonpiac, Toronyházak szurdoka, A rejtekhely, A körözött. Saját tervezésű, filmhez nem kötött szereplők és járművek.
+- Új szabály: gyorsforgalmi sáv (`TrafficLane`, `TrafficController`). Az impulzus az altató bűbáj, a hologram a köddé válás szabályát használja, városi látvánnyal.
+- Tíz új eszköz a meglévő fejlődési vonalak végén, tizenkét ellenfél, Króm báró, tizenhat tervrajz, négy zene, tizenhárom új kapitánymondat két nyelven, nyolc pályakép.
+
+Tesztek: EditMode 269/269, PlayMode 106/106 sikeres. Renderelt képek átnézve.
+
+Nehézségpróba egyszeri szimulált játékossal, amely csak a pálya két tervrajzát építi: 8, 11 és 14 mp-es építési idővel is teljesíti mind a nyolc új pályát. A harc a Báróval 50–147 másodpercig tartott.
+
+Ismert hibák: nincs. Ember még nem játszotta végig az új pályákat; a hangokat és a zenét füllel senki sem ellenőrizte.

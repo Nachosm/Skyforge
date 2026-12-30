@@ -17,8 +17,9 @@ MonoBehaviour:
     hungarian: Csillagkorong
   type: 3
   visualId: star_disc
+  toolkit: 0
   unlockLevel: 23
-  upgrade: {fileID: 0}
+  upgrade: {fileID: 11400000, guid: 44d5c0d68c18ef44692dfe13b7fbc982, type: 2}
   trait: 0
   weight: 5
   mass: 6

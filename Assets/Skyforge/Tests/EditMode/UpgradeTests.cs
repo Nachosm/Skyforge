@@ -51,7 +51,7 @@ namespace Skyforge.Tests
             Assert.That(collection.DescribeNew(0, levels[0]), Is.Empty);
             for (int i = 1; i < levels.Length; i++)
             {
-                if (levels[i].Toolkit != levels[i - 1].Toolkit)
+                if (levels[i].Toolkit == Toolkit.Magic && levels[i - 1].Toolkit != Toolkit.Magic)
                 {
                     Assert.That(collection.GetNew(i, levels[i]), Is.Empty, "új készletnél nincs mit kiemelni");
                     Assert.That(collection.DescribeNew(i, levels[i]), Is.Not.Empty);

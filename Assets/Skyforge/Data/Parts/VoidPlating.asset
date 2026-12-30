@@ -17,8 +17,9 @@ MonoBehaviour:
     hungarian: "\xDCrp\xE1nc\xE9l"
   type: 4
   visualId: void_plating
+  toolkit: 0
   unlockLevel: 19
-  upgrade: {fileID: 0}
+  upgrade: {fileID: 11400000, guid: b099cc8fc8b93a148908d4b253796dd0, type: 2}
   trait: 0
   weight: 3
   mass: 6

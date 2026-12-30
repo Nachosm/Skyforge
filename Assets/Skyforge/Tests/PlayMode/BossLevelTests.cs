@@ -14,6 +14,9 @@ namespace Skyforge.Tests
         private const int RaiderLevel = 7;
         private const int LeviathanLevel = 23;
         private const int WitchLevel = 31;
+        private const int BaronLevel = 39;
+        private const int CordonLevel = 35;
+        private const int RushHourLevel = 33;
         private const int ForestLevel = 27;
         private const int GatekeeperLevel = 15;
         private const int LaserLevel = 12;
@@ -39,7 +42,7 @@ namespace Skyforge.Tests
         }
 
         [UnityTest]
-        public IEnumerator FleeingShip_IsVisibleAndShootsWithAWarning([Values(RaiderLevel, GatekeeperLevel, LeviathanLevel, WitchLevel)] int level)
+        public IEnumerator FleeingShip_IsVisibleAndShootsWithAWarning([Values(RaiderLevel, GatekeeperLevel, LeviathanLevel, WitchLevel, BaronLevel)] int level)
         {
             yield return Open(level);
             Assert.That(boss.IsShipVisible);
@@ -118,17 +121,66 @@ namespace Skyforge.Tests
         }
 
         [UnityTest]
-        public IEnumerator Witch_VanishesAndReturnsAtAnotherAltitude()
+        public IEnumerator Witch_VanishesAndReturnsAtAnotherAltitude([Values(WitchLevel, BaronLevel)] int level)
         {
-            yield return Open(WitchLevel);
+            yield return Open(level);
             BattleUnit witch = SpawnBoss();
             float before = witch.Height;
             Time.timeScale = 5f;
             yield return new WaitUntil(() => witch.IsEthereal);
             yield return null;
-            Assert.That(Object.FindFirstObjectByType<EnemyLabels>().Texts, Has.Member("Vanished!"));
+            Assert.That(Object.FindFirstObjectByType<EnemyLabels>().Texts, Has.Member(level == WitchLevel ? "Vanished!" : "Hologram!"));
             yield return new WaitUntil(() => !witch.IsEthereal);
             Assert.That(witch.Height, Is.Not.EqualTo(before).Within(0.5f));
+        }
+
+        [UnityTest]
+        public IEnumerator DefeatedWitch_IsSparedAndOpensTheWayHome()
+        {
+            yield return Open(WitchLevel);
+            var homeward = Object.FindFirstObjectByType<HomewardView>();
+            Assert.That(homeward.IsPortalOpen, Is.False);
+            battle.DeclareVictory();
+            yield return null;
+            yield return null;
+            Assert.That(homeward.IsPortalOpen);
+            Assert.That(Object.FindObjectsByType<TextMesh>(FindObjectsSortMode.None).Any(label => label.text.Contains("Witch")));
+            float limit = Time.time + 15f;
+            yield return new WaitUntil(() => homeward.HasShipLeft || Time.time > limit);
+            Assert.That(homeward.HasShipLeft);
+        }
+
+        [UnityTest]
+        public IEnumerator OtherLevels_EndWithoutAPortal()
+        {
+            yield return Open(LeviathanLevel);
+            battle.DeclareVictory();
+            yield return null;
+            yield return null;
+            Assert.That(Object.FindFirstObjectByType<HomewardView>(FindObjectsInactive.Include).IsPortalOpen, Is.False);
+        }
+
+        [UnityTest]
+        public IEnumerator PoliceCordon_StallsTheEnginesInTheCity()
+        {
+            yield return Open(CordonLevel);
+            Assert.That(GameObject.Find("Mothership"), Is.Not.Null);
+            Assert.That(GameObject.Find("CloudGalleon"), Is.Null);
+            Assert.That(GameObject.Find("CitySky"), Is.Not.Null);
+            Assert.That(GameObject.Find("MagicSky"), Is.Null);
+            Time.timeScale = 5f;
+            yield return new WaitUntil(() => battle.Simulation.OwnSpeedFactor < 1f);
+            Assert.That(Object.FindFirstObjectByType<CaptainView>().Message, Does.Not.Contain("spell"));
+        }
+
+        [UnityTest]
+        public IEnumerator RushHour_MovesTheExpressLane()
+        {
+            yield return Open(RushHourLevel);
+            yield return null;
+            Assert.That(battle.Simulation.FastLaneRow, Is.EqualTo(battle.Level.LaneRows[0]));
+            Time.timeScale = 5f;
+            yield return new WaitUntil(() => battle.Simulation.FastLaneRow == battle.Level.LaneRows[1]);
         }
 
         [UnityTest]
@@ -219,7 +271,7 @@ namespace Skyforge.Tests
         }
 
         [UnityTest]
-        public IEnumerator DestroyingTheCore_WinsTheLevel([Values(RaiderLevel, GatekeeperLevel, LeviathanLevel)] int level)
+        public IEnumerator DestroyingTheCore_WinsTheLevel([Values(RaiderLevel, GatekeeperLevel, LeviathanLevel, BaronLevel)] int level)
         {
             yield return Open(level);
             BattleUnit ship = SpawnBoss();

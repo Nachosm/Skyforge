@@ -15,7 +15,7 @@ A projekt az Universal Render Pipeline-t (URP) és az új Input Systemet haszná
 
 ## A játék célja
 
-Bírd ki egy pálya összes hullámát úgy, hogy az anyahajó életereje ne fogyjon el. Harminckét pálya van négy fejezetben, egyre nehezebbek, mindegyik más alkatrészkészlettel. Néhány hullámonként rövid szünet jön; utána gyorsabb a csata. A hullámokkal érkező ládákat egy járművel szedheted fel: a zöld javítja az anyahajót, a sárga egy ideig gyorsítja a cooldownokat.
+Bírd ki egy pálya összes hullámát úgy, hogy az anyahajó életereje ne fogyjon el. Negyven pálya van öt fejezetben, egyre nehezebbek, mindegyik más alkatrészkészlettel. Néhány hullámonként rövid szünet jön; utána gyorsabb a csata. A hullámokkal érkező ládákat egy járművel szedheted fel: a zöld javítja az anyahajót, a sárga egy ideig gyorsítja a cooldownokat.
 
 ## Profilok
 
@@ -26,7 +26,8 @@ Legfeljebb három profil lehet, mindegyik külön haladással. A főmenü *Profi
 1. **Szilárd talajon:** az első nyolc pálya, talajjal.
 2. **A blokád:** nyolc pálya a féreglyukat védő óriási űrállomások és hajók fölött, a végén a Kapuőrrel. Van, ahol a fedélzet a talaj, és van, ahol nincs alattunk semmi.
 3. **A féreglyukban:** nyolc pálya talaj nélkül, a végén a Leviatánnal.
-4. **A varázsvilág:** nyolc pálya várak és felhők között, saját eszközkészlettel, a végén a Boszorkánnyal.
+4. **A varázsvilág:** a féreglyuk rossz univerzumba dobott ki, és csak a Boszorkány tud hazavinni. Nyolc pálya várak és felhők között, saját eszközkészlettel; a végén a legyőzött Boszorkány kegyelmet kap, és kaput nyit haza.
+5. **A nagyváros:** az eredeti úti cél. Nyolc pálya felhőkarcolók és repülő forgalom között, a végén a körözött Króm báróval.
 
 Egy fejezet az előző végigvitele után nyílik meg.
 
@@ -40,7 +41,7 @@ Kettőnek különleges képessége van. A tükörpáncélt és a vele érintkez�
 
 ## Fejezet- és pályaválasztás
 
-A *Play* után egy bolygó, egy űrállomás, egy féreglyuk és egy varázsgömb közül választhatsz: ezek a fejezetek. A fejezeten belül a pályák egy útvonalon sorakoznak. Mindegyiknél látszik egy kép az ellenfeleivel, a nehézsége, a leírása és a veszélyei.
+A *Play* után egy bolygó, egy űrállomás, egy féreglyuk, egy varázsgömb és egy nagyváros közül választhatsz: ezek a fejezetek. A fejezeten belül a pályák egy útvonalon sorakoznak. Mindegyiknél látszik egy kép az ellenfeleivel, a nehézsége, a leírása és a veszélyei.
 
 A bal és jobb nyíl lépeget, az Enter vagy a Space belép, az Esc visszalép. Egérrel a bolygókra és a képekre lehet kattintani; a pályáknál az első kattintás kiválaszt, a második belép.
 
@@ -105,6 +106,18 @@ Itt a korábbi eszközök nem működnek. Felhőn repülő hajókat kell építe
 - **Hajítógépek** (29.) és **forró feláramlás** (30.).
 
 A Boszorkány rontást szór, altat, és időnként köddé válik. Ilyenkor nem sebezhető, és másik magasságban tér vissza. A szíve közvetlenül a seprű fölött van.
+
+## A nagyváros (33–40. pálya)
+
+A régi eszközök újra működnek, és tíz új változattal fejlődnek tovább. Minden második pályán van talaj.
+
+- **Gyorsforgalmi sáv** (34., 38., 40.): a fénylő, két sor magas sávban a hajóid 60%-kal gyorsabbak, ezért nagyobbat is ütnek. A sáv időnként másik magasságba kerül.
+- **Forró gőz** (35.): megemeli a járműveidet.
+- **Elektromágneses impulzus** (36., 39.): néhány másodpercre szinte leállítja a hajtóműveket. A szigetelt giroszkópos jármű nem érzi.
+- **Biztonsági kapuk** (37., 38.): lézerkapuk. A krómpáncél magát és a szomszédait védi.
+- **Bandarakéták** (39., 40.).
+
+Króm báró páncélozott limuzinnal menekül. Időnként hologramot hagy maga helyén: ilyenkor nem sebezhető, és másik magasságban tér vissza. A limuzin közepén lévő széfet kell feltörni.
 
 ## Nyelv
 

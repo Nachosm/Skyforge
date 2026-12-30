@@ -1712,6 +1712,55 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 249497298}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &301433594
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 301433596}
+  - component: {fileID: 301433595}
+  m_Layer: 0
+  m_Name: Homeward
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &301433595
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 301433594}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e84b604cbf17e044eb5d18ae3b8082ea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.HomewardView
+  battle: {fileID: 688543274}
+  sounds: {fileID: 168667830}
+  shipBody: {fileID: 1995757610}
+  portal: {fileID: 2122604070}
+--- !u!4 &301433596
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 301433594}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 2122604070}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &313258467
 GameObject:
   m_ObjectHideFlags: 0
@@ -1920,6 +1969,96 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &335157780
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 335157783}
+  - component: {fileID: 335157782}
+  - component: {fileID: 335157781}
+  m_Layer: 0
+  m_Name: CitySky
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!23 &335157781
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 335157780}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 4e6ca6cff4d5dac4c83ead149ce82582, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &335157782
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 335157780}
+  m_Mesh: {fileID: 10210, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!4 &335157783
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 335157780}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 15.5, y: 8.6, z: 9.4}
+  m_LocalScale: {x: 72, y: 40, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1600490386}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &349395335
 GameObject:
   m_ObjectHideFlags: 0
@@ -4869,6 +5008,111 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 743844058}
   m_Mesh: {fileID: 4300000, guid: c730c297fffc6f64f95bebbfd973cc53, type: 2}
+--- !u!1 &749641026
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 749641027}
+  - component: {fileID: 749641029}
+  - component: {fileID: 749641030}
+  - component: {fileID: 749641028}
+  m_Layer: 0
+  m_Name: CityTowers
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &749641027
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 749641026}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 15.5, y: 5, z: 7.6}
+  m_LocalScale: {x: 80, y: 11, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1600490386}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &749641028
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 749641026}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 73542a6b8851422489f4a61fab2f7f88, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.ScrollingLayer
+  battle: {fileID: 688543274}
+  parallax: 0.08
+--- !u!33 &749641029
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 749641026}
+  m_Mesh: {fileID: 10210, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!23 &749641030
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 749641026}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 37e90dde8c67ee34fae8c9291789222b, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
 --- !u!1 &776134435
 GameObject:
   m_ObjectHideFlags: 0
@@ -6461,11 +6705,12 @@ MonoBehaviour:
     hungarianClip: {fileID: 8300000, guid: 37af12240fcd1516d01309ac4797e680, type: 3}
   - line: 44
     text:
-      english: The wormhole threw us into another world. Our machines do not work
-        here, so we build ships of wood and cloud.
-      hungarian: "A f\xE9reglyuk egy m\xE1sik vil\xE1gba dobott ki. A g\xE9peink
-        itt nem m\u0171k\xF6dnek, ez\xE9rt f\xE1b\xF3l \xE9s felh\u0151b\u0151l \xE9p\xEDt\xFCnk
-        haj\xF3t."
+      english: The wormhole threw us into the wrong universe. Only the witch who
+        rules here can send us home. Our machines are dead, so we build ships of
+        wood and cloud.
+      hungarian: "A f\xE9reglyuk rossz univerzumba dobott ki. Csak az itt uralkod\xF3
+        boszork\xE1ny tud hazavinni minket. A g\xE9peink nem m\u0171k\xF6dnek, ez\xE9rt
+        f\xE1b\xF3l \xE9s felh\u0151b\u0151l \xE9p\xEDt\xFCnk haj\xF3t."
     englishClip: {fileID: 8300000, guid: eed32d57ea74dc3d8b3fd3827eec21b0, type: 3}
     hungarianClip: {fileID: 8300000, guid: 05961f11c1d45bb9637fe5fa49a475a7, type: 3}
   - line: 45
@@ -6493,9 +6738,10 @@ MonoBehaviour:
     hungarianClip: {fileID: 8300000, guid: 23000359f3b922fd2684ddc0fac42ca9, type: 3}
   - line: 48
     text:
-      english: The ballistas of the castle are aimed at us. Break through their line.
-      hungarian: "A v\xE1r haj\xEDt\xF3g\xE9pei minket c\xE9loznak. T\xF6rj\xFCnk
-        \xE1t a vonalukon."
+      english: The road to the witch leads past this castle. Break through the line
+        of its ballistas.
+      hungarian: "A boszork\xE1nyhoz e mellett a v\xE1r mellett vezet az \xFAt. T\xF6rj\xFCnk
+        \xE1t a haj\xEDt\xF3g\xE9pei vonal\xE1n."
     englishClip: {fileID: 8300000, guid: 2078b3892802fd0c6ec4172bce0e8d34, type: 3}
     hungarianClip: {fileID: 8300000, guid: f4f1358d504aa74afed2c8a89dc2dfe8, type: 3}
   - line: 49
@@ -6508,15 +6754,18 @@ MonoBehaviour:
     hungarianClip: {fileID: 8300000, guid: 9dc72e70c199ae6def4eea4a977507ae, type: 3}
   - line: 50
     text:
-      english: The witch knows we are coming. Sleep and thunder guard her moor.
-      hungarian: "A boszork\xE1ny tudja, hogy j\xF6v\xFCnk. \xC1lom \xE9s vill\xE1m
-        \u0151rzi a l\xE1pj\xE1t."
+      english: The witch lives beyond this moor. She knows we are coming, and she
+        sends sleep and thunder.
+      hungarian: "A boszork\xE1ny a l\xE1pon t\xFAl lakik. Tudja, hogy j\xF6v\xFCnk,
+        \xE9s \xE1lmot meg vill\xE1mot k\xFCld r\xE1nk."
     englishClip: {fileID: 8300000, guid: db74948b990eca027c7f3928318ee2aa, type: 3}
     hungarianClip: {fileID: 8300000, guid: 2118ff7a0cf4d1e9337c06e75eeeddd3, type: 3}
   - line: 51
     text:
-      english: There she is, on the biggest broom I have ever seen.
-      hungarian: "Ott van \u0151, a legnagyobb sepr\u0171n, amit valaha l\xE1ttam."
+      english: There she is, the only one who can take us home. She will not do it
+        for a kind word.
+      hungarian: "Ott van \u0151, aki egyed\xFCl tud hazavinni minket. Sz\xE9p sz\xF3ra
+        nem fogja megtenni."
     englishClip: {fileID: 8300000, guid: 3102edb1298c30fa6a4de4ea0b1fd937, type: 3}
     hungarianClip: {fileID: 8300000, guid: 2be7cb73db477ade4ca01ee2a49a8a05, type: 3}
   - line: 52
@@ -6537,6 +6786,104 @@ MonoBehaviour:
       hungarian: "Elt\u0171nt! Figyeld, hol bukkan fel \xFAjra."
     englishClip: {fileID: 8300000, guid: 8b16dfd5938468332078c95d86a7b30b, type: 3}
     hungarianClip: {fileID: 8300000, guid: 13db36b19d87a73da78e26bad87759c4, type: 3}
+  - line: 55
+    text:
+      english: Enough! She begs for mercy. We spare her, and she opens the way back
+        to our own universe.
+      hungarian: "El\xE9g! Kegyelmet k\xE9r. Megk\xEDm\xE9lj\xFCk, cser\xE9be megnyitja
+        az utat a saj\xE1t univerzumunkba."
+    englishClip: {fileID: 8300000, guid: ec35efe66f462c6ad91688bb13250d66, type: 3}
+    hungarianClip: {fileID: 8300000, guid: 20f24b7d16bc540bc17121be4afc6253, type: 3}
+  - line: 56
+    text:
+      english: Home at last! This is the city we wanted to reach all along. But a
+        gang has taken over its skyport.
+      hungarian: "V\xE9gre itthon! Ebbe a v\xE1rosba indultunk eredetileg. De az
+        \xE9gi kik\xF6t\u0151j\xE9t elfoglalta egy banda."
+    englishClip: {fileID: 8300000, guid: 4a8b87ea46de0d0c5ea964af98ac9acb, type: 3}
+    hungarianClip: {fileID: 8300000, guid: 80e5fdce31f54b58ed36aee6d0b465bc, type: 3}
+  - line: 57
+    text:
+      english: Rush hour in the sky. Join the express lane, and the traffic carries
+        you along.
+      hungarian: "Cs\xFAcsforgalom az \xE9gen. \xC1llj be a gyorsforgalmi s\xE1vba,
+        \xE9s visz mag\xE1val a forgalom."
+    englishClip: {fileID: 8300000, guid: 3ae19064c5bb26cbaba5b36b9b047974, type: 3}
+    hungarianClip: {fileID: 8300000, guid: bf24067742e19ca7f71cb9babfd01818, type: 3}
+  - line: 58
+    text:
+      english: Nobody has seen the sun down here for a hundred years. Hot steam rises
+        from the vents.
+      hungarian: "Idelent sz\xE1z \xE9ve senki sem l\xE1tta a napot. A szell\u0151z\u0151kb\u0151l
+        forr\xF3 g\u0151z t\xF6r fel."
+    englishClip: {fileID: 8300000, guid: 6c17cd638885a4b1abf28013d2b40ea8, type: 3}
+    hungarianClip: {fileID: 8300000, guid: 0c5b50dc599e548eca3433cf8012df8f, type: 3}
+  - line: 59
+    text:
+      english: The police fire electromagnetic pulses at the gang. Sadly, we are
+        standing in the middle.
+      hungarian: "A rend\u0151rs\xE9g elektrom\xE1gneses impulzusokkal l\xF6vi a
+        band\xE1t. Sajnos mi pont k\xF6z\xE9pen \xE1llunk."
+    englishClip: {fileID: 8300000, guid: 889981ad8a6aebb602661d5f8047d617, type: 3}
+    hungarianClip: {fileID: 8300000, guid: b88038e5f8bc13207b7f8762be770fa9, type: 3}
+  - line: 60
+    text:
+      english: The neon market never sleeps, and its security gates close without
+        asking.
+      hungarian: "A neonpiac sosem alszik, \xE9s a biztons\xE1gi kapui k\xE9rd\xE9s
+        n\xE9lk\xFCl lez\xE1rnak."
+    englishClip: {fileID: 8300000, guid: ff41fcf809d3debb9f3fd97b3a1680b3, type: 3}
+    hungarianClip: {fileID: 8300000, guid: 688bc274562e2eb4b869c5bd81f91838, type: 3}
+  - line: 61
+    text:
+      english: Between these towers there is only one fast way. Use the lane, but
+        watch the gates.
+      hungarian: "A tornyok k\xF6z\xF6tt csak egy gyors \xFAt van. Haszn\xE1ld a
+        s\xE1vot, de figyelj a kapukra."
+    englishClip: {fileID: 8300000, guid: 74f023b59c57b0164ae95c702efcc353, type: 3}
+    hungarianClip: {fileID: 8300000, guid: 01fb7b942f3ae25193573430de8f0973, type: 3}
+  - line: 62
+    text:
+      english: The hideout of the Baron is close. His guards shoot at everything
+        that flies.
+      hungarian: "K\xF6zel a B\xE1r\xF3 rejtekhelye. Az \u0151rei mindenre l\u0151nek,
+        ami rep\xFCl."
+    englishClip: {fileID: 8300000, guid: cc9b6e67b51ca8c1c98f3a5ff4cb63be, type: 3}
+    hungarianClip: {fileID: 8300000, guid: 140e4e0509badcf9737826a70f28a329, type: 3}
+  - line: 63
+    text:
+      english: Baron Chrome, the most wanted man in the city. His face is on every
+        wall.
+      hungarian: "Kr\xF3m b\xE1r\xF3, a v\xE1ros legkeresettebb b\u0171n\xF6z\u0151je.
+        Az arca minden falon ott van."
+    englishClip: {fileID: 8300000, guid: 8c26843b3845a0a0ad1e6ccfb37cdd60, type: 3}
+    hungarianClip: {fileID: 8300000, guid: 509d7204d5f86892a7bee2387d8cecab, type: 3}
+  - line: 64
+    text:
+      english: That limousine is his. Break the safe in the middle, because he will
+        not leave his gold.
+      hungarian: "Az a limuzin az \xF6v\xE9. T\xF6rd fel a k\xF6zep\xE9n a sz\xE9fet,
+        mert az arany\xE1t nem hagyja ott."
+    englishClip: {fileID: 8300000, guid: dd53236c9e3e5304034cac4ac616dd2f, type: 3}
+    hungarianClip: {fileID: 8300000, guid: 94167bcb3fd6ceb86080e3b6141ca185, type: 3}
+  - line: 65
+    text:
+      english: Electromagnetic pulse! Our engines are stalling!
+      hungarian: "Elektrom\xE1gneses impulzus! Le\xE1llnak a hajt\xF3m\u0171veink!"
+    englishClip: {fileID: 8300000, guid: 248da49a57d2cc1980bd707e605ff61b, type: 3}
+    hungarianClip: {fileID: 8300000, guid: 774efbcbac5ffcfd395e4aedf05891fb, type: 3}
+  - line: 66
+    text:
+      english: That is only a hologram! Watch where the real one shows up.
+      hungarian: Ez csak egy hologram! Figyeld, hol bukkan fel az igazi.
+    englishClip: {fileID: 8300000, guid: 27c6b2cdf5345fcc65732660d54c1594, type: 3}
+    hungarianClip: {fileID: 8300000, guid: 1c3a84eb3f5fac9528d34d33201aa152, type: 3}
+  - line: 67
+    text:
+      english: We got him! The Baron goes to prison, and the city can breathe again.
+      hungarian: "Megvan! A B\xE1r\xF3 b\xF6rt\xF6nbe megy, a v\xE1ros pedig fell\xE9legezhet."
+    englishClip: {fileID: 8300000, guid: 30839d4fa2870b2b7bba650b9fc50a7a, type: 3}
+    hungarianClip: {fileID: 8300000, guid: c8a9c4c0d95a460fd3455ab31a161498, type: 3}
 --- !u!4 &950681031
 Transform:
   m_ObjectHideFlags: 0
@@ -7167,6 +7514,8 @@ MonoBehaviour:
   sounds: {fileID: 168667830}
   sleepEffect: {fileID: 1172488016}
   mistEffect: {fileID: 1587528096}
+  pulseMaterial: {fileID: 2100000, guid: b134dfbfc2065a748a7e76a8f8564629, type: 2}
+  hologramMaterial: {fileID: 2100000, guid: b56245454159ff0439b90d56411d0262, type: 2}
 --- !u!4 &1039237109
 Transform:
   m_ObjectHideFlags: 0
@@ -7184,6 +7533,96 @@ Transform:
   - {fileID: 1587528096}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1043836794
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1043836795}
+  - component: {fileID: 1043836797}
+  - component: {fileID: 1043836796}
+  m_Layer: 0
+  m_Name: Lane
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!4 &1043836795
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1043836794}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 15.5, y: 2.5, z: 0.9}
+  m_LocalScale: {x: 32, y: 2, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1079800984}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!23 &1043836796
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1043836794}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 2b9bb5e3ed57e4d48ad54e829e13ef98, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &1043836797
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1043836794}
+  m_Mesh: {fileID: 10210, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!1 &1073060067
 GameObject:
   m_ObjectHideFlags: 0
@@ -7396,6 +7835,53 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1073617438}
   m_Mesh: {fileID: 0}
+--- !u!1 &1079800982
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1079800984}
+  - component: {fileID: 1079800983}
+  m_Layer: 0
+  m_Name: Traffic
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1079800983
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1079800982}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 12a93ab0d1f23414e8933ba2b3d046e2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.TrafficController
+  battle: {fileID: 688543274}
+  laneView: {fileID: 1043836795}
+--- !u!4 &1079800984
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1079800982}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1043836795}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1082491768
 GameObject:
   m_ObjectHideFlags: 0
@@ -9123,6 +9609,111 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1327466461}
   m_Mesh: {fileID: 4300000, guid: c730c297fffc6f64f95bebbfd973cc53, type: 2}
+--- !u!1 &1339235128
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1339235129}
+  - component: {fileID: 1339235131}
+  - component: {fileID: 1339235132}
+  - component: {fileID: 1339235130}
+  m_Layer: 0
+  m_Name: SmogSea
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1339235129
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1339235128}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 15.5, y: -0.75, z: 5.5}
+  m_LocalScale: {x: 80, y: 3, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1600490386}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1339235130
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1339235128}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 73542a6b8851422489f4a61fab2f7f88, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.ScrollingLayer
+  battle: {fileID: 688543274}
+  parallax: 0.45
+--- !u!33 &1339235131
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1339235128}
+  m_Mesh: {fileID: 10210, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!23 &1339235132
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1339235128}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 85e139a585be540489b144eaa04171b3, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
 --- !u!1 &1342360532
 GameObject:
   m_ObjectHideFlags: 0
@@ -10768,6 +11359,11 @@ Transform:
   - {fileID: 1504367328}
   - {fileID: 692580280}
   - {fileID: 461221959}
+  - {fileID: 749641027}
+  - {fileID: 1866924037}
+  - {fileID: 1820864145}
+  - {fileID: 1339235129}
+  - {fileID: 335157783}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1607476916
@@ -12150,6 +12746,111 @@ MonoBehaviour:
   text:
     english: Captain
     hungarian: "Kapit\xE1ny"
+--- !u!1 &1820864144
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1820864145}
+  - component: {fileID: 1820864147}
+  - component: {fileID: 1820864148}
+  - component: {fileID: 1820864146}
+  m_Layer: 0
+  m_Name: NeonTowers
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1820864145
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1820864144}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 15.5, y: 4.6, z: 6.4}
+  m_LocalScale: {x: 80, y: 11, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1600490386}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1820864146
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1820864144}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 73542a6b8851422489f4a61fab2f7f88, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.ScrollingLayer
+  battle: {fileID: 688543274}
+  parallax: 0.2
+--- !u!33 &1820864147
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1820864144}
+  m_Mesh: {fileID: 10210, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!23 &1820864148
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1820864144}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 3f4b0ca3411de6a4d996652d6c1bebc0, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
 --- !u!1 &1836720404
 GameObject:
   m_ObjectHideFlags: 0
@@ -12198,11 +12899,11 @@ MonoBehaviour:
     needsGround: 1
     isTinted: 1
   - renderer: {fileID: 117224174}
-    sceneries: 0000000002000000
+    sceneries: 000000000200000004000000
     needsGround: 1
     isTinted: 0
   - renderer: {fileID: 823650779}
-    sceneries: 0000000002000000
+    sceneries: 000000000200000004000000
     needsGround: 1
     isTinted: 0
   - renderer: {fileID: 1729720722}
@@ -12214,7 +12915,7 @@ MonoBehaviour:
     needsGround: 0
     isTinted: 1
   - renderer: {fileID: 1096144612}
-    sceneries: 02000000
+    sceneries: 0200000004000000
     needsGround: 1
     isTinted: 1
   - renderer: {fileID: 1607476920}
@@ -12243,6 +12944,26 @@ MonoBehaviour:
     isTinted: 1
   - renderer: {fileID: 461221957}
     sceneries: 03000000
+    needsGround: 0
+    isTinted: 1
+  - renderer: {fileID: 749641030}
+    sceneries: 04000000
+    needsGround: 0
+    isTinted: 1
+  - renderer: {fileID: 1866924040}
+    sceneries: 04000000
+    needsGround: 0
+    isTinted: 1
+  - renderer: {fileID: 1820864148}
+    sceneries: 04000000
+    needsGround: 0
+    isTinted: 1
+  - renderer: {fileID: 1339235132}
+    sceneries: 04000000
+    needsGround: 0
+    isTinted: 1
+  - renderer: {fileID: 335157781}
+    sceneries: 04000000
     needsGround: 0
     isTinted: 1
   mothership: {fileID: 3152055678734049818}
@@ -12384,6 +13105,111 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1855445204}
   m_Mesh: {fileID: 4300000, guid: 89f5544c988fec74199370f272fd3eb3, type: 2}
+--- !u!1 &1866924036
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1866924037}
+  - component: {fileID: 1866924039}
+  - component: {fileID: 1866924040}
+  - component: {fileID: 1866924038}
+  m_Layer: 0
+  m_Name: AirTraffic
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1866924037
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1866924036}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 15.5, y: 4.6, z: 7}
+  m_LocalScale: {x: 80, y: 10.5, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1600490386}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1866924038
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1866924036}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 73542a6b8851422489f4a61fab2f7f88, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.ScrollingLayer
+  battle: {fileID: 688543274}
+  parallax: 0.3
+--- !u!33 &1866924039
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1866924036}
+  m_Mesh: {fileID: 10210, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!23 &1866924040
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1866924036}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 0c9549a931463ee4785f44379997f65a, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
 --- !u!1 &1892024792
 GameObject:
   m_ObjectHideFlags: 0
@@ -13564,6 +14390,96 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2100717923}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &2122604069
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2122604070}
+  - component: {fileID: 2122604072}
+  - component: {fileID: 2122604071}
+  m_Layer: 0
+  m_Name: Portal
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!4 &2122604070
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2122604069}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 24, y: 3.6, z: 0.6}
+  m_LocalScale: {x: 8, y: 8, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 301433596}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!23 &2122604071
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2122604069}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: a53663fbfabb1224aa765f0a36a68750, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &2122604072
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2122604069}
+  m_Mesh: {fileID: 10210, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!1 &2125288469
 GameObject:
   m_ObjectHideFlags: 0
@@ -13832,3 +14748,5 @@ SceneRoots:
   - {fileID: 226023662}
   - {fileID: 776134437}
   - {fileID: 1039237109}
+  - {fileID: 1079800984}
+  - {fileID: 301433596}

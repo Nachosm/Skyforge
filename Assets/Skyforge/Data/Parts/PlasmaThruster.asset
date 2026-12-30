@@ -17,8 +17,9 @@ MonoBehaviour:
     hungarian: "Plazmahajt\xF3m\u0171"
   type: 1
   visualId: plasma_thruster
+  toolkit: 0
   unlockLevel: 10
-  upgrade: {fileID: 0}
+  upgrade: {fileID: 11400000, guid: 5b1fed83528b85640928aa871a610eac, type: 2}
   trait: 0
   weight: -7
   mass: 4

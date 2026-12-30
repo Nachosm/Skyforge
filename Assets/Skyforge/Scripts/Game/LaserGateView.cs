@@ -5,7 +5,7 @@ using UnityEngine;
 namespace Skyforge.Game
 {
     /// <summary>
-    /// Az űrállomás lézerkapui. Zárás előtt villogva jelzik, hol lesz a sugár; a szünetben
+    /// Az űrállomás és a nagyváros lézerkapui. Zárás előtt villogva jelzik, hol lesz a sugár; a szünetben
     /// kikapcsolnak. A varázsvilágban ugyanez a szabály villámként jelenik meg.
     /// </summary>
     public class LaserGateView : MonoBehaviour

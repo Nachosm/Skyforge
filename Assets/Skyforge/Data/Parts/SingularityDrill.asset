@@ -17,8 +17,9 @@ MonoBehaviour:
     hungarian: "Szingularit\xE1sf\xFAr\xF3"
   type: 2
   visualId: singularity_drill
+  toolkit: 0
   unlockLevel: 20
-  upgrade: {fileID: 0}
+  upgrade: {fileID: 11400000, guid: ea1ef313b69e4a741b007a0fc3c7ecd2, type: 2}
   trait: 0
   weight: 9
   mass: 14

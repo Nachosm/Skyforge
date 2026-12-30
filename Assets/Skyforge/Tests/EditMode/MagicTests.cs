@@ -29,7 +29,7 @@ namespace Skyforge.Tests
             LevelDefinition[] levels = Levels();
             for (int i = 0; i < levels.Length; i++)
             {
-                Toolkit expected = i < 24 ? Toolkit.Technology : Toolkit.Magic;
+                Toolkit expected = i >= 24 && i < 32 ? Toolkit.Magic : Toolkit.Technology;
                 Assert.That(levels[i].Toolkit, Is.EqualTo(expected), levels[i].name);
                 Assert.That(collection.GetAvailable(i, levels[i]).Select(part => part.Toolkit), Is.All.EqualTo(expected), levels[i].name);
             }

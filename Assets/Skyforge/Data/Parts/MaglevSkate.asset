@@ -17,8 +17,9 @@ MonoBehaviour:
     hungarian: "M\xE1gnesp\xE1rna"
   type: 0
   visualId: maglev_skate
+  toolkit: 0
   unlockLevel: 15
-  upgrade: {fileID: 0}
+  upgrade: {fileID: 11400000, guid: 45d7e89e8160c4342a8595e1de6b6a08, type: 2}
   trait: 0
   weight: 2
   mass: 3

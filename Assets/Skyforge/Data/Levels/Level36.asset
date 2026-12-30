@@ -1,0 +1,87 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8fe9137c00ce3704485582a8bda43f72, type: 3}
+  m_Name: Level36
+  m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.LevelDefinition
+  displayName:
+    english: Police Cordon
+    hungarian: "Rend\u0151rs\xE9gi z\xE1rlat"
+  description:
+    english: 'Electromagnetic pulses stall every engine:
+
+      your ships barely
+      move until they end.'
+    hungarian: "Az elektrom\xE1gneses impulzus minden hajt\xF3m\u0171vet le\xE1ll\xEDt:\nam\xEDg
+      tart, a haj\xF3id alig haladnak."
+  plan: {fileID: 11400000, guid: 457d2cb9fbab95e4d9ca608957558156, type: 2}
+  advice:
+    english: A ship with an insulated gyro does not feel the pulse. Send the others
+      early.
+    hungarian: "A szigetelt giroszk\xF3pos haj\xF3 nem \xE9rzi az impulzust. A t\xF6bbit
+      ind\xEDtsd kor\xE1bban."
+  parts:
+  - {fileID: 11400000, guid: eef20b4fa8fb8e5428bf10503bba800e, type: 2}
+  - {fileID: 11400000, guid: 1a93cd97354f2974cb4ca188fa81dd8c, type: 2}
+  - {fileID: 11400000, guid: 7f1c2c30a3e3339499f4347571d75464, type: 2}
+  - {fileID: 11400000, guid: 2913b31eca015694993d117cdbec6449, type: 2}
+  - {fileID: 11400000, guid: 312ddc2a3a5e6814582fdf7336263a87, type: 2}
+  - {fileID: 11400000, guid: a6a47e4035596a946a2596814da8d88b, type: 2}
+  - {fileID: 11400000, guid: 22f025e4c7e9ce1479775c0239dcd3c2, type: 2}
+  blueprints:
+  - {fileID: 11400000, guid: 5ac902ae648e9a24191138525e632a22, type: 2}
+  - {fileID: 11400000, guid: 0a983e0311e5f924f9e937b0ad6d13f2, type: 2}
+  difficulty: 4
+  hasGround: 0
+  startPace: 0.46
+  finalPace: 0.66
+  bossProjectile: {fileID: 0}
+  shotInterval: 7
+  shotRows: 0200000004000000010000000300000005000000
+  distantBoss: {fileID: 0}
+  riftColumns: 
+  fightProjectile: {fileID: 0}
+  fightShotInterval: 5
+  escorts: []
+  escortCargo: 
+  escortInterval: 8
+  maxEscorts: 3
+  gravityPull: 0
+  gravityInterval: 14
+  gravityDuration: 3
+  bossAltitudes: 00000000020000000400000001000000
+  gateColumns: 
+  gateRows: 
+  gateHeight: 2
+  gateInterval: 11
+  gateDuration: 4
+  laneRows: 
+  laneInterval: 18
+  sleepInterval: 15
+  sleepDuration: 4
+  vanishInterval: 0
+  vanishDuration: 3
+  introLine: 59
+  bossLine: 64
+  victoryLine: 11
+  epilogue:
+    english: 
+    hungarian: 
+  opensPortalHome: 0
+  picture: {fileID: 2800000, guid: 6baf446a9b0598a46ac8b58d676f5e4d, type: 3}
+  mapIcon: {fileID: 2100000, guid: eaea3fa154e17994492536d5f47b60a1, type: 2}
+  scenery: 4
+  music:
+  - {fileID: 8300000, guid: 82f45e62bb00ed75a393c78e32af5265, type: 3}
+  - {fileID: 8300000, guid: c20d759c9e1f50cc29bf3405079a1ad7, type: 3}
+  - {fileID: 8300000, guid: 2d05603e3bc20b2eb7f1318c861229c1, type: 3}
+  skyColor: {r: 0.03, g: 0.05, b: 0.12, a: 1}
+  backgroundTint: {r: 0.74, g: 0.84, b: 1.12, a: 1}

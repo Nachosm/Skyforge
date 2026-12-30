@@ -17,8 +17,9 @@ MonoBehaviour:
     hungarian: "M\xE1gnesl\xE1nctalp"
   type: 0
   visualId: mag_track
+  toolkit: 0
   unlockLevel: 9
-  upgrade: {fileID: 0}
+  upgrade: {fileID: 11400000, guid: 527ddf3702a7a3041aa56aacea0a312a, type: 2}
   trait: 0
   weight: 5
   mass: 6

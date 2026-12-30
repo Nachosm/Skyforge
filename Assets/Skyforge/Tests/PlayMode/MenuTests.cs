@@ -214,7 +214,7 @@ namespace Skyforge.Tests
             // Új profil a második helyen: az első pályától indul.
             yield return Press(Key.DownArrow, Key.Enter);
             Assert.That(menu.Title, Is.EqualTo("Profiles"));
-            Assert.That(menu.SelectedLabel, Does.Contain("Profile 1").And.Contain("1 / 32"));
+            Assert.That(menu.SelectedLabel, Does.Contain("Profile 1").And.Contain("1 / 40"));
             yield return Press(Key.DownArrow);
             Assert.That(menu.SelectedLabel, Is.EqualTo("New profile"));
             yield return Press(Key.Enter);

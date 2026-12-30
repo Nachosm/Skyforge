@@ -68,13 +68,15 @@ namespace Skyforge.Game
         }
 
         /// <summary>A csomagok neve soronként, alattuk a várható sebzés.</summary>
-        private static string Describe(BattleUnit unit)
+        private string Describe(BattleUnit unit)
         {
             if (unit.IsBoss)
             {
                 if (unit.IsEthereal)
                 {
-                    return Localization.Text("Vanished!", "Eltűnt!");
+                    return battle.Level.Scenery == Scenery.City
+                        ? Localization.Text("Hologram!", "Hologram!")
+                        : Localization.Text("Vanished!", "Eltűnt!");
                 }
 
                 string core = Localization.Text("Core", "Mag");

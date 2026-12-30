@@ -207,3 +207,41 @@ MonoBehaviour:
     prefab: {fileID: 4373791847187820604, guid: cde06162b38f36541a8b8b240d1f6fc4, type: 3}
   - visualId: hex_bolt_heavy
     prefab: {fileID: 4373791847187820604, guid: 627e23c62c5592e4a8688de605206f52, type: 3}
+  - visualId: hover_tire
+    prefab: {fileID: 4373791847187820604, guid: f55c95eeb5cffd74f8111ff785cf0ff8, type: 3}
+  - visualId: taxi_engine
+    prefab: {fileID: 4373791847187820604, guid: ecf414b9efbd0974eb82828d21304282, type: 3}
+  - visualId: neon_blade
+    prefab: {fileID: 4373791847187820604, guid: b8199a98578351c449378a07fff9b623, type: 3}
+  - visualId: tram_bogie
+    prefab: {fileID: 4373791847187820604, guid: 20ecc49a0da850249bd691e41e8ae220, type: 3}
+  - visualId: insulated_gyro
+    prefab: {fileID: 4373791847187820604, guid: 0fa8d7264e6da344e8fd16c70537f06c, type: 3}
+  - visualId: chrome_plating
+    prefab: {fileID: 4373791847187820604, guid: c33a9731be20005409cdf532faacbe1e, type: 3}
+  - visualId: skyline_lifter
+    prefab: {fileID: 4373791847187820604, guid: b2955cd4fd4a0614d875cd7c037b319f, type: 3}
+  - visualId: cargo_crusher
+    prefab: {fileID: 4373791847187820604, guid: ebb109f7f6f1368488ba35fee25a4b68, type: 3}
+  - visualId: police_saucer
+    prefab: {fileID: 4373791847187820604, guid: 0a8440ed8b45ce748a593cd87745791e, type: 3}
+  - visualId: tower_breaker
+    prefab: {fileID: 4373791847187820604, guid: 4709811c98e4b3642942e226b3c15a62, type: 3}
+  - visualId: gang_missile
+    prefab: {fileID: 4373791847187820604, guid: e12a6704fd4d38f41a66caeee9406ffc, type: 3}
+  - visualId: gang_missile_heavy
+    prefab: {fileID: 4373791847187820604, guid: 08db1f0c7af5259489cbca05fa5899e2, type: 3}
+  - visualId: limo_hull
+    prefab: {fileID: 4373791847187820604, guid: 8ddd05fae335bd946bf2a9dd58394c19, type: 3}
+  - visualId: limo_safe
+    prefab: {fileID: 4373791847187820604, guid: 6758a7a837e74c046b8edbb4958c263b, type: 3}
+  - visualId: limo_cabin
+    prefab: {fileID: 4373791847187820604, guid: 6093e7d67396702459b28b5c1b8d6e4a, type: 3}
+  - visualId: limo_roof
+    prefab: {fileID: 4373791847187820604, guid: c7c70cf02715dfe45886a3eb1ef82e72, type: 3}
+  - visualId: limo_gun
+    prefab: {fileID: 4373791847187820604, guid: 9919f04a5a6569444956e43abfdd512a, type: 3}
+  - visualId: limo_engine
+    prefab: {fileID: 4373791847187820604, guid: f767cf1ef95cfd649866a46b17404161, type: 3}
+  - visualId: limo_bumper
+    prefab: {fileID: 4373791847187820604, guid: 30e6fe9c6c6ff654bb7ff7d372ffd73f, type: 3}

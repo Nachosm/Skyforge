@@ -1,0 +1,87 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8fe9137c00ce3704485582a8bda43f72, type: 3}
+  m_Name: Level38
+  m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.LevelDefinition
+  displayName:
+    english: Skyscraper Canyon
+    hungarian: "Toronyh\xE1zak szurdoka"
+  description:
+    english: 'A narrow canyon of glass and steel.
+
+      The casino ship fills most
+      of it.'
+    hungarian: "Sz\u0171k szurdok \xFCvegb\u0151l \xE9s ac\xE9lb\xF3l.\nA nagy r\xE9sz\xE9t
+      kit\xF6lti a kaszin\xF3haj\xF3."
+  plan: {fileID: 11400000, guid: 51af9868b38ebba4d913103e32c1de71, type: 2}
+  advice:
+    english: The casino ship flies at altitudes 5 to 7. The skyline lifter takes
+      heavy ships up there.
+    hungarian: "A kaszin\xF3haj\xF3 az 5\u20137. szinten rep\xFCl. A toronylift a
+      neh\xE9z haj\xF3kat is felviszi oda."
+  parts:
+  - {fileID: 11400000, guid: eef20b4fa8fb8e5428bf10503bba800e, type: 2}
+  - {fileID: 11400000, guid: b099cc8fc8b93a148908d4b253796dd0, type: 2}
+  - {fileID: 11400000, guid: 7f1c2c30a3e3339499f4347571d75464, type: 2}
+  - {fileID: 11400000, guid: 2913b31eca015694993d117cdbec6449, type: 2}
+  - {fileID: 11400000, guid: a90f57c6f763d114b8be2560883ab5eb, type: 2}
+  - {fileID: 11400000, guid: 312ddc2a3a5e6814582fdf7336263a87, type: 2}
+  - {fileID: 11400000, guid: a6a47e4035596a946a2596814da8d88b, type: 2}
+  blueprints:
+  - {fileID: 11400000, guid: ef341387724197f44b8694480f9bc960, type: 2}
+  - {fileID: 11400000, guid: ecd38769cd1b7754b805fe3a1ec8ee34, type: 2}
+  difficulty: 4
+  hasGround: 0
+  startPace: 0.47
+  finalPace: 0.66
+  bossProjectile: {fileID: 0}
+  shotInterval: 7
+  shotRows: 0200000004000000010000000300000005000000
+  distantBoss: {fileID: 0}
+  riftColumns: 
+  fightProjectile: {fileID: 0}
+  fightShotInterval: 5
+  escorts: []
+  escortCargo: 
+  escortInterval: 8
+  maxEscorts: 3
+  gravityPull: 0
+  gravityInterval: 14
+  gravityDuration: 3
+  bossAltitudes: 00000000020000000400000001000000
+  gateColumns: 11000000150000000e000000
+  gateRows: 03000000000000000400000002000000
+  gateHeight: 2
+  gateInterval: 13
+  gateDuration: 4
+  laneRows: 0200000005000000
+  laneInterval: 20
+  sleepInterval: 0
+  sleepDuration: 4
+  vanishInterval: 0
+  vanishDuration: 3
+  introLine: 61
+  bossLine: 64
+  victoryLine: 11
+  epilogue:
+    english: 
+    hungarian: 
+  opensPortalHome: 0
+  picture: {fileID: 2800000, guid: 2f180aa293d099041952823709c8290b, type: 3}
+  mapIcon: {fileID: 2100000, guid: fbbf4b6c29ddff440a94596f200a2cfe, type: 2}
+  scenery: 4
+  music:
+  - {fileID: 8300000, guid: b63a5118de0718e42970ae4449e12787, type: 3}
+  - {fileID: 8300000, guid: c20d759c9e1f50cc29bf3405079a1ad7, type: 3}
+  - {fileID: 8300000, guid: 2d05603e3bc20b2eb7f1318c861229c1, type: 3}
+  skyColor: {r: 0.03, g: 0.05, b: 0.12, a: 1}
+  backgroundTint: {r: 0.8, g: 1, b: 1.05, a: 1}

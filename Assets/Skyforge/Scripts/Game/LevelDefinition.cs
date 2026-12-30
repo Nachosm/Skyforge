@@ -22,7 +22,8 @@ namespace Skyforge.Game
         Planet = 0,
         Wormhole = 1,
         Station = 2,
-        Magic = 3
+        Magic = 3,
+        City = 4
     }
 
     /// <summary>Egy pálya: hullámok, tempó és hangulat.</summary>
@@ -102,18 +103,33 @@ namespace Skyforge.Game
         [SerializeField, Min(5f)] private float gateInterval = 11f;
         [SerializeField, Min(0.5f)] private float gateDuration = 4f;
 
-        [Header("Varázslatok; 0 köznél nincsenek")]
-        [Tooltip("Két altató bűbáj kezdete közötti játékidő.")]
+        [Header("Gyorsforgalmi sáv; sor nélkül nincs")]
+        [Tooltip("A két sor magas sáv alsó sorai, felváltva; 0 a talaj.")]
+        [SerializeField] private int[] laneRows = Array.Empty<int>();
+        [SerializeField, Min(5f)] private float laneInterval = 18f;
+
+        [Header("Varázslatok, a városban impulzusok és hologramok; 0 köznél nincsenek")]
+        [Tooltip("Két altató bűbáj vagy elektromágneses impulzus kezdete közötti játékidő.")]
         [SerializeField, Min(0f)] private float sleepInterval;
         [SerializeField, Min(0.5f)] private float sleepDuration = 4f;
 
-        [Tooltip("A boszorkány két eltűnése közötti játékidő; utána másik magasságban jelenik meg.")]
+        [Tooltip("A főellenség két eltűnése közötti játékidő; utána másik magasságban jelenik meg.")]
         [SerializeField, Min(0f)] private float vanishInterval;
         [SerializeField, Min(0.5f)] private float vanishDuration = 3f;
 
         [Header("A kapitány mondatai")]
         [SerializeField] private CaptainLine introLine = CaptainLine.Intro;
         [SerializeField] private CaptainLine bossLine = CaptainLine.BossArrives;
+
+        [Tooltip("Ezt mondja győzelemkor; az alapérték a szokásos mondatokat jelenti.")]
+        [SerializeField] private CaptainLine victoryLine = CaptainLine.Victory;
+
+        [Header("Befejezés")]
+        [Tooltip("A győzelem feliratában a történet folytatása; elhagyható.")]
+        [SerializeField] private LocalizedText epilogue;
+
+        [Tooltip("Győzelem után a megkímélt főellenség kaput nyit, és az anyahajó azon át távozik.")]
+        [SerializeField] private bool opensPortalHome;
 
         [Header("Pályaválasztó")]
         [Tooltip("A pálya képe az ellenfeleivel, 16:9 arányban.")]
@@ -169,6 +185,10 @@ namespace Skyforge.Game
         public LaserGate CreateLaserGate() =>
             new LaserGate(gateColumns, gateRows, gateHeight, gateInterval, gateDuration);
 
+        public bool HasFastLane => laneRows.Length > 0;
+        public IReadOnlyList<int> LaneRows => laneRows;
+        public TrafficLane CreateFastLane() => new TrafficLane(laneRows, laneInterval);
+
         public bool HasSleepSpells => sleepInterval > 0f;
         public TimedEffect CreateSleepSpell() => new TimedEffect(sleepInterval, sleepDuration);
         public bool HasVanishingBoss => vanishInterval > 0f;
@@ -176,6 +196,9 @@ namespace Skyforge.Game
 
         public CaptainLine IntroLine => introLine;
         public CaptainLine BossLine => bossLine;
+        public CaptainLine VictoryLine => victoryLine;
+        public string Epilogue => epilogue.Text;
+        public bool OpensPortalHome => opensPortalHome;
         public IReadOnlyList<AudioClip> Music => music;
         public Texture2D Picture => picture;
         public Material MapIcon => mapIcon;

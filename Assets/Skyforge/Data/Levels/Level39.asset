@@ -1,0 +1,87 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8fe9137c00ce3704485582a8bda43f72, type: 3}
+  m_Name: Level39
+  m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.LevelDefinition
+  displayName:
+    english: The Hideout
+    hungarian: A rejtekhely
+  description:
+    english: 'The guards of the Baron shoot without a pause,
+
+      and the police
+      are not far behind.'
+    hungarian: "A B\xE1r\xF3 \u0151rei sz\xFCnet n\xE9lk\xFCl l\u0151nek,\n\xE9s
+      a rend\u0151rs\xE9g sincs messze."
+  plan: {fileID: 11400000, guid: d861375053bdcef4198181597d46156a, type: 2}
+  advice:
+    english: The cargo crusher opens armored limousines. Keep an insulated gyro ready
+      for the pulses.
+    hungarian: "A rakom\xE1nyt\xF6r\u0151 felnyitja a p\xE1nc\xE9lozott limuzinokat.
+      Az impulzusokra legyen k\xE9zn\xE9l szigetelt giroszk\xF3p."
+  parts:
+  - {fileID: 11400000, guid: 527ddf3702a7a3041aa56aacea0a312a, type: 2}
+  - {fileID: 11400000, guid: b099cc8fc8b93a148908d4b253796dd0, type: 2}
+  - {fileID: 11400000, guid: badc2a10c48da894f902d08f3a85cd3b, type: 2}
+  - {fileID: 11400000, guid: eef20b4fa8fb8e5428bf10503bba800e, type: 2}
+  - {fileID: 11400000, guid: 2913b31eca015694993d117cdbec6449, type: 2}
+  - {fileID: 11400000, guid: 7f1c2c30a3e3339499f4347571d75464, type: 2}
+  - {fileID: 11400000, guid: 22f025e4c7e9ce1479775c0239dcd3c2, type: 2}
+  blueprints:
+  - {fileID: 11400000, guid: 1a722bf9c8104ba4580da8005e668d16, type: 2}
+  - {fileID: 11400000, guid: 7612ddbb3befc3b438d6d1adeb6c10f4, type: 2}
+  difficulty: 4
+  hasGround: 1
+  startPace: 0.47
+  finalPace: 0.67
+  bossProjectile: {fileID: 11400000, guid: a43d4fa625d8e784f8cc3b20ac30ec3d, type: 2}
+  shotInterval: 11
+  shotRows: 0200000004000000010000000300000005000000
+  distantBoss: {fileID: 0}
+  riftColumns: 
+  fightProjectile: {fileID: 0}
+  fightShotInterval: 5
+  escorts: []
+  escortCargo: 
+  escortInterval: 8
+  maxEscorts: 3
+  gravityPull: 0
+  gravityInterval: 14
+  gravityDuration: 3
+  bossAltitudes: 00000000020000000400000001000000
+  gateColumns: 
+  gateRows: 
+  gateHeight: 2
+  gateInterval: 11
+  gateDuration: 4
+  laneRows: 
+  laneInterval: 18
+  sleepInterval: 18
+  sleepDuration: 4
+  vanishInterval: 0
+  vanishDuration: 3
+  introLine: 62
+  bossLine: 64
+  victoryLine: 11
+  epilogue:
+    english: 
+    hungarian: 
+  opensPortalHome: 0
+  picture: {fileID: 2800000, guid: e78e39ae121175742a51f6aeeb22d86a, type: 3}
+  mapIcon: {fileID: 2100000, guid: a876eafc76f323046ba39dc570cf9bb4, type: 2}
+  scenery: 4
+  music:
+  - {fileID: 8300000, guid: 0f7645eef38d7c0b5e754ed032947761, type: 3}
+  - {fileID: 8300000, guid: 0c49a52c9cebf94ac1334c403c4ed98b, type: 3}
+  - {fileID: 8300000, guid: 2d05603e3bc20b2eb7f1318c861229c1, type: 3}
+  skyColor: {r: 0.03, g: 0.05, b: 0.12, a: 1}
+  backgroundTint: {r: 0.8, g: 0.7, b: 0.86, a: 1}
