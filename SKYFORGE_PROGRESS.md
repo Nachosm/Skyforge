@@ -853,3 +853,5 @@ Ismert hibák: nincs. Ember még nem játszotta végig; a hangokat és a zenét 
 Tesztek: EditMode 282/282, PlayMode 114/114 sikeres. Renderelt képek átnézve.
 
 Ismert hibák: nincs. Az új hangokat füllel senki sem ellenőrizte.
+
+**Módosítás, 2026-12-30:** a kapitány portréja futurisztikusabb lett: neonfényű vizor, fülegység, áramköri vonalak az arcon, neon tincsek és nagyvárosi háttér; az arca teltebb és barátságosabb. Csak a kép változott, a felhasználó kérésére tesztek nem futottak.
