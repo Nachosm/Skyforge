@@ -46,17 +46,21 @@ namespace Skyforge.Game
             simulation ??= new BattleSimulation(message => Debug.Log(message), Level.HasGround);
 
         /// <summary>A csata pályája; akkor sem változik, ha közben már egy másik pálya indul.</summary>
-        public LevelDefinition Level => level != null ? level : level = levels.Levels[GameSession.LevelIndex];
+        public LevelDefinition Level => level != null ? level : level = GameSession.IsPrologue ? levels.Prologue : levels.Levels[GameSession.LevelIndex];
 
         /// <summary>A játékos által erre a pályára választott alkatrészek.</summary>
-        public IReadOnlyList<PartDefinition> Parts =>
-            partCollection.GetLoadout(GameSession.LevelIndex, Level);
+        public IReadOnlyList<PartDefinition> Parts => IsPrologue
+            ? Level.Parts
+            : partCollection.GetLoadout(GameSession.LevelIndex, Level);
+
+        /// <summary>Az irányítást tanító gyakorlópálya.</summary>
+        public bool IsPrologue => Level == levels.Prologue;
 
         /// <summary>A következő pálya új és továbbfejlesztett eszközei; üres, ha nincs ilyen.</summary>
         public string DescribeNextParts() => HasNextLevel
             ? partCollection.ListNew(GameSession.LevelIndex + 1, levels.Levels[GameSession.LevelIndex + 1])
             : string.Empty;
-        public bool HasNextLevel => GameSession.LevelIndex + 1 < levels.Levels.Count;
+        public bool HasNextLevel => !IsPrologue && GameSession.LevelIndex + 1 < levels.Levels.Count;
 
         /// <summary>Ezzel a pályával egy fejezet is véget ér, és van következő.</summary>
         public bool EndsChapter => HasNextLevel && levels.IsLastOfChapter(GameSession.LevelIndex);

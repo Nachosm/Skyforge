@@ -76,7 +76,21 @@ namespace Skyforge.Game
         BaronArrives,
         EmpPulse,
         HologramDecoy,
-        BaronCaught
+        BaronCaught,
+        PrologueWelcome,
+        PrologueChoose,
+        ProloguePickUp,
+        ProloguePutBack,
+        PrologueFirstPart,
+        PrologueCart,
+        PrologueDeploy,
+        PrologueFight,
+        PrologueFly,
+        PrologueAltitude,
+        PrologueSlots,
+        PrologueCrate,
+        PrologueExam,
+        PrologueDone
     }
 
     /// <summary>A kapitány kimondott és kiírt üzenetei a csata állásáról.</summary>
@@ -176,6 +190,9 @@ namespace Skyforge.Game
 
         public void AnnouncePerfectBuild(string blueprintName) =>
             Say(CaptainLine.PerfectBuild, $"{blueprintName}!");
+
+        /// <summary>A prológus egyik lépésének magyarázata.</summary>
+        public void Explain(CaptainLine line) => Say(line);
 
         public void WarnOfGravity() =>
             Say(battle.Level.GravityPull < 0 ? CaptainLine.Updraft

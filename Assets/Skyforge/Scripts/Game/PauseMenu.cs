@@ -42,6 +42,9 @@ namespace Skyforge.Game
             ShowMain();
         }
 
+        /// <summary>Az első prológusból még nem lehet a főmenübe lépni, csak a játékból kilépni.</summary>
+        private bool IsMenuReachable => !battle.IsPrologue || GameSession.IsPrologueFinished;
+
         private void ShowMain() => menu.Open(() => Localization.Text("Paused", "Szünet"), new List<MenuItem>
         {
             new MenuItem { Label = () => Localization.Text("Resume", "Folytatás"), Select = Resume },
@@ -53,8 +56,20 @@ namespace Skyforge.Game
             },
             new MenuItem
             {
-                Label = () => Localization.Text("Quit to main menu", "Kilépés a főmenübe"),
-                Select = GameSession.OpenMenu
+                Label = () => IsMenuReachable
+                    ? Localization.Text("Quit to main menu", "Kilépés a főmenübe")
+                    : Localization.Text("Quit game", "Kilépés a játékból"),
+                Select = () =>
+                {
+                    if (IsMenuReachable)
+                    {
+                        GameSession.OpenMenu();
+                    }
+                    else
+                    {
+                        Application.Quit();
+                    }
+                }
             }
         }, Resume);
 

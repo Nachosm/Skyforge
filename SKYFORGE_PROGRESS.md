@@ -822,3 +822,17 @@ Tesztek: EditMode 269/269, PlayMode 106/106 sikeres. Renderelt képek átnézve.
 Nehézségpróba egyszeri szimulált játékossal, amely csak a pálya két tervrajzát építi: 8, 11 és 14 mp-es építési idővel is teljesíti mind a nyolc új pályát. A harc a Báróval 50–147 másodpercig tartott.
 
 Ismert hibák: nincs. Ember még nem játszotta végig az új pályákat; a hangokat és a zenét füllel senki sem ellenőrizte.
+
+### Módosítás – prológus bevezető filmmel
+
+**DONE, 2026-12-30**, a felhasználó kérésére.
+
+- Új jelenet (`Intro`): nyelvválasztás az első indításkor, majd öt elmesélt, animált jelenet (`IntroPlayer`, `IntroMotion`) két nyelven, saját zenével. A film a játék motorjában fut, nem videófájl. Esc átugorja.
+- Gyakorlópálya (`PrologueController`, `TutorialPanel`): tizenhárom lépés, mindegyik valódi művelettel teljesíthető; feladattábla billentyűrajzokkal, lüktető kiemelés, kapitányi magyarázat, segítség elakadáskor.
+- Amíg nincs végigjátszva, a menü mindig a prológusra ugrik, és a szünet menüjéből csak a játékból lehet kilépni. Utána a fejezetválasztóból érhető el.
+- Győzelem után fél másodpercig az Enter nem lép tovább, hogy a felirat ne maradjon el.
+- A tesztek a nyelvet és a hangerőt is elkülönített mentésbe írják.
+
+Tesztek: EditMode 272/272, PlayMode 112/112 sikeres. Az egyik teszt billentyűkkel végigjátssza a teljes gyakorlópályát. Renderelt képek átnézve.
+
+Ismert hibák: nincs. Ember még nem játszotta végig; a hangokat és a zenét füllel senki sem ellenőrizte.

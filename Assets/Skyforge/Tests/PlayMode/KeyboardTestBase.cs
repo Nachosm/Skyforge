@@ -1,6 +1,5 @@
 using System;
 using System.Collections;
-using System.Linq;
 using Skyforge.Game;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -12,7 +11,7 @@ using NUnit.Framework;
 namespace Skyforge.Tests
 {
     /// <summary>
-    /// Jelenet szimulált billentyűzettel. A játékos mentett beállításait a teszt után visszaállítja, a profiljait nem érinti.
+    /// Jelenet szimulált billentyűzettel. A játékos mentett beállításait és profiljait nem érinti.
     /// </summary>
     public abstract class KeyboardTestBase
     {
@@ -24,10 +23,11 @@ namespace Skyforge.Tests
         private Keyboard keyboard;
         private InputSettings.BackgroundBehavior originalBackgroundBehavior;
         private InputSettings.EditorInputBehaviorInPlayMode originalEditorBehavior;
-        private float[] originalLevels;
-        private Language originalLanguage;
 
         protected abstract string SceneName { get; }
+
+        /// <summary>A prológus nélkül a menü rögtön a bevezetőre ugrana.</summary>
+        protected virtual bool IsPrologueFinishedAtStart => true;
 
         protected virtual void OnSceneLoaded()
         {
@@ -44,11 +44,10 @@ namespace Skyforge.Tests
             settings.editorInputBehaviorInPlayMode =
                 InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;
 
-            originalLevels = Channels.Select(AudioLevels.Get).ToArray();
             UseTestProfiles();
             Profiles.Select(0);
+            GameSession.IsPrologueFinished = IsPrologueFinishedAtStart;
 
-            originalLanguage = Localization.Current;
             Localization.Current = Language.English;
             GameSession.LevelIndex = 0;
             keyboard = InputSystem.AddDevice<Keyboard>();
@@ -64,16 +63,18 @@ namespace Skyforge.Tests
             InputSystem.settings.backgroundBehavior = originalBackgroundBehavior;
             InputSystem.settings.editorInputBehaviorInPlayMode = originalEditorBehavior;
 
-            Localization.Current = originalLanguage;
             AudioLevels.IsMuted = false;
-            for (int i = 0; i < Channels.Length; i++)
+            UseTestProfiles();
+            foreach (AudioChannel channel in Channels)
             {
-                AudioLevels.Set(Channels[i], originalLevels[i]);
+                PlayerPrefs.DeleteKey(AudioLevels.Key(channel));
             }
 
-            UseTestProfiles();
+            PlayerPrefs.DeleteKey(Localization.Key);
             PlayerPrefs.DeleteKey($"{TestRoot}.CurrentProfile");
+            PlayerPrefs.DeleteKey($"{TestRoot}.PrologueFinished");
             Profiles.Root = Profiles.DefaultRoot;
+            AudioLevels.Apply();
         }
 
         /// <summary>Üres, a játékosétól független mentés, hogy az igazi profilok érintetlenek maradjanak.</summary>

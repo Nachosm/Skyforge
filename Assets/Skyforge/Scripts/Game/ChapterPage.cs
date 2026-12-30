@@ -22,7 +22,11 @@ namespace Skyforge.Game
         private const float GrowthPerSecond = 1.6f;
         private const int DetailLength = 25;
 
-        [Tooltip("Fejezetenként egy.")]
+        // A választó első eleme a prológus, utána jönnek a fejezetek.
+        private const int PrologueItem = 0;
+        private const int FirstChapterItem = 1;
+
+        [Tooltip("Elöl a prológus, utána fejezetenként egy.")]
         [SerializeField] private Slot[] slots;
         [SerializeField] private TextMesh titleLabel;
         [SerializeField] private Color selectedColor = Color.green;
@@ -30,12 +34,18 @@ namespace Skyforge.Game
 
         private LevelList levels;
         private Action<int> enter;
+        private Action enterPrologue;
         private float[] sizes;
         private Vector3[] baseScales;
 
-        public Vector3 PositionOf(int index) => slots[index].icon.transform.position;
+        public Vector3 PositionOf(int chapter) => slots[chapter + FirstChapterItem].icon.transform.position;
+        public Vector3 ProloguePosition => slots[PrologueItem].icon.transform.position;
+        public bool IsPrologueSelected => SelectedIndex == PrologueItem;
 
-        protected override int ItemCount => levels.Chapters.Count;
+        /// <summary>A kiválasztott fejezet sorszáma; a prológusnál −1.</summary>
+        public int SelectedChapter => SelectedIndex - FirstChapterItem;
+
+        protected override int ItemCount => levels.Chapters.Count + FirstChapterItem;
         protected override bool SelectsOnHover => true;
 
         private void Awake()
@@ -44,21 +54,35 @@ namespace Skyforge.Game
             sizes = Enumerable.Repeat(OtherSize, slots.Length).ToArray();
         }
 
-        public void Open(LevelList levelList, int selectedChapter, Action<int> onEnter, Action onBack)
+        public void Open(LevelList levelList, int selectedChapter, Action<int> onEnter, Action onPrologue, Action onBack)
         {
-            Open(selectedChapter, onBack);
+            Open(selectedChapter + FirstChapterItem, onBack);
             levels = levelList;
             enter = onEnter;
-            for (int i = 0; i < slots.Length; i++)
+            enterPrologue = onPrologue;
+            for (int i = FirstChapterItem; i < slots.Length; i++)
             {
-                slots[i].icon.sharedMaterial = levels.Chapters[i].MapIcon;
+                slots[i].icon.sharedMaterial = levels.Chapters[i - FirstChapterItem].MapIcon;
             }
 
             Refresh();
         }
 
-        protected override bool IsAvailable(int index) => GameSession.IsUnlocked(levels.FirstLevelOf(index));
-        protected override void Enter(int index) => enter(index);
+        protected override bool IsAvailable(int index) =>
+            index == PrologueItem || GameSession.IsUnlocked(levels.FirstLevelOf(index - FirstChapterItem));
+
+        protected override void Enter(int index)
+        {
+            if (index == PrologueItem)
+            {
+                enterPrologue();
+            }
+            else
+            {
+                enter(index - FirstChapterItem);
+            }
+        }
+
         protected override int FindItem(Vector2 position) =>
             Array.FindIndex(slots, slot => Contains(slot.icon.bounds, position));
 
@@ -71,16 +95,29 @@ namespace Skyforge.Game
                 sizes[i] = Mathf.MoveTowards(sizes[i], isSelected ? SelectedSize : OtherSize, GrowthPerSecond * Time.deltaTime);
                 slots[i].icon.transform.localScale = baseScales[i] * sizes[i];
                 ShowIcon(slots[i].icon, IsAvailable(i));
-                slots[i].nameLabel.text = $"{i + 1}. {levels.Chapters[i].DisplayName}";
                 slots[i].nameLabel.color = isSelected ? selectedColor : normalColor;
-                slots[i].detailLabel.text = $"{TextWrap.Wrap(DescribeProgress(i), DetailLength)}\n" +
-                    TextWrap.Wrap(levels.Chapters[i].Description.Replace('\n', ' '), DetailLength);
+                Describe(slots[i], i);
             }
+        }
+
+        private void Describe(Slot slot, int item)
+        {
+            if (item == PrologueItem)
+            {
+                slot.nameLabel.text = Localization.Text("Prologue", "Prológus");
+                slot.detailLabel.text = Localization.Text("Story and training", "Történet és gyakorlás");
+                return;
+            }
+
+            int chapter = item - FirstChapterItem;
+            slot.nameLabel.text = $"{chapter + 1}. {levels.Chapters[chapter].DisplayName}";
+            slot.detailLabel.text = $"{TextWrap.Wrap(DescribeProgress(chapter), DetailLength)}\n" +
+                TextWrap.Wrap(levels.Chapters[chapter].Description.Replace('\n', ' '), DetailLength);
         }
 
         private string DescribeProgress(int chapter)
         {
-            if (!IsAvailable(chapter))
+            if (!IsAvailable(chapter + FirstChapterItem))
             {
                 return Localization.Text("Locked: finish the previous chapter first.", "Zárolva: előbb teljesítsd az előző fejezetet.");
             }

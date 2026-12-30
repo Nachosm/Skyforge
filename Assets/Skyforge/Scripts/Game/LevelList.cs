@@ -27,6 +27,10 @@ namespace Skyforge.Game
     {
         [SerializeField] private Chapter[] chapters;
 
+        [Tooltip("Az irányítást tanító gyakorlópálya; nem tartozik fejezethez.")]
+        [SerializeField] private LevelDefinition prologue;
+
+        public LevelDefinition Prologue => prologue;
         public IReadOnlyList<Chapter> Chapters => chapters;
         public IReadOnlyList<LevelDefinition> Levels => chapters.SelectMany(chapter => chapter.Levels).ToArray();
 

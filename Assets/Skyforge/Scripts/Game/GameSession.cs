@@ -10,6 +10,10 @@ namespace Skyforge.Game
     {
         public const string MenuScene = "Menu";
         public const string BattleScene = "Battle";
+        public const string IntroScene = "Intro";
+
+        // A prológus nem számozott pálya, ezért a pályák sorszámain kívül van.
+        private const int PrologueIndex = -1;
 
         private const char LoadoutSeparator = ',';
 
@@ -23,8 +27,25 @@ namespace Skyforge.Game
             32, 33, 34, 35, 36, 37, 38, 39
         };
 
-        /// <summary>A kiválasztott pálya sorszáma, 0-tól.</summary>
+        /// <summary>A kiválasztott pálya sorszáma, 0-tól; a prológusnál negatív.</summary>
         public static int LevelIndex { get; set; }
+
+        public static bool IsPrologue => LevelIndex == PrologueIndex;
+
+        /// <summary>
+        /// Végigjátszották-e már a prológust. Minden profilra közös: a játék csak addig indul vele.
+        /// </summary>
+        public static bool IsPrologueFinished
+        {
+            get => PlayerPrefs.GetInt(PrologueKey, 0) == 1;
+            set
+            {
+                PlayerPrefs.SetInt(PrologueKey, value ? 1 : 0);
+                PlayerPrefs.Save();
+            }
+        }
+
+        private static string PrologueKey => $"{Profiles.Root}.PrologueFinished";
 
         private static int? pendingLoadout;
 
@@ -84,6 +105,15 @@ namespace Skyforge.Game
                 LoadoutKey(levelIndex, Profiles.Current), string.Join(LoadoutSeparator.ToString(), partIds));
             PlayerPrefs.Save();
         }
+
+        /// <summary>A bevezető film, utána a gyakorlópálya.</summary>
+        public static void OpenPrologue()
+        {
+            pendingLoadout = null;
+            Load(IntroScene);
+        }
+
+        public static void StartPrologue() => StartLevel(PrologueIndex);
 
         public static void OpenMenu()
         {

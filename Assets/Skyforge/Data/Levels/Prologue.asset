@@ -1,0 +1,81 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8fe9137c00ce3704485582a8bda43f72, type: 3}
+  m_Name: Prologue
+  m_EditorClassIdentifier: Skyforge.Game::Skyforge.Game.LevelDefinition
+  displayName:
+    english: Prologue
+    hungarian: "Prol\xF3gus"
+  description:
+    english: Training before the real battle.
+    hungarian: "Gyakorl\xE1s az igazi csata el\u0151tt."
+  plan: {fileID: 11400000, guid: fc28b966076acaf488addfadd0d2ffdc, type: 2}
+  advice:
+    english: Follow the instructions of the captain.
+    hungarian: "K\xF6vesd a kapit\xE1ny utas\xEDt\xE1sait."
+  parts:
+  - {fileID: 11400000, guid: cba36c1e078fa184a9d53ac1fba51abc, type: 2}
+  - {fileID: 11400000, guid: 2a4716e478a48884db060a45de109d55, type: 2}
+  - {fileID: 11400000, guid: 7c83e046df19fb04bbf6afbdc7383bc3, type: 2}
+  - {fileID: 11400000, guid: 971ddf3987c47ea4ca2b1c1246a71b7a, type: 2}
+  - {fileID: 11400000, guid: 4779ce75f8218664dbd7489e6e78d213, type: 2}
+  - {fileID: 11400000, guid: 8c520246115588c489e307adb0836e20, type: 2}
+  - {fileID: 11400000, guid: b18dc160af59d684bb39d9afba5458f2, type: 2}
+  blueprints:
+  - {fileID: 11400000, guid: c05908fbb3f5c4d43aa112b7c1348f39, type: 2}
+  - {fileID: 11400000, guid: db2697f449944c941bc9adb190308e18, type: 2}
+  difficulty: 0
+  hasGround: 1
+  startPace: 0.5
+  finalPace: 0.5
+  bossProjectile: {fileID: 0}
+  shotInterval: 7
+  shotRows: 
+  distantBoss: {fileID: 0}
+  riftColumns: 
+  fightProjectile: {fileID: 0}
+  fightShotInterval: 5
+  escorts: []
+  escortCargo: 
+  escortInterval: 8
+  maxEscorts: 3
+  gravityPull: 0
+  gravityInterval: 14
+  gravityDuration: 3
+  bossAltitudes: 
+  gateColumns: 
+  gateRows: 
+  gateHeight: 2
+  gateInterval: 11
+  gateDuration: 4
+  laneRows: 
+  laneInterval: 18
+  sleepInterval: 0
+  sleepDuration: 4
+  vanishInterval: 0
+  vanishDuration: 3
+  introLine: 68
+  bossLine: 20
+  victoryLine: 81
+  epilogue:
+    english: 
+    hungarian: 
+  opensPortalHome: 0
+  picture: {fileID: 0}
+  mapIcon: {fileID: 0}
+  scenery: 0
+  music:
+  - {fileID: 8300000, guid: a0ab093e2a5bc6a23c494a256a6aa65a, type: 3}
+  - {fileID: 8300000, guid: 7f535cde43b174546883c26fc22dcc25, type: 3}
+  - {fileID: 8300000, guid: 4c4e51800ee45be45802cea400f3264e, type: 3}
+  skyColor: {r: 0.045, g: 0.04, b: 0.1, a: 1}
+  backgroundTint: {r: 1, g: 1, b: 1, a: 1}

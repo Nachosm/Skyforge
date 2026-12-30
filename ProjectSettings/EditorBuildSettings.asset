@@ -9,6 +9,9 @@ EditorBuildSettings:
     path: Assets/Skyforge/Scenes/Menu.unity
     guid: 9de26f42a433c1346ab8f50c19e2dfbe
   - enabled: 1
+    path: Assets/Skyforge/Scenes/Intro.unity
+    guid: 903441cc25c8b1b40a2fd21726d74d46
+  - enabled: 1
     path: Assets/Skyforge/Scenes/Battle.unity
     guid: b1eac8447e74f994fb969bfaa53a5f6b
   m_configObjects:

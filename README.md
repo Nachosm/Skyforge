@@ -21,6 +21,12 @@ Bírd ki egy pálya összes hullámát úgy, hogy az anyahajó életereje ne fog
 
 Legfeljebb három profil lehet, mindegyik külön haladással. A főmenü *Profile* pontjában látszik, melyik pályák vannak teljesítve, és ott lehet váltani vagy törölni. Egy pálya akkor nyílik meg, ha az előzőt már teljesítetted.
 
+## Prológus
+
+Az első indításkor a játék nyelvet kérdez, majd lejátszik egy rövid, elmesélt bevezető filmet. Az Esc a filmet átugorja. Utána a gyakorlópálya következik, amelyet egyszer végig kell játszani: tizenhárom rövid lépésben tanítja az építést, a bevetést, a magasságokat, a váltást és a ládákat. Közben az anyahajó nem pusztulhat el, és az elszalasztott ellenfél újra eljön.
+
+Később a prológus nem indul el magától; a fejezetválasztó bal felső sarkából játszható újra. Az állapota minden profilra közös.
+
 ## Fejezetek
 
 1. **Szilárd talajon:** az első nyolc pálya, talajjal.
@@ -41,7 +47,7 @@ Kettőnek különleges képessége van. A tükörpáncélt és a vele érintkez�
 
 ## Fejezet- és pályaválasztás
 
-A *Play* után egy bolygó, egy űrállomás, egy féreglyuk, egy varázsgömb és egy nagyváros közül választhatsz: ezek a fejezetek. A fejezeten belül a pályák egy útvonalon sorakoznak. Mindegyiknél látszik egy kép az ellenfeleivel, a nehézsége, a leírása és a veszélyei.
+A *Play* után a prológus képe, valamint egy bolygó, egy űrállomás, egy féreglyuk, egy varázsgömb és egy nagyváros közül választhatsz: az utóbbi öt a fejezet. A fejezeten belül a pályák egy útvonalon sorakoznak. Mindegyiknél látszik egy kép az ellenfeleivel, a nehézsége, a leírása és a veszélyei.
 
 A bal és jobb nyíl lépeget, az Enter vagy a Space belép, az Esc visszalép. Egérrel a bolygókra és a képekre lehet kattintani; a pályáknál az első kattintás kiválaszt, a második belép.
 

@@ -12,7 +12,7 @@ namespace Skyforge.Game
     /// <summary>A mentett nyelv; alapértelmezés szerint angol.</summary>
     public static class Localization
     {
-        public const string Key = "Skyforge.Language";
+        public static string Key => $"{Profiles.Root}.Language";
 
         /// <summary>A nyelv megváltozott; az egyszer kiírt feliratokat frissíteni kell.</summary>
         public static event Action Changed;

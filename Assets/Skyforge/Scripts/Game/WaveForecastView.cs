@@ -48,6 +48,11 @@ namespace Skyforge.Game
 
         private string DescribeState()
         {
+            if (spawner.IsHeld)
+            {
+                return Localization.Text("Training", "Gyakorlás");
+            }
+
             WaveSchedule<EnemyOrder> schedule = spawner.Schedule;
             switch (schedule.Phase)
             {

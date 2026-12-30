@@ -110,7 +110,7 @@ namespace Skyforge.Tests
             yield return Press(Key.Enter);
             Assert.That(chapterPage.IsOpen);
             Assert.That(menu.IsOpen, Is.False);
-            Assert.That(chapterPage.SelectedIndex, Is.EqualTo(levelIndex / 8));
+            Assert.That(chapterPage.SelectedChapter, Is.EqualTo(levelIndex / 8));
             yield return Press(Key.Enter);
             Assert.That(chapterPage.IsOpen, Is.False);
             Assert.That(levelPage.IsOpen);
@@ -157,7 +157,7 @@ namespace Skyforge.Tests
             Assert.That(levelPage.LevelName, Does.StartWith("9."));
             yield return Press(Key.Escape);
             Assert.That(chapterPage.IsOpen);
-            Assert.That(chapterPage.SelectedIndex, Is.EqualTo(1));
+            Assert.That(chapterPage.SelectedChapter, Is.EqualTo(1));
             yield return Press(Key.Escape);
             Assert.That(chapterPage.IsOpen, Is.False);
             Assert.That(menu.IsOpen);
@@ -220,7 +220,7 @@ namespace Skyforge.Tests
             yield return Press(Key.Enter);
             Assert.That(Profiles.Current, Is.EqualTo(1));
             Assert.That(chapterPage.IsOpen);
-            Assert.That(chapterPage.SelectedIndex, Is.EqualTo(0));
+            Assert.That(chapterPage.SelectedChapter, Is.EqualTo(0));
             Assert.That(GameSession.IsCompleted(0), Is.False);
             Assert.That(GameSession.IsUnlocked(1), Is.False);
 
@@ -383,6 +383,7 @@ namespace Skyforge.Tests
                 "a győzelem után látszik, mi nyílt meg");
 
             // A következő pálya előtt is lehet eszközt választani.
+            yield return new WaitForSeconds(0.6f);
             yield return Press(Key.Enter);
             yield return null;
             Assert.That(Object.FindFirstObjectByType<LoadoutPage>().IsOpen);

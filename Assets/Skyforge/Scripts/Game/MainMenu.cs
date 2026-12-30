@@ -17,9 +17,16 @@ namespace Skyforge.Game
 
         private void Start()
         {
+            menu.Close();
             chapterPage.Close();
             levelPage.Close();
             loadoutPage.Close();
+            if (!GameSession.IsPrologueFinished)
+            {
+                GameSession.OpenPrologue();
+                return;
+            }
+
             if (GameSession.TakePendingLoadout() is int levelIndex)
             {
                 ShowLoadout(levelIndex);
@@ -74,7 +81,8 @@ namespace Skyforge.Game
         private void ShowChapters(int selectedChapter)
         {
             menu.Close();
-            chapterPage.Open(levels, selectedChapter, chapter => ShowLevels(FirstUnfinishedLevelOf(chapter)), ShowMain);
+            chapterPage.Open(levels, selectedChapter, chapter => ShowLevels(FirstUnfinishedLevelOf(chapter)),
+                GameSession.OpenPrologue, ShowMain);
         }
 
         /// <summary>Az első még nem teljesített pálya; a végigvitt fejezetnél a legelső.</summary>

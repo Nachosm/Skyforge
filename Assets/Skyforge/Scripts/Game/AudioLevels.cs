@@ -37,6 +37,6 @@ namespace Skyforge.Game
         /// <summary>A teljes hangerő érvényesítése; a többit a lejátszók maguk veszik figyelembe.</summary>
         public static void Apply() => AudioListener.volume = isMuted ? 0f : Get(AudioChannel.Master);
 
-        private static string Key(AudioChannel channel) => $"Skyforge.Volume.{channel}";
+        public static string Key(AudioChannel channel) => $"{Profiles.Root}.Volume.{channel}";
     }
 }

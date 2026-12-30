@@ -17,8 +17,12 @@ namespace Skyforge.Game
 
         public WaveSchedule<EnemyOrder> Schedule { get; private set; }
 
+        /// <summary>Amíg igaz, a hullámok nem indulnak; a prológus lépései alatt ilyen.</summary>
+        public bool IsHeld { get; set; }
+
         /// <summary>A következő hullámig hátralévő valós idő a jelenlegi tempónál.</summary>
-        public float SecondsUntilNextWave => Schedule.SecondsUntilNextWave(battle.Pace);
+        public float SecondsUntilNextWave =>
+            IsHeld ? float.PositiveInfinity : Schedule.SecondsUntilNextWave(battle.Pace);
 
         private void Awake()
         {
@@ -28,7 +32,7 @@ namespace Skyforge.Game
 
         private void Update()
         {
-            if (battle.IsOver)
+            if (battle.IsOver || IsHeld)
             {
                 return;
             }

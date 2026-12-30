@@ -50,6 +50,9 @@ namespace Skyforge.Game
         /// <summary>Igaz, ha a kiválasztott alkatrész le van eresztve, és oszlopot választunk neki.</summary>
         public bool IsCarrying => carriedVisual != null;
 
+        /// <summary>Most nyomták meg a bevetés gombját.</summary>
+        public bool IsDeployPressed => Pressed("Deploy");
+
         /// <summary>A leeresztett alkatrész oszlopa.</summary>
         public int CarriedColumn { get; private set; }
 

@@ -11,6 +11,9 @@ namespace Skyforge.Game
         private const int NewPartsLineLength = 28;
         private const int EpilogueLineLength = 28;
 
+        // A bevetés és a továbblépés ugyanaz a gomb: aki épp épített, ne ugorja át a feliratot. Hangolandó.
+        private const float SecondsBeforeNext = 0.5f;
+
         [SerializeField] private BattleRunner battle;
         [SerializeField] private InputActionAsset controls;
         [SerializeField] private TextMesh healthLabel;
@@ -21,6 +24,7 @@ namespace Skyforge.Game
         private InputAction restart;
         private InputAction next;
         private bool hasSavedVictory;
+        private float endTime;
 
         private void Awake()
         {
@@ -42,19 +46,37 @@ namespace Skyforge.Game
                 return;
             }
 
+            endTime += Time.unscaledDeltaTime;
+            bool goesOn = endTime >= SecondsBeforeNext && next.WasPressedThisFrame();
             if (battle.IsWon && !hasSavedVictory)
             {
                 hasSavedVictory = true;
-                GameSession.SetCompleted(GameSession.LevelIndex, true);
+                SaveVictory();
             }
 
             if (restart.WasPressedThisFrame())
             {
                 GameSession.StartLevel(GameSession.LevelIndex);
             }
-            else if (battle.IsWon && battle.HasNextLevel && next.WasPressedThisFrame())
+            else if (battle.IsWon && battle.IsPrologue && goesOn)
+            {
+                GameSession.OpenMenu();
+            }
+            else if (battle.IsWon && battle.HasNextLevel && goesOn)
             {
                 GameSession.OpenLoadout(GameSession.LevelIndex + 1);
+            }
+        }
+
+        private void SaveVictory()
+        {
+            if (battle.IsPrologue)
+            {
+                GameSession.IsPrologueFinished = true;
+            }
+            else
+            {
+                GameSession.SetCompleted(GameSession.LevelIndex, true);
             }
         }
 
@@ -65,6 +87,13 @@ namespace Skyforge.Game
                 return Localization.Text(
                     "The mothership is lost!\nR: retry     Esc: menu",
                     "Az anyahajó elpusztult!\nR: újra     Esc: menü");
+            }
+
+            if (battle.IsPrologue)
+            {
+                return Localization.Text(
+                    "Prologue complete!\nYou are ready for battle.\nEnter: main menu\nR: replay",
+                    "Prológus teljesítve!\nKészen állsz a csatára.\nEnter: főmenü\nR: újra");
             }
 
             string epilogue = TextWrap.Wrap(battle.Level.Epilogue ?? string.Empty, EpilogueLineLength);
