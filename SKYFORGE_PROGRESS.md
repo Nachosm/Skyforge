@@ -836,3 +836,5 @@ Ismert hibák: nincs. Ember még nem játszotta végig az új pályákat; a hang
 Tesztek: EditMode 272/272, PlayMode 112/112 sikeres. Az egyik teszt billentyűkkel végigjátssza a teljes gyakorlópályát. Renderelt képek átnézve.
 
 Ismert hibák: nincs. Ember még nem játszotta végig; a hangokat és a zenét füllel senki sem ellenőrizte.
+
+**Javítás, 2026-12-30:** a bevezető filmben az alkatrészek pontosan a rács mezőibe esnek, a Skyforge-ot kis fosztogatóhajók üldözik, a kész gép lefelé távozik a műhelyből, és a gépek alkatrészeit váz köti össze. A prológus tesztjei (6/6) sikeresek.
